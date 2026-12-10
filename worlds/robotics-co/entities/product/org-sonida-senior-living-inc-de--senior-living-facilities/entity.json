@@ -1,0 +1,30 @@
+{
+ "entity": "org-sonida-senior-living-inc-de--senior-living-facilities",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "Senior Living Facilities"
+ },
+ "product": {
+  "maker": "org-sonida-senior-living-inc-de",
+  "summary": "Assisted living and memory care for older adults.",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-sonida-senior-living-inc-de/Products/senior-living-facilities/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

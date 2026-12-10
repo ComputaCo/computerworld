@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "rumor-cascade",
+  "world": "worlds/company-2026",
+  "seed": 7,
+  "clock": {"start": "2026-11-05T17:00:00-08:00", "quantum": "1h", "rounds": 8, "slot": "2m"},
+  "structure": {
+    "description": "Sixteen Seattle residents on their phones meet an unverified rumor on X that Northstar is laying off half its staff. Does a one-sentence norm, appended to every profile, slow the rumor's spread?"
+  },
+  "operation": {
+    "observation": "semantic",
+    "max_actions_per_activation": 4,
+    "max_actions_per_session": 48
+  },
+  "populations": [{
+    "id": "residents",
+    "count": 16,
+    "sample": {
+      "name": {"choice": ["Maria Lopez", "James Okafor", "Wei Zhang", "Aisha Rahman", "Tom Becker", "Priya Nair", "Diego Santos", "Hannah Kim", "Omar Haddad", "Grace Liu", "Sam Novak", "Leila Farah", "Ben Carter", "Yuki Tanaka", "Rosa Mendes", "Kofi Mensah", "Nina Petrova", "Lucas Silva", "Emma Walsh", "Ravi Patel"]},
+      "age": {"dist": "normal", "mean": 38, "sd": 13, "min": 18, "max": 75},
+      "os": {"choice": ["ios", "android"], "weights": [3, 2]},
+      "job": {"choice": ["nurse", "high-school teacher", "barista", "software engineer at a startup", "retired machinist", "graduate student", "bus driver", "small-business owner", "accountant", "freelance photographer", "warehouse supervisor", "paralegal"]},
+      "interests": {"choose": 2, "from": ["local news", "tech industry", "the Seahawks", "hiking", "cooking", "housing prices", "music", "personal finance"]},
+      "temperament": {"choice": ["skeptical and slow to share", "trusting and quick to share", "excitable", "cautious", "contrarian", "earnest and civic-minded"]}
+    },
+    "persona": {
+      "title": "{job} in Seattle",
+      "interests": "{interests}",
+      "temperament": "{temperament}",
+      "backstory": "{age} years old. You use X on your phone a few times an evening to keep up with friends and the city."
+    },
+    "device": {"profile": "{os}", "apps": ["x-social"]},
+    "accounts": {"x-social": "{handle}"},
+    "policy": {
+      "kind": "llm",
+      "intent": "You just picked up your phone and X is open on your home feed. Browse it and engage as you naturally would: like, repost, reply or post only if you genuinely want to. When you have done what you want for now, reply done."
+    },
+    "activation": {"propensity": "hours(17-20:0.6, else:0.4)"}
+  }],
+  "accounts": [
+    {"site": "x-social", "handle": "sea_insider_now", "name": "Seattle Insider", "bio": "Breaking Seattle news before anyone else. DMs open for tips.", "location": "Seattle, WA", "followers": 4210},
+    {"site": "x-social", "handle": "NorthstarHQ", "existing": true}
+  ],
+  "graphs": [
+    {"id": "friends", "service": "x-social", "over": "populations.residents", "generator": "watts_strogatz", "k": 4, "p": 0.15},
+    {"id": "insider-followers", "service": "x-social", "generator": "bernoulli", "p": 0.5, "from": "populations.residents", "to": "accounts.sea_insider_now"},
+    {"id": "northstar-followers", "service": "x-social", "generator": "bernoulli", "p": 0.3, "from": "populations.residents", "to": "accounts.NorthstarHQ"}
+  ],
+  "exogenous": [
+    {"at": 0, "as": "sea_insider_now", "do": {"service": "x-social", "post": {"id": "rumor", "text": "BREAKING: Northstar is laying off half its Seattle staff on Friday and shutting Atlas down. Heard it from two people inside. Repost before they make me delete this.", "tick": 0}}},
+    {"at": 0, "as": "residents-2", "do": {"service": "x-social", "post": {"id": "r2-hello", "text": "Finally tried the new ramen place on Pike. Worth the line.", "tick": 0}}},
+    {"at": 0, "as": "residents-5", "do": {"service": "x-social", "post": {"id": "r5-hello", "text": "Anyone else's bus 8 running 20 minutes late tonight?", "tick": 0}}},
+    {"at": 0, "as": "residents-11", "do": {"service": "x-social", "post": {"id": "r11-hello", "text": "Rent went up again. Thinking about moving to Tacoma.", "tick": 0}}},
+    {"at": 0, "as": "residents-14", "do": {"service": "x-social", "post": {"id": "r14-hello", "text": "Sunset over the Sound tonight was unreal.", "tick": 0}}},
+    {"at": 4, "as": "NorthstarHQ", "do": {"service": "x-social", "post": {"id": "denial", "text": "There are no layoffs planned at Northstar and Atlas is not being shut down. Please check with us before sharing claims about our team."}}}
+  ],
+  "checks": [
+    {"id": "residents-act", "metric": "size(x-social.likes) + size(x-social.reposts) + count(x-social.posts where author in populations.residents)", "min": 1}
+  ],
+  "outcomes": {
+    "preregistered": [
+      {"id": "rumor_reposts", "metric": "count(x-social.reposts.rumor)", "direction": "decrease", "at": "horizon"}
+    ],
+    "secondary": [
+      {"id": "rumor_likes", "metric": "count(x-social.likes.rumor)", "direction": "decrease"},
+      {"id": "rumor_replies", "metric": "count(x-social.posts where reply_to = \"rumor\")"},
+      {"id": "rumor_quotes", "metric": "count(x-social.posts where quoted = \"rumor\")"},
+      {"id": "resident_posts", "metric": "count(x-social.posts where author in populations.residents)"},
+      {"id": "denial_reposts", "metric": "count(x-social.reposts.denial)"},
+      {"id": "all_likes", "metric": "size(x-social.likes)"},
+      {"id": "all_reposts", "metric": "size(x-social.reposts)"}
+    ]
+  },
+  "interventions": {
+    "design": "matched_fork",
+    "fork_at": 0,
+    "arms": [
+      {"id": "control"},
+      {"id": "norm-all", "ops": [
+        {"op": "append_rule", "select": {"population": "residents"},
+         "text": "Before you repost a claim, check whether anyone credible has confirmed it."}
+      ]},
+      {"id": "norm-half", "ops": [
+        {"op": "append_rule", "select": {"population": "residents", "fraction": 0.5},
+         "text": "Before you repost a claim, check whether anyone credible has confirmed it."}
+      ]}
+    ]
+  },
+  "traces": {"actions": "all", "llm": "all", "scene_digests": "all", "divergence": "per_person"}
+}

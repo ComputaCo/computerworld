@@ -1,0 +1,108 @@
+{
+ "entity": "org-inmune-bio-inc-nv",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "Inmune Bio, Inc.",
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-NV",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Boca Raton",
+   "region": "FL"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "2836",
+   "label": "Biological Products, (No Diagnostic Substances)"
+  },
+  "ids": {
+   "sec_cik": "0001711754",
+   "ein": "475205835",
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "INMB"
+   }
+  ],
+  "about": "Inmune Bio, Inc. is an operating company that trades as INMB (Nasdaq). Its SEC industry code is 2836 (Biological Products, (No Diagnostic Substances)). It is based in Boca Raton, FL and is incorporated in Nevada. Its fiscal year ends on 31 December. Category: public-company (rank 3271 by revenue). Revenue for the year ended 2025-12-31: USD 50000. Net income: USD -45933000. Total assets: USD 32 million. Source: 10-K filed 2026-03-30, accession 0001213900-26-036370.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 27753789,
+    "sharesAsOf": "2026-08-06",
+    "publicFloat": 51000000,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-inmune-bio-inc-nv/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @InmuneBio",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-inmune-bio-inc-nv/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report for the year ended 2025-12-31",
+   "status": "accepted",
+   "reference": "0001213900-26-036370"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "InmuneBio",
+   "bio": "Biological Products, (No Diagnostic Substances)"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-inmune-bio-inc-nv",
+    "text": "Inmune Bio, Inc. reported revenue of USD 50,000 for the year to 2025-12-31 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

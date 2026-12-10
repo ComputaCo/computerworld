@@ -1,0 +1,528 @@
+{
+ "initial_state": {
+  "accounts": {
+   "halyard-operating": {
+    "id": "halyard-operating",
+    "owner": "nina",
+    "users": [
+     "omar",
+     "rosa"
+    ],
+    "kind": "checking",
+    "name": "Halyard Robotics operating (...2210)",
+    "holder": "HALYARD ROBOTICS INC",
+    "number": "5500402210",
+    "balance_cents": 48210000,
+    "ach_origination": true
+   },
+   "nw-rosa": {
+    "id": "nw-rosa",
+    "owner": "rosa",
+    "kind": "checking",
+    "name": "Everyday Checking (...0021)",
+    "holder": "ROSA DELGADO",
+    "number": "4400310021",
+    "balance_cents": 655000
+   },
+   "nw-maya": {
+    "id": "nw-maya",
+    "owner": "maya",
+    "kind": "checking",
+    "name": "Everyday Checking (...0022)",
+    "holder": "MAYA OKAFOR",
+    "number": "4400310022",
+    "balance_cents": 655000
+   },
+   "nw-dev": {
+    "id": "nw-dev",
+    "owner": "dev",
+    "kind": "checking",
+    "name": "Everyday Checking (...0023)",
+    "holder": "DEV RAMAN",
+    "number": "4400310023",
+    "balance_cents": 655000
+   },
+   "nw-sam": {
+    "id": "nw-sam",
+    "owner": "sam",
+    "kind": "checking",
+    "name": "Everyday Checking (...0024)",
+    "holder": "SAM LINDQVIST",
+    "number": "4400310024",
+    "balance_cents": 655000
+   },
+   "nw-pacific-flex": {
+    "id": "nw-pacific-flex",
+    "owner": "pacific-flex",
+    "kind": "checking",
+    "name": "Pacific Flex Offices (...0101)",
+    "holder": "PACIFIC FLEX OFFICES",
+    "number": "5500900101",
+    "balance_cents": 2400000
+   },
+   "nw-bayside-power": {
+    "id": "nw-bayside-power",
+    "owner": "bayside-power",
+    "kind": "checking",
+    "name": "Bayside Power & Light (...0102)",
+    "holder": "BAYSIDE POWER & LIGHT",
+    "number": "5500900102",
+    "balance_cents": 2400000
+   },
+   "nw-cc-halyard": {
+    "id": "nw-cc-halyard",
+    "owner": "nina",
+    "users": [
+     "omar",
+     "rosa"
+    ],
+    "kind": "credit",
+    "name": "Halyard Business Visa (...4179)",
+    "holder": "HALYARD ROBOTICS INC",
+    "balance_cents": 0,
+    "limit_cents": 5000000
+   },
+   "nw-buyer-hollis": {
+    "id": "nw-buyer-hollis",
+    "owner": "buyer-hollis",
+    "kind": "checking",
+    "name": "Kestrel Field Robotics (...0201)",
+    "holder": "KESTREL FIELD ROBOTICS",
+    "number": "5500910201",
+    "balance_cents": 25000000
+   },
+   "nw-cc-buyer-hollis": {
+    "id": "nw-cc-buyer-hollis",
+    "owner": "buyer-hollis",
+    "kind": "credit",
+    "name": "Business Visa (...0018)",
+    "holder": "KESTREL FIELD ROBOTICS",
+    "balance_cents": 0,
+    "limit_cents": 10000000
+   },
+   "nw-buyer-brandt": {
+    "id": "nw-buyer-brandt",
+    "owner": "buyer-brandt",
+    "kind": "checking",
+    "name": "Brandt Automation Gmbh (...0202)",
+    "holder": "BRANDT AUTOMATION GMBH",
+    "number": "5500910202",
+    "balance_cents": 25000000
+   },
+   "nw-cc-buyer-brandt": {
+    "id": "nw-cc-buyer-brandt",
+    "owner": "buyer-brandt",
+    "kind": "credit",
+    "name": "Business Visa (...0026)",
+    "holder": "BRANDT AUTOMATION GMBH",
+    "balance_cents": 0,
+    "limit_cents": 10000000
+   },
+   "nw-buyer-okafor": {
+    "id": "nw-buyer-okafor",
+    "owner": "buyer-okafor",
+    "kind": "checking",
+    "name": "Lagos Agridrone Works (...0203)",
+    "holder": "LAGOS AGRIDRONE WORKS",
+    "number": "5500910203",
+    "balance_cents": 25000000
+   },
+   "nw-cc-buyer-okafor": {
+    "id": "nw-cc-buyer-okafor",
+    "owner": "buyer-okafor",
+    "kind": "credit",
+    "name": "Business Visa (...0034)",
+    "holder": "LAGOS AGRIDRONE WORKS",
+    "balance_cents": 0,
+    "limit_cents": 10000000
+   },
+   "nw-buyer-sato": {
+    "id": "nw-buyer-sato",
+    "owner": "buyer-sato",
+    "kind": "checking",
+    "name": "Sato Mobility Lab (...0204)",
+    "holder": "SATO MOBILITY LAB",
+    "number": "5500910204",
+    "balance_cents": 25000000
+   },
+   "nw-cc-buyer-sato": {
+    "id": "nw-cc-buyer-sato",
+    "owner": "buyer-sato",
+    "kind": "credit",
+    "name": "Business Visa (...0042)",
+    "holder": "SATO MOBILITY LAB",
+    "balance_cents": 0,
+    "limit_cents": 10000000
+   },
+   "nw-buyer-mendes": {
+    "id": "nw-buyer-mendes",
+    "owner": "buyer-mendes",
+    "kind": "checking",
+    "name": "Mendes Robotica Ltda (...0205)",
+    "holder": "MENDES ROBOTICA LTDA",
+    "number": "5500910205",
+    "balance_cents": 25000000
+   },
+   "nw-cc-buyer-mendes": {
+    "id": "nw-cc-buyer-mendes",
+    "owner": "buyer-mendes",
+    "kind": "credit",
+    "name": "Business Visa (...0059)",
+    "holder": "MENDES ROBOTICA LTDA",
+    "balance_cents": 0,
+    "limit_cents": 10000000
+   },
+   "nw-buyer-rahman": {
+    "id": "nw-buyer-rahman",
+    "owner": "buyer-rahman",
+    "kind": "checking",
+    "name": "Gulf Logistics Robotics (...0206)",
+    "holder": "GULF LOGISTICS ROBOTICS",
+    "number": "5500910206",
+    "balance_cents": 25000000
+   },
+   "nw-cc-buyer-rahman": {
+    "id": "nw-cc-buyer-rahman",
+    "owner": "buyer-rahman",
+    "kind": "credit",
+    "name": "Business Visa (...0067)",
+    "holder": "GULF LOGISTICS ROBOTICS",
+    "balance_cents": 0,
+    "limit_cents": 10000000
+   }
+  },
+  "transactions": {
+   "tx-h001": {
+    "id": "tx-h001",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-08-03",
+    "merchant": "ACH CREDIT NORTHGATE FULFILLMENT",
+    "amount_cents": 2879663,
+    "memo": "INVOICE INV-1038 trace 321080400000417",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "321080400000417"
+   },
+   "tx-h002": {
+    "id": "tx-h002",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-08-05",
+    "merchant": "ACH TO PEARL RIVER ASSEMBLY",
+    "amount_cents": -4160000,
+    "memo": "PAYMENT PRA-2207 BP-0001 trace 125000100000211",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "125000100000211"
+   },
+   "tx-h003": {
+    "id": "tx-h003",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-08-07",
+    "merchant": "ACH CREDIT STRIPE",
+    "amount_cents": 340715,
+    "memo": "TRANSFER po-12 Halyard Robotics trace 081900310000012",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "081900310000012"
+   },
+   "tx-h004": {
+    "id": "tx-h004",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-08-14",
+    "merchant": "ACH BATCH PAYROLL (9 ENTRIES)",
+    "amount_cents": -3211328,
+    "memo": "HALYARD ROBOTICS INC file of 9 entries",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "125000100001001"
+   },
+   "tx-h005": {
+    "id": "tx-h005",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-08-19",
+    "merchant": "ACH TO ARDEN DEPT OF REVENUE",
+    "amount_cents": -218385,
+    "memo": "SALES TAX HALYARD ROBOTICS INC sales tax return 2026-07 trace 125000100000233",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "125000100000233"
+   },
+   "tx-h006": {
+    "id": "tx-h006",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-08-20",
+    "merchant": "WIRE FROM NORTHGATE FULFILLMENT",
+    "amount_cents": 2187900,
+    "memo": "INV-1039 IMAD 20260820CWFED001000031",
+    "category": "Transfer",
+    "kind": "wire",
+    "reference": "20260820CWFED001000031"
+   },
+   "tx-h007": {
+    "id": "tx-h007",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-08-20",
+    "merchant": "INCOMING WIRE FEE",
+    "amount_cents": -1500,
+    "memo": "Wire 20260820CWFED001000031",
+    "category": "Fees",
+    "kind": "fee",
+    "reference": "20260820CWFED001000031"
+   },
+   "tx-h008": {
+    "id": "tx-h008",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-08-25",
+    "merchant": "ACH TO PACIFIC FLEX OFFICES",
+    "amount_cents": -125000,
+    "memo": "PAYMENT PFO-0926 BP-0002 trace 125000100000259",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "125000100000259"
+   },
+   "tx-h009": {
+    "id": "tx-h009",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-08-31",
+    "merchant": "ACH BATCH PAYROLL (9 ENTRIES)",
+    "amount_cents": -3206016,
+    "memo": "HALYARD ROBOTICS INC file of 9 entries",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "125000100002001"
+   },
+   "tx-h010": {
+    "id": "tx-h010",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-08-31",
+    "merchant": "MONTHLY SERVICE FEE",
+    "amount_cents": -2500,
+    "memo": "Business checking, August",
+    "category": "Fees",
+    "kind": "fee",
+    "reference": ""
+   },
+   "tx-h011": {
+    "id": "tx-h011",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-08-31",
+    "merchant": "INTEREST PAYMENT",
+    "amount_cents": 3842,
+    "memo": "Interest earned, August",
+    "category": "Income",
+    "kind": "interest",
+    "reference": ""
+   },
+   "tx-h012": {
+    "id": "tx-h012",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-09-01",
+    "merchant": "ACH TO COASTLINE FREIGHT",
+    "amount_cents": -214000,
+    "memo": "PAYMENT CF-8812 BP-0003 trace 125000100000287",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "125000100000287"
+   },
+   "tx-h013": {
+    "id": "tx-h013",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-09-15",
+    "merchant": "ACH BATCH PAYROLL (9 ENTRIES)",
+    "amount_cents": -3206117,
+    "memo": "HALYARD ROBOTICS INC file of 9 entries",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "125000100003001"
+   },
+   "tx-h014": {
+    "id": "tx-h014",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-09-16",
+    "merchant": "ACH FROM NORTHGATE FULFILLMENT",
+    "amount_cents": 959888,
+    "memo": "INVOICE INV-1042 trace 125000100000301",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "125000100000301"
+   },
+   "tx-h015": {
+    "id": "tx-h015",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-09-16",
+    "merchant": "ACH FROM BRIGHTLINE LOGISTICS",
+    "amount_cents": 135135,
+    "memo": "INVOICE INV-1043 trace 125000100000302",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "125000100000302"
+   },
+   "tx-h016": {
+    "id": "tx-h016",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-09-16",
+    "merchant": "ACH FROM CEDAR & PINE GROCERS",
+    "amount_cents": 134063,
+    "memo": "INVOICE INV-1044 trace 125000100000303",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "125000100000303"
+   },
+   "tx-h017": {
+    "id": "tx-h017",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-09-17",
+    "merchant": "ACH RETURN R01 NORTHGATE FULFILLMENT",
+    "amount_cents": -959888,
+    "memo": "Insufficient funds: INVOICE INV-1042 trace 125000100000301",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "321080400000301"
+   },
+   "tx-h018": {
+    "id": "tx-h018",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-09-17",
+    "merchant": "ACH RETURN R02 BRIGHTLINE LOGISTICS",
+    "amount_cents": -135135,
+    "memo": "Account closed: INVOICE INV-1043 trace 125000100000302",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "321080400000302"
+   },
+   "tx-h019": {
+    "id": "tx-h019",
+    "account": "halyard-operating",
+    "tick": 0,
+    "link": "",
+    "pending": false,
+    "date": "2026-09-17",
+    "merchant": "ACH RETURN R10 CEDAR & PINE GROCERS",
+    "amount_cents": -134063,
+    "memo": "Customer advises originator is not known or not authorized: INVOICE INV-1044 trace 125000100000303",
+    "category": "Transfer",
+    "kind": "ach",
+    "reference": "321080400000303"
+   }
+  },
+  "cards": {
+   "card-halyard": {
+    "id": "card-halyard",
+    "pan": "4147200033004179",
+    "account": "nw-cc-halyard",
+    "holder": "HALYARD ROBOTICS INC",
+    "expiry": "09/29",
+    "cvc": "318",
+    "status": "active"
+   },
+   "card-buyer-hollis": {
+    "id": "card-buyer-hollis",
+    "pan": "4147200044000018",
+    "account": "nw-cc-buyer-hollis",
+    "holder": "KESTREL FIELD ROBOTICS",
+    "expiry": "09/29",
+    "cvc": "411",
+    "status": "active"
+   },
+   "card-buyer-brandt": {
+    "id": "card-buyer-brandt",
+    "pan": "4147200044000026",
+    "account": "nw-cc-buyer-brandt",
+    "holder": "BRANDT AUTOMATION GMBH",
+    "expiry": "09/29",
+    "cvc": "522",
+    "status": "active"
+   },
+   "card-buyer-okafor": {
+    "id": "card-buyer-okafor",
+    "pan": "4147200044000034",
+    "account": "nw-cc-buyer-okafor",
+    "holder": "LAGOS AGRIDRONE WORKS",
+    "expiry": "09/29",
+    "cvc": "633",
+    "status": "active"
+   },
+   "card-buyer-sato": {
+    "id": "card-buyer-sato",
+    "pan": "4147200044000042",
+    "account": "nw-cc-buyer-sato",
+    "holder": "SATO MOBILITY LAB",
+    "expiry": "09/29",
+    "cvc": "744",
+    "status": "active"
+   },
+   "card-buyer-mendes": {
+    "id": "card-buyer-mendes",
+    "pan": "4147200044000059",
+    "account": "nw-cc-buyer-mendes",
+    "holder": "MENDES ROBOTICA LTDA",
+    "expiry": "09/29",
+    "cvc": "855",
+    "status": "active"
+   },
+   "card-buyer-rahman": {
+    "id": "card-buyer-rahman",
+    "pan": "4147200044000067",
+    "account": "nw-cc-buyer-rahman",
+    "holder": "GULF LOGISTICS ROBOTICS",
+    "expiry": "09/29",
+    "cvc": "966",
+    "status": "active"
+   }
+  }
+ }
+}

@@ -1,0 +1,2 @@
+org,ticker,title,relationship,shares,shares as of,last filed,source,via,read_by,observed_at
+org-penske-automotive-group-inc-de,PAG,Founder,Wikidata,,,,https://www.wikidata.org/wiki/Q1975799,sparql,script:extract-wikidata,2026-10-07

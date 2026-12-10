@@ -1,0 +1,148 @@
+{
+ "entity": "halyard-robotics",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "contacts",
+  "relations",
+  "accounts",
+  "finances",
+  "media",
+  "storefront",
+  "obligations"
+ ],
+ "terms": [
+  "hand-written"
+ ],
+ "identity": {
+  "name": "Halyard Robotics",
+  "legal_names": [
+   "Halyard Robotics, Inc."
+  ],
+  "category": "private-company",
+  "kind": "operating",
+  "jurisdiction": "US-DE",
+  "headquarters": {
+   "city": "Oakland",
+   "region": "CA",
+   "country": "US"
+  },
+  "employees": 7,
+  "industry": {
+   "scheme": "SIC",
+   "code": "3569",
+   "label": "General Industrial Machinery"
+  },
+  "about": "Designs, builds and sells the R1 warehouse tote rover."
+ },
+ "contacts": {
+  "emails": [
+   {
+    "address": "sales@halyardrobotics.example",
+    "kind": "sales"
+   }
+  ],
+  "hours": "08:00-18:00"
+ },
+ "relations": [
+  {
+   "rel": "customer_of",
+   "target": "org-parts-digikey",
+   "since": "2025-03-01"
+  },
+  {
+   "rel": "customer_of",
+   "target": "org-parts-mouser",
+   "since": "2025-06-12"
+  },
+  {
+   "rel": "customer_of",
+   "target": "pearl-river-assembly",
+   "since": "2026-01-15"
+  },
+  {
+   "rel": "registered_with",
+   "target": "agency-ca-sos"
+  },
+  {
+   "rel": "regulated_by",
+   "target": "agency-cdtfa"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "HalyardRobotics",
+   "existing": true
+  }
+ },
+ "finances": {
+  "accounts": [
+   {
+    "service": "northwind",
+    "id": "halyard-operating",
+    "kind": "checking",
+    "name": "Halyard Robotics operating",
+    "holder": "nina-petrova",
+    "balance_cents": 48210000
+   },
+   {
+    "service": "northwind",
+    "id": "halyard-card",
+    "kind": "credit",
+    "name": "Halyard Robotics card",
+    "holder": "nina-petrova",
+    "balance_cents": -312455,
+    "limit_cents": 5000000
+   }
+  ]
+ },
+ "media": {
+  "website": {
+   "domain": "shop.halyardrobotics.example",
+   "service": "shop",
+   "existing": true
+  },
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "halyard-pilot",
+    "text": "Pilot lot of R1 rovers is on the line at Pearl River. First fleets ship in December.",
+    "at": 1
+   }
+  ]
+ },
+ "storefront": {
+  "service": "shop",
+  "existing": true,
+  "category": "robots"
+ },
+ "obligations": [
+  {
+   "agency": "agency-ca-sos",
+   "kind": "filing",
+   "form": "SI-550",
+   "name": "Statement of Information",
+   "due": "2026-12-31",
+   "recurrence": "biennial",
+   "status": "due",
+   "fee_cents": 2500
+  },
+  {
+   "agency": "agency-cdtfa",
+   "kind": "tax",
+   "name": "Quarterly sales and use tax return",
+   "due": "2027-01-31",
+   "recurrence": "quarterly",
+   "status": "not-yet-due"
+  }
+ ],
+ "sources": [
+  {
+   "fact": "written by hand for the robotics-co demo",
+   "url": null,
+   "via": "hand",
+   "read_by": "author",
+   "observed_at": "2026-10-28"
+  }
+ ]
+}

@@ -1,0 +1,3009 @@
+{
+ "id": "b2b-alibaba-trade",
+ "domain": "sourcing",
+ "instruction": "Omar (purchasing, Halyard Robotics) and Lin Wei (who runs Pearl River Assembly's store) carry one trade through on alibaba.com. Omar posts a request for quotation (rfq.alibaba.com/rfq/post.htm): {{t}} pieces of \"{{goods}} for a warehouse rover\", category Electronic Components, target ${{t.target}} a piece, delivered to Oakland, California, US on CIF terms, details \"Built to our drawing, {{test}}, labelled per connector.\" Lin finds it among the store's requests and quotes ${{t.price}} a piece, minimum order 200, 12 days, shipping ${{t.freight}}, {{t.deposit}}% initial payment, a sample for ${{t.sample}}, with the note \"Built to your drawing; continuity test on each one.\" Another store, Quillmark, bids too (${{t.rival}} a piece, minimum 500, 25 days, FOB): that one is not theirs to write. Omar compares the two quotes on the request, orders the sample from the store with the lowest total, Pearl River Assembly, and pays for it with the company card (4147 2000 3300 4179, 09/29, 318, Halyard Robotics); Lin ships it (tracking KX-2026{{track}}-01); six days later Omar confirms receipt. Lin drafts the order from the request: Air freight, shipping within 10 days, the balance due after delivery, requirements \"{{report}} with the shipment.\" Omar confirms it and chooses to pay the initial payment by wire transfer, then sends that wire from Halyard's operating account at northwind.example/moves to the routing number, account number and beneficiary the payment page gives, with its memo. Twenty minutes later the site has found the wire. Lin reports \"In production\" (\"Wire cut and crimped; looming starts tomorrow.\"); three days later \"Ready to ship\" (\"{{t}} packed in {{cartons}} cartons.\") and ships (tracking TAC-{{track}}-0042). Eight days later the goods are at customs: Omar pays the duties and taxes with PayPal from the company wallet and has the site check. Three days later they are delivered: Omar confirms receipt and pays the balance with the same card. Two days later the store has its payout. Omar reviews the order (product 5, service 5, shipment {{shipping}}, headline \"{{goods}} to drawing\", \"Every connector labelled; customs took a day.\") and buys the same again; Lin confirms the repeat order.",
+ "roles": {
+  "buyer": {
+   "machine": "omar-win",
+   "user": "omar",
+   "title": "Operations and purchasing"
+  },
+  "store": {
+   "machine": "lin-pc",
+   "user": "lin",
+   "title": "Account manager, Pearl River Assembly"
+  }
+ },
+ "params": [
+  {
+   "name": "t",
+   "kind": "record",
+   "choices": [
+    {
+     "rival": "7.20",
+     "rival_cents": "720",
+     "id": "500",
+     "price": "6.80",
+     "price_cents": "680",
+     "target": "7.00",
+     "freight": "180.00",
+     "freight_cents": "18000",
+     "sample": "15.00",
+     "sample_cents": "1500",
+     "deposit": "30",
+     "goods_cents": "340000",
+     "first": "1,074.00",
+     "first_cents": "107400",
+     "balance_cents": "250600",
+     "duties_cents": "11390",
+     "payout_cents": "347260",
+     "operating_after": "48100100",
+     "wallet_after": "2488269",
+     "store_bank_after": "2203715",
+     "card_after": "-259638"
+    },
+    {
+     "rival": "7.60",
+     "rival_cents": "760",
+     "id": "400",
+     "price": "7.10",
+     "price_cents": "710",
+     "target": "7.30",
+     "freight": "160.00",
+     "freight_cents": "16000",
+     "sample": "15.00",
+     "sample_cents": "1500",
+     "deposit": "30",
+     "goods_cents": "284000",
+     "first": "900.00",
+     "first_cents": "90000",
+     "balance_cents": "210000",
+     "duties_cents": "9514",
+     "payout_cents": "291000",
+     "operating_after": "48117500",
+     "wallet_after": "2490202",
+     "store_bank_after": "2147455",
+     "card_after": "-217824"
+    },
+    {
+     "rival": "7.20",
+     "rival_cents": "720",
+     "id": "600",
+     "price": "6.60",
+     "price_cents": "660",
+     "target": "6.90",
+     "freight": "210.00",
+     "freight_cents": "21000",
+     "sample": "18.00",
+     "sample_cents": "1800",
+     "deposit": "40",
+     "goods_cents": "396000",
+     "first": "1,668.00",
+     "first_cents": "166800",
+     "balance_cents": "250200",
+     "duties_cents": "13266",
+     "payout_cents": "404490",
+     "operating_after": "48040700",
+     "wallet_after": "2486337",
+     "store_bank_after": "2261236",
+     "card_after": "-259535"
+    }
+   ]
+  },
+  {
+   "name": "goods",
+   "kind": "choice",
+   "choices": [
+    "Drive wire harness",
+    "Sensor wire harness",
+    "Battery wire harness"
+   ]
+  },
+  {
+   "name": "test",
+   "kind": "choice",
+   "choices": [
+    "crimp pull-tested",
+    "continuity-tested"
+   ]
+  },
+  {
+   "name": "report",
+   "kind": "choice",
+   "choices": [
+    "Crimp pull test report",
+    "Continuity test report"
+   ]
+  },
+  {
+   "name": "cartons",
+   "kind": "integer",
+   "min": 8,
+   "max": 12
+  },
+  {
+   "name": "track",
+   "kind": "integer",
+   "min": 1001,
+   "max": 9998
+  },
+  {
+   "name": "shipping",
+   "kind": "integer",
+   "min": 3,
+   "max": 5
+  }
+ ],
+ "phases": [
+  {
+   "label": "Post a request for quotation",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "rfq.alibaba.com/rfq/post.htm\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "What are you looking for?",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{goods}} for a warehouse rover"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "combobox",
+      "label": "Category",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "key",
+     "key": "ArrowDown"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Quantity",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{t}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Target unit price (USD)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{t.target}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Deliver to",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Oakland, California, US"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "role": "textbox",
+      "label": "Deliver to",
+      "app": "browser"
+     },
+     "delta_y": 300
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "combobox",
+      "label": "Trade term",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Details",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Built to our drawing, {{test}}, labelled per connector."
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Post request",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "rfq.alibaba.com/rfq/post.htm"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "rfq-title",
+      "value": "{{goods}} for a warehouse rover"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "rfq-category",
+      "value": "components"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "rfq-qty",
+      "value": "{{t}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "rfq-unit",
+      "value": "piece"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "rfq-target",
+      "value": "{{t.target}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "rfq-destination",
+      "value": "Oakland, California, US"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "rfq-incoterm",
+      "value": "CIF"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "rfq-text",
+      "value": "Built to our drawing, {{test}}, labelled per connector."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "rfq"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "rfq",
+     "from": {
+      "state": {
+       "pointer": "/state/services/alibaba/state/inquiries",
+       "where": {
+        "/buyer": "omar",
+        "/title": "{{goods}} for a warehouse rover"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Find the request among the store's and quote it, with a sample price",
+   "role": "store",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/seller/rfq\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "{{goods}} for a warehouse rover",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Unit price (USD per piece)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{t.price}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Minimum order",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "200"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Lead time (days)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "12"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "role": "textbox",
+      "label": "Lead time (days)",
+      "app": "browser"
+     },
+     "delta_y": 450
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Shipping charge (USD)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{t.freight}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Initial payment (% of the order; empty for payment in full)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{t.deposit}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Price of one sample (USD; empty for none)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{t.sample}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Note to the buyer",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Built to your drawing; continuity test on each one."
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Send quote",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/rfq/{{@rfq}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "quote-price",
+      "value": "{{t.price}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "quote-moq",
+      "value": "200"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "quote-lead",
+      "value": "12"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "quote-incoterm",
+      "value": "CIF"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "quote-shipping",
+      "value": "{{t.freight}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "quote-deposit",
+      "value": "{{t.deposit}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "quote-sample",
+      "value": "{{t.sample}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "quote-text",
+      "value": "Built to your drawing; continuity test on each one."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "quote"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Another store bids on the request too",
+   "gui": [],
+   "tool": [],
+   "capture": [
+    {
+     "name": "quoted",
+     "from": {
+      "state": {
+       "pointer": "/state/services/alibaba/state/inquiries/{{@rfq}}/quotes/pearl-river-assembly/tick"
+      }
+     }
+    }
+   ],
+   "owner": [
+    {
+     "service": "alibaba",
+     "patch": {
+      "inquiries": {
+       "{{@rfq}}": {
+        "quotes": {
+         "quillmark": {
+          "price_cents": "{{#t.rival_cents}}",
+          "text": "Stock connectors only.",
+          "by": "quillmark-sales",
+          "tick": "{{#@quoted}}",
+          "moq": 500,
+          "lead_days": 25,
+          "incoterm": "FOB"
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "Compare the two quotes: the lower total is Pearl River's",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/rfq/{{@rfq}}\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/rfq/{{@rfq}}"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "rival",
+     "from": {
+      "state": {
+       "pointer": "/state/services/alibaba/state/inquiries/{{@rfq}}/quotes",
+       "where": {
+        "/by": "quillmark-sales",
+        "/price_cents": "{{#t.rival_cents}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Order a sample from the lower",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Order a sample from Pearl River Assembly Co., Ltd.",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/rfq/{{@rfq}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "sample-pearl-river-assembly-go"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "sample",
+     "from": {
+      "state": {
+       "pointer": "/state/services/alibaba/state/orders",
+       "where": {
+        "/buyer": "omar",
+        "/supplier": "pearl-river-assembly",
+        "/kind": "sample",
+        "/inquiry": "{{@rfq}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Pay for the sample with the company card",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Pay now",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Card number",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "4147 2000 3300 4179"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Expiry date (MM/YY)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "09/29"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Security code",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "318"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Name on the card",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Halyard Robotics"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Pay by card",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "wait",
+     "minutes": 1
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/order/{{@sample}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "pay-go"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "card-number",
+      "value": "4147 2000 3300 4179"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "card-expiry",
+      "value": "09/29"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "card-cvc",
+      "value": "318"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "card-name",
+      "value": "Halyard Robotics"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "pay-card"
+     }
+    },
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "minutes": 1
+     }
+    }
+   ]
+  },
+  {
+   "label": "Ship the sample by express",
+   "role": "store",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/order/{{@sample}}\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "role": "heading",
+      "label": "Order {{@sample}}",
+      "app": "browser"
+     },
+     "delta_y": 500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Tracking number",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "KX-2026{{track}}-01"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Ship now",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/order/{{@sample}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ship-tracking",
+      "value": "KX-2026{{track}}-01"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ship-carrier",
+      "value": "Kestrel Express"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "ship"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Six days on the sample is at the door: confirm receipt",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "wait",
+     "days": 6
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/order/{{@sample}}\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "role": "heading",
+      "label": "Order {{@sample}}",
+      "app": "browser"
+     },
+     "delta_y": 400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Confirm receipt",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "wait",
+     "minutes": 1
+    }
+   ],
+   "tool": [
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "days": 6
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/order/{{@sample}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "receive-go"
+     }
+    },
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "minutes": 1
+     }
+    }
+   ]
+  },
+  {
+   "label": "Draft the order from the request: by air, the balance after delivery",
+   "role": "store",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/rfq/{{@rfq}}\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "role": "heading",
+      "label": "{{goods}} for a warehouse rover",
+      "app": "browser"
+     },
+     "delta_y": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Draft an order for this buyer",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "combobox",
+      "label": "Shipping method",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "role": "combobox",
+      "label": "Shipping method",
+      "app": "browser"
+     },
+     "delta_y": 450
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Ships within (days of the first payment)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "combobox",
+      "label": "Balance due",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Requirements and memo",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "{{report}} with the shipment."
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Create order",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/seller/orders/new?inquiry={{@rfq}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "draft-qty",
+      "value": "{{t}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "draft-price",
+      "value": "{{t.price}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "draft-incoterm",
+      "value": "CIF"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "draft-method",
+      "value": "Air freight"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "draft-days",
+      "value": "10"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "draft-shipping",
+      "value": "{{t.freight}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "draft-deposit",
+      "value": "{{t.deposit}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "draft-balance-due",
+      "value": "after-delivery"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "draft-balance-days",
+      "value": "7"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "draft-requirements",
+      "value": "{{report}} with the shipment."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "draft-destination",
+      "value": "Oakland, California, US"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "draft"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "order",
+     "from": {
+      "state": {
+       "pointer": "/state/services/alibaba/state/orders",
+       "where": {
+        "/buyer": "omar",
+        "/supplier": "pearl-river-assembly",
+        "/inquiry": "{{@rfq}}",
+        "/status": "To be confirmed"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Confirm the order",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/order/{{@order}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Confirm the order",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/order/{{@order}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "confirm-go"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Choose to pay the initial payment by wire, and read where to send it",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Pay now",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Pay by wire transfer",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/order/{{@order}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "pay-go"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "pay-wire-go"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "pay",
+     "from": {
+      "state": {
+       "pointer": "/state/services/alibaba/state/payments",
+       "where": {
+        "/order": "{{@order}}",
+        "/method": "wire"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "memo",
+     "from": {
+      "state": {
+       "pointer": "/state/services/alibaba/state/payments",
+       "where": {
+        "/order": "{{@order}}",
+        "/method": "wire"
+       },
+       "field": "/code"
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "routing",
+     "from": {
+      "state": {
+       "pointer": "/state/services/alibaba/state/rails/bank/routing"
+      }
+     }
+    },
+    {
+     "name": "account",
+     "from": {
+      "state": {
+       "pointer": "/state/services/alibaba/state/rails/bank/number"
+      }
+     }
+    },
+    {
+     "name": "beneficiary",
+     "from": {
+      "state": {
+       "pointer": "/state/services/alibaba/state/rails/bank/holder"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "Send the wire from the operating account at Northwind",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "northwind.example/moves\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Rail (ach or wire)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "wire"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Routing number",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{@routing}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Account number",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{@account}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Account holder name",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{@beneficiary}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Amount",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{t.first}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Memo or invoice number",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{@memo}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Send",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "wait",
+     "minutes": 21
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "northwind.example/moves"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ext-account",
+      "value": "halyard-operating"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ext-rail",
+      "value": "wire"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ext-routing",
+      "value": "{{@routing}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ext-number",
+      "value": "{{@account}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ext-name",
+      "value": "{{@beneficiary}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ext-amount",
+      "value": "{{t.first}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ext-memo",
+      "value": "{{@memo}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "ext"
+     }
+    },
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "minutes": 21
+     }
+    }
+   ]
+  },
+  {
+   "label": "Report that production has started",
+   "role": "store",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/order/{{@order}}\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "role": "heading",
+      "label": "Order {{@order}}",
+      "app": "browser"
+     },
+     "delta_y": 450
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Stage (Materials prepared, In production, Quality check, Packed, Ready to ship)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "In production"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Note for the buyer",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Wire cut and crimped; looming starts tomorrow."
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Post the update",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/order/{{@order}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "production-stage",
+      "value": "In production"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "production-note",
+      "value": "Wire cut and crimped; looming starts tomorrow."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "production"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Three days on, report the goods ready and ship them by air",
+   "role": "store",
+   "gui": [
+    {
+     "do": "wait",
+     "days": 3,
+     "hours": 1
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/order/{{@order}}\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "role": "heading",
+      "label": "Order {{@order}}",
+      "app": "browser"
+     },
+     "delta_y": 500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Stage (Materials prepared, In production, Quality check, Packed, Ready to ship)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "Ready to ship"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Note for the buyer",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{t}} packed in {{cartons}} cartons."
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Post the update",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "role": "heading",
+      "label": "Order {{@order}}",
+      "app": "browser"
+     },
+     "delta_y": 700
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Tracking number",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "TAC-{{track}}-0042"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Ship now",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "days": 3,
+      "hours": 1
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/order/{{@order}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "production-stage",
+      "value": "Ready to ship"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "production-note",
+      "value": "{{t}} packed in {{cartons}} cartons."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "production"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ship-tracking",
+      "value": "TAC-{{track}}-0042"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ship-carrier",
+      "value": "Tidewater Air Cargo"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "ship"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Eight days on the goods are at customs: pay the duties from the company wallet",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "wait",
+     "days": 8
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/order/{{@order}}\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "role": "heading",
+      "label": "Order {{@order}}",
+      "app": "browser"
+     },
+     "delta_y": 500
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Pay duties and taxes",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "role": "heading",
+      "label": "Payment",
+      "app": "browser"
+     },
+     "delta_y": 300
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Pay with PayPal",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Continue to PayPal",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Send",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Return to the merchant",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "I have paid: check now",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "wait",
+     "minutes": 1
+    }
+   ],
+   "tool": [
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "days": 8
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/order/{{@order}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "pay-duties-go"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "pay-wallet-go"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "wallet-go"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "send-return"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "check-go"
+     }
+    },
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "minutes": 1
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "duties",
+     "from": {
+      "state": {
+       "pointer": "/state/services/alibaba/state/payments",
+       "where": {
+        "/order": "{{@order}}",
+        "/purpose": "duties"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Three days on the goods are delivered: confirm receipt",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "wait",
+     "days": 3
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/order/{{@order}}\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "role": "heading",
+      "label": "Order {{@order}}",
+      "app": "browser"
+     },
+     "delta_y": 550
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Confirm receipt",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "wait",
+     "minutes": 1
+    }
+   ],
+   "tool": [
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "days": 3
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/order/{{@order}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "receive-go"
+     }
+    },
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "minutes": 1
+     }
+    }
+   ]
+  },
+  {
+   "label": "Pay the balance with the company card",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Pay the balance",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Card number",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "4147 2000 3300 4179"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Expiry date (MM/YY)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "09/29"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Security code",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "318"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Name on the card",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Halyard Robotics"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Pay by card",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "wait",
+     "minutes": 1
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/order/{{@order}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "pay-balance-go"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "card-number",
+      "value": "4147 2000 3300 4179"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "card-expiry",
+      "value": "09/29"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "card-cvc",
+      "value": "318"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "card-name",
+      "value": "Halyard Robotics"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "pay-card"
+     }
+    },
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "minutes": 1
+     }
+    }
+   ]
+  },
+  {
+   "label": "Two days on the payout has reached the store's bank: read it under funds",
+   "role": "store",
+   "gui": [
+    {
+     "do": "wait",
+     "days": 2,
+     "hours": 2
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/seller/funds\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "days": 2,
+      "hours": 2
+     }
+    }
+   ]
+  },
+  {
+   "label": "Review the order",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/order/{{@order}}\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "role": "heading",
+      "label": "Order {{@order}}",
+      "app": "browser"
+     },
+     "delta_y": 1400
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Shipment (1 to 5)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "{{shipping}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Headline",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{goods}} to drawing"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Your review",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Every connector labelled; customs took a day."
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Submit review",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/order/{{@order}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "review-stars",
+      "value": "5"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "review-service",
+      "value": "5"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "review-shipping",
+      "value": "{{shipping}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "review-title",
+      "value": "{{goods}} to drawing"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "review-body",
+      "value": "Every connector labelled; customs took a day."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "review"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Order the same again",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/order/{{@order}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Buy again",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/order/{{@order}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "reorder-go"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "again",
+     "from": {
+      "state": {
+       "pointer": "/state/services/alibaba/state/orders",
+       "where": {
+        "/buyer": "omar",
+        "/supplier": "pearl-river-assembly",
+        "/reorder_of": "{{@order}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Confirm the repeat order",
+   "role": "store",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/order/{{@again}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Confirm the order",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/order/{{@again}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "confirm-go"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/inquiries/{{@rfq}}/title",
+     "value": "{{goods}} for a warehouse rover"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/inquiries/{{@rfq}}/text",
+     "value": "Built to our drawing, {{test}}, labelled per connector."
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/inquiries/{{@rfq}}/qty",
+     "value": "{{#t}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/inquiries/{{@rfq}}/incoterm",
+     "value": "CIF"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/inquiries/{{@rfq}}/quotes/pearl-river-assembly/price_cents",
+     "value": "{{#t.price_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/inquiries/{{@rfq}}/quotes/pearl-river-assembly/sample_cents",
+     "value": "{{#t.sample_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/inquiries/{{@rfq}}/quotes/quillmark/price_cents",
+     "value": "{{#t.rival_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/inquiries/{{@rfq}}/quotes/quillmark/moq",
+     "value": 500
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/inquiries/{{@rfq}}/quotes/quillmark/lead_days",
+     "value": 25
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/inquiries/{{@rfq}}/quotes/quillmark/incoterm",
+     "value": "FOB"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/alibaba/state/inquiries/{{@rfq}}/quotes",
+    "where": {
+     "/by": "{{*}}"
+    },
+    "count": 2
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@sample}}/supplier",
+     "value": "pearl-river-assembly"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/alibaba/state/orders",
+    "where": {
+     "/inquiry": "{{@rfq}}",
+     "/supplier": "{{@rival}}"
+    },
+    "count": 0
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@sample}}/status",
+     "value": "Completed"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@sample}}/total_cents",
+     "value": "{{#t.sample_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@sample}}/paid_with",
+     "value": "card"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@sample}}/trade/shipment/tracking",
+     "value": "KX-2026{{track}}-01"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/alibaba/state/payments",
+    "where": {
+     "/order": "{{@sample}}",
+     "/method": "card",
+     "/status": "paid"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/status",
+     "value": "Completed"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/total_cents",
+     "value": "{{#t.goods_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/shipping_cents",
+     "value": "{{#t.freight_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/deposit_percent",
+     "value": "{{#t.deposit}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/balance_due",
+     "value": "after-delivery"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/items/0/qty",
+     "value": "{{#t}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/items/0/price_cents",
+     "value": "{{#t.price_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/incoterm",
+     "value": "CIF"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/shipment/method",
+     "value": "Air freight"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/shipment/tracking",
+     "value": "TAC-{{track}}-0042"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/shipment/carrier",
+     "value": "Tidewater Air Cargo"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/shipment/customs/status",
+     "value": "Cleared"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/production/0/stage",
+     "value": "In production"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/production/0/note",
+     "value": "Wire cut and crimped; looming starts tomorrow."
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/production/1/stage",
+     "value": "Ready to ship"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/production/1/note",
+     "value": "{{t}} packed in {{cartons}} cartons."
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/requirements",
+     "value": "{{report}} with the shipment."
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/payments/{{@pay}}/status",
+     "value": "paid"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/payments/{{@pay}}/purpose",
+     "value": "initial"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/payments/{{@pay}}/amount_cents",
+     "value": "{{#t.first_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/payments/{{@pay}}/received_cents",
+     "value": "{{#t.first_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/payments/{{@duties}}/status",
+     "value": "paid"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/payments/{{@duties}}/method",
+     "value": "paypal"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/payments/{{@duties}}/amount_cents",
+     "value": "{{#t.duties_cents}}"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/alibaba/state/payments",
+    "where": {
+     "/order": "{{@order}}",
+     "/purpose": "balance",
+     "/method": "card",
+     "/status": "paid",
+     "/amount_cents": "{{#t.balance_cents}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/payout/status",
+     "value": "Sent"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/trade/payout/amount_cents",
+     "value": "{{#t.payout_cents}}"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/northwind/state/wires",
+    "where": {
+     "/wire/memo": "{{@memo}}",
+     "/status": "completed",
+     "/wire/amount_cents": "{{#t.first_cents}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/northwind/state/accounts/halyard-operating/balance_cents",
+     "value": "{{#t.operating_after}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/paypal/state/accounts/pp-halyard/balance_cents",
+     "value": "{{#t.wallet_after}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/northwind/state/accounts/nw-cc-halyard/balance_cents",
+     "value": "{{#t.card_after}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/pinecrest/state/accounts/pc-pearl-river/balance_cents",
+     "value": "{{#t.store_bank_after}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@order}}/reviewed",
+     "value": true
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/alibaba/state/suppliers/pearl-river-assembly/reviews",
+    "where": {
+     "/order": "{{@order}}",
+     "/stars": 5,
+     "/shipping_stars": "{{#shipping}}",
+     "/title": "{{goods}} to drawing"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@again}}/reorder_of",
+     "value": "{{@order}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@again}}/items/0/qty",
+     "value": "{{#t}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@again}}/items/0/price_cents",
+     "value": "{{#t.price_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@again}}/trade/incoterm",
+     "value": "CIF"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/orders/{{@again}}/status",
+     "value": "Unpaid"
+    }
+   }
+  }
+ ],
+ "desktops": {
+  "omar-win": "windows",
+  "lin-pc": "windows"
+ }
+}

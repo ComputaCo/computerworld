@@ -1,0 +1,112 @@
+{
+ "entity": "org-lensar-inc-de",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "LENSAR, Inc.",
+  "legal_names": [
+   "LaserSoft Vision Inc",
+   "LensAR Inc"
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-DE",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Orlando",
+   "region": "FL"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "3841",
+   "label": "Surgical & Medical Instruments & Apparatus"
+  },
+  "ids": {
+   "sec_cik": "0001320350",
+   "ein": "320125724",
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "LNSR"
+   }
+  ],
+  "about": "LENSAR, Inc. is an operating company that trades as LNSR (Nasdaq). Its SEC industry code is 3841 (Surgical & Medical Instruments & Apparatus). It is based in Orlando, FL and is incorporated in Delaware. Its fiscal year ends on 31 December. Category: public-company (rank 2405 by revenue). Revenue for the year ended 2025-12-31: USD 58 million. Net income: USD -34280000. Total assets: USD 71 million. Source: 10-K filed 2026-03-31, accession 0001193125-26-134587.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 12285865,
+    "sharesAsOf": "2026-07-31",
+    "publicFloat": 113300000,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-lensar-inc-de/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @Lensar",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-lensar-inc-de/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report for the year ended 2025-12-31",
+   "status": "accepted",
+   "reference": "0001193125-26-134587"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "Lensar",
+   "bio": "Surgical & Medical Instruments & Apparatus"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-lensar-inc-de",
+    "text": "LENSAR, Inc. reported revenue of USD 58 million for the year to 2025-12-31 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

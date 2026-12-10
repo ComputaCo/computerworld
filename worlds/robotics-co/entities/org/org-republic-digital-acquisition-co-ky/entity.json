@@ -1,0 +1,96 @@
+{
+ "entity": "org-republic-digital-acquisition-co-ky",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts"
+ ],
+ "terms": [
+  "sec-edgar"
+ ],
+ "identity": {
+  "name": "Republic Digital Acquisition Co",
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "CAYMAN ISLANDS",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "New York",
+   "region": "NY"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "6770",
+   "label": "Blank Checks"
+  },
+  "ids": {
+   "sec_cik": "0002055459",
+   "ein": null,
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "RDAG"
+   },
+   {
+    "venue": "XNAS",
+    "symbol": "RDAGU"
+   },
+   {
+    "venue": "XNAS",
+    "symbol": "RDAGW"
+   }
+  ],
+  "about": "Republic Digital Acquisition Co is an operating company that trades as RDAG, RDAGU, RDAGW (Nasdaq). Its SEC industry code is 6770 (Blank Checks). It is based in New York, NY and is incorporated in Cayman Islands. Its fiscal year ends on 31 December. Category: public-company. Net income: USD 8 million. Total assets: USD 309 million. Source: 10-K filed 2026-03-27, accession 0001213900-26-034938.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": null,
+    "sharesAsOf": null,
+    "publicFloat": 321000000,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-republic-digital-acquisition-co-ky/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @RepublicDigit",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report",
+   "status": "accepted",
+   "reference": "0001213900-26-034938"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "RepublicDigit",
+   "bio": "Blank Checks"
+  }
+ }
+}

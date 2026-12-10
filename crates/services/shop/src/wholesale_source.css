@@ -1,0 +1,32 @@
+/* source: styles of wholesale_source.rs, read after wholesale.css. */
+select { height: 36px; padding: 0 8px; border: 1px solid #b0b0b0; border-radius: 6px; font: 14px Arial, sans-serif; color: var(--ink); background: #fff; }
+.stack select, .buybox select { display: block; width: 100%; }
+.stack input[type="file"] { display: block; margin: 4px 0; font: 13px Arial, sans-serif; }
+.skus { margin-top: 6px; padding-left: 18px; list-style: disc; }
+.skus li { margin: 3px 0; }
+.file { display: block; margin-top: 6px; text-decoration: underline; }
+.sorts { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; margin: 10px 0; }
+.sorts .btn { padding: 3px 14px; font-size: 13px; }
+.sorts .btn.on { border-color: var(--accent); color: var(--accent); }
+.compare { width: 100%; margin: 10px 0 16px; border-radius: 12px; background: var(--panel); font-size: 13px; line-height: 18px; }
+.compare th, .compare td { padding: 8px 8px; text-align: left; vertical-align: top; border-top: 1px solid #e2e2e2; }
+.compare th { border-top: 0; font-size: 12px; color: var(--muted); }
+.compare .k { display: none; }
+.compare .name { display: block; font-weight: 700; text-decoration: underline; }
+.compare .fine { display: block; }
+.compare tr.best .v { font-weight: 700; }
+.compare form.go { display: block; margin: 0 0 6px; }
+.badge.best { background: #e5f6ea; color: #17692f; }
+@media (max-width: 1100px) {
+  .compare, .compare tbody, .compare tr, .compare td { display: block; }
+  .compare thead { display: none; }
+  .compare tr { padding: 10px 14px; border-top: 1px solid #e2e2e2; }
+  .compare td { padding: 2px 0; border-top: 0; }
+  .compare .k { display: inline; color: var(--muted); }
+  .compare .fine { display: inline; }
+}
+.item .what { flex: 1; min-width: 0; }
+.more { display: block; flex: 1 1 100%; margin-top: 6px; font-size: 13px; color: #1557c0; text-decoration: underline; }
+.desk-main form.go.long button.primary { height: auto; min-height: 32px; padding: 7px 16px; line-height: 18px; white-space: normal; text-align: left; }
+.compare form.go.long button.primary { padding: 6px 12px; font-size: 12px; line-height: 16px; border-radius: 14px; }
+.desk-main h2.sec { margin-top: 22px; }

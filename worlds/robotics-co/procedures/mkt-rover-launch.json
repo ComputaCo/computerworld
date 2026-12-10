@@ -1,0 +1,186 @@
+{
+ "id": "mkt-rover-launch",
+ "domain": "marketing",
+ "instruction": "Jo (marketing lead) launches the Halyard Rover R1: from the @HalyardRobotics account on X she posts \"{{headline}} R1 carries a 30 kg tote at 1.5 m/s for eight hours a shift, from ${{price}}. Order now: http://shop.halyardrobotics.example/dp/r1-rover\", then tells the team in Slack #launch (halyard.slack.com/channels/launch): \"Launch post is live on X from @HalyardRobotics: \"{{headline}}\" Shop link points at the R1 page.\"",
+ "roles": {
+  "marketing": {
+   "machine": "jo-mac",
+   "user": "jo",
+   "title": "Marketing lead"
+  }
+ },
+ "params": [
+  {
+   "name": "headline",
+   "kind": "choice",
+   "choices": [
+    "Meet R1: the tote rover that fits the aisles you already have.",
+    "R1 is here.",
+    "Your pickers walk less from today: R1 is shipping.",
+    "No new racking, no new aisles: meet R1.",
+    "Halyard Rover R1 is on sale."
+   ]
+  },
+  {
+   "name": "price",
+   "kind": "choice",
+   "choices": [
+    "8,950",
+    "8,450",
+    "7,950"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "label": "Post the launch on X",
+   "role": "marketing",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "x.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:compose-text"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{headline}} R1 carries a 30 kg tote at 1.5 m/s for eight hours a shift, from ${{price}}. Order now: http://shop.halyardrobotics.example/dp/r1-rover"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:compose-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "x.com"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "compose-text",
+      "value": "{{headline}} R1 carries a 30 kg tote at 1.5 m/s for eight hours a shift, from ${{price}}. Order now: http://shop.halyardrobotics.example/dp/r1-rover"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "compose"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Tell the team in #launch",
+   "role": "marketing",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "halyard.slack.com/channels/launch\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:send-text"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Launch post is live on X from @HalyardRobotics: \"{{headline}}\" Shop link points at the R1 page."
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:send-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "halyard.slack.com/channels/launch"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "send-text",
+      "value": "Launch post is live on X from @HalyardRobotics: \"{{headline}}\" Shop link points at the R1 page."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "find": {
+    "pointer": "/state/services/x-social/state/posts",
+    "where": {
+     "/author": "HalyardRobotics",
+     "/text": "{{headline}} R1 carries a 30 kg tote at 1.5 m/s for eight hours a shift, from ${{price}}. Order now: http://shop.halyardrobotics.example/dp/r1-rover"
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/slack/state/channels/launch/messages",
+    "where": {
+     "/author": "jo",
+     "/text": "Launch post is live on X from @HalyardRobotics: \"{{headline}}\" Shop link points at the R1 page."
+    },
+    "count": 1
+   }
+  }
+ ],
+ "desktops": {
+  "jo-mac": "macos"
+ }
+}

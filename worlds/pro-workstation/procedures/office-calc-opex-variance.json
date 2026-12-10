@@ -1,0 +1,488 @@
+{
+  "id": "office-calc-opex-variance",
+  "domain": "finance",
+  "instruction": "Finish the FY2026 Q3 operating-expense variance in ~/Finance/FY2026-Q3/opex-variance.csv. Beneath the general-ledger detail is a summary with each department's budget. For each department fill Actual with a SUMIF over the ledger detail, Variance as Actual minus Budget, and Flag as INVESTIGATE when the variance is more than $5,000 either way (company materiality policy) and OK otherwise. On the TOTAL row, total Budget, Actual and Variance. Keep the file as CSV and save it.",
+  "machine": "workstation",
+  "params": [
+    {
+      "name": "dep1",
+      "kind": "choice",
+      "choices": [
+        "Sales",
+        "Customer Success"
+      ]
+    },
+    {
+      "name": "dep2",
+      "kind": "choice",
+      "choices": [
+        "Marketing",
+        "Product Marketing"
+      ]
+    },
+    {
+      "name": "dep3",
+      "kind": "choice",
+      "choices": [
+        "Engineering",
+        "IT"
+      ]
+    },
+    {
+      "name": "dep4",
+      "kind": "choice",
+      "choices": [
+        "Operations",
+        "Facilities"
+      ]
+    },
+    {
+      "name": "je",
+      "kind": "choice",
+      "choices": [
+        "07",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "name": "t1a",
+      "kind": "integer",
+      "min": 9000,
+      "max": 18000
+    },
+    {
+      "name": "t1b",
+      "kind": "integer",
+      "min": 4000,
+      "max": 9000
+    },
+    {
+      "name": "u1",
+      "kind": "integer",
+      "min": 6000,
+      "max": 14000
+    },
+    {
+      "name": "t2a",
+      "kind": "integer",
+      "min": 7000,
+      "max": 15000
+    },
+    {
+      "name": "t2b",
+      "kind": "integer",
+      "min": 2000,
+      "max": 6000
+    },
+    {
+      "name": "t2c",
+      "kind": "integer",
+      "min": 3000,
+      "max": 8000
+    },
+    {
+      "name": "t3a",
+      "kind": "integer",
+      "min": 20000,
+      "max": 36000
+    },
+    {
+      "name": "t3b",
+      "kind": "integer",
+      "min": 5000,
+      "max": 12000
+    },
+    {
+      "name": "t3c",
+      "kind": "integer",
+      "min": 3000,
+      "max": 9000
+    },
+    {
+      "name": "t4a",
+      "kind": "integer",
+      "min": 6000,
+      "max": 12000
+    },
+    {
+      "name": "t4b",
+      "kind": "integer",
+      "min": 1500,
+      "max": 5000
+    },
+    {
+      "name": "u4",
+      "kind": "integer",
+      "min": 2000,
+      "max": 6000
+    },
+    {
+      "name": "v2",
+      "kind": "integer",
+      "min": 150,
+      "max": 2400
+    },
+    {
+      "name": "v3",
+      "kind": "integer",
+      "min": 5200,
+      "max": 6200
+    },
+    {
+      "name": "w1",
+      "kind": "integer",
+      "min": 400,
+      "max": 3000
+    },
+    {
+      "name": "v4",
+      "kind": "integer",
+      "min": 3000,
+      "max": 4900
+    },
+    {
+      "name": "v1",
+      "kind": "sum",
+      "of": [
+        "v2",
+        "v3",
+        "w1"
+      ]
+    },
+    {
+      "name": "t1c",
+      "kind": "sum",
+      "of": [
+        "u1",
+        "v1"
+      ]
+    },
+    {
+      "name": "t4c",
+      "kind": "sum",
+      "of": [
+        "u4",
+        "v4"
+      ]
+    },
+    {
+      "name": "b1",
+      "kind": "sum",
+      "of": [
+        "t1a",
+        "t1b",
+        "u1"
+      ]
+    },
+    {
+      "name": "b2",
+      "kind": "sum",
+      "of": [
+        "t2a",
+        "t2b",
+        "t2c",
+        "v2"
+      ]
+    },
+    {
+      "name": "b3",
+      "kind": "sum",
+      "of": [
+        "t3a",
+        "t3b",
+        "t3c",
+        "v3"
+      ]
+    },
+    {
+      "name": "b4",
+      "kind": "sum",
+      "of": [
+        "t4a",
+        "t4b",
+        "u4"
+      ]
+    },
+    {
+      "name": "a1",
+      "kind": "sum",
+      "of": [
+        "t1a",
+        "t1b",
+        "t1c"
+      ]
+    },
+    {
+      "name": "a2",
+      "kind": "sum",
+      "of": [
+        "t2a",
+        "t2b",
+        "t2c"
+      ]
+    },
+    {
+      "name": "a3",
+      "kind": "sum",
+      "of": [
+        "t3a",
+        "t3b",
+        "t3c"
+      ]
+    },
+    {
+      "name": "a4",
+      "kind": "sum",
+      "of": [
+        "t4a",
+        "t4b",
+        "t4c"
+      ]
+    },
+    {
+      "name": "btotal",
+      "kind": "sum",
+      "of": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    {
+      "name": "atotal",
+      "kind": "sum",
+      "of": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ]
+    },
+    {
+      "name": "vtotal",
+      "kind": "sum",
+      "of": [
+        "w1",
+        "v4"
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "path": "/home/ada/Finance/FY2026-Q3/opex-variance.csv",
+      "content": "Journal,Account,Department,Amount\nJE-{{je}}04,6110 Travel,{{dep1}},{{t1b}}\nJE-{{je}}07,6400 Salaries,{{dep3}},{{t3a}}\nJE-{{je}}09,6200 Advertising,{{dep2}},{{t2a}}\nJE-{{je}}12,6500 Rent,{{dep4}},{{t4a}}\nJE-{{je}}15,6400 Salaries,{{dep1}},{{t1a}}\nJE-{{je}}18,6300 Software,{{dep3}},{{t3b}}\nJE-{{je}}21,6120 Meals,{{dep2}},{{t2b}}\nJE-{{je}}22,6600 Utilities,{{dep4}},{{t4b}}\nJE-{{je}}25,6900 Contractors,{{dep1}},{{t1c}}\nJE-{{je}}26,6210 Events,{{dep2}},{{t2c}}\nJE-{{je}}28,6110 Travel,{{dep3}},{{t3c}}\nJE-{{je}}30,6700 Maintenance,{{dep4}},{{t4c}}\n\nDepartment,Budget,Actual,Variance,Flag\n{{dep1}},{{b1}}\n{{dep2}},{{b2}}\n{{dep3}},{{b3}}\n{{dep4}},{{b4}}\nTOTAL\n"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Open the variance workbook",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:files"
+          }
+        },
+        {
+          "do": "double_click",
+          "target": {
+            "label": "Finance/",
+            "app": "files"
+          }
+        },
+        {
+          "do": "double_click",
+          "target": {
+            "label": "FY2026-Q3/",
+            "app": "files"
+          }
+        },
+        {
+          "do": "double_click",
+          "target": {
+            "label": "opex-variance.csv",
+            "app": "files"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Pull each department's actuals from the ledger with SUMIF",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Name Box",
+            "app": "spreadsheet"
+          }
+        },
+        {
+          "do": "type",
+          "text": "C16\n"
+        },
+        {
+          "do": "type",
+          "text": "=SUMIF($C$2:$C$13,A16,$D$2:$D$13)\n"
+        },
+        {
+          "do": "type",
+          "text": "=SUMIF($C$2:$C$13,A17,$D$2:$D$13)\n"
+        },
+        {
+          "do": "type",
+          "text": "=SUMIF($C$2:$C$13,A18,$D$2:$D$13)\n"
+        },
+        {
+          "do": "type",
+          "text": "=SUMIF($C$2:$C$13,A19,$D$2:$D$13)\n"
+        }
+      ]
+    },
+    {
+      "label": "Compute the variance against budget",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Name Box",
+            "app": "spreadsheet"
+          }
+        },
+        {
+          "do": "type",
+          "text": "D16\n"
+        },
+        {
+          "do": "type",
+          "text": "=C16-B16\n"
+        },
+        {
+          "do": "type",
+          "text": "=C17-B17\n"
+        },
+        {
+          "do": "type",
+          "text": "=C18-B18\n"
+        },
+        {
+          "do": "type",
+          "text": "=C19-B19\n"
+        }
+      ]
+    },
+    {
+      "label": "Flag variances over the materiality bar",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Name Box",
+            "app": "spreadsheet"
+          }
+        },
+        {
+          "do": "type",
+          "text": "E16\n"
+        },
+        {
+          "do": "type",
+          "text": "=IF(ABS(D16)>5000,\"INVESTIGATE\",\"OK\")\n"
+        },
+        {
+          "do": "type",
+          "text": "=IF(ABS(D17)>5000,\"INVESTIGATE\",\"OK\")\n"
+        },
+        {
+          "do": "type",
+          "text": "=IF(ABS(D18)>5000,\"INVESTIGATE\",\"OK\")\n"
+        },
+        {
+          "do": "type",
+          "text": "=IF(ABS(D19)>5000,\"INVESTIGATE\",\"OK\")\n"
+        }
+      ]
+    },
+    {
+      "label": "Total the summary",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Name Box",
+            "app": "spreadsheet"
+          }
+        },
+        {
+          "do": "type",
+          "text": "B20\n"
+        },
+        {
+          "do": "type",
+          "text": "=SUM(B16:B19)\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Name Box",
+            "app": "spreadsheet"
+          }
+        },
+        {
+          "do": "type",
+          "text": "C20\n"
+        },
+        {
+          "do": "type",
+          "text": "=SUM(C16:C19)\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Name Box",
+            "app": "spreadsheet"
+          }
+        },
+        {
+          "do": "type",
+          "text": "D20\n"
+        },
+        {
+          "do": "type",
+          "text": "=SUM(D16:D19)\n"
+        }
+      ]
+    },
+    {
+      "label": "Save the workbook as CSV",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Save",
+            "app": "spreadsheet"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "filesystem.v1",
+          "op": "write",
+          "payload": {
+            "path": "/home/ada/Finance/FY2026-Q3/opex-variance.csv",
+            "content": "Journal,Account,Department,Amount\r\nJE-{{je}}04,6110 Travel,{{dep1}},{{t1b}}\r\nJE-{{je}}07,6400 Salaries,{{dep3}},{{t3a}}\r\nJE-{{je}}09,6200 Advertising,{{dep2}},{{t2a}}\r\nJE-{{je}}12,6500 Rent,{{dep4}},{{t4a}}\r\nJE-{{je}}15,6400 Salaries,{{dep1}},{{t1a}}\r\nJE-{{je}}18,6300 Software,{{dep3}},{{t3b}}\r\nJE-{{je}}21,6120 Meals,{{dep2}},{{t2b}}\r\nJE-{{je}}22,6600 Utilities,{{dep4}},{{t4b}}\r\nJE-{{je}}25,6900 Contractors,{{dep1}},{{t1c}}\r\nJE-{{je}}26,6210 Events,{{dep2}},{{t2c}}\r\nJE-{{je}}28,6110 Travel,{{dep3}},{{t3c}}\r\nJE-{{je}}30,6700 Maintenance,{{dep4}},{{t4c}}\r\n\r\nDepartment,Budget,Actual,Variance,Flag\r\n{{dep1}},{{b1}},{{a1}},{{v1}},INVESTIGATE\r\n{{dep2}},{{b2}},{{a2}},-{{v2}},OK\r\n{{dep3}},{{b3}},{{a3}},-{{v3}},INVESTIGATE\r\n{{dep4}},{{b4}},{{a4}},{{v4}},OK\r\nTOTAL,{{btotal}},{{atotal}},{{vtotal}}\r\n"
+          }
+        }
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "file_equals": {
+        "path": "/home/ada/Finance/FY2026-Q3/opex-variance.csv",
+        "content": "Journal,Account,Department,Amount\r\nJE-{{je}}04,6110 Travel,{{dep1}},{{t1b}}\r\nJE-{{je}}07,6400 Salaries,{{dep3}},{{t3a}}\r\nJE-{{je}}09,6200 Advertising,{{dep2}},{{t2a}}\r\nJE-{{je}}12,6500 Rent,{{dep4}},{{t4a}}\r\nJE-{{je}}15,6400 Salaries,{{dep1}},{{t1a}}\r\nJE-{{je}}18,6300 Software,{{dep3}},{{t3b}}\r\nJE-{{je}}21,6120 Meals,{{dep2}},{{t2b}}\r\nJE-{{je}}22,6600 Utilities,{{dep4}},{{t4b}}\r\nJE-{{je}}25,6900 Contractors,{{dep1}},{{t1c}}\r\nJE-{{je}}26,6210 Events,{{dep2}},{{t2c}}\r\nJE-{{je}}28,6110 Travel,{{dep3}},{{t3c}}\r\nJE-{{je}}30,6700 Maintenance,{{dep4}},{{t4c}}\r\n\r\nDepartment,Budget,Actual,Variance,Flag\r\n{{dep1}},{{b1}},{{a1}},{{v1}},INVESTIGATE\r\n{{dep2}},{{b2}},{{a2}},-{{v2}},OK\r\n{{dep3}},{{b3}},{{a3}},-{{v3}},INVESTIGATE\r\n{{dep4}},{{b4}},{{a4}},{{v4}},OK\r\nTOTAL,{{btotal}},{{atotal}},{{vtotal}}\r\n"
+      }
+    }
+  ]
+}

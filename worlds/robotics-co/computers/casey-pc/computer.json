@@ -1,0 +1,18 @@
+{
+  "id": "casey-pc",
+  "profile": "windows",
+  "address": "10.0.0.29",
+  "user": "casey",
+  "installed_apps": [
+    "terminal",
+    "browser",
+    "files",
+    "editor",
+    "spreadsheet"
+  ],
+  "packages": [
+    "coreutils",
+    "git",
+    "curl"
+  ]
+}

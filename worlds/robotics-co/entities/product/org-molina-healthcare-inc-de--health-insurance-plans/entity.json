@@ -1,0 +1,30 @@
+{
+ "entity": "org-molina-healthcare-inc-de--health-insurance-plans",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "Health Insurance Plans"
+ },
+ "product": {
+  "maker": "org-molina-healthcare-inc-de",
+  "summary": "Managed health insurance plans for government and commercial members.",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-molina-healthcare-inc-de/Products/health-insurance-plans/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

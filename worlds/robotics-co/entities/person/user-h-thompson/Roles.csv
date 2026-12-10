@@ -1,0 +1,2 @@
+org,ticker,title,relationship,shares,shares as of,last filed,source,via,read_by,observed_at
+org-penske-automotive-group-inc-de,PAG,Director,Director,1801,2025-12-16,2025-12-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07

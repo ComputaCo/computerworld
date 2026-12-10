@@ -1,0 +1,30 @@
+{
+ "entity": "org-charlies-holdings-inc-nv--vapor-products",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "Vapor products"
+ },
+ "product": {
+  "maker": "org-charlies-holdings-inc-nv",
+  "summary": "E-liquids and disposable vaping devices containing proprietary alternative alkaloid formulations.",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-charlies-holdings-inc-nv/Products/vapor-products/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

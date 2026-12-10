@@ -1,0 +1,51 @@
+{
+ "entity": "pearl-river-assembly",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "contacts",
+  "relations"
+ ],
+ "terms": [
+  "hand-written"
+ ],
+ "identity": {
+  "name": "Pearl River Assembly",
+  "category": "private-company",
+  "kind": "operating",
+  "headquarters": {
+   "city": "Dongguan",
+   "region": "Guangdong",
+   "country": "CN"
+  },
+  "about": "Contract manufacturer: builds Halyard's R1 pilot lot."
+ },
+ "contacts": {
+  "emails": [
+   {
+    "address": "lin.wei@pearlriver.example",
+    "kind": "sales"
+   }
+  ]
+ },
+ "relations": [
+  {
+   "rel": "supplier_of",
+   "target": "halyard-robotics",
+   "since": "2026-01-15"
+  },
+  {
+   "rel": "customer_of",
+   "target": "org-parts-mouser"
+  }
+ ],
+ "sources": [
+  {
+   "fact": "written by hand for the robotics-co demo",
+   "url": null,
+   "via": "hand",
+   "read_by": "author",
+   "observed_at": "2026-10-28"
+  }
+ ]
+}

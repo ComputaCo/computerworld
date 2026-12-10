@@ -25,7 +25,7 @@ test('agent-desktop journey', { skip: !process.env.COMPUTERWORLD_API_KEY && 'COM
   const made = [];
   try {
     assert.equal((await timed('health', () => client.health())).ok, true);
-    const simulation = await timed('boot agent-desktop', () => client.createSimulation('agent-desktop', { seed: 1, name: 'sdk-smoke-js' }));
+    const simulation = await timed('boot agent-desktop', () => client.createEnvironment('agent-desktop', { seed: 1, name: 'sdk-smoke-js' }));
     made.push(simulation);
     const agent = await timed('grant agent', () => simulation.agent({ label: 'smoke' }));
     assert.match(agent.token, /^cwa_/);
@@ -60,7 +60,7 @@ test('agent-desktop journey', { skip: !process.env.COMPUTERWORLD_API_KEY && 'COM
       for (const e of made.reverse()) await e.delete().catch((e) => { if (!(e instanceof ApiError && e.status === 404)) throw e; });
     });
   }
-  const left = new Set((await client.listSimulations()).map((e) => e.id));
+  const left = new Set((await client.listEnvironments()).map((e) => e.id));
   assert.ok(made.every((e) => !left.has(e.id)));
   const width = Math.max(...Object.keys(timings).map((k) => k.length));
   console.log('live smoke (js), client-side ms:');

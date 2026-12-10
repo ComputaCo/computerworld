@@ -1,0 +1,92 @@
+{
+ "entity": "org-prokidney-corp-ky",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts"
+ ],
+ "terms": [
+  "sec-edgar"
+ ],
+ "identity": {
+  "name": "ProKidney Corp.",
+  "legal_names": [
+   "PROKIDNEY CORP.",
+   "Social Capital Suvretta Holdings Corp. III"
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "CAYMAN ISLANDS",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Winston-salem",
+   "region": "NC"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "2836",
+   "label": "Biological Products, (No Diagnostic Substances)"
+  },
+  "ids": {
+   "sec_cik": "0001850270",
+   "ein": "981586514",
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "PROK"
+   }
+  ],
+  "about": "ProKidney Corp. is an operating company that trades as PROK (Nasdaq). Its SEC industry code is 2836 (Biological Products, (No Diagnostic Substances)). It is based in Winston-salem, NC and is incorporated in Cayman Islands. Its fiscal year ends on 31 December. Category: public-company. Net income: USD -68986000. Total assets: USD 336 million. Source: 10-K filed 2026-03-18, accession 0001193125-26-113881.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": null,
+    "sharesAsOf": null,
+    "publicFloat": 58869984,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-prokidney-corp-ky/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @ProKidney",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report",
+   "status": "accepted",
+   "reference": "0001193125-26-113881"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "ProKidney",
+   "bio": "Biological Products, (No Diagnostic Substances)"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rosa-mac",
+  "profile": "macos",
+  "address": "10.0.0.24",
+  "user": "rosa",
+  "installed_apps": [
+    "terminal",
+    "browser",
+    "files",
+    "editor",
+    "code",
+    "spreadsheet"
+  ],
+  "packages": [
+    "coreutils",
+    "git",
+    "curl"
+  ]
+}

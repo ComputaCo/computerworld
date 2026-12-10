@@ -1,0 +1,114 @@
+{
+ "entity": "org-datavault-ai-inc-de",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "Datavault AI Inc.",
+  "legal_names": [
+   "SUMMIT SEMICONDUCTOR LLC",
+   "Summit Semiconductor Inc.",
+   "Summit Wireless Technologies, Inc.",
+   "WISA TECHNOLOGIES, INC."
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-DE",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Beaverton",
+   "region": "OR"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "7389",
+   "label": "Services-Business Services, NEC"
+  },
+  "ids": {
+   "sec_cik": "0001682149",
+   "ein": "301135279",
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "DVLT"
+   }
+  ],
+  "about": "Datavault AI Inc. is an operating company that trades as DVLT (Nasdaq). Its SEC industry code is 7389 (Services-Business Services, NEC). It is based in Beaverton, OR and is incorporated in Delaware. Its fiscal year ends on 31 December. Category: public-company (rank 2509 by revenue). Revenue for the year ended 2025-12-31: USD 39 million. Net income: USD -78994000. Total assets: USD 275 million. Source: 10-K filed 2026-03-18, accession 0001104659-26-031280.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 949728605,
+    "sharesAsOf": "2026-08-19",
+    "publicFloat": 47524152,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-datavault-ai-inc-de/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @DatavaultAI",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-datavault-ai-inc-de/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report for the year ended 2025-12-31",
+   "status": "accepted",
+   "reference": "0001104659-26-031280"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "DatavaultAI",
+   "bio": "Services-Business Services, NEC"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-datavault-ai-inc-de",
+    "text": "Datavault AI Inc. reported revenue of USD 39 million for the year to 2025-12-31 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

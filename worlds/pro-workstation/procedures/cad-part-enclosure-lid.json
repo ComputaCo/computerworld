@@ -1,0 +1,1866 @@
+{
+ "id": "cad-part-enclosure-lid",
+ "domain": "cad",
+ "instruction": "Model the enclosure lid, revision {{rev}}, in FreeCAD Part Design from its spec sheet, ~/Documents/Parts/enclosure-lid-rev{{rev}}-spec.txt, and save it as ~/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json.",
+ "machine": "workstation",
+ "params": [
+  {
+   "name": "rev",
+   "kind": "choice",
+   "choices": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ]
+  }
+ ],
+ "setup": [
+  {
+   "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}-spec.txt",
+   "content": "Enclosure lid, revision {{rev}}\n========================================\n\nModel in FreeCAD Part Design, one body, features in this order (mm):\n\n1. Box: additive box length 120, width 80, height 8 mm on the XY plane\n2. DatumPlane: datum plane on the XY plane, offset 8 mm\n3. Sketch: sketch on datum plane DatumPlane: a 116 x 76 mm rectangle with its lower-left corner at (2, 2)\n4. Pocket: pocket Sketch 6 mm\n5. DatumPlane001: datum plane on the XY plane, offset 2 mm\n6. Sketch001: sketch on datum plane DatumPlane001: a 3 mm circle centred at (40, 25); a 3 mm circle centred at (50, 25); a 3 mm circle centred at (60, 25); a 3 mm circle centred at (70, 25); a 3 mm circle centred at (80, 25)\n7. Hole: hole 3 mm through all at the circles of Sketch001\n8. LinearPattern: linear pattern of Hole, 3 times over 30 mm along V_Axis\n9. Fillet: fillet 6 mm on 4 edges, the edges through (120, 0, 4), (0, 0, 4), (120, 80, 4), (0, 80, 4)\n\nSave as ~/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json\n"
+  }
+ ],
+ "phases": [
+  {
+   "label": "Open FreeCAD and maximize it",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "label": "Show applications"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "FreeCAD"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "freecad"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Additive box 120 x 80 x 8 mm",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_AdditiveBox"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:Length"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "120"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:Width"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "80"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:Height"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "8"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Datum plane 8 mm above XY",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:tree-toggle:Body:Origin"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:tree:origin:XY_Plane"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_Plane"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:task-scrollbar"
+     },
+     "delta_y": 360
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:AttachmentOffset"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "8"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:task-scrollbar"
+     },
+     "delta_y": -360
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:tree:Body:Origin"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Sketch Sketch on datum plane DatumPlane",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:tree:DatumPlane"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_NewSketch"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:view:*"
+     },
+     "delta_y": 720
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:Sketcher_CreateRectangle"
+     }
+    },
+    {
+     "do": "click_model",
+     "point": [
+      10.533863,
+      10.533863,
+      8.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      118.0,
+      78.0,
+      8.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "Escape"
+    },
+    {
+     "do": "click_model",
+     "point": [
+      10.533863,
+      10.533863,
+      8.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "l"
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:8"
+     }
+    },
+    {
+     "do": "type",
+     "text": "2\n"
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:9"
+     }
+    },
+    {
+     "do": "type",
+     "text": "2\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:fold:constraints"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:element:0"
+     }
+    },
+    {
+     "do": "key",
+     "key": "l"
+    },
+    {
+     "do": "type",
+     "text": "116\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:element:1"
+     }
+    },
+    {
+     "do": "key",
+     "key": "i"
+    },
+    {
+     "do": "type",
+     "text": "76\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:close"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Pocket Sketch 6 mm",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_Pocket"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:Length"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "6"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Datum plane 2 mm above XY",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:tree-toggle:Body:Origin"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:tree:origin:XY_Plane"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_Plane"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:task-scrollbar"
+     },
+     "delta_y": 360
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:AttachmentOffset"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "2"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:task-scrollbar"
+     },
+     "delta_y": -360
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:tree:Body:Origin"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Sketch Sketch001 on datum plane DatumPlane001",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:tree:DatumPlane001"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_NewSketch"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:view:*"
+     },
+     "delta_y": 480
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:Sketcher_CreateCircle"
+     }
+    },
+    {
+     "do": "click_model",
+     "point": [
+      40.0,
+      25.0,
+      2.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      35.220932,
+      25.0,
+      2.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      50.0,
+      25.0,
+      2.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      50.0,
+      29.779068,
+      2.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      60.0,
+      25.0,
+      2.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      60.0,
+      29.779068,
+      2.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      70.0,
+      25.0,
+      2.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      70.0,
+      29.779068,
+      2.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      80.0,
+      25.0,
+      2.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      84.779068,
+      25.0,
+      2.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "Escape"
+    },
+    {
+     "do": "click_model",
+     "point": [
+      40.0,
+      25.0,
+      2.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "l"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:fold:constraints"
+     }
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:0"
+     }
+    },
+    {
+     "do": "type",
+     "text": "40\n"
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:1"
+     }
+    },
+    {
+     "do": "type",
+     "text": "25\n"
+    },
+    {
+     "do": "click_model",
+     "point": [
+      50.0,
+      25.0,
+      2.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "l"
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:2"
+     }
+    },
+    {
+     "do": "type",
+     "text": "50\n"
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:3"
+     }
+    },
+    {
+     "do": "type",
+     "text": "25\n"
+    },
+    {
+     "do": "click_model",
+     "point": [
+      60.0,
+      25.0,
+      2.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "l"
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:4"
+     }
+    },
+    {
+     "do": "type",
+     "text": "60\n"
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:5"
+     }
+    },
+    {
+     "do": "type",
+     "text": "25\n"
+    },
+    {
+     "do": "click_model",
+     "point": [
+      70.0,
+      25.0,
+      2.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "l"
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:6"
+     }
+    },
+    {
+     "do": "type",
+     "text": "70\n"
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:7"
+     }
+    },
+    {
+     "do": "type",
+     "text": "25\n"
+    },
+    {
+     "do": "click_model",
+     "point": [
+      80.0,
+      25.0,
+      2.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "l"
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:8"
+     }
+    },
+    {
+     "do": "type",
+     "text": "80\n"
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:9"
+     }
+    },
+    {
+     "do": "type",
+     "text": "25\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:fold:constraints"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:element:0"
+     }
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "o"
+    },
+    {
+     "do": "type",
+     "text": "3\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:element:1"
+     }
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "o"
+    },
+    {
+     "do": "type",
+     "text": "3\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:element:2"
+     }
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "o"
+    },
+    {
+     "do": "type",
+     "text": "3\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:element:3"
+     }
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "o"
+    },
+    {
+     "do": "type",
+     "text": "3\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:element:4"
+     }
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "o"
+    },
+    {
+     "do": "type",
+     "text": "3\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:close"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Hole 3 mm at Sketch001",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_Hole"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:Diameter"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "3"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:task-scrollbar"
+     },
+     "delta_y": 480
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:choice:task/DrillPoint:Flat"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:task-scrollbar"
+     },
+     "delta_y": -480
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:choice:open:task/DepthType"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:choice:task/DepthType:Through all"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Linear pattern of Hole",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:tree:Hole"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_LinearPattern"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:task-scrollbar"
+     },
+     "delta_y": 360
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:choice:open:task/Direction"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:choice:task/Direction:V_Axis"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:Length"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "30"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:Occurrences"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "3"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:task-scrollbar"
+     },
+     "delta_y": -360
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Fillet 4 edges 6 mm",
+   "gui": [
+    {
+     "do": "key",
+     "key": "0"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:Std_ViewFitAll"
+     }
+    },
+    {
+     "do": "click_model",
+     "point": [
+      120.0,
+      0.0,
+      4.0
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_Fillet"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:select:add"
+     }
+    },
+    {
+     "do": "click_model",
+     "point": [
+      0.0,
+      0.0,
+      4.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      120.0,
+      80.0,
+      4.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "6"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:Std_ViewFitAll"
+     }
+    },
+    {
+     "do": "click_model",
+     "point": [
+      0.0,
+      80.0,
+      4.0
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:Radius"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "6"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Save the part as enclosure-lid-rev{{rev}}",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+s"
+    },
+    {
+     "do": "type",
+     "text": "enclosure-lid-rev{{rev}}\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+      "content": "{\n  \"SchemaVersion\": 1,\n  \"ProgramName\": \"FreeCAD\",\n  \"ProgramVersion\": \"1.0.2\",\n  \"Document\": {\n    \"Label\": \"enclosure-lid-rev{{rev}}\",\n    \"Objects\": [\n      {\n        \"Name\": \"Body\",\n        \"Label\": \"Body\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::Body\",\n        \"Group\": [\n          \"Box\",\n          \"DatumPlane\",\n          \"Sketch\",\n          \"Pocket\",\n          \"DatumPlane001\",\n          \"Sketch001\",\n          \"Hole\",\n          \"LinearPattern\",\n          \"Fillet\"\n        ],\n        \"Tip\": \"Fillet\"\n      },\n      {\n        \"Name\": \"Box\",\n        \"Label\": \"Box\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::FeaturePrimitive\",\n        \"Primitive\": \"Box\",\n        \"Length\": 120.0,\n        \"Width\": 80.0,\n        \"Height\": 8.0,\n        \"Subtractive\": false,\n        \"Support\": {\n          \"Type\": \"Plane\",\n          \"plane\": \"XY_Plane\"\n        },\n        \"AttachmentOffset\": 0.0\n      },\n      {\n        \"Name\": \"DatumPlane\",\n        \"Label\": \"DatumPlane\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::Plane\",\n        \"Support\": {\n          \"Type\": \"Plane\",\n          \"plane\": \"XY_Plane\"\n        },\n        \"AttachmentOffset\": 8.0,\n        \"Angle\": 0.0\n      },\n      {\n        \"Name\": \"Sketch\",\n        \"Label\": \"Sketch\",\n        \"Visibility\": false,\n        \"TypeId\": \"Sketcher::SketchObject\",\n        \"Sketch\": {\n          \"Geometry\": [\n            {\n              \"type\": \"line\",\n              \"a\": {\n                \"x\": 2.0,\n                \"y\": 2.0\n              },\n              \"b\": {\n                \"x\": 118.0,\n                \"y\": 2.0\n              },\n              \"construction\": false\n            },\n            {\n              \"type\": \"line\",\n              \"a\": {\n                \"x\": 118.0,\n                \"y\": 2.0\n              },\n              \"b\": {\n                \"x\": 118.0,\n                \"y\": 78.0\n              },\n              \"construction\": false\n            },\n            {\n              \"type\": \"line\",\n              \"a\": {\n                \"x\": 118.0,\n                \"y\": 78.0\n              },\n              \"b\": {\n                \"x\": 2.0,\n                \"y\": 78.0\n              },\n              \"construction\": false\n            },\n            {\n              \"type\": \"line\",\n              \"a\": {\n                \"x\": 2.0,\n                \"y\": 78.0\n              },\n              \"b\": {\n                \"x\": 2.0,\n                \"y\": 2.0\n              },\n              \"construction\": false\n            }\n          ],\n          \"Constraints\": [\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 0,\n              \"FirstPos\": \"end\",\n              \"Second\": 1,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 1,\n              \"FirstPos\": \"end\",\n              \"Second\": 2,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 2,\n              \"FirstPos\": \"end\",\n              \"Second\": 3,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 3,\n              \"FirstPos\": \"end\",\n              \"Second\": 0,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Horizontal\",\n              \"First\": 0,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Horizontal\",\n              \"First\": 2,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Vertical\",\n              \"First\": 1,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Vertical\",\n              \"First\": 3,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceX\",\n              \"First\": 0,\n              \"FirstPos\": \"start\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 2.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceY\",\n              \"First\": 0,\n              \"FirstPos\": \"start\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 2.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceX\",\n              \"First\": 0,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 116.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceY\",\n              \"First\": 1,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 76.0,\n              \"Driving\": true\n            }\n          ]\n        },\n        \"Support\": {\n          \"Type\": \"Datum\",\n          \"datum\": \"DatumPlane\"\n        },\n        \"AttachmentOffset\": 0.0\n      },\n      {\n        \"Name\": \"Pocket\",\n        \"Label\": \"Pocket\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::Pocket\",\n        \"Profile\": \"Sketch\",\n        \"Type\": \"Length\",\n        \"Length\": 6.0,\n        \"Length2\": 0.0,\n        \"Midplane\": false,\n        \"Reversed\": false\n      },\n      {\n        \"Name\": \"DatumPlane001\",\n        \"Label\": \"DatumPlane001\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::Plane\",\n        \"Support\": {\n          \"Type\": \"Plane\",\n          \"plane\": \"XY_Plane\"\n        },\n        \"AttachmentOffset\": 2.0,\n        \"Angle\": 0.0\n      },\n      {\n        \"Name\": \"Sketch001\",\n        \"Label\": \"Sketch001\",\n        \"Visibility\": false,\n        \"TypeId\": \"Sketcher::SketchObject\",\n        \"Sketch\": {\n          \"Geometry\": [\n            {\n              \"type\": \"circle\",\n              \"c\": {\n                \"x\": 40.0,\n                \"y\": 25.0\n              },\n              \"r\": 1.5,\n              \"construction\": false\n            },\n            {\n              \"type\": \"circle\",\n              \"c\": {\n                \"x\": 50.0,\n                \"y\": 25.0\n              },\n              \"r\": 1.5,\n              \"construction\": false\n            },\n            {\n              \"type\": \"circle\",\n              \"c\": {\n                \"x\": 60.0,\n                \"y\": 25.0\n              },\n              \"r\": 1.5,\n              \"construction\": false\n            },\n            {\n              \"type\": \"circle\",\n              \"c\": {\n                \"x\": 70.0,\n                \"y\": 25.0\n              },\n              \"r\": 1.5,\n              \"construction\": false\n            },\n            {\n              \"type\": \"circle\",\n              \"c\": {\n                \"x\": 80.0,\n                \"y\": 25.0\n              },\n              \"r\": 1.5,\n              \"construction\": false\n            }\n          ],\n          \"Constraints\": [\n            {\n              \"Type\": \"DistanceX\",\n              \"First\": 0,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 40.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceY\",\n              \"First\": 0,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 25.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceX\",\n              \"First\": 1,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 50.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceY\",\n              \"First\": 1,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 25.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceX\",\n              \"First\": 2,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 60.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceY\",\n              \"First\": 2,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 25.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceX\",\n              \"First\": 3,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 70.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceY\",\n              \"First\": 3,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 25.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceX\",\n              \"First\": 4,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 80.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceY\",\n              \"First\": 4,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 25.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Diameter\",\n              \"First\": 0,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 3.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Diameter\",\n              \"First\": 1,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 3.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Diameter\",\n              \"First\": 2,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 3.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Diameter\",\n              \"First\": 3,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 3.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Diameter\",\n              \"First\": 4,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 3.0,\n              \"Driving\": true\n            }\n          ]\n        },\n        \"Support\": {\n          \"Type\": \"Datum\",\n          \"datum\": \"DatumPlane001\"\n        },\n        \"AttachmentOffset\": 0.0\n      },\n      {\n        \"Name\": \"Hole\",\n        \"Label\": \"Hole\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::Hole\",\n        \"Profile\": \"Sketch001\",\n        \"Diameter\": 3.0,\n        \"Depth\": 10.0,\n        \"ThroughAll\": true,\n        \"HoleCutType\": {\n          \"Type\": \"None\"\n        },\n        \"DrillPointAngle\": null\n      },\n      {\n        \"Name\": \"LinearPattern\",\n        \"Label\": \"LinearPattern\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::LinearPattern\",\n        \"Originals\": [\n          \"Hole\"\n        ],\n        \"Direction\": \"V_Axis\",\n        \"Length\": 30.0,\n        \"Occurrences\": 3,\n        \"Reversed\": false\n      },\n      {\n        \"Name\": \"Fillet\",\n        \"Label\": \"Fillet\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::Fillet\",\n        \"Base\": [\n          {\n            \"name\": \"Edge2\",\n            \"center\": {\n              \"x\": 120.0,\n              \"y\": 0.0,\n              \"z\": 4.0\n            },\n            \"dir\": {\n              \"x\": 0.0,\n              \"y\": 0.0,\n              \"z\": 1.0\n            }\n          },\n          {\n            \"name\": \"Edge4\",\n            \"center\": {\n              \"x\": 0.0,\n              \"y\": 0.0,\n              \"z\": 4.0\n            },\n            \"dir\": {\n              \"x\": 0.0,\n              \"y\": 0.0,\n              \"z\": 1.0\n            }\n          },\n          {\n            \"name\": \"Edge6\",\n            \"center\": {\n              \"x\": 120.0,\n              \"y\": 80.0,\n              \"z\": 4.0\n            },\n            \"dir\": {\n              \"x\": 0.0,\n              \"y\": 0.0,\n              \"z\": 1.0\n            }\n          },\n          {\n            \"name\": \"Edge9\",\n            \"center\": {\n              \"x\": 0.0,\n              \"y\": 80.0,\n              \"z\": 4.0\n            },\n            \"dir\": {\n              \"x\": 0.0,\n              \"y\": 0.0,\n              \"z\": 1.0\n            }\n          }\n        ],\n        \"Radius\": 6.0,\n        \"UseAllEdges\": false\n      }\n    ]\n  }\n}"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "cad_matches": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "reference": {
+     "SchemaVersion": 1,
+     "ProgramName": "FreeCAD",
+     "ProgramVersion": "1.0.2",
+     "Document": {
+      "Label": "enclosure-lid-rev{{rev}}",
+      "Objects": [
+       {
+        "Name": "Body",
+        "Label": "Body",
+        "Visibility": true,
+        "TypeId": "PartDesign::Body",
+        "Group": [
+         "Box",
+         "DatumPlane",
+         "Sketch",
+         "Pocket",
+         "DatumPlane001",
+         "Sketch001",
+         "Hole",
+         "LinearPattern",
+         "Fillet"
+        ],
+        "Tip": "Fillet"
+       },
+       {
+        "Name": "Box",
+        "Label": "Box",
+        "Visibility": true,
+        "TypeId": "PartDesign::FeaturePrimitive",
+        "Primitive": "Box",
+        "Length": 120.0,
+        "Width": 80.0,
+        "Height": 8.0,
+        "Subtractive": false,
+        "Support": {
+         "Type": "Plane",
+         "plane": "XY_Plane"
+        },
+        "AttachmentOffset": 0.0
+       },
+       {
+        "Name": "DatumPlane",
+        "Label": "DatumPlane",
+        "Visibility": true,
+        "TypeId": "PartDesign::Plane",
+        "Support": {
+         "Type": "Plane",
+         "plane": "XY_Plane"
+        },
+        "AttachmentOffset": 8.0,
+        "Angle": 0.0
+       },
+       {
+        "Name": "Sketch",
+        "Label": "Sketch",
+        "Visibility": false,
+        "TypeId": "Sketcher::SketchObject",
+        "Sketch": {
+         "Geometry": [
+          {
+           "type": "line",
+           "a": {
+            "x": 2.0,
+            "y": 2.0
+           },
+           "b": {
+            "x": 118.0,
+            "y": 2.0
+           },
+           "construction": false
+          },
+          {
+           "type": "line",
+           "a": {
+            "x": 118.0,
+            "y": 2.0
+           },
+           "b": {
+            "x": 118.0,
+            "y": 78.0
+           },
+           "construction": false
+          },
+          {
+           "type": "line",
+           "a": {
+            "x": 118.0,
+            "y": 78.0
+           },
+           "b": {
+            "x": 2.0,
+            "y": 78.0
+           },
+           "construction": false
+          },
+          {
+           "type": "line",
+           "a": {
+            "x": 2.0,
+            "y": 78.0
+           },
+           "b": {
+            "x": 2.0,
+            "y": 2.0
+           },
+           "construction": false
+          }
+         ],
+         "Constraints": [
+          {
+           "Type": "Coincident",
+           "First": 0,
+           "FirstPos": "end",
+           "Second": 1,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Coincident",
+           "First": 1,
+           "FirstPos": "end",
+           "Second": 2,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Coincident",
+           "First": 2,
+           "FirstPos": "end",
+           "Second": 3,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Coincident",
+           "First": 3,
+           "FirstPos": "end",
+           "Second": 0,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Horizontal",
+           "First": 0,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Horizontal",
+           "First": 2,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Vertical",
+           "First": 1,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Vertical",
+           "First": 3,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceX",
+           "First": 0,
+           "FirstPos": "start",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 2.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceY",
+           "First": 0,
+           "FirstPos": "start",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 2.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceX",
+           "First": 0,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 116.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceY",
+           "First": 1,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 76.0,
+           "Driving": true
+          }
+         ]
+        },
+        "Support": {
+         "Type": "Datum",
+         "datum": "DatumPlane"
+        },
+        "AttachmentOffset": 0.0
+       },
+       {
+        "Name": "Pocket",
+        "Label": "Pocket",
+        "Visibility": true,
+        "TypeId": "PartDesign::Pocket",
+        "Profile": "Sketch",
+        "Type": "Length",
+        "Length": 6.0,
+        "Length2": 0.0,
+        "Midplane": false,
+        "Reversed": false
+       },
+       {
+        "Name": "DatumPlane001",
+        "Label": "DatumPlane001",
+        "Visibility": true,
+        "TypeId": "PartDesign::Plane",
+        "Support": {
+         "Type": "Plane",
+         "plane": "XY_Plane"
+        },
+        "AttachmentOffset": 2.0,
+        "Angle": 0.0
+       },
+       {
+        "Name": "Sketch001",
+        "Label": "Sketch001",
+        "Visibility": false,
+        "TypeId": "Sketcher::SketchObject",
+        "Sketch": {
+         "Geometry": [
+          {
+           "type": "circle",
+           "c": {
+            "x": 40.0,
+            "y": 25.0
+           },
+           "r": 1.5,
+           "construction": false
+          },
+          {
+           "type": "circle",
+           "c": {
+            "x": 50.0,
+            "y": 25.0
+           },
+           "r": 1.5,
+           "construction": false
+          },
+          {
+           "type": "circle",
+           "c": {
+            "x": 60.0,
+            "y": 25.0
+           },
+           "r": 1.5,
+           "construction": false
+          },
+          {
+           "type": "circle",
+           "c": {
+            "x": 70.0,
+            "y": 25.0
+           },
+           "r": 1.5,
+           "construction": false
+          },
+          {
+           "type": "circle",
+           "c": {
+            "x": 80.0,
+            "y": 25.0
+           },
+           "r": 1.5,
+           "construction": false
+          }
+         ],
+         "Constraints": [
+          {
+           "Type": "DistanceX",
+           "First": 0,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 40.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceY",
+           "First": 0,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 25.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceX",
+           "First": 1,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 50.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceY",
+           "First": 1,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 25.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceX",
+           "First": 2,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 60.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceY",
+           "First": 2,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 25.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceX",
+           "First": 3,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 70.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceY",
+           "First": 3,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 25.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceX",
+           "First": 4,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 80.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceY",
+           "First": 4,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 25.0,
+           "Driving": true
+          },
+          {
+           "Type": "Diameter",
+           "First": 0,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 3.0,
+           "Driving": true
+          },
+          {
+           "Type": "Diameter",
+           "First": 1,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 3.0,
+           "Driving": true
+          },
+          {
+           "Type": "Diameter",
+           "First": 2,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 3.0,
+           "Driving": true
+          },
+          {
+           "Type": "Diameter",
+           "First": 3,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 3.0,
+           "Driving": true
+          },
+          {
+           "Type": "Diameter",
+           "First": 4,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 3.0,
+           "Driving": true
+          }
+         ]
+        },
+        "Support": {
+         "Type": "Datum",
+         "datum": "DatumPlane001"
+        },
+        "AttachmentOffset": 0.0
+       },
+       {
+        "Name": "Hole",
+        "Label": "Hole",
+        "Visibility": true,
+        "TypeId": "PartDesign::Hole",
+        "Profile": "Sketch001",
+        "Diameter": 3.0,
+        "Depth": 10.0,
+        "ThroughAll": true,
+        "HoleCutType": {
+         "Type": "None"
+        },
+        "DrillPointAngle": null
+       },
+       {
+        "Name": "LinearPattern",
+        "Label": "LinearPattern",
+        "Visibility": true,
+        "TypeId": "PartDesign::LinearPattern",
+        "Originals": [
+         "Hole"
+        ],
+        "Direction": "V_Axis",
+        "Length": 30.0,
+        "Occurrences": 3,
+        "Reversed": false
+       },
+       {
+        "Name": "Fillet",
+        "Label": "Fillet",
+        "Visibility": true,
+        "TypeId": "PartDesign::Fillet",
+        "Base": [
+         {
+          "name": "Edge2",
+          "center": {
+           "x": 120.0,
+           "y": 0.0,
+           "z": 4.0
+          },
+          "dir": {
+           "x": 0.0,
+           "y": 0.0,
+           "z": 1.0
+          }
+         },
+         {
+          "name": "Edge4",
+          "center": {
+           "x": 0.0,
+           "y": 0.0,
+           "z": 4.0
+          },
+          "dir": {
+           "x": 0.0,
+           "y": 0.0,
+           "z": 1.0
+          }
+         },
+         {
+          "name": "Edge6",
+          "center": {
+           "x": 120.0,
+           "y": 80.0,
+           "z": 4.0
+          },
+          "dir": {
+           "x": 0.0,
+           "y": 0.0,
+           "z": 1.0
+          }
+         },
+         {
+          "name": "Edge9",
+          "center": {
+           "x": 0.0,
+           "y": 80.0,
+           "z": 4.0
+          },
+          "dir": {
+           "x": 0.0,
+           "y": 0.0,
+           "z": 1.0
+          }
+         }
+        ],
+        "Radius": 6.0,
+        "UseAllEdges": false
+       }
+      ]
+     }
+    },
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/1/Length",
+    "value": 120.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/1/Width",
+    "value": 80.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/1/Height",
+    "value": 8.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/2/AttachmentOffset",
+    "value": 8.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/3/Sketch/Constraints/8/Value",
+    "value": 2.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/3/Sketch/Constraints/9/Value",
+    "value": 2.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/3/Sketch/Constraints/10/Value",
+    "value": 116.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/3/Sketch/Constraints/11/Value",
+    "value": 76.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/4/Length",
+    "value": 6.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/4/Type",
+    "value": "Length"
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/5/AttachmentOffset",
+    "value": 2.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/0/Value",
+    "value": 40.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/1/Value",
+    "value": 25.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/2/Value",
+    "value": 50.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/3/Value",
+    "value": 25.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/4/Value",
+    "value": 60.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/5/Value",
+    "value": 25.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/6/Value",
+    "value": 70.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/7/Value",
+    "value": 25.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/8/Value",
+    "value": 80.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/9/Value",
+    "value": 25.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/10/Value",
+    "value": 3.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/11/Value",
+    "value": 3.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/12/Value",
+    "value": 3.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/13/Value",
+    "value": 3.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/6/Sketch/Constraints/14/Value",
+    "value": 3.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/7/Diameter",
+    "value": 3.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/7/ThroughAll",
+    "value": true
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/8/Length",
+    "value": 30.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/8/Occurrences",
+    "value": 3
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/ada/Documents/Parts/enclosure-lid-rev{{rev}}.FCStd.json",
+    "pointer": "/Document/Objects/9/Radius",
+    "value": 6.0
+   }
+  }
+ ]
+}

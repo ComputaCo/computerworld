@@ -1,0 +1,93 @@
+{
+ "entity": "org-akari-therapeutics-plc-gb",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts"
+ ],
+ "terms": [
+  "sec-edgar"
+ ],
+ "identity": {
+  "name": "Akari Therapeutics, Plc",
+  "legal_names": [
+   "Akari Therapeutics Plc",
+   "Morria Biopharmaceuticals PLC",
+   "Celsus Therapeutics Plc."
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "UNITED KINGDOM",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Tampa",
+   "region": "FL"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "2834",
+   "label": "Pharmaceutical Preparations"
+  },
+  "ids": {
+   "sec_cik": "0001541157",
+   "ein": "981034922",
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "AKTX"
+   }
+  ],
+  "about": "Akari Therapeutics, Plc is an operating company that trades as AKTX (Nasdaq). Its SEC industry code is 2834 (Pharmaceutical Preparations). It is based in Tampa, FL and is incorporated in United Kingdom. Its fiscal year ends on 31 December. Category: public-company. Net income: USD -17298000. Total assets: USD 48 million. Source: 10-K filed 2026-03-30, accession 0001493152-26-013664.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 155758529533,
+    "sharesAsOf": "2026-08-13",
+    "publicFloat": 15000000,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-akari-therapeutics-plc-gb/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @AkariTherapeu",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report",
+   "status": "accepted",
+   "reference": "0001493152-26-013664"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "AkariTherapeu",
+   "bio": "Pharmaceutical Preparations"
+  }
+ }
+}

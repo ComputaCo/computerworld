@@ -1,0 +1,18 @@
+{
+  "initial_state": {
+    "accounts": {
+      "lantern-operating": {
+        "id": "lantern-operating",
+        "owner": "priya",
+        "users": [
+          "helen"
+        ],
+        "kind": "checking",
+        "name": "Lantern Media operating (...4417)",
+        "holder": "LANTERN MEDIA LLC",
+        "number": "88004417",
+        "balance_cents": 1840000
+      }
+    }
+  }
+}

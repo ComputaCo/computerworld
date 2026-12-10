@@ -1,0 +1,568 @@
+{
+ "id": "sales-rover-fleet-order",
+ "domain": "sales",
+ "instruction": "Casey Brooks (Northgate Fulfillment) has asked Nina (sales, Halyard Robotics) by mail for R1 fleet pricing (\"R1 pilot wrap-up\"). Nina replies quoting {{rovers}} rovers and {{docks}} charging docks, one per two rovers, at list price, ${{total}} in all. Casey reads the quote, buys exactly that in the Halyard shop (shop.halyardrobotics.example) and replies to Nina with the order number and total.",
+ "roles": {
+  "sales": {
+   "machine": "nina-win",
+   "user": "nina",
+   "title": "Sales lead"
+  },
+  "customer": {
+   "machine": "casey-pc",
+   "user": "casey",
+   "title": "Operations manager, Northgate Fulfillment"
+  }
+ },
+ "params": [
+  {
+   "name": "rovers",
+   "kind": "integer",
+   "min": 2,
+   "max": 6
+  },
+  {
+   "name": "docks",
+   "kind": "expr",
+   "expr": "floor((rovers + 1) / 2)",
+   "decimals": 0
+  },
+  {
+   "name": "cents",
+   "kind": "expr",
+   "expr": "rovers * 895000 + docks * 125000",
+   "decimals": 0
+  },
+  {
+   "name": "total",
+   "kind": "expr",
+   "expr": "cents / 100",
+   "decimals": 2,
+   "grouping": true
+  }
+ ],
+ "phases": [
+  {
+   "label": "Read Casey's request",
+   "role": "sales",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "mail.google.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "R1 pilot wrap-up",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": []
+  },
+  {
+   "label": "Reply with the fleet quote",
+   "role": "sales",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:reply-body"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Hi Casey, great result. For the east mezzanine I suggest {{rovers}} x Halyard Rover R1 at $8,950.00 and {{docks}} x R1 Charging Dock at $1,250.00 (one dock per two rovers): ${{total}} in all. Order them in the shop at http://shop.halyardrobotics.example/ and reply with the order number. Nina"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:reply-body"
+     },
+     "delta_y": 400
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:reply-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "mail.google.com/?folder=inbox&thread=mail-3"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "reply-body",
+      "value": "Hi Casey, great result. For the east mezzanine I suggest {{rovers}} x Halyard Rover R1 at $8,950.00 and {{docks}} x R1 Charging Dock at $1,250.00 (one dock per two rovers): ${{total}} in all. Order them in the shop at http://shop.halyardrobotics.example/ and reply with the order number. Nina"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "reply"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "quote",
+     "from": {
+      "state": {
+       "pointer": "/state/services/google-mail/state/messages",
+       "where": {
+        "/sender": "nina",
+        "/thread_id": "mail-3"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Read the quote",
+   "role": "customer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "mail.google.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "R1 pilot wrap-up",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": []
+  },
+  {
+   "label": "Put the rovers in the cart",
+   "role": "customer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "shop.halyardrobotics.example\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:hdr-k"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Halyard Rover R1"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:hdr-search-go"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:n-r1-rover"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-qty"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "type",
+     "text": "{{rovers}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "shop.halyardrobotics.example/dp/r1-rover"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "add-qty",
+      "value": "{{rovers}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "add"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Add the docks and check out",
+   "role": "customer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "shop.halyardrobotics.example/dp/r1-dock\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-qty"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "type",
+     "text": "{{docks}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-go"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:checkout-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "shop.halyardrobotics.example/dp/r1-dock"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "add-qty",
+      "value": "{{docks}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "add"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "checkout"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "order",
+     "from": {
+      "state": {
+       "pointer": "/state/services/shop/state/orders",
+       "where": {
+        "/buyer": "casey"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Reply to Nina with the order",
+   "role": "customer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "mail.google.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "R1 pilot wrap-up",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:read-{{@quote}}-body"
+     },
+     "delta_y": 800
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:reply-body"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Nina, ordered: shop order {{@order}}, {{rovers}} x R1 and {{docks}} x dock, total ${{total}}. Casey"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:reply-body"
+     },
+     "delta_y": 400
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:reply-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "mail.google.com/?folder=inbox&thread=mail-3"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "reply-body",
+      "value": "Nina, ordered: shop order {{@order}}, {{rovers}} x R1 and {{docks}} x dock, total ${{total}}. Casey"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "reply"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "receipt",
+     "from": {
+      "state": {
+       "pointer": "/state/services/google-mail/state/messages",
+       "where": {
+        "/sender": "casey",
+        "/thread_id": "mail-3"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@quote}}/sender",
+     "value": "nina"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@quote}}/to",
+     "value": [
+      "casey.brooks@northgate-fulfillment.example"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@quote}}/thread_id",
+     "value": "mail-3"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@quote}}/body",
+     "value": "Hi Casey, great result. For the east mezzanine I suggest {{rovers}} x Halyard Rover R1 at $8,950.00 and {{docks}} x R1 Charging Dock at $1,250.00 (one dock per two rovers): ${{total}} in all. Order them in the shop at http://shop.halyardrobotics.example/ and reply with the order number. Nina"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/shop/state/orders/{{@order}}/buyer",
+     "value": "casey"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/shop/state/orders/{{@order}}/status",
+     "value": "Placed"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/shop/state/orders/{{@order}}/items",
+     "value": [
+      {
+       "product": "r1-dock",
+       "title": "R1 Charging Dock",
+       "qty": "{{#docks}}",
+       "price_cents": 125000
+      },
+      {
+       "product": "r1-rover",
+       "title": "Halyard Rover R1",
+       "qty": "{{#rovers}}",
+       "price_cents": 895000
+      }
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/shop/state/orders/{{@order}}/total_cents",
+     "value": "{{#cents}}"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/shop/state/orders",
+    "where": {
+     "/buyer": "casey",
+     "/total_cents": "{{#cents}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@receipt}}/sender",
+     "value": "casey"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@receipt}}/thread_id",
+     "value": "mail-3"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@receipt}}/body",
+     "value": "Nina, ordered: shop order {{@order}}, {{rovers}} x R1 and {{docks}} x dock, total ${{total}}. Casey"
+    }
+   }
+  }
+ ],
+ "desktops": {
+  "nina-win": "windows",
+  "casey-pc": "windows"
+ }
+}

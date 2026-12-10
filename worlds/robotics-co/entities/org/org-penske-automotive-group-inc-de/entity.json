@@ -1,0 +1,114 @@
+{
+ "entity": "org-penske-automotive-group-inc-de",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "Penske Automotive Group, Inc.",
+  "legal_names": [
+   "PENSKE AUTOMOTIVE GROUP, INC.",
+   "UNITED AUTO GROUP INC"
+  ],
+  "category": "f500",
+  "kind": "operating",
+  "jurisdiction": "US-DE",
+  "website": "http://www.penskeautomotive.com/",
+  "founded": "1990-01-01",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Bloomfield Hills",
+   "region": "MI"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "5500",
+   "label": "Retail-Auto Dealers & Gasoline Stations"
+  },
+  "ids": {
+   "sec_cik": "0001019849",
+   "ein": "223086739",
+   "lei": null,
+   "wikidata": "Q1975799"
+  },
+  "listings": [
+   {
+    "venue": "XNYS",
+    "symbol": "PAG"
+   }
+  ],
+  "about": "Penske Automotive Group, Inc. is an operating company that trades as PAG (NYSE). Its SEC industry code is 5500 (Retail-Auto Dealers & Gasoline Stations). It is based in Bloomfield Hills, MI and is incorporated in Delaware. Its fiscal year ends on 31 December. It was founded on 1990-01-01. Category: f500 (rank 127 by revenue). Revenue for the year ended 2025-12-31: USD 31.8 billion. Net income: USD 935 million. Total assets: USD 17.6 billion. Source: 10-K filed 2026-02-27, accession 0001628280-26-012830.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 65662873,
+    "sharesAsOf": "2026-07-16",
+    "publicFloat": 3088386118,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-penske-automotive-group-inc-de/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @PenskeAutomot",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-penske-automotive-group-inc-de/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report for the year ended 2025-12-31",
+   "status": "accepted",
+   "reference": "0001628280-26-012830"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "PenskeAutomot",
+   "bio": "Retail-Auto Dealers & Gasoline Stations"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-penske-automotive-group-inc-de",
+    "text": "Penske Automotive Group, Inc. reported revenue of USD 31.8 billion for the year to 2025-12-31 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

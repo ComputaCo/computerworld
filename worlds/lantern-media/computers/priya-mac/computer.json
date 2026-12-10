@@ -1,0 +1,18 @@
+{
+  "id": "priya-mac",
+  "profile": "macos",
+  "address": "10.0.0.32",
+  "user": "priya",
+  "installed_apps": [
+    "terminal",
+    "browser",
+    "files",
+    "editor",
+    "music"
+  ],
+  "packages": [
+    "coreutils",
+    "git",
+    "curl"
+  ]
+}

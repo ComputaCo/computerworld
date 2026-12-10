@@ -1,0 +1,30 @@
+{
+ "entity": "org-omniq-corp-de--machine-vision-image-processing",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "Machine vision image processing"
+ },
+ "product": {
+  "maker": "org-omniq-corp-de",
+  "summary": "AI-powered computer vision solutions for data collection and monitoring",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-omniq-corp-de/Products/machine-vision-image-processing/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

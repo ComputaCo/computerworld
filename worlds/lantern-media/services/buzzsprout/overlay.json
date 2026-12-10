@@ -1,0 +1,19 @@
+{
+  "initial_state": {
+    "shows": {
+      "floor-notes": {
+        "title": "Floor Notes",
+        "author": "Lantern Media",
+        "owner": "priya",
+        "team": [
+          "kenji"
+        ],
+        "description": "Conversations with the people who keep warehouses moving.",
+        "category": "Technology",
+        "language": "en",
+        "link": "http://lanterndaily.example/",
+        "key": "pk_FloorNotes7Hq2Lm4R"
+      }
+    }
+  }
+}

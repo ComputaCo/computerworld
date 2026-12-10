@@ -1,0 +1,31 @@
+{
+ "entity": "halyard-r1",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "hand-written"
+ ],
+ "identity": {
+  "name": "R1 tote rover"
+ },
+ "product": {
+  "maker": "halyard-robotics",
+  "summary": "A warehouse tote rover that carries up to 40 kg through the aisles you already have.",
+  "category": "robots",
+  "price_cents": 1890000,
+  "currency": "USD",
+  "status": "pilot lot"
+ },
+ "sources": [
+  {
+   "fact": "written by hand for the robotics-co demo",
+   "url": null,
+   "via": "hand",
+   "read_by": "author",
+   "observed_at": "2026-10-28"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "entity": "org-parts-digikey",
+ "kind": "store",
+ "modules": [
+  "identity",
+  "storefront"
+ ],
+ "terms": [
+  "commandagi-seed"
+ ],
+ "identity": {
+  "name": "DigiKey",
+  "category": "store",
+  "kind": "operating",
+  "website": "https://www.digikey.com"
+ },
+ "storefront": {
+  "service": "digikey",
+  "platform": "DigiKey",
+  "real_url": "https://www.digikey.com",
+  "mirrors": "the parts that CommandAGI's hardware BOMs buy at Digi-Key (every bom.csv row under seed/drive/platform/user-commandagi/hardware whose source names Digi-Key). DigiKey lists millions of parts; the account mirrors the ones we use, not the catalog.",
+  "currency": "USD",
+  "category": "digikey",
+  "domain": "digikey.example",
+  "listings": "Inventory/listings.csv",
+  "default_stock": 25
+ },
+ "sources": [
+  {
+   "fact": "the API: Product Information V4, 1 000 calls a day for this application",
+   "url": "https://developer.digikey.com/products/product-information-v4",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07"
+  },
+  {
+   "fact": "the storefront id org-parts-digikey",
+   "url": "deployments/platform/cloudflare/api-worker/src/data/distributor-storefronts.ts",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07"
+  },
+  {
+   "fact": "identity and storefront",
+   "url": "seed/drive/stores/org-parts-digikey/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "2026-10-07: the API answered GST360A12-C8P (200, 40 in stock, $106.40 at 1). A plain fetch of the product page answered 403 with a Cloudflare challenge."
+  },
+  {
+   "fact": "listings: the parts read.mjs names, priced from CommandAGI's bom.csv rows",
+   "url": "seed/drive/stores/org-parts-digikey/Inventory/read.mjs",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the store's own listings.csv is not synced in the seed; quantities are unknown, so the simulated stock is storefront.default_stock"
+  }
+ ]
+}

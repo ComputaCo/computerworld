@@ -1,0 +1,18 @@
+{
+  "id": "nina-win",
+  "profile": "windows",
+  "address": "10.0.0.26",
+  "user": "nina",
+  "installed_apps": [
+    "terminal",
+    "browser",
+    "files",
+    "editor",
+    "spreadsheet"
+  ],
+  "packages": [
+    "coreutils",
+    "git",
+    "curl"
+  ]
+}

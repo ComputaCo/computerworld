@@ -1,0 +1,71 @@
+{
+ "entity": "grace-lin",
+ "kind": "person",
+ "modules": [
+  "identity",
+  "relations",
+  "devices",
+  "accounts",
+  "behavior"
+ ],
+ "terms": [
+  "hand-written"
+ ],
+ "identity": {
+  "name": "Grace Lin",
+  "kind": "human",
+  "title": "Electrical engineering student",
+  "location": "UC Berkeley, CA",
+  "timezone": "America/Los_Angeles"
+ },
+ "relations": [
+  {
+   "rel": "follows",
+   "target": "halyard-robotics"
+  },
+  {
+   "rel": "follows",
+   "target": "org-tensaco"
+  },
+  {
+   "rel": "follows",
+   "target": "user-nadia-haddad"
+  }
+ ],
+ "devices": [
+  {
+   "id": "phone",
+   "profile": "ios",
+   "apps": [
+    "x-social"
+   ]
+  }
+ ],
+ "accounts": {
+  "x-social": "grace_lin"
+ },
+ "behavior": {
+  "persona": {
+   "backstory": "Follows AI-hardware news closely."
+  },
+  "policy": {
+   "kind": "scripted",
+   "repost": 0.25,
+   "like": 0.5,
+   "reply": 0.05,
+   "reply_text": "Where can I see one running?"
+  },
+  "activation": {
+   "propensity": "hours(7-21:0.7, else:0.1)"
+  }
+ },
+ "sources": [
+  {
+   "fact": "written by hand for the robotics-co demo",
+   "url": null,
+   "via": "hand",
+   "read_by": "author",
+   "observed_at": "2026-10-28"
+  }
+ ]
+}

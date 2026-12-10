@@ -1,0 +1,30 @@
+{
+ "entity": "org-inmune-bio-inc-nv--cordstrom",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "CORDStrom"
+ },
+ "product": {
+  "maker": "org-inmune-bio-inc-nv",
+  "summary": "Mesenchymal stem cell therapy for epidermolysis bullosa, a severe genetic blistering disease",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-inmune-bio-inc-nv/Products/cordstrom/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+statement,line_item,unit,period,value,filing,source,via,read_by,observed_at
+income,Revenue,USD,2025-12-31,44206000,20-F 0001104659-26-028476 filed 2026-03-16,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,Revenue,USD,2024-12-31,34870000,20-F 0001104659-25-023948 filed 2025-03-14,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,Revenue,USD,2023-12-31,31205000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,Revenue,USD,2022-12-31,61755000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,Revenue,USD,2021-12-31,43381000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,Revenue,USD,2020-12-31,11753000,20-F 0001104659-22-044646 filed 2022-04-11,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,Net income including noncontrolling interests,USD,2025-12-31,-1747000,20-F 0001104659-26-028476 filed 2026-03-16,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,Net income including noncontrolling interests,USD,2024-12-31,431000,20-F 0001104659-25-023948 filed 2025-03-14,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,Net income including noncontrolling interests,USD,2023-12-31,5272000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,Net income including noncontrolling interests,USD,2022-12-31,24280000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,Net income including noncontrolling interests,USD,2021-12-31,14950000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,Net income including noncontrolling interests,USD,2020-12-31,-17372000,20-F 0001104659-22-044646 filed 2022-04-11,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,"Earnings per share, basic",USD/share,2025-12-31,-0.08,20-F 0001104659-26-028476 filed 2026-03-16,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,"Earnings per share, basic",USD/share,2024-12-31,0.02,20-F 0001104659-25-023948 filed 2025-03-14,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,"Earnings per share, basic",USD/share,2023-12-31,0.26,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,"Earnings per share, basic",USD/share,2022-12-31,1.18,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,"Earnings per share, basic",USD/share,2021-12-31,1.01,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,"Earnings per share, diluted",USD/share,2025-12-31,-0.08,20-F 0001104659-26-028476 filed 2026-03-16,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,"Earnings per share, diluted",USD/share,2024-12-31,0.02,20-F 0001104659-25-023948 filed 2025-03-14,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,"Earnings per share, diluted",USD/share,2023-12-31,0.26,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,"Earnings per share, diluted",USD/share,2022-12-31,1.18,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,"Earnings per share, diluted",USD/share,2021-12-31,1.01,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+income,"Earnings per share, diluted",USD/share,2020-12-31,-18.11,20-F 0001104659-22-044646 filed 2022-04-11,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Cash and equivalents,USD,2025-12-31,26254000,20-F 0001104659-26-028476 filed 2026-03-16,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Cash and equivalents,USD,2024-12-31,46837000,20-F 0001104659-25-023948 filed 2025-03-14,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Cash and equivalents,USD,2023-12-31,74202000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Cash and equivalents,USD,2022-12-31,52833000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Cash and equivalents,USD,2021-12-31,45213000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Cash and equivalents,USD,2020-12-31,19037000,20-F 0001104659-22-044646 filed 2022-04-11,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total assets,USD,2025-12-31,288820000,20-F 0001104659-26-028476 filed 2026-03-16,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total assets,USD,2024-12-31,320986000,20-F 0001104659-25-023948 filed 2025-03-14,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total assets,USD,2023-12-31,231401000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total assets,USD,2022-12-31,225458000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total assets,USD,2021-12-31,185652000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total assets,USD,2020-12-31,86441000,20-F 0001104659-22-044646 filed 2022-04-11,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total liabilities,USD,2025-12-31,112826000,20-F 0001104659-26-028476 filed 2026-03-16,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total liabilities,USD,2024-12-31,144585000,20-F 0001104659-25-023948 filed 2025-03-14,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total liabilities,USD,2023-12-31,55431000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total liabilities,USD,2022-12-31,54760000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total liabilities,USD,2021-12-31,39234000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total liabilities,USD,2020-12-31,44347000,20-F 0001104659-22-044646 filed 2022-04-11,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total equity including noncontrolling interests,USD,2025-12-31,175994000,20-F 0001104659-26-028476 filed 2026-03-16,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total equity including noncontrolling interests,USD,2024-12-31,176401000,20-F 0001104659-25-023948 filed 2025-03-14,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total equity including noncontrolling interests,USD,2023-12-31,175970000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total equity including noncontrolling interests,USD,2022-12-31,170698000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total equity including noncontrolling interests,USD,2021-12-31,146418000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+balance,Total equity including noncontrolling interests,USD,2020-12-31,42094000,20-F 0001104659-22-044646 filed 2022-04-11,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+cash-flow,Operating cash flow,USD,2025-12-31,11368000,20-F 0001104659-26-028476 filed 2026-03-16,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+cash-flow,Operating cash flow,USD,2024-12-31,11285000,20-F 0001104659-25-023948 filed 2025-03-14,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+cash-flow,Operating cash flow,USD,2023-12-31,-4455000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+cash-flow,Operating cash flow,USD,2022-12-31,26906000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+cash-flow,Operating cash flow,USD,2021-12-31,20750000,20-F 0001104659-24-034994 filed 2024-03-15,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07
+cash-flow,Operating cash flow,USD,2020-12-31,-6243000,20-F 0001104659-22-044646 filed 2022-04-11,https://data.sec.gov/api/xbrl/companyfacts/CIK0001499780.json,dataset,script:extract-facts,2026-10-07

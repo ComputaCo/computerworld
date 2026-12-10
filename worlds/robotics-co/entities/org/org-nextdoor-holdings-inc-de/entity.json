@@ -1,0 +1,112 @@
+{
+ "entity": "org-nextdoor-holdings-inc-de",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "Nextdoor Holdings, Inc",
+  "legal_names": [
+   "Nextdoor Holdings, Inc.",
+   "Khosla Ventures Acquisition Co. II"
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-DE",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "San Francisco",
+   "region": "CA"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "7370",
+   "label": "Services-Computer Programming, Data Processing, Etc."
+  },
+  "ids": {
+   "sec_cik": "0001846069",
+   "ein": "861776836",
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNYS",
+    "symbol": "NXDR"
+   }
+  ],
+  "about": "Nextdoor Holdings, Inc is an operating company that trades as NXDR (NYSE). Its SEC industry code is 7370 (Services-Computer Programming, Data Processing, Etc.). It is based in San Francisco, CA and is incorporated in Delaware. Its fiscal year ends on 31 December. Category: public-company (rank 1989 by revenue). Revenue for the year ended 2025-12-31: USD 258 million. Net income: USD -54204000. Total assets: USD 487 million. Source: 10-K filed 2026-02-18, accession 0001846069-26-000023.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": null,
+    "sharesAsOf": null,
+    "publicFloat": 434400000,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-nextdoor-holdings-inc-de/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @Nextdoor",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-nextdoor-holdings-inc-de/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report for the year ended 2025-12-31",
+   "status": "accepted",
+   "reference": "0001846069-26-000023"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "Nextdoor",
+   "bio": "Services-Computer Programming, Data Processing, Etc."
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-nextdoor-holdings-inc-de",
+    "text": "Nextdoor Holdings, Inc reported revenue of USD 258 million for the year to 2025-12-31 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

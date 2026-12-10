@@ -1,0 +1,1034 @@
+{
+ "id": "swe-atlas-bfs-dead-end",
+ "domain": "software",
+ "instruction": "Software team on northstar/atlas (github.com), bug fix: shortest() is depth-first and gives up at the first dead end. alice (tech lead, alice-mac) posts this task in Slack #eng (http://northstar.slack.com/channels/eng): \"ATL-{{ticket}}: {{engineer}}, can you take the BFS bug? src/bfs.rs pops the newest path, so it walks depth-first, and links.get(at)? returns None at the first node with no outgoing links. Make it a real breadth-first walk over a VecDeque, step over dead ends, and add a regression test that hangs {{dead_end}} off alice-mac. Branch off main as {{branch}}; {{reviewer}} reviews.\" {{engineer}} replies \"On it, branching {{branch}} off main now.\", clones http://github.com/northstar/atlas in VS Code's terminal, creates {{branch}} before editing, applies the change below in VS Code, commits it as \"Make shortest() breadth-first and walk past dead ends (ATL-{{ticket}})\", pushes, opens a pull request titled \"Make shortest() breadth-first and walk past dead ends (ATL-{{ticket}})\" from {{branch}} into main and posts \"{{reviewer}}, ready for review: <the pull request's link> - Make shortest() breadth-first and walk past dead ends (ATL-{{ticket}})\" in #eng. {{reviewer}} opens it from Slack, reads Files changed, approves, merges and replies \"Approved and merged <the pull request's link>. Thanks, {{engineer}}!\". Everyone works only on their own machine. The change:\n--- a/src/bfs.rs\n+++ b/src/bfs.rs\n@@ -1,2 +1,2 @@\n-use std::collections::HashMap;\n+use std::collections::{HashMap, VecDeque};\n \n@@ -5,4 +5,4 @@\n pub fn shortest(links: &HashMap<String, Vec<String>>, from: &str, to: &str) -> Option<Vec<String>> {\n-    let mut queue = vec![vec![from.to_string()]];\n-    while let Some(path) = queue.pop() {\n+    let mut queue = VecDeque::from([vec![from.to_string()]]);\n+    while let Some(path) = queue.pop_front() {\n         let at = path.last().expect(\"path is never empty\");\n@@ -11,6 +11,7 @@\n         }\n-        for next in links.get(at)? {\n+        // A node with no outgoing links is a dead end, not the end of the search.\n+        for next in links.get(at).into_iter().flatten() {\n             let mut onward = path.clone();\n             onward.push(next.clone());\n-            queue.push(onward);\n+            queue.push_back(onward);\n         }\n--- a/tests/path.rs\n+++ b/tests/path.rs\n@@ -15 +15,8 @@\n }\n+\n+#[test]\n+fn bfs_walks_past_a_dead_end() {\n+    let mut links = fixture();\n+    links.get_mut(\"alice-mac\").unwrap().push(\"{{dead_end}}\".into());\n+    assert_eq!(shortest(&links, \"alice-mac\", \"app-server\").unwrap().len(), 2);\n+}\n",
+ "desktops": {
+  "alice-mac": "virtual-macos-golden-gate",
+  "bob-windows": "virtual-windows-11",
+  "carol-ubuntu": "virtual-ubuntu-24"
+ },
+ "roles": {
+  "lead": {
+   "machine": "alice-mac",
+   "user": "alice",
+   "title": "Tech lead"
+  },
+  "engineer": {
+   "machine": "{{team.engineer_machine}}",
+   "user": "{{engineer}}",
+   "title": "Software engineer"
+  },
+  "reviewer": {
+   "machine": "{{team.reviewer_machine}}",
+   "user": "{{reviewer}}",
+   "title": "Reviewer"
+  }
+ },
+ "params": [
+  {
+   "name": "team",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "carol-alice",
+     "engineer": "carol",
+     "engineer_machine": "carol-ubuntu",
+     "reviewer": "alice",
+     "reviewer_machine": "alice-mac"
+    },
+    {
+     "id": "carol-bob",
+     "engineer": "carol",
+     "engineer_machine": "carol-ubuntu",
+     "reviewer": "bob",
+     "reviewer_machine": "bob-windows"
+    },
+    {
+     "id": "bob-alice",
+     "engineer": "bob",
+     "engineer_machine": "bob-windows",
+     "reviewer": "alice",
+     "reviewer_machine": "alice-mac"
+    },
+    {
+     "id": "bob-carol",
+     "engineer": "bob",
+     "engineer_machine": "bob-windows",
+     "reviewer": "carol",
+     "reviewer_machine": "carol-ubuntu"
+    }
+   ]
+  },
+  {
+   "name": "engineer",
+   "kind": "format",
+   "template": "{{team.engineer}}"
+  },
+  {
+   "name": "reviewer",
+   "kind": "format",
+   "template": "{{team.reviewer}}"
+  },
+  {
+   "name": "ticket",
+   "kind": "integer",
+   "min": 1000,
+   "max": 9999
+  },
+  {
+   "name": "dead_end",
+   "kind": "choice",
+   "choices": [
+    "printer",
+    "nas",
+    "badge-reader",
+    "camera",
+    "thermostat",
+    "ups"
+   ]
+  },
+  {
+   "name": "branch",
+   "kind": "format",
+   "template": "atl-{{ticket}}-bfs-dead-end"
+  }
+ ],
+ "phases": [
+  {
+   "label": "Post the task in #eng",
+   "role": "lead",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://northstar.slack.com/channels/eng\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Message # eng",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "ATL-{{ticket}}: {{engineer}}, can you take the BFS bug? src/bfs.rs pops the newest path, so it walks depth-first, and links.get(at)? returns None at the first node with no outgoing links. Make it a real breadth-first walk over a VecDeque, step over dead ends, and add a regression test that hangs {{dead_end}} off alice-mac. Branch off main as {{branch}}; {{reviewer}} reviews.\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:close",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://northstar.slack.com/channels/eng"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "send-text",
+      "value": "ATL-{{ticket}}: {{engineer}}, can you take the BFS bug? src/bfs.rs pops the newest path, so it walks depth-first, and links.get(at)? returns None at the first node with no outgoing links. Make it a real breadth-first walk over a VecDeque, step over dead ends, and add a regression test that hangs {{dead_end}} off alice-mac. Branch off main as {{branch}}; {{reviewer}} reviews."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Read the task in #eng and take it",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://northstar.slack.com/channels/eng\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Message # eng",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "On it, branching {{branch}} off main now.\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:close",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://northstar.slack.com/channels/eng"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "send-text",
+      "value": "On it, branching {{branch}} off main now."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Clone atlas in VS Code's terminal",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:code"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+`"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:terminal-line"
+     }
+    },
+    {
+     "do": "type",
+     "text": "cd ~\n"
+    },
+    {
+     "do": "type",
+     "text": "git clone http://github.com/northstar/atlas\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git clone http://github.com/northstar/atlas"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Create the branch",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "type",
+     "text": "cd atlas\n"
+    },
+    {
+     "do": "type",
+     "text": "git switch main\n"
+    },
+    {
+     "do": "type",
+     "text": "git pull\n"
+    },
+    {
+     "do": "type",
+     "text": "git switch -c {{branch}}\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C atlas switch main"
+     }
+    },
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C atlas pull"
+     }
+    },
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C atlas switch -c {{branch}}"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the clone as the workspace",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+k"
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+o"
+    },
+    {
+     "do": "type",
+     "text": "atlas/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "OK",
+      "app": "code"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Apply the change to src/bfs.rs",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+p"
+    },
+    {
+     "do": "type",
+     "text": "src/bfs.rs\n"
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+g"
+    },
+    {
+     "do": "type",
+     "text": "1\n"
+    },
+    {
+     "do": "key",
+     "key": "Shift+End"
+    },
+    {
+     "do": "type",
+     "text": "use std::collections::{HashMap, VecDeque};",
+     "verbatim": true
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+g"
+    },
+    {
+     "do": "type",
+     "text": "6\n"
+    },
+    {
+     "do": "key",
+     "key": "Shift+Down"
+    },
+    {
+     "do": "key",
+     "key": "Shift+Down"
+    },
+    {
+     "do": "type",
+     "text": "    let mut queue = VecDeque::from([vec![from.to_string()]]);\n    while let Some(path) = queue.pop_front() {\n",
+     "verbatim": true
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+g"
+    },
+    {
+     "do": "type",
+     "text": "12\n"
+    },
+    {
+     "do": "key",
+     "key": "Shift+Down"
+    },
+    {
+     "do": "type",
+     "text": "        // A node with no outgoing links is a dead end, not the end of the search.\n        for next in links.get(at).into_iter().flatten() {\n",
+     "verbatim": true
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+g"
+    },
+    {
+     "do": "type",
+     "text": "16\n"
+    },
+    {
+     "do": "key",
+     "key": "Shift+End"
+    },
+    {
+     "do": "type",
+     "text": "            queue.push_back(onward);",
+     "verbatim": true
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+s"
+    }
+   ],
+   "tool": [
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "atlas/src/bfs.rs",
+      "content": "use std::collections::{HashMap, VecDeque};\n\n/// Fewest-hop path between two nodes. Ties are broken by neighbour order, which\n/// is exactly the thing a HashMap refuses to promise you.\npub fn shortest(links: &HashMap<String, Vec<String>>, from: &str, to: &str) -> Option<Vec<String>> {\n    let mut queue = VecDeque::from([vec![from.to_string()]]);\n    while let Some(path) = queue.pop_front() {\n        let at = path.last().expect(\"path is never empty\");\n        if at == to {\n            return Some(path);\n        }\n        // A node with no outgoing links is a dead end, not the end of the search.\n        for next in links.get(at).into_iter().flatten() {\n            let mut onward = path.clone();\n            onward.push(next.clone());\n            queue.push_back(onward);\n        }\n    }\n    None\n}\n"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Apply the change to tests/path.rs",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+p"
+    },
+    {
+     "do": "type",
+     "text": "tests/path.rs\n"
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+g"
+    },
+    {
+     "do": "type",
+     "text": "16\n"
+    },
+    {
+     "do": "type",
+     "text": "\n#[test]\nfn bfs_walks_past_a_dead_end() {\n    let mut links = fixture();\n    links.get_mut(\"alice-mac\").unwrap().push(\"{{dead_end}}\".into());\n    assert_eq!(shortest(&links, \"alice-mac\", \"app-server\").unwrap().len(), 2);\n}\n",
+     "verbatim": true
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+s"
+    }
+   ],
+   "tool": [
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "atlas/tests/path.rs",
+      "content": "use atlas::bfs::shortest;\nuse std::collections::HashMap;\n\nfn fixture() -> HashMap<String, Vec<String>> {\n    let mut links = HashMap::new();\n    links.insert(\"alice-mac\".into(), vec![\"switch\".into(), \"app-server\".into()]);\n    links.insert(\"switch\".into(), vec![\"app-server\".into()]);\n    links\n}\n\n#[test]\nfn bfs_takes_the_fewest_hop_path() {\n    let links = fixture();\n    assert_eq!(shortest(&links, \"alice-mac\", \"app-server\").unwrap().len(), 2);\n}\n\n#[test]\nfn bfs_walks_past_a_dead_end() {\n    let mut links = fixture();\n    links.get_mut(\"alice-mac\").unwrap().push(\"{{dead_end}}\".into());\n    assert_eq!(shortest(&links, \"alice-mac\", \"app-server\").unwrap().len(), 2);\n}\n"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Look over the working tree before committing",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+`"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:terminal-line"
+     }
+    },
+    {
+     "do": "type",
+     "text": "git status\n"
+    },
+    {
+     "do": "type",
+     "text": "git diff\n"
+    }
+   ]
+  },
+  {
+   "label": "Commit from Source Control",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:activity:scm"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:scm-message"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Make shortest() breadth-first and walk past dead ends (ATL-{{ticket}})"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:cmd:git.commit"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:dialog:*",
+      "label": "Yes"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C atlas add -A"
+     }
+    },
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C atlas commit -m \"Make shortest() breadth-first and walk past dead ends (ATL-{{ticket}})\""
+     }
+    }
+   ]
+  },
+  {
+   "label": "Push the branch",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:terminal-line"
+     }
+    },
+    {
+     "do": "type",
+     "text": "git push\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C atlas push"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the pull request on GitHub",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "github.com/northstar/atlas/pulls\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "New pull request"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Title",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Make shortest() breadth-first and walk past dead ends (ATL-{{ticket}})"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Compare branch (refs/heads/...)",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "key",
+     "key": "End"
+    },
+    {
+     "do": "type",
+     "text": "{{branch}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Create pull request",
+      "role": "button"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://github.com/northstar/atlas/compare"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-pull-title",
+      "value": "Make shortest() breadth-first and walk past dead ends (ATL-{{ticket}})"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-pull-head",
+      "value": "refs/heads/{{branch}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "new-pull"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "pr",
+     "last": true,
+     "from": {
+      "state": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests",
+       "where": {
+        "/head": "refs/heads/{{branch}}"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "Post the pull request in #eng",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://northstar.slack.com/channels/eng\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Message # eng",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{reviewer}}, ready for review: http://github.com/northstar/atlas/pull/{{@pr}} - Make shortest() breadth-first and walk past dead ends (ATL-{{ticket}})\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:close",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://northstar.slack.com/channels/eng"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "send-text",
+      "value": "{{reviewer}}, ready for review: http://github.com/northstar/atlas/pull/{{@pr}} - Make shortest() breadth-first and walk past dead ends (ATL-{{ticket}})"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Follow the link from #eng to the pull request",
+   "role": "reviewer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://northstar.slack.com/channels/eng\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Windows CI went red again",
+      "app": "browser"
+     },
+     "delta_y": 4000
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "github.com/northstar/atlas/pull/{{@pr}}"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Read Files changed and approve",
+   "role": "reviewer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ptab-files-link"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Approve changes",
+      "role": "button"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://github.com/northstar/atlas/pull/{{@pr}}/files"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "approve"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Merge the pull request",
+   "role": "reviewer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ptab-conversation-link"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "text": "wants to merge",
+      "app": "browser"
+     },
+     "delta_y": 2000
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Merge pull request",
+      "role": "button"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://github.com/northstar/atlas/pull/{{@pr}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "merge"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Reply in #eng",
+   "role": "reviewer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://northstar.slack.com/channels/eng\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Message # eng",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Approved and merged http://github.com/northstar/atlas/pull/{{@pr}}. Thanks, {{engineer}}!\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:close",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://northstar.slack.com/channels/eng"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "send-text",
+      "value": "Approved and merged http://github.com/northstar/atlas/pull/{{@pr}}. Thanks, {{engineer}}!"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "git_file": {
+    "service": "github",
+    "repo": "atlas",
+    "ref": "refs/heads/main",
+    "path": "src/bfs.rs",
+    "content": "use std::collections::{HashMap, VecDeque};\n\n/// Fewest-hop path between two nodes. Ties are broken by neighbour order, which\n/// is exactly the thing a HashMap refuses to promise you.\npub fn shortest(links: &HashMap<String, Vec<String>>, from: &str, to: &str) -> Option<Vec<String>> {\n    let mut queue = VecDeque::from([vec![from.to_string()]]);\n    while let Some(path) = queue.pop_front() {\n        let at = path.last().expect(\"path is never empty\");\n        if at == to {\n            return Some(path);\n        }\n        // A node with no outgoing links is a dead end, not the end of the search.\n        for next in links.get(at).into_iter().flatten() {\n            let mut onward = path.clone();\n            onward.push(next.clone());\n            queue.push_back(onward);\n        }\n    }\n    None\n}\n"
+   }
+  },
+  {
+   "git_file": {
+    "service": "github",
+    "repo": "atlas",
+    "ref": "refs/heads/main",
+    "path": "tests/path.rs",
+    "content": "use atlas::bfs::shortest;\nuse std::collections::HashMap;\n\nfn fixture() -> HashMap<String, Vec<String>> {\n    let mut links = HashMap::new();\n    links.insert(\"alice-mac\".into(), vec![\"switch\".into(), \"app-server\".into()]);\n    links.insert(\"switch\".into(), vec![\"app-server\".into()]);\n    links\n}\n\n#[test]\nfn bfs_takes_the_fewest_hop_path() {\n    let links = fixture();\n    assert_eq!(shortest(&links, \"alice-mac\", \"app-server\").unwrap().len(), 2);\n}\n\n#[test]\nfn bfs_walks_past_a_dead_end() {\n    let mut links = fixture();\n    links.get_mut(\"alice-mac\").unwrap().push(\"{{dead_end}}\".into());\n    assert_eq!(shortest(&links, \"alice-mac\", \"app-server\").unwrap().len(), 2);\n}\n"
+   }
+  },
+  {
+   "state": {
+    "All": [
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/title",
+       "value": "Make shortest() breadth-first and walk past dead ends (ATL-{{ticket}})"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/author",
+       "value": "{{engineer}}"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/head",
+       "value": "refs/heads/{{branch}}"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/base",
+       "value": "refs/heads/main"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/state",
+       "value": "merged"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/merged_by",
+       "value": "{{reviewer}}"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/reviews/0/author",
+       "value": "{{reviewer}}"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/reviews/0/decision",
+       "value": "approve"
+      }
+     },
+     {
+      "Not": {
+       "Exists": {
+        "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/reviews/1"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/slack/state/channels/eng/messages",
+    "where": {
+     "/author": "alice",
+     "/text": "ATL-{{ticket}}: {{engineer}}, can you take the BFS bug? src/bfs.rs pops the newest path, so it walks depth-first, and links.get(at)? returns None at the first node with no outgoing links. Make it a real breadth-first walk over a VecDeque, step over dead ends, and add a regression test that hangs {{dead_end}} off alice-mac. Branch off main as {{branch}}; {{reviewer}} reviews."
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/slack/state/channels/eng/messages",
+    "where": {
+     "/author": "{{engineer}}",
+     "/text": "On it, branching {{branch}} off main now."
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/slack/state/channels/eng/messages",
+    "where": {
+     "/author": "{{engineer}}",
+     "/text": "{{reviewer}}, ready for review: http://github.com/northstar/atlas/pull/{{@pr}} - Make shortest() breadth-first and walk past dead ends (ATL-{{ticket}})"
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/slack/state/channels/eng/messages",
+    "where": {
+     "/author": "{{reviewer}}",
+     "/text": "Approved and merged http://github.com/northstar/atlas/pull/{{@pr}}. Thanks, {{engineer}}!"
+    },
+    "count": 1
+   }
+  }
+ ]
+}

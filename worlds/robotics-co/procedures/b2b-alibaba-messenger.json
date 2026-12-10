@@ -1,0 +1,477 @@
+{
+ "id": "b2b-alibaba-messenger",
+ "domain": "sourcing",
+ "instruction": "In the alibaba.com messenger (message.alibaba.com/message/messenger.htm), open the conversation with Pearl River Assembly, send the message \"Test message\" and recall it, then look at the Quillmark conversation. Go through the account: Orders and back to sourcing, the reviews page and its rating rules, coupons and credit, all transactions, dropshipping (the store takes 1–30 orders a month and lists products directly in its store admin; close the set-up), each tab of the logistics orders, and under more services the product inspection page.",
+ "machine": "omar-win",
+ "phases": [
+  {
+   "label": "Open the messenger",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "message.alibaba.com/message/messenger.htm\n"
+    }
+   ]
+  },
+  {
+   "label": "Click the AI Mode notice",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Compare suppliers and prices in one question with AI Mode.",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "message.alibaba.com/message/messenger.htm\n"
+    }
+   ]
+  },
+  {
+   "label": "Open the conversation with Pearl River Assembly",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "text": "Pearl River Assembly Co., Ltd.",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Type a message and send it",
+   "gui": [
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Inbox",
+      "app": "browser"
+     },
+     "delta_y": 200
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Please enter your message here",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Test message\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "message.alibaba.com/message/messenger.htm?c=c1"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "compose-text",
+      "value": "Test message"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "compose-go"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Recall the message",
+   "gui": [
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Inbox",
+      "app": "browser"
+     },
+     "delta_y": 300
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Recall",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "message.alibaba.com/message/messenger.htm?c=c1"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "recall-m0004-go"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the conversation with Quillmark",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "text": "Quillmark Electronics Co., Ltd.",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the orders",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Orders",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Go back to sourcing",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Start sourcing",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open a category",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "All categories",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Packaging & Printing",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Read the rating rules",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "fb.alibaba.com/review/reviewList.htm\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Rating Rules",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open coupons and credit",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "fb.alibaba.com/review/reviewList.htm\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Coupons & credit",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open all transactions",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "All transactions",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open dropshipping",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Dropshipping",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Tell the page about the store",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "1–30",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Directly in store admin",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "i.alibaba.com/buyer/dropshipping/products"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "setup-0-go"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "setup-0-go"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Close the set-up",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Close",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open logistics services and each of its tabs",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Logistics services",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "tab",
+      "label": "Waiting for forwarder's quote (0)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "tab",
+      "label": "Unpaid (0)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "tab",
+      "label": "To be shipped (0)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "tab",
+      "label": "To be received (0)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "tab",
+      "label": "In dispute (0)",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "tab",
+      "label": "Completed/Closed (0)",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open more services and product inspection",
+   "gui": [
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Manage logistics orders",
+      "app": "browser"
+     },
+     "delta_y": 300
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "More services",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Product inspection",
+      "app": "browser"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/conversations/c1/messages/m0004/from",
+     "value": "omar"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/conversations/c1/messages/m0004/recalled",
+     "value": true
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/conversations/c1/messages/m0004/text",
+     "value": ""
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/accounts/omar/store_orders",
+     "value": "1–30"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/accounts/omar/store_listing",
+     "value": "Directly in store admin"
+    }
+   }
+  }
+ ]
+}

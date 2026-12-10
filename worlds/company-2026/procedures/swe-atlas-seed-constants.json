@@ -1,0 +1,956 @@
+{
+ "id": "swe-atlas-seed-constants",
+ "domain": "software",
+ "instruction": "Software team on northstar/atlas (github.com), refactor: stream() hides its two mixing constants as magic numbers. alice (tech lead, alice-mac) posts this task in Slack #eng (http://northstar.slack.com/channels/eng): \"ATL-{{ticket}}: {{engineer}}, small refactor before the seed-zero fix: give the two magic numbers in src/seed.rs names, {{mix}} for the golden-ratio increment and FNV_PRIME for the FNV-1a prime, each with a doc comment. No behaviour change. Branch {{branch}} off main; {{reviewer}} reviews.\" {{engineer}} replies \"On it, branching {{branch}} off main now.\", clones http://github.com/northstar/atlas in VS Code's terminal, creates {{branch}} before editing, applies the change below in VS Code, commits it as \"Name the mixing constants in seed.rs (ATL-{{ticket}})\", pushes, opens a pull request titled \"Name the mixing constants in seed.rs (ATL-{{ticket}})\" from {{branch}} into main and posts \"{{reviewer}}, ready for review: <the pull request's link> - Name the mixing constants in seed.rs (ATL-{{ticket}})\" in #eng. {{reviewer}} opens it from Slack, reads Files changed, approves, merges and replies \"Approved and merged <the pull request's link>. Thanks, {{engineer}}!\". Everyone works only on their own machine. The change:\n--- a/src/seed.rs\n+++ b/src/seed.rs\n@@ -1,6 +1,11 @@\n+/// Golden-ratio increment: spreads the seed before the service name is mixed in.\n+const {{mix}}: u64 = 0x9e37_79b9_7f4a_7c15;\n+/// The 64-bit FNV-1a prime.\n+const FNV_PRIME: u64 = 0x100_0000_01b3;\n+\n /// One stream per service, so insertion order never perturbs a neighbour.\n pub fn stream(seed: u64, service: &str) -> u64 {\n-    let mut h = seed ^ 0x9e37_79b9_7f4a_7c15;\n+    let mut h = seed ^ {{mix}};\n     for b in service.bytes() {\n-        h = (h ^ u64::from(b)).wrapping_mul(0x100_0000_01b3);\n+        h = (h ^ u64::from(b)).wrapping_mul(FNV_PRIME);\n     }\n",
+ "desktops": {
+  "alice-mac": "virtual-macos-golden-gate",
+  "bob-windows": "virtual-windows-11",
+  "carol-ubuntu": "virtual-ubuntu-24"
+ },
+ "roles": {
+  "lead": {
+   "machine": "alice-mac",
+   "user": "alice",
+   "title": "Tech lead"
+  },
+  "engineer": {
+   "machine": "{{team.engineer_machine}}",
+   "user": "{{engineer}}",
+   "title": "Software engineer"
+  },
+  "reviewer": {
+   "machine": "{{team.reviewer_machine}}",
+   "user": "{{reviewer}}",
+   "title": "Reviewer"
+  }
+ },
+ "params": [
+  {
+   "name": "team",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "carol-alice",
+     "engineer": "carol",
+     "engineer_machine": "carol-ubuntu",
+     "reviewer": "alice",
+     "reviewer_machine": "alice-mac"
+    },
+    {
+     "id": "carol-bob",
+     "engineer": "carol",
+     "engineer_machine": "carol-ubuntu",
+     "reviewer": "bob",
+     "reviewer_machine": "bob-windows"
+    },
+    {
+     "id": "bob-alice",
+     "engineer": "bob",
+     "engineer_machine": "bob-windows",
+     "reviewer": "alice",
+     "reviewer_machine": "alice-mac"
+    },
+    {
+     "id": "bob-carol",
+     "engineer": "bob",
+     "engineer_machine": "bob-windows",
+     "reviewer": "carol",
+     "reviewer_machine": "carol-ubuntu"
+    }
+   ]
+  },
+  {
+   "name": "engineer",
+   "kind": "format",
+   "template": "{{team.engineer}}"
+  },
+  {
+   "name": "reviewer",
+   "kind": "format",
+   "template": "{{team.reviewer}}"
+  },
+  {
+   "name": "ticket",
+   "kind": "integer",
+   "min": 1000,
+   "max": 9999
+  },
+  {
+   "name": "mix",
+   "kind": "choice",
+   "choices": [
+    "GOLDEN_GAMMA",
+    "SEED_MIX",
+    "PHI_64"
+   ]
+  },
+  {
+   "name": "branch",
+   "kind": "format",
+   "template": "atl-{{ticket}}-seed-constants"
+  }
+ ],
+ "phases": [
+  {
+   "label": "Post the task in #eng",
+   "role": "lead",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://northstar.slack.com/channels/eng\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Message # eng",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "ATL-{{ticket}}: {{engineer}}, small refactor before the seed-zero fix: give the two magic numbers in src/seed.rs names, {{mix}} for the golden-ratio increment and FNV_PRIME for the FNV-1a prime, each with a doc comment. No behaviour change. Branch {{branch}} off main; {{reviewer}} reviews.\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:close",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://northstar.slack.com/channels/eng"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "send-text",
+      "value": "ATL-{{ticket}}: {{engineer}}, small refactor before the seed-zero fix: give the two magic numbers in src/seed.rs names, {{mix}} for the golden-ratio increment and FNV_PRIME for the FNV-1a prime, each with a doc comment. No behaviour change. Branch {{branch}} off main; {{reviewer}} reviews."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Read the task in #eng and take it",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://northstar.slack.com/channels/eng\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Message # eng",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "On it, branching {{branch}} off main now.\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:close",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://northstar.slack.com/channels/eng"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "send-text",
+      "value": "On it, branching {{branch}} off main now."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Clone atlas in VS Code's terminal",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:code"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+`"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:terminal-line"
+     }
+    },
+    {
+     "do": "type",
+     "text": "cd ~\n"
+    },
+    {
+     "do": "type",
+     "text": "git clone http://github.com/northstar/atlas\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git clone http://github.com/northstar/atlas"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Create the branch",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "type",
+     "text": "cd atlas\n"
+    },
+    {
+     "do": "type",
+     "text": "git switch main\n"
+    },
+    {
+     "do": "type",
+     "text": "git pull\n"
+    },
+    {
+     "do": "type",
+     "text": "git switch -c {{branch}}\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C atlas switch main"
+     }
+    },
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C atlas pull"
+     }
+    },
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C atlas switch -c {{branch}}"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the clone as the workspace",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+k"
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+o"
+    },
+    {
+     "do": "type",
+     "text": "atlas/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "OK",
+      "app": "code"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Apply the change to src/seed.rs",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+p"
+    },
+    {
+     "do": "type",
+     "text": "src/seed.rs\n"
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+g"
+    },
+    {
+     "do": "type",
+     "text": "1\n"
+    },
+    {
+     "do": "type",
+     "text": "/// Golden-ratio increment: spreads the seed before the service name is mixed in.\nconst {{mix}}: u64 = 0x9e37_79b9_7f4a_7c15;\n/// The 64-bit FNV-1a prime.\nconst FNV_PRIME: u64 = 0x100_0000_01b3;\n\n",
+     "verbatim": true
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+g"
+    },
+    {
+     "do": "type",
+     "text": "8\n"
+    },
+    {
+     "do": "key",
+     "key": "Shift+End"
+    },
+    {
+     "do": "type",
+     "text": "    let mut h = seed ^ {{mix}};",
+     "verbatim": true
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+g"
+    },
+    {
+     "do": "type",
+     "text": "10\n"
+    },
+    {
+     "do": "key",
+     "key": "Shift+End"
+    },
+    {
+     "do": "type",
+     "text": "        h = (h ^ u64::from(b)).wrapping_mul(FNV_PRIME);",
+     "verbatim": true
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+s"
+    }
+   ],
+   "tool": [
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "atlas/src/seed.rs",
+      "content": "/// Golden-ratio increment: spreads the seed before the service name is mixed in.\nconst {{mix}}: u64 = 0x9e37_79b9_7f4a_7c15;\n/// The 64-bit FNV-1a prime.\nconst FNV_PRIME: u64 = 0x100_0000_01b3;\n\n/// One stream per service, so insertion order never perturbs a neighbour.\npub fn stream(seed: u64, service: &str) -> u64 {\n    let mut h = seed ^ {{mix}};\n    for b in service.bytes() {\n        h = (h ^ u64::from(b)).wrapping_mul(FNV_PRIME);\n    }\n    h\n}\n"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Look over the working tree before committing",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+`"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:terminal-line"
+     }
+    },
+    {
+     "do": "type",
+     "text": "git status\n"
+    },
+    {
+     "do": "type",
+     "text": "git diff\n"
+    }
+   ]
+  },
+  {
+   "label": "Commit from Source Control",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:activity:scm"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:scm-message"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Name the mixing constants in seed.rs (ATL-{{ticket}})"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:cmd:git.commit"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:dialog:*",
+      "label": "Yes"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C atlas add -A"
+     }
+    },
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C atlas commit -m \"Name the mixing constants in seed.rs (ATL-{{ticket}})\""
+     }
+    }
+   ]
+  },
+  {
+   "label": "Push the branch",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:terminal-line"
+     }
+    },
+    {
+     "do": "type",
+     "text": "git push\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C atlas push"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the pull request on GitHub",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "github.com/northstar/atlas/pulls\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "New pull request"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Title",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Name the mixing constants in seed.rs (ATL-{{ticket}})"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Compare branch (refs/heads/...)",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "key",
+     "key": "End"
+    },
+    {
+     "do": "type",
+     "text": "{{branch}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Create pull request",
+      "role": "button"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://github.com/northstar/atlas/compare"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-pull-title",
+      "value": "Name the mixing constants in seed.rs (ATL-{{ticket}})"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-pull-head",
+      "value": "refs/heads/{{branch}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "new-pull"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "pr",
+     "last": true,
+     "from": {
+      "state": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests",
+       "where": {
+        "/head": "refs/heads/{{branch}}"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "Post the pull request in #eng",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://northstar.slack.com/channels/eng\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Message # eng",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{reviewer}}, ready for review: http://github.com/northstar/atlas/pull/{{@pr}} - Name the mixing constants in seed.rs (ATL-{{ticket}})\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:close",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://northstar.slack.com/channels/eng"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "send-text",
+      "value": "{{reviewer}}, ready for review: http://github.com/northstar/atlas/pull/{{@pr}} - Name the mixing constants in seed.rs (ATL-{{ticket}})"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Follow the link from #eng to the pull request",
+   "role": "reviewer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://northstar.slack.com/channels/eng\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Windows CI went red again",
+      "app": "browser"
+     },
+     "delta_y": 4000
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "github.com/northstar/atlas/pull/{{@pr}}"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Read Files changed and approve",
+   "role": "reviewer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ptab-files-link"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Approve changes",
+      "role": "button"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://github.com/northstar/atlas/pull/{{@pr}}/files"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "approve"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Merge the pull request",
+   "role": "reviewer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ptab-conversation-link"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "text": "wants to merge",
+      "app": "browser"
+     },
+     "delta_y": 2000
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Merge pull request",
+      "role": "button"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://github.com/northstar/atlas/pull/{{@pr}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "merge"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Reply in #eng",
+   "role": "reviewer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://northstar.slack.com/channels/eng\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Message # eng",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Approved and merged http://github.com/northstar/atlas/pull/{{@pr}}. Thanks, {{engineer}}!\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:close",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://northstar.slack.com/channels/eng"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "send-text",
+      "value": "Approved and merged http://github.com/northstar/atlas/pull/{{@pr}}. Thanks, {{engineer}}!"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "git_file": {
+    "service": "github",
+    "repo": "atlas",
+    "ref": "refs/heads/main",
+    "path": "src/seed.rs",
+    "content": "/// Golden-ratio increment: spreads the seed before the service name is mixed in.\nconst {{mix}}: u64 = 0x9e37_79b9_7f4a_7c15;\n/// The 64-bit FNV-1a prime.\nconst FNV_PRIME: u64 = 0x100_0000_01b3;\n\n/// One stream per service, so insertion order never perturbs a neighbour.\npub fn stream(seed: u64, service: &str) -> u64 {\n    let mut h = seed ^ {{mix}};\n    for b in service.bytes() {\n        h = (h ^ u64::from(b)).wrapping_mul(FNV_PRIME);\n    }\n    h\n}\n"
+   }
+  },
+  {
+   "state": {
+    "All": [
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/title",
+       "value": "Name the mixing constants in seed.rs (ATL-{{ticket}})"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/author",
+       "value": "{{engineer}}"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/head",
+       "value": "refs/heads/{{branch}}"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/base",
+       "value": "refs/heads/main"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/state",
+       "value": "merged"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/merged_by",
+       "value": "{{reviewer}}"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/reviews/0/author",
+       "value": "{{reviewer}}"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/reviews/0/decision",
+       "value": "approve"
+      }
+     },
+     {
+      "Not": {
+       "Exists": {
+        "pointer": "/state/services/github/state/repositories/atlas/pull_requests/{{@pr}}/reviews/1"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/slack/state/channels/eng/messages",
+    "where": {
+     "/author": "alice",
+     "/text": "ATL-{{ticket}}: {{engineer}}, small refactor before the seed-zero fix: give the two magic numbers in src/seed.rs names, {{mix}} for the golden-ratio increment and FNV_PRIME for the FNV-1a prime, each with a doc comment. No behaviour change. Branch {{branch}} off main; {{reviewer}} reviews."
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/slack/state/channels/eng/messages",
+    "where": {
+     "/author": "{{engineer}}",
+     "/text": "On it, branching {{branch}} off main now."
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/slack/state/channels/eng/messages",
+    "where": {
+     "/author": "{{engineer}}",
+     "/text": "{{reviewer}}, ready for review: http://github.com/northstar/atlas/pull/{{@pr}} - Name the mixing constants in seed.rs (ATL-{{ticket}})"
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/slack/state/channels/eng/messages",
+    "where": {
+     "/author": "{{reviewer}}",
+     "/text": "Approved and merged http://github.com/northstar/atlas/pull/{{@pr}}. Thanks, {{engineer}}!"
+    },
+    "count": 1
+   }
+  }
+ ]
+}

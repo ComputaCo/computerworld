@@ -1,0 +1,25 @@
+{
+ "entity": "user-jerry-kyle",
+ "kind": "person",
+ "modules": [
+  "identity"
+ ],
+ "terms": [
+  "sec-edgar"
+ ],
+ "identity": {
+  "name": "Jerry Kyle V Jr.",
+  "kind": "human",
+  "title": "Director"
+ },
+ "sources": [
+  {
+   "fact": "name and roles",
+   "url": "seed/drive/public-record/people/user-jerry-kyle",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "Roles come from SEC Forms 3, 4 and 5 and Wikidata, as the seed's README says"
+  }
+ ]
+}

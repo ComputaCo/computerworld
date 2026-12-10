@@ -1,0 +1,8 @@
+/* trade: styles of wholesale_trade.rs, read after wholesale.css. */
+.tr { flex-wrap: wrap; }
+.tr .events.track { flex: 1 1 100%; margin: 0; font-size: 12px; color: var(--muted); }
+.tr .c.acts { flex: 1 1 100%; width: auto; min-width: 0; }
+.tr .c form.go { margin: 4px 6px 0 0; }
+.order .step { display: block; margin-bottom: 4px; font-size: 12px; line-height: 18px; color: var(--muted); }
+.desk-main h2 { margin: 22px 0 8px; font-size: 16px; line-height: 22px; }
+.desk-main input[type="file"] { display: block; max-width: 100%; margin: 4px 0 8px; font-size: 13px; }

@@ -1,0 +1,95 @@
+# One Linux machine whose whole screen is a web browser: the world a hosted browser session
+# runs in (docs/browser.md).
+#
+#     cargo run -p cw-blueprint --bin cw-world -- build worlds/browser/world.yml
+#
+# The machine has no desktop: `metadata.desktop_themes` names none for it, so a session
+# without `application.v1` sees the browser's page edge to edge, the way a fullscreen
+# kiosk browser shows it, with no panel, dock, window frame or address bar.
+#
+# It does not join the simulated internet (`internet: false`): every name the world does not
+# define is a real host, admitted by the gateway, so `github.com` is the real one. The one
+# name it defines is `start.internal`, the page a session shows before it is sent anywhere.
+schema_version: 1
+id: "browser"
+internet: false
+profiles:
+  - id: "ubuntu"
+    name: "Ubuntu 24.04"
+    family: "linux"
+    home: "/home/{user}"
+    case_sensitive: true
+    shell: "posix"
+computers: []
+include: ["computers/browser/computer.json"]
+network:
+  nodes:
+    - {id: "browser", address: "10.0.0.10", zone: "local"}
+  links: []
+  dns: []
+  routes: []
+  gateway:
+    allow_local: true
+    allow_internet: false
+    allow_host: true
+    host_allowlist: ["*"]
+    sources: ["browser"]
+    schemes: ["https", "http"]
+    ports: [443, 80]
+    allowed_cidrs: ["0.0.0.0/0", "::/0"]
+services:
+  - id: "start"
+    kind: "static-site"
+    node: "start-server"
+    domains: ["start.internal"]
+    port: 80
+    initial_state:
+      files:
+        "/index.html": |
+          <!DOCTYPE html>
+          <html lang="en">
+          <head><meta charset="utf-8"><title>New session</title>
+          <style>
+            body { font-family: sans-serif; margin: 0; padding: 48px; background: #fbfaf7; color: #1d1d1b; }
+            h1 { font-size: 28px; margin: 0 0 12px; }
+            p { font-size: 16px; line-height: 1.5; max-width: 640px; }
+            a { color: #2456c7; }
+          </style></head>
+          <body>
+          <h1>A browser on a simulated Linux machine</h1>
+          <p>This session has not been sent to a page yet. Send it one with a <code>navigate</code> action.</p>
+          <p id="clock">The page's script has not run.</p>
+          <p><a href="/about.html">About this browser</a></p>
+          <script>
+            document.getElementById('clock').textContent = 'The page\'s script ran.';
+          </script>
+          </body>
+          </html>
+        "/about.html": |
+          <!DOCTYPE html>
+          <html lang="en">
+          <head><meta charset="utf-8"><title>About this browser</title></head>
+          <body>
+          <h1>About this browser</h1>
+          <h2>What it is</h2>
+          <p>It runs on a simulated Linux machine, and its whole screen is this page.</p>
+          <ul>
+            <li><a href="/">Start page</a></li>
+            <li><a href="https://example.com/">An outside page</a></li>
+          </ul>
+          </body>
+          </html>
+    place:
+      address: "10.0.1.10"
+      zone: "local"
+      link: {from: "browser", latency_us: 10}
+      dns:
+        local: {ttl_us: 60000000, resolver: "start-server"}
+metadata:
+  description: "One Ubuntu machine whose whole screen is a web browser, with no desktop around it, and a gateway that admits any real host on ports 80 and 443. The world a hosted browser session runs in."
+  actor_session:
+    actor: "browser"
+    machines: ["browser"]
+    actions: ["browser.v1", "keyboard.v1", "pointer.v1"]
+    observations: ["browser.v1", "document.v1", "pixels.v1"]
+    action_budget: 1024

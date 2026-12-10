@@ -1,0 +1,19 @@
+[package]
+name = "cw-service-shop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+cw-protocol = { version = "0.4.0", path = "../../core/protocol" }
+cw-sdk = { version = "0.4.0", path = "../../core/sdk" }
+serde.workspace = true
+serde_json.workspace = true
+cw-service-common = { version = "0.4.0", path = "../common" }
+cw-finance-rails = { path = "../rails" }
+url.workspace = true
+[dev-dependencies]
+url.workspace = true
+cw-service-common = { version = "0.4.0", path = "../common", features = ["stills"] }
+cw-web = { version = "0.4.0", path = "../../web/engine" }
+png = "0.17"
+cw-internet = { version = "0.4.0", path = "../../internet" }

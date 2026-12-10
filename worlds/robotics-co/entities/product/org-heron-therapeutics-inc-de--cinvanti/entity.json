@@ -1,0 +1,30 @@
+{
+ "entity": "org-heron-therapeutics-inc-de--cinvanti",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "CINVANTI"
+ },
+ "product": {
+  "maker": "org-heron-therapeutics-inc-de",
+  "summary": "Injectable nausea and vomiting treatment for chemotherapy patients.",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-heron-therapeutics-inc-de/Products/cinvanti/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+id,title,url,price,currency,quantity,price_breaks,manufacturer,mpn,condition,source,via,read_by,observed_at
+inv-1,"Invented listing: 2D LiDAR scanner, 25 m, 270 degrees",,289.00,USD,60,10:265.00;100:238.00,,,new,invented for the simulation: not read from the store,invented,agent:claude,2026-11-23
+inv-2,"Invented listing: photoelectric sensor, diffuse, M18",,6.80,USD,4000,100:5.90;1000:4.95,,,new,invented for the simulation: not read from the store,invented,agent:claude,2026-11-23
+inv-3,"Invented listing: dual-axis tilt sensor, RS-485",,42.00,USD,350,20:38.50;200:33.00,,,new,invented for the simulation: not read from the store,invented,agent:claude,2026-11-23

@@ -1,0 +1,40 @@
+{
+ "entity": "agency-us-sec",
+ "kind": "agency",
+ "modules": [
+  "identity",
+  "agency"
+ ],
+ "terms": [
+  "sec-edgar"
+ ],
+ "identity": {
+  "name": "U.S. Securities and Exchange Commission",
+  "category": "federal agency",
+  "jurisdiction": "US",
+  "headquarters": {
+   "city": "Washington",
+   "region": "DC"
+  },
+  "website": "https://www.sec.gov"
+ },
+ "agency": {
+  "jurisdiction": "US",
+  "level": "federal",
+  "handles": [
+   "report",
+   "filing",
+   "registration"
+  ]
+ },
+ "sources": [
+  {
+   "fact": "the agency the imported filings were made with",
+   "url": "https://www.sec.gov",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "named in every 10-K row of the seed; not fetched"
+  }
+ ]
+}

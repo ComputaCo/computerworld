@@ -1,0 +1,17 @@
+{
+  "id": "helen-mac",
+  "profile": "macos",
+  "address": "10.0.0.34",
+  "user": "helen",
+  "installed_apps": [
+    "terminal",
+    "browser",
+    "files",
+    "editor"
+  ],
+  "packages": [
+    "coreutils",
+    "git",
+    "curl"
+  ]
+}

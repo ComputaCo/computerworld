@@ -1,0 +1,44 @@
+{
+ "entity": "org-shop-amazon-akxvbt49ggf3b",
+ "kind": "store",
+ "modules": [
+  "identity",
+  "storefront"
+ ],
+ "terms": [
+  "commandagi-seed"
+ ],
+ "identity": {
+  "name": "UGREEN GROUP LIMITED",
+  "category": "store",
+  "kind": "operating",
+  "website": "https://www.amazon.com/s?me=AKXVBT49GGF3B"
+ },
+ "storefront": {
+  "service": "amazon",
+  "platform": "Amazon",
+  "real_url": "https://www.amazon.com/s?me=AKXVBT49GGF3B",
+  "mirrors": "every item the seller lists (Amazon's merchant-items search).",
+  "currency": "USD",
+  "category": "ugreen-group-limited",
+  "existing": true
+ },
+ "sources": [
+  {
+   "fact": "the seller id",
+   "url": "https://www.sellerratings.com/amazon/usa/ugreen-group-limited",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "found by a research agent with web search on 2026-10-09"
+  },
+  {
+   "fact": "identity and storefront",
+   "url": "seed/drive/stores/org-shop-amazon-akxvbt49ggf3b/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "2026-10-09: Amazon not fetched; the SellerRatings.com page links seller=AKXVBT49GGF3B and reads \"UGREEN GROUP LIMITED is a Top Rated seller trusted by over one hundred thousand Amazon.com customers in the US. They have been selling on the Amazon.com marketplace since 2025.\""
+  }
+ ]
+}

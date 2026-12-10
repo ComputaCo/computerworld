@@ -1,0 +1,20 @@
+{
+  "id": "dev-ws",
+  "profile": "ubuntu",
+  "address": "10.0.0.22",
+  "user": "dev",
+  "installed_apps": [
+    "terminal",
+    "browser",
+    "files",
+    "editor",
+    "kicad",
+    "spreadsheet",
+    "code"
+  ],
+  "packages": [
+    "coreutils",
+    "git",
+    "curl"
+  ]
+}

@@ -1,0 +1,50 @@
+[package]
+name = "cw-services"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "ComputerWorld's complete bundled service registry: all 36 synthetic-internet service kinds"
+
+[dependencies]
+cw-protocol = { version = "0.4.0", path = "../core/protocol" }
+cw-sdk = { version = "0.4.0", path = "../core/sdk" }
+cw-service-assistant = { version = "0.4.0", path = "./assistant" }
+cw-service-bank = { version = "0.4.0", path = "./bank" }
+cw-service-business = { version = "0.4.0", path = "./business" }
+cw-service-calendar = { version = "0.4.0", path = "./calendar" }
+cw-service-chat = { version = "0.4.0", path = "./chat" }
+cw-service-discord = { version = "0.4.0", path = "./discord" }
+cw-service-docs = { version = "0.4.0", path = "./docs" }
+cw-service-drive = { version = "0.4.0", path = "./drive" }
+cw-service-finance = { version = "0.4.0", path = "./finance" }
+cw-service-forum = { version = "0.4.0", path = "./forum" }
+cw-service-geo = { version = "0.4.0", path = "./geo" }
+cw-service-git = { version = "0.4.0", path = "./git" }
+cw-service-gov = { version = "0.4.0", path = "./gov" }
+cw-service-issues = { version = "0.4.0", path = "./issues" }
+cw-service-mail = { version = "0.4.0", path = "./mail" }
+cw-service-media = { version = "0.4.0", path = "./media" }
+cw-service-messages = { version = "0.4.0", path = "./messages" }
+cw-service-node-app = { version = "0.4.0", path = "./node-app" }
+cw-service-press = { version = "0.4.0", path = "./press" }
+cw-service-search = { version = "0.4.0", path = "./search" }
+cw-service-shop = { version = "0.4.0", path = "./shop" }
+cw-service-slack = { version = "0.4.0", path = "./slack" }
+cw-service-social = { version = "0.4.0", path = "./social" }
+cw-service-speaker = { version = "0.4.0", path = "./speaker" }
+cw-service-static-site = { version = "0.4.0", path = "./static-site" }
+cw-service-wiki = { version = "0.4.0", path = "./wiki" }
+cw-service-common = { version = "0.4.0", path = "./common", optional = true }
+cw-web = { version = "0.4.0", path = "../web/engine", optional = true }
+serde_json = { workspace = true, optional = true }
+
+[features]
+# What every kind owes (`checks`), for an extension's tests.
+checks = ["dep:cw-service-common", "cw-service-common/validate", "dep:cw-web", "dep:serde_json"]
+
+[dev-dependencies]
+serde_json.workspace = true
+cw-service-common = { path = "./common", features = ["validate"] }
+cw-web = { path = "../web/engine" }

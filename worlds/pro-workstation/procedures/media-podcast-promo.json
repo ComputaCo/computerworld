@@ -1,0 +1,713 @@
+{
+  "id": "media-podcast-promo",
+  "domain": "media",
+  "instruction": "Cut the social promo for episode {{ep}} in Kdenlive from the cut sheet in ~/Videos/promo-ep{{ep}}: lay the reels it lists on the audio track in order, trimmed to its source in and out points, fade the music bed out as it says, put the black colour clip and the title card under and over the whole promo, and save the project in that folder as promo-ep{{ep}}.",
+  "machine": "workstation",
+  "params": [
+    {
+      "name": "show",
+      "kind": "choice",
+      "choices": [
+        "The Long Table",
+        "Night Shift Radio",
+        "Field Notes",
+        "Open Ledger",
+        "Second Draft",
+        "Coastline Weekly"
+      ]
+    },
+    {
+      "name": "ep",
+      "kind": "integer",
+      "min": 12,
+      "max": 148
+    },
+    {
+      "name": "episode_title",
+      "kind": "choice",
+      "choices": [
+        "What the harbour pilots know",
+        "Inside a night bakery",
+        "The last typewriter repairman",
+        "Rebuilding the town archive",
+        "How a seed bank works",
+        "Volunteers on the ridge fire line"
+      ]
+    },
+    {
+      "name": "guest",
+      "kind": "choice",
+      "choices": [
+        "Amara Okonkwo",
+        "Tomasz Wierzbicki",
+        "Lucia Ferreira",
+        "Hiroshi Tanabe",
+        "Grace Mbeki",
+        "Dmitri Volkov"
+      ]
+    },
+    {
+      "name": "producer",
+      "kind": "choice",
+      "choices": [
+        "Priya Raman",
+        "Jonah Whitfield",
+        "Ines Duarte",
+        "Sam Okafor"
+      ]
+    },
+    {
+      "name": "take",
+      "kind": "integer",
+      "min": 1,
+      "max": 3
+    },
+    {
+      "name": "src_in",
+      "kind": "integer",
+      "min": 1,
+      "max": 3
+    },
+    {
+      "name": "seconds",
+      "kind": "integer",
+      "min": 2,
+      "max": 3
+    },
+    {
+      "name": "sting",
+      "kind": "integer",
+      "min": 2,
+      "max": 2
+    },
+    {
+      "name": "src_out",
+      "kind": "sum",
+      "of": [
+        "src_in",
+        "seconds"
+      ]
+    },
+    {
+      "name": "rec_in",
+      "kind": "sum",
+      "of": [
+        "sting",
+        "src_in"
+      ]
+    },
+    {
+      "name": "rec_out",
+      "kind": "sum",
+      "of": [
+        "sting",
+        "seconds"
+      ]
+    },
+    {
+      "name": "bite",
+      "kind": "sum",
+      "of": [
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds"
+      ]
+    },
+    {
+      "name": "in_frames",
+      "kind": "sum",
+      "of": [
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in",
+        "src_in"
+      ]
+    },
+    {
+      "name": "offset",
+      "kind": "format",
+      "template": "{{in_frames}}00"
+    },
+    {
+      "name": "bed_at",
+      "kind": "sum",
+      "of": [
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "sting",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds",
+        "seconds"
+      ]
+    },
+    {
+      "name": "bed",
+      "kind": "integer",
+      "min": 72,
+      "max": 72
+    },
+    {
+      "name": "total",
+      "kind": "sum",
+      "of": [
+        "bed_at",
+        "bed"
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "path": "/home/ada/Videos/promo-ep{{ep}}/cut-sheet.txt",
+      "content": "PROMO CUT SHEET\nShow: {{show}}\nEpisode: {{ep}} - {{episode_title}}\nGuest: {{guest}}\nProducer: {{producer}}\n\nDeliver a 24 fps social promo, audio on A1 cut back to back from 00:00:00:00:\n\nEVT  REEL                  SOURCE IN    SOURCE OUT   NOTE\n001  sting.wav             00:00:00:00  00:00:02:00  full\n002  interview-take{{take}}.wav   00:00:0{{src_in}}:00  00:00:0{{src_out}}:00  the selected bite\n003  music-bed.wav         00:00:00:00  00:00:03:00  fade out over the last 20 frames\n\nPicture: a black colour clip on V1 and a title card on V2 reading\n\"{{show}} | Ep {{ep}}\", both running the length of the promo.\nSave the Kdenlive project in this folder as promo-ep{{ep}}.\n"
+    },
+    {
+      "path": "/home/ada/Videos/promo-ep{{ep}}/sting.wav",
+      "content": "RIFF$ \u0000\u0000WAVEfmt \u0010\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0010\u0000\u0000\u0000\u0010\u0000\u0000\u0001\u0000\b\u0000data\u0000 \u0000\u0000¿ǈMI|~hnw|zjf~¹~B2j¿~UEl ~v~mcvwvmk¥U4¦ϩfBb~qxx]e~~tploz±9O¿GX¢~po~_Wsflo¢rEG~½~RS~si¢~gQg®cdo~¡RI­]Pg~ rLX~ª~_\\n~cOg·Sl~e SK°cVh~mV`~§z\\f~fn®~[Dh¿Pbdage~jk~c?\\~ªqMZ~~ocr hxqi¨CM¾PQwmm~~ot~~wj~ª~MCz¿~VIo~~vpt~zt|~xnUCªğbFc~yztnvv~xtzª~bE[¿J[¡t~lqstywnIS~³~MU~|r~ph|~vmsx~SQ²WOnzsbn~wgkv~]Pq¶~dQk ~n`d¥gfu~fWf~£pSe~no~dXzª~g]k~r[c§[_o~hVnXe~xgc~¦~g^xynUb°X]~yliscs~o||WW~®~ZWtztmrlm~s[S§aPk~~xwusz~to|xz~fQj¶Mcwzzvw~~qv~~ypS_~¦tPZ~~tx~|tyrz~||YZ­UUswxrur||~^Xw°~_Ro~rs~ount~~eZkSg~vr~po~~mky~p^i¬Y_p~rfoer~tdh~¤~^^|~odo£`j~zkii`px~bf~|_d|ynjx am~ut~ec¡e[~xsnw~|kj~xt~j]t«~jWmxwvxqlw~t^k~sVe~~uvzy|os~y_d©Y\\vs|~z~~us||~~e`~§~aZw~trz~~|~~su~jaiVm~uo~wwqz~~qao¦Yeoyzwpq|~uel~|\\_~~qu~q|~skw~wlle_ru|or~vjp~zoj|~n`p~ts~omgh~ysqvdm~zr~si|~kbtxsqxhir~uiq_o~~xutz~~plw~xkpahxvw|znt~yz~ml~~cazuy~~ssz~pjg\\wow~vz~sju¡~o\\kpv~~~xs~wkr~v^h~~qt~~vv~~yonbcqr~yvtz~zpq~~jbv~rr~zyqs~zrrran~wr~ys~~oo~zts|fkpzzqqk~zwt~kl~~rw~svhpxvuzrmw~vv~ss~~fl~~wsvz~ouv~tolexsw|~ur~~y~xoz~petrvzvz~z||osem~~ps~xvrrfjqs~|vz|us~~lf|~soz~~~xu~~~wtngwp|~|sx~~vu|fopv~yur~~yw|kn~~st~wy~wqy|xwypltu~xx~|ou~~zxx|~~umvs||vqpyvy|zou~~ut|~smyuw|~uuxz~vvlt~|sv~~yu|~|y~vyjqsu~xx~~|~zw~~kn~~uq|zz~~yvpkuqz~~~xz~~~|v|~vjtox~|~zxz~~zwxlp~|sv~~|~yw~|zzznqtr|~zw~~zz|~~qo|~xr|~|vvzz||xnv~yrx~z~~tt~~zvz|~rusz~zwq|vy~~us~~xx~|ypxww~~yw|vz~~rq~~tv~~zyyy|~ytquty~~yz~~|z~y~~uozry~~~y~|~~~|zou~|st~~~~z~~~~||ptru~~z|~~~~~rs~~vq|~~~~~|y~||~|upwqx~|~~zz~~|z|~ztxswzx|z|~|vu~~uu~|z~zv|xyvtxvy~~vy~~yy~~yw|u|~|wvwvzxy~~x|~|~~ys|~wty~||zyz~||~xry~zvz~~|z||~~|twuu~~~||~~~~~|~~vv~~ts~~~~~~~~|~~~~usxt~~~|||~~~~~zvzsy~~|~~~|~zwz~~ux~~|~||~~|z~vwuu|~~|~z~~~zy~~wv~~||~y|yy|~zzzv|~||~|y~~zy|~|z|wx|~zxzx|~||~~~|z|~zxyvy~~~~~z~~|~~ww~~ux~~~|~||~|xvyw~~~~~~~||~~~~zuz~zt||~~~~~~|~~|uy~~ux~~~~~~|~~~~~~zxvw~||~~~~~|~~zx~~wv|~||~|~~~~~zwzx~~~~|~~zz~~|z|uz|~|z|||y~yx~~z||xz~||zzy~|~y|~|zy~~|~~~~z~~~|zxx~~|~~z|~~~~|y~~|u|~~~~|||z|~zwz~~||~~|~~yzxw|||~~yz~~xw~~|~~~~~||~~~~~z|yx|z~~~~~~~|~~~|||v|z~~~||~~|w|~~||~~~|~~|z~~~||yx~~~~~y|~~~|z|~~|x~|~|~|y~||||z~~~~|~~zz~~||~zz|~|z|y|~~~~~~|z~~~z~x|||~~~|~~~~~||~~zz~~|~~|~~~~~||zz~z~~~~~~~~~||~~zx|||~~~|~~~~~z~x|~~z~~~~~~~~~~~~|zz~~~~|~~~~|~~zy~~|~~~~||~~|~|z~|~~~~~~~~|~~~~~~~|z~~~|~~~|~~|~~z|~~~~|~|y~|~~~~~~|~|~~~y~~~|~|~~~~|~~~~~~~z||~~~~||~~||~~z|~~~z|~|~~~~|~~z~~~~~~~~~~~~~~~~|zz~~~~~~~~~~|z~~||~~~~~|~~~~~~~z|||~~~~~~~~~~~~~|z~~||~||~~~|~~|~|~~~|~~~~~|~~~z||~~~~~~z~~~~~~~~~~|~~~|||~~~|~~~~|~~~~|~~|z~~|~|~~~~~z~~~~~~~~~~~~~~~~||||~|~~~~~~~~~||~~~|~~~~~~~~~||~|~~~~~~~~~~~~~~|~~~~~~z~~|~~~~~~~~~~~~||~~|~~|~~~|~|~~~~~~~|~~|~|~~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~|z~~~~~~~~~~~~~~~~|~~~~|~~~~~~~~~~~||~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~|~~~|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~||~~~~~~~~~~~~~~~~~~~~~~~~~~|~~~~|~~~~~~|~|~~~~~~|~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~~~|~~~~~~~~~~|~~~~~~~~~~~~~~~~~|~~~~~~~~~~|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~||~~~~~~~~~~~~~~|~|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|~~~~|~~|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|~|~~~~~~~~~~~~~~|~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    },
+    {
+      "path": "/home/ada/Videos/promo-ep{{ep}}/music-bed.wav",
+      "content": "RIFF$0\u0000\u0000WAVEfmt \u0010\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0010\u0000\u0000\u0000\u0010\u0000\u0000\u0001\u0000\b\u0000data\u00000\u0000\u0000~~~~~~~~~~~~~~~~~~~~~~~~~~|~|||~~~||~|~~~~~~~~~~~~~~~~~~~~~~~|yxzz|~~|zz|||~~~~~~~~~~zz~~~~~~|~|~|~~~|xuuz|~zvxzz~~|||~zxxy|~~|||||~||~~~zuutwz~xtvuw~~z||~~|xvvwy|~~||zyyz|~|~~~zwuqtv~yvrvw|~|zz|~~xsrsvy~zwsuwyz~~|xtpruz|wsquz~|xxz~~yrnnmu|xspptwy~~|yrsrtv~yrstw~~~zwwyzqmihpxzrlkmrw~zvsppt|~~ztsqtz~~~vsvyticcjszpiikmw|~~|zxrtuy~zvuuy|~zvvuzvga]amy~ ~rheejrz~~~|zxtuux~yuvy|~|wsswyka[^ev~£¦~tea^dly~~~~~~~|yvuwx~zwvx~~~zwtuwyk_YZam~¢®~uh_\\^hv|zz||yuuvy~~~|xxz|~|~zxxvx|m_UU[hz² j[V[aqyxyywroot||yutvyzyxxxz~qaVTVcq´§n^TU\\jxvsv|tnlns~|tpqsswxyz~~tdYRR]n´¬t`UTWdw~wqpt~vmhcgr~rnhlmqtx~~~yj\\UTZh¯²|dYQS_o~wolqx~nc\\`hv¥tleaflqznaXUWau~­³~lZTT[k~xpimt~n_XX_l¬§xhaY\\bkupg\\WXbo~¤±~saWRZfy|nhlt~¡raUMQ_³³~kZQSYfqsjc]\\_ix®¢k]VWdr~piko~¥wdSJHWj~²¿¡~pYLKP]mvoia`cht©¤se][`k~sijpz©~gPEBK`|²Ŀª\\KAGTd¥¡~zyrmlgfkp£~pf`ait~~ulmp|«~mRD;CTs¯ƿɷ`G;<G\\u~¨¨xxvuttollmu~¢oidfp|~xrnqz­¡~pYB99Jg©ſӿfH75ARm~¬­sqrxyyxvqorw|qkjltz~~|vsvz©¢]F:9C\\¡¿ԿmP;1:Ke~¬°~wpmntz~xupntzuojnrx|~~|ywx~©£dM>:CW¿ֿzWA16E\\z¬´~xnkmt~zpklpx~~uljjmpwz|~~¥¡lUD<AOk~¿ѿ¦~dH72ATs¤·legsuiefly¨qgdbhmuzp]K@AOc~»˿Ĭ~nN;7>Ql¡µjbgoxlb]`l«©xk`\\\\ckvudTIEM^y°¿ƴ\\D:>Ke´¢ldem~p^WW`q~¬²~p\\VSWbmviXPJN]r¤¿µeNA=H^°¥odbjv~~s`QOTg|¬¼¥~s^RJMWgvjbWRS]oº¶t[IEHWo~§£thaju~¢aRIN\\s¥¿±eOCFM^q~¢§~|vmf^ZZbj®²~iUKMUg~ £vkfgr~  eQEESg¢¿ǻjP@>DTj~¢«~ysnifbceky~¢®~saUQXbu|pgjs~¡¢kUE@I]¿ϿrWB9<La|§° |vqnmklimot~¥pbZZ`m~vmor~¦p[I>EVn~¿Ͽ~\\D54@Xt£µ¥wonmpqsttstz~qc_`ku~~zurv~¤w`LA@Oh~¿ѿŪ~dH7/:Pk¡¼©vmghktyxyxwyz~sjegnv|yz~¢|eODAI]z¹Ͽ˳Q:-3H`»°wkegmt~~~~~wvy~rlfgktz~iTFBFZs²ǿϻZ=.0?X¼³xjcahu~yrrtzrlffhpx~~l[LDHVl¨¿ϿdG319Qo~º·|k^`frrjimx~£|qe^`cnx~r_SKJSf¿ͿpQ;38Jg~³º~i`]dqsgddn|ªh]WYalz~~qeVOOTc¿ɿx]C59F^|­º~o_^blxg`\\bn°§mZQQVco~ zph^UTYb·¿¢~gM=:EWs¤¶~td_am|h]UXd´´t_NEIUhz¥zph`\\Z\\dq~ª¼¤\\HCDTl±¢iaak ~mZQP]o~´½~dOCBI\\s¯£~ysmhfc`aiq~¢³§fVKGRb«¢mddl~p]NLTf~³¿§~jP?9?Si³¬~unjifffilu~«¨vbVOSaq~¢wkflx~~r^QJM^u¯ÿĲTA46G^·³~tihdihlpsw~¡£~naYV]ky~slmy~cQGJXm¨¿ɼ^B42>Vº¹~shccfjtvz|~oc``eq~yusy~fTJFPh¿οeG3-4Ji~¸Ľ~sd_^cku~~~pgcbiv~~zkXKGNa¿ѿpO9+.@_~¶Ŀ¤~tcZXajx~||~sifeit|~p]OLM[¿̿~Z?0.;Tu±¿¨eYW_kx~zvwx~~sgadhozobUMNZn~º˿§~dE2,5Nl«¿°gYV\\gvunpv¡pb\\[amx~qeZRQZk~µÿì~nO:13Eb ¿µl]VWcvrigj£¤zh\\TW_n~~wne_XV[h|©¿°\\D56@Y¾¶r_VXcrsgbcl~£¯~mZNLS`s£ |toha]]`l|¢¾±iP>8@Uo~¶¹xcYX`oud[^ev¡·¥\\LEGUi«¨tnlgcacflz´³u[GAAPe~¯·~k^[`nve[U_nº¯bMB?I\\r~¯²ojgdcfhlqy¨®~fWHGP`v£³~sgaan|iXUUf¾úlS>9=Qh~°» md__bglpv|¢§~sbTNQ\\p¬mgem~l[SR`¼ſuV>36D\\|²¿©mbZ]`hqvz~naWT[i¢unjpx~~o]SQ\\l~¸ǿ¢~^B2/:Qp¬¿°k\\WX`fs|znb_]do~~wqtz~~qaRNXg~¶ſ«~jI5,3Fe§¿Ǹp\\URZgs|~yqhcdiqzz~~~qdVRUey¯¿ñS8*.>]¡¿ɿt]RNTbp~|rifekq|~reZTU`w¨¿ȸ\\A/+9S¿˿xcPKT_q~zyskcagn|tf_XXaq ¿źeH5+6Ih~¿˿~fTMP\\o~vsu~~pe[\\bn|~|xpga]]eq¾ĽrQ;12D_~¹ȿ¦~mWONZk|qknt¢h]TUao¢|urlgdbahq´ºz]G74>Xt°ÿª^RMWezqfdl¥¤m[QMS`s~£ªvpkggdcfit®¸~hP@;?Rk¤¿°gUOVevqc_cr~©°wbNEJVh~§±¡tlebadfiox§°~t^IACMe»³m[TYdrpe^_i~¨·~hOB@FZu¦¹ªugb\\_dhlty©hVIGN^²°yfZXarsdYZcw¦¼¦~nUA8>Ng¡¿µxh\\X[`fpx~ p`VNR\\l~§®~ob^cnvfYZ`s½®\\A54C[¿ŽygXRT\\fs|maYV]fx§megnyj[Y^m¿¸cG609So~¿Ϳ~gXMMUeq~wnf^^epwoooz~yk^[[g¼½kL5-2Fe~¿Ϳ¦~nWLHRao|ohbcgr~~ztuw~znc\\]gº¿uV=.-@Y~½οĬ[IGMYotmddjp~|z|wpe`_fv~´¿~`C0-9Oqµȿɵ^MCGUizy~wjdagq|~~|||zvmgcait~°¾£~hK7.3If«ſξfMEEPftsw~th__dm|xutqljegmu~ª¼¥W=35E_¡¿οmUGEM_u~£qlp||m`XXam~¥xqokjkkjkoz~£µ©`G86@X¿̿v]MDN]q~¡nfit¤~s^UQUbr®£|ogdfghipr±©iQD;?Rj~»ſ~eUJLZl~¡lefm§ fRHJSg¶°~nc_[`dlty¨¤p^MADQe~°¿¢~p[QMWj|nd`g¬©kTF@J\\·»~qaXX[bjs~¡ xhXMIN_w¤¹¦eWSXgxpe`es~«²qXC=>Of~¶ſ£~saRPR\\jt~~paWSS^o²¨pc\\Zfsqe^cn~ª·~_G87E\\z´ƿ®`QIKUdt~~wnd\\X_i¦¦|mdaertibck|§º¡~fK91;On°ſɹdQFFP]p~xlfabgo~¥mgjpz~xjccl|¥º¥~qP:36Ge¨ĿϿkSB@J[l~~xqjifmt|pnrw|xmgeky»ª[?31@X¿տtWC=BRh~¢||~xnjgkr~vstx~~~|wniglv¸¯dF4.8P¿տz[G;ALcz¦~|txz~woihir~ywttwyysqllpx³®iN<28He~¿ѿ¥~dN<<G\\v¦~ypov~~vjb_fn|£xqonpprpoqt|«®qXB59D^|ºϿŮ~mT@<CUo¨~vkls~oeZ\\bo©¤~rjgfgnnsty~©©zbM=8BYt±ſǶ]G?CSj¨~uihnwxeYSUcr~«°~tha^`dkry|~¤¥~jTH@CTl¤¿ƺhQEEPe©~wkfit£~lVNMTf~©º¢i\\WW^gqz ¢~r]OGGRg¿úpZLHO^t~¥lcgoª~oZJCH[s¦¿¯mXQNTanz~whXPORbµ·~fUMP^n~lbcoª£_I@ANg¡¿Ÿq\\LFNYjz~xldYTXap~¨²~p_WS]j~nffj¬«dO@:GZ¿˿v]LBCO`u ~ysmca^bm|¬k`[^iwsjfi«­lR?8<Rm~¿ο~bL==I\\r¦|zvtmieeis¡¢zmdbhruohmw~§²sXA7:Fb~¿ѿƬ~kO>:?Ul«~zwyzzwqnnmox~¡qjkov~wpmqx~¥¯z_E:6CXz¼Ͽ͵T?5<Je¯£|vutw~~zxuompwztmmptz~~~zvrtz~¡°~eM;5<On³ɿϿ\\D65E^±¦yrpry~~|unklq| tpnmswzyzxxv®~mSA9=Jg§ÿҿgK76>Vo~°©ypknu~|phgfp¡~ukihmpvyx||©~t\\H>>G`¿ҿqQ>4=Oh~¬¬|nihq|~xk`^en~ ¨kcaaimvz~~£dQE?G[¿Ϳz^G9=Lc~ª°~ndeo|laXYcr²¥rd\\Z\\enyhWLFIVl~¼ƿ¥~iMA=J[t£¬~pddiw qaTPXg³³xcWRR]etm^UNLVg~°¿¨[GBIXmª~rhbjt¥vaQIN[p~¶¼~fWMIQ_p sd\\WTXfz¢¼¬hTJLUj¨~uhdgs¦|hQEFPe~µĿ¦~mWHDHUi¥¤~ztmb^\\^gs²­saRNTdu~¢lejt§~lWD?H]u³ſĲZG=@K`§¨|usnjfefip¦ª~n^UYan~qjit§~tYE<BSm«ſ˽cI97CUp~ª®vspppnnmnpy~¦lc_akxunns¦^J<>Ic¢¿ѿjJ:3<Mh~­±tpoqqutsrtwzxmgfgoz~|utw¤£dP?=E[¿ӿtQ<17D^~¬·niknsz|~|xtwy~rihjsz~yx| £kUD>CU¿տ£|[?01@Vt«» ofint~~~wrrw|qkihnw~¡pYG@CPi~¿Ͽƪ~fG6/:Nm¤½¤mbcht~zplms|¢qfcfiqz~t`MFCLa|¹ʿɴQ<35Hc¹¨ob_gp~~rhcen§¥ykb^`fnxueUKEO`w­ÿǸ[E76B]·«pc^do~~ui_]dq~¦¬~p^VW[drxi]PKP[r¤¿ȼjM=8@Wq~²°vfack|gZUYhz¥¸¢cSLPXh¡vk`YRT]n»ºuYE=ARj~¬°yh`cjzlYRQ\\o ¼®gQHFO_p~¢¦~ztmd`[Zbm°¹~fTGGOcx¡¬~lddky o[PJTd¿ĹlSD?CRj~¦¯~xrljedceoy~¦²~s_RMO_p¥~tkgkw¢u`NHL]¿˿vZC7:I^v¥³£|qmiiighlnw~©n]VT\\k¡~yolnw£wcQFHSm~¾̿£~`E54=Uq¢»«xoifjlorqtx~ yk_Y\\ft~vppx ~iUFFNd~º˿Ŭ~kJ706Ld¡½°wlcbhntvyyy~kc`dnyzxuz~kWIEI[xµǿɶQ901B[¿µzk`admu|~|||zphefmw~|~~n[KFIXo«ÿн]>/.:Q¿¼|h_]`lw~ywz~qhcejt~t`QHJSi¢¿οfG5+6Ij~½ÿ~j]\\]kv~|rpty~~ofa`jpz~tcUMLUe¿̿rR:/2B_~´¿~n_X\\eu~|pihpz¤j_Z\\fq~tg\\QNVe½ɿ~^E52>Xw®¿¤~r`YZes~~qfafq¬¤o`TSWer~~rh`YVZdu~µ¿¤~jO:7?Sl¤¼¨eZZbr~~ug[\\e¯®xbSKMYi|¨vphc\\[^ds~«¾©ZF=>Ne¹ªja[_m~~xe[X_n~­¹~hSCEL]r­¦~zskhfa_diu~£·ªgQGCL`°©sb^bm|fZSUgz­¿¦~pVA;ARfµ­~unggcffhns~¬¦t^OINYl~©¨ykceo|iZPR]r©¿ð\\C67E^¹·~skb`cglnsx~¡¢~l]RRWh|§~rlhmyo\\OLVi¿ǺdE43=Sm~º¼~rd][`ioux|~~xl`XZcqrnqzp]QKTe¿ʿmM7/5Ed~º¿ ~tcYX]foz~wmd_`js~zwv~taRLR`¿˿wU9-0=Z|µƿªcYSXeo|~nhddlu|~seVQP^o~¾˿¢~^?.*5Oo±ĿįeYPWbq~~|qhdciv~uhZQRZl~µƿ¬~jJ4-2Ie§¿ǷjWQT^o|xuwpe__gstg^WU[k~±¿¯S;/0@\\ ¿Ƚo[OO[j|rlny~ yg_XZdo~~zqibZX_i|§¿µ_C51>U¿Žw`RQXi|pihmz©~m_USYds¥ztohd^^`lz¼¶jP=5;Nk~¼Ŀ~eWQXfx~~qf_fu®¡cRJKWh¨¦uojhfebenz±³s[I??Nd~®½~p^UZcs~~qe]`l±¬kSIEN\\r~¬®riffefglrz§ª~gTJEL_v¢µ¡f^\\ct~~re[^e±´sZHBCSj~­´pe``einry~¦~tdWMR[n­¢me`er~~ve[[ap~­¶z_K>>K`xªº¥nb]^`gqx~~m`WX]g¡¡xkgjp~k_[^n~©» ~gOB;EVq¦¼­sb[[`frzzld`_fq~~uoos|n`]]iy¤»¤~oXE<?Pg ¾³teYY[dpz~xphgikwwuv|pc__fx¸ª^J<<H`¼µze[WXcq||umikqx~~|z|~zrhbcfv²¬iQB?GYq~µ¸~jZTX`o~~~~~umkjnx~~~xskfdjt¯­qZGBHVj~²¸~o^WU`ly~zw|~vnkint~~||yunjgmu«ªzaOIGQg~ª¶~weYX\\iy~usxqifglu~~zyvssnnkqt£¨~iZLJRat£²¢h_Y]ix|sqsy~vldbeox~|turrpporz¤~tcVOT`n®¥re\\^gu~sqqv~~ne`_gq~xqpoonprxyj`YY_m©¡xhdcht~vmlsz~ue_]`jw£xqlkkoqtx~of`\\bi¢ |qgfkq~tnmnwk`X\\cp¥|sjhjmrv|~yogdekt~~ulijqz~~volntpc[[^l¥¢|qjhflpy|~~uojjjq|tontx~~wsnmrte]Z[fw~¡¥~vldfhnw~|vpmprw|wqty~~|sqotyj^ZZdq~ §~yldchnv|ytqqt|~~|wwz~~|urqsz~|ne\\]an~¦qgcglv~~yxutwz|zz~~~~zxvruz~~sg_]`ix¥uhefmr~~~~~|yutx|~~||~~~||xuuvz~~wne_bivvnghlsy~~||~|wuvx|~|||~~||zzvx|~~zshecjrzrkhmsy~|y||~|uttuy~~yxxzyz|z||~vmhghp~snjmpw~|yyy~~~|xtsuwz|zwxvyyy||zsokkqw~~xtnopy~~ywz~~ztqpsy~|xwuxzz|~~wqonsx~wporw~~yxzz~zvtqtv~|yuwuw|~~~zussty~|vuux~~|xy|~~xrrqtz~zuvux|~~~|zwtuy|~zyuzz~~|z|~~|xqrux|ywtvyz|~~~|zwxx|~zxyz|~~~||||~~|ysuwx~|yvuw||~~~|~||z|~~~z||~~~~|||~~~yxtvx~~yxxv|~~~~~~~~|~~|~~~~~~~~~~~~~yxyz|~|zyyy~~~~~~~~~~~|~~~~~~~~~~~~~~~||z||~|~z|z~~~~~~~~~~~~~~~~~~~~~~~~~~~~||~~~||~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    },
+    {
+      "path": "/home/ada/Videos/promo-ep{{ep}}/interview-take1.wav",
+      "content": "RIFF$p\u0000\u0000WAVEfmt \u0010\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0010\u0000\u0000\u0000\u0010\u0000\u0000\u0001\u0000\b\u0000data\u0000p\u0000\u0000~~~~~~~~~~|||~~|zyyzz||zywxw|~zwtuwv|zwttrtv~zuqqtsxuxsnorr~vqnmosvtsnjilqz~~zmkennqqnnmifluxjbgfgmtslfaaht~¢ke_beposfac\\bt xe^a`bftifg^bfm~£ ¥h_^_^fnnd\\`]]n©¥¥ ~jaY]`jikb`^YYgt¬®lbQWZjfofa^W[fu~ª­¨¥~i[XRU]ljgcWYViw¬¡±¡sXPQ_doedb[XOfu~©­°~q]UMSZcmkcTWU_r¨¤¦¢pfUY^beeg^[SPZgz§¦£°e[OWcjpkgXVP\\q§®¥zdSUUZjlofYY\\Zf|¤¦ ­i][[`mfqbfX[`o¬ ¥©~gdWY`lgmgg^[]ev¤¡¤¢o_Z_^lmsieaaclw~¥¢|vc\\b_llnlhf]eeu sj`edlmqqpgcgix~ofefkppwlnjjmxwplgkmswvuqmnpx~spoossyuvpopqy~vspsvyyyzwurty||xwwyz||zzzwx|~~||||~~~~||~~~~~~~~~~~~~~~~~~~|yyy||||zxxxzzurruvxzwrpsqyvnonttvuvpklpzrjflotqpnlifnylfcginosg`bakt~sca`cmqknc]][k~¤ ¢~qg`VcarlnfXVZo~¤­¦~qZZY]fkfeb^Tbf~¨«¢¥~i]SX`dkmaYYT_j~ª¦«©zf]OQcgfmiSVRem~¥¯¤«rj\\QP[afm]SVS^§§¬­qf]UVcegbdQVUiu~¯¨«¢qgXY]aiod^ROUl«¥¥l_X[]jrod^[U^h¤¤¢s\\\\V`mlslgZ``m¦§pd\\^iirplec\\cune_eimrqokgfku~wrmjjstvunmintx~yqmqpuyxyssopx|~|xvuuwzzzyvvy|~~~|z|~|~~~|~~~~~~~~~~~~~~~~~~~~|zzzz||~~|zzzyyz~~yxutuvxzyzwxtssuwz~wrrpoovuwxwrrplntw~zpjllmqqxsqsmgggpq|trheeimprvonfcbijqz~~sjhdd`gososjjh^cipt zja[aecnplqmhfd^bdn~¢ ¢~xtad_^^kkoljie[]abm£¨¦¢~sg_`_ffkqmkd`aZ`giu¡¡¡wlc[X_fokkje^aZ_di|~§§ ~wodYb\\cokrmjg`[`der ¦|ph\\^`gnqsqie_]`ehs~ ohab`ehquqpkk_fhnp~uigbjiotqwuohfghos|yskmmkprtyxtrnijquy~~~xrpposuyzyyttqsuwz~zwutwvxz|zzzvwuwy|~~|zz|||~~~~|~|||~~~~~~~~~~~~~~~~~~||~~~|yxzy|||z|zwwxz|~~ytruuwxzyvvssoquy~ytompnqxtwuqljonrz~xllegpmrxrsiljhpv~yldfaagpnsopda]hlu££~yhbcZclhnklf]\\]bny~¦¤¡vi`]^ZchmrleY][diw¥£¯©xg][Y]X_gnhbaQTUdt¤¨ «¬~s_\\TXXZlkhmbRQRQbo~¤©¡§ª£neMMWVelfl]bTULSep«§¥¦­²xiWKKKYZemdeUNMLTlu~­³§¯¹eWGJT^gfdi_VSQG`t~¡½³®·®n_MJNQZajh^^VCILbrµ¶¦¦³»~gVKEQZb[c_YYVILWf´¸©®¸¥k[PPFXVfd^XWFFR[j~¤»¨¦¼°u[XQQXai_od^SLIVbi «®¦¢·³~t\\ISNWZhjdi^LIOPb¦¯®±µ¤pWXNR]\\nolb_TPX]bu¥¸ª¡£¬¦|gVMWYdbmobdWYVT]i©ª°¦^[Q[Yfkffk]U[Q[ht~§§¢¯j^XWS[dnmrja\\[Zck~¤¡~hfY[`cemosn_cb_ft¡~zkbb`dikmrplfecgmt~¡tmihekpsqqsjgfjhp~~wnlhlmqsvxvpkmptz~~yropstyxzxxurtsv|~~zwuwyy|z|zzzywyz~~~||||~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~||z|||~||||zyy||~|yuvvxy|zyyvstxy~~vssoqtuzvyupoosz~xupmnrqtuvvrnkntz~ylijkkoqrvphkkknv|njfifompssnjdien~vqafdbjrprjh`cdeu~oha_\\bjttijgb`\\iw~£¢¦m`a`\\gnqsib\\aXcm¤¦£o\\VYbhnhklia[`\\n¡¨¥¥~thWZ^_dfkgdd^]\\\\p«ª¡¢~ld_RScllrheYRZUen¤£­ueXPX[agfechWPP]hz¯¡§ªzcSTQ^^nhke_YPR`q~­¡¨¯k_^TYZ`irkhZ[Z\\^k~¤­¢¨­nYQSVcfepkf[RW[as~¤© ©¯~zm_ZPYgfhom[VXW[g©¤ ª¦~xd`SVZelkfg[TTZbp ¨¡¨~re]RX\\birkg^WUZeo¥£¡yhfVUZ`joqlkaY]\\eu¢ §yj^bbejlnoph`c[dt~ ¢qnfcfcpqqnpgfehju~rl`cekpupqqgccepy~sleefmpwvrpkkeovy~~ypoikqpvwutoknmsw~zqrmrsvuxuvqoqpwy~|vuusvxx|yzwtuwx||zxxxyyz||||yxzz|~~~|||~~~~~~~~~~~~~~~~~~~~~~|||||~~~zxuwxxy|yustrxzyqpkqsutuoqhmn|~mcbhnquolgebnu£zg`aahhmnlea[gr~ £a]UUafoki^ZV^r¬¥¨­zh]U\\b_hjg`US]hy£¯§°¤^ZMSSeepcXLRQk­¥¥ª|kZOLP[iji`VJX[xª¸¢©º¡`RTJ]deogYPRJZªµ °ª~h[JUU]mbf]UGT^t¦±­¢¯¬lYMUP`bqd\\ZPXYl~©°§¯~sYSYZbcqd]VTQdm¨¥©£wd]T]clnifa_]gn~££¥e`]efrpnna]]gnwsdcelrwvookfoq|sonoouxvsuopru~yvuux|zzzzxxz|~~~~~~~~~~~~~~~~~~~~~~~~||~~~~~~~|||z||~~|zzwxyy||||zyxxwx|~~~|zvvtuxyyz|xvutuvw~|zvrqpqtzwwwvtopntz~vsmlpnsstuxtppilqry~qqlgknrrxwunklkmpx~upfidfqnprtkieckitztrdgagjqprtnmgd_gov~ ukedeemropjghe_ggm¢¤~qib\\b^ckluroab\\]ags££yke[Z`glnrslj_`b\\hu~¢ ¢tk\\aX_flosphf^\\afk£¢¡ d`\\[\\chpsjniZZ^^kw¡¦¨ xqeb\\_ebqmjlkf^Vb`n~¦£¤ªnd_Y^a_liokkf]Y\\_fu~£¡¨¦gfZX^eeirnme[`Xags¢¡ ~qa^V`aejpqpg`Y[Xbgz£¡¨vkg^X\\eksotggd^b_ho|¢¡qf`Z]bknnsljic[\\dn £~wgiddadlntqjkfd_enx ~slb_ajmqvunokdbdgw|ypjfflmnsvsqjfcdmrz~tohfipttwsrpjjhosv|uslllqusuuxunmlorw~yvprprswxxxutssqsv~~|xutvvvzzzzywuvvw|~~zxwxyyz|~|zzyzxy|~~~|||||~~~~~~|~||~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~||zzz||~~~||zyzzz~~zxxxwyzzz|yyxtvuw|~zxtsquwxzzvuqssqtz|ysnplntwvwusrmnpqy|uomglopstssromgipu|~~vlijgkntrqtmlkjfknzzlkgdklnrpnkhcghimw~~smfebfmimonqifb`fp| ¡wn_b`cbfjmmngbbaenz~¡ ~|og]_^iljsolh\\[^cgr ¢~mdaZ\\eellokgeXa_gu|©§§~zma]X_dmioijg][\\_bl¦~ji[^Xcffnljcca[agu~©¢¦~wtj[[W_enlplgf[^]epv~ ¡¡¨zlh\\a]`kornld_]WZ`mz¨¥¤¥ndd\\\\eeojpqja`Z\\fnt~¤~oiba]bgmkrjhcb]bfju¡£vqhacbeqmnqpmbcbhs~|lkfacloquunkdacikvvoghfeinrwupkkfelow~rnmhilpvxurnnhhoo||uqqplptxwwssrnqor|~~|zuqrsutzxzwuvqstxz~zwutwyzz||zzwxvyz|~~|zzz|||~~~~|z|||~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~||~~~~~~||||~~~|zy|z|~||zyxy|~~yxxxzz||zywvxzxvtuxz|xzuttty|~ztqtuwvyxvsptvz~vurortuvxvppnqv~yspjoosvttooklu~|vnhmltvwtokkjo|~wlklmntxsnlhkmx~tjgfkpttqlnehno~vleejnpuvqhcbdl~xsjdcemrtlhf_glx~sfackhrntpg_`gq~¢¡qohaehsvuila`dnyxi`^dgostjgcdapwzogddhnlmpfh\\fgr ¢~vcbc`gnvligd`kp~tl`edflpoplabal ¢od^bfrmurhd`fpv~nhgckppvrhhffjp~vjeediovojefagn~vnhhgpqpsslgefmx~tjeglssxtjhdjov~qkljlqtvvnmggpx~wmlioorwvprllqv~|umkpotwvvrlnps|~trnrrxxvuurppt|~|srpswxzwvssswy~zxtutxyyyywttwx~~ywvxx|||zywwyz~~|yyzz|~~||zzz|~~~||||~~~~~~~|~~~~~~~~~~~~~~~~~~~~~~~~|z|||||||yz|~~~zwvvyz|yxvssw|uqqosuyxspkmux~|soljrvtrqnjimz~|olcgomstljealu~~rieghoomjc\\biq~££~se_`gprql`a^do~¦§zn\\_]efrlk`W_du~¨¡ |od^[flthd[^U]s~£  ¥~hdZZcfhml^ZT^q~¤«~s^YX_eimi[]Ucp~£ª¤¢|jd`[]gskefa]`h|¡~k_[]eolugadZ^jz¦~og`\\amlsokg`apz ~qnd_lqvrmlbgeu~~ulhiltpwpkiiks~~woknrqxwsqqqos~~ywtqru||wxssvx|~~zyyy||~||yyz~~~~~~~~~~~~~~~~~~~~|||~~~||zz|~~zxvxy|zzvstx|~xurruuvusnoqs|~tnkmqutrrjihvz~qefjoorqhcbewi`bagkome`afy~¥¥n[`ZbilrcXT[gs¢¦¦|iYRY^gegbXUZf³¢ª~nbSWU]ppe\\OM^p~¥° ´®iZIRTdgk`OKTam¥±®¯zdQLNUeejVQRKf¼§ °ª`FJJ\\\\a_TIPRd~­¸«»j_GKZfckZTIIPj¥º¢»~eOPOS`ha^VKD]¹°¡¹°aGCSTZnaZMBRcu®¸¥´¬qbLCSdjk\\XHN]k²¡ª­~gWHPU\\b^aLDUc¸ª¤¸²bVOQ`hlgdURShr©¸¡¨¶q^YQPbjgaZNN\\i¨¨¤­~mfVZXcqmj[]\\du~ª¤¨©raZZ`klkcaZ`hu ¡¦zm[Xakotrhbago¢¤lfdjoqqrffffv~snigkustnifhpw~wrpnswvywpqouwtstwxyzxuuxz~~|zzz~~~||||~~~~||zz||~|~|zzyz|||yvrvtwyyzxwrtrtv|~|ztmjprsswttsonmpsx~vogfgjjmoqrllgddgq|¡ |wfg_\\hmkupjddbccnt~¡ ¢|r`^[a_iilhfc\\ZTdi¥®¥¢§sh_XZ`aaing`^QVPag£±¥­µjcQTWR``elb`WUSUfo¶³ ±°aOUOU_flidZ]TIQR^w¨¹± «¹´~hXLRENXgdhdaMIDL]n~³ª£ª»®|`ZTCFV^i^d_\\QDPJfk~ª¹±²½µqeVEKLTdbhd\\NQIKSb¶¿­£®¿¬hPLAEI_gbbbUP@KNSf²½«¤¬¸©g\\DNNSVjljZUTMGYgs¢°¸§«»¯~wcMGOLQacchVRNPM\\c~ª³ª§®±~k\\RGPO]```]]UVIOYm~¥´¤¤¯ª|lYRMMVidejhVRJObpu~¦¨§ª§¢oa^SWZ_lmnde`VV\\]k§¡¢§qg\\WX_jkpoegdZabh|§¢pbae_jmpsrlj`ffev|~vkhdjiqrssvmmhfnoy~~yrlopqrxyzxqnnrpv|~~zwuvxwxz|zzywuxz|~|||||~~~~~~~~~~~~~~~~~~~~~~~~~~~||||~~|zwwxxxz|yzzwvvtwx~zyqopmrruwuvppkjlsx~yrgjjkkossnplfhagkz~ ¢rg\\__fkrpqnde\\__dm£¡¢¦~xdaVSZ]cnhhkdYU\\Yip¦¦¤£¬£|rdYOQW^bpnccVTOQTcp³µ§¯¯¨th[KHIUaeen`XRRSXbi~±±¡­¶iYWBDIVegjd^OPCBUbj|±¿«©¹´iOPEDUV^`l^ZPFOJSh¦³©¡²¿»~wZFLIPSY[h^]RMGMH`q¾¿¨¥³¹¹vgSJKCKO`b_\\^IHL=VWv¥¼ž§¡¤º¾¬l`UA?HT__j^c^M?<MQ`s¥¿µ¦·¾¦mZPL?NT[i^]^UJCCRag~°µ³¨¢®¼gRQQSKTdeniXLMCS[^©¼®£µ«~ycXIIPS[fancaWIJWYo«´¡ª©¢~p[ZXWSeldmb_`VUUZg|¬ª¡¥¬£tjd[[_[hjnjnk\\]]]eky¢¢§xif`cdjlnnlphh_dems~wilikmppuwpopghmmw~|vnpnntvxzvuvqoqtwz~~zxwxyy||||zzyyzz~~~~~~~~~~~~~~~~~~~~~~~~~~~~|zzzzzz~~|zywwxx|~zttqsrwxywxvporssyzwniimmorxvtllhfjpx~~smhcbgnnstrnicdhdsw ¤qcfabcepkqibd]W_jr¢¤£¡woeW^V[lfomig^^X\\kq~¯¡¬¬~phTQ[WY_dkhb_NVR[mwª§©´¦lYLPS]WfkmiZUPHP[h´²­ °´¦~cZOQSTdklm__WGDS]k~¨½¦»³~tePEFVVcmk^]OTDOMfr¥²¼©¨µ±¤bXFEEXU\\mkbUQR?HYg®·¥£±·®siKEJOP`gehf]RECT^p~§·¯£©¸º~wdSLGTXWcgaWNLQBX\\n¡¹¶ ¡¸°¥mTFMRZ^i_c\\ZSSFPX`¯±¢§²²|lYSSI\\]gm_][NPIY_h~¢«®£¯³~kfZWPOZdgdeaaUPQ]cr§ª¡¯°q`\\QU_gcomkg\\ZW]^hv~¥¥£¬|pdWT__lrqnm``VUcfy~©¢£ ~xhb_[fckrtkmbgebfkvslcfhhnnwtvlkegglr|wsnjjqqwvtwqmmoovy~~zwtsqtwyzyxwvtvvxy~~|zzzz|||~~~||||~~~~~~~~~~~~||zz||~~||zyzzz|~zuvttwxzz|yusssux|~~wtqqlqruyvsspmnqsy|~|qohlhonqqvmnfegkrz ~xndeeddltqsnmd_caoz midX]^fmsilldX]Zdq¡¦¦we[XU]ckono_^^]T`k®¤©xd_XZTXfdlhgcQTRUi®¡¢©®vhZXVKZecjg_ZRTL\\gr~¤µ¤°¨zh[MGRX\\gcj`bWIIUacx§º©¤¥®´~ta\\ONSZe^nmcRHJQWkz¶¬¦¦«¼~ub]NHH\\]_mh[VXEDUeh²­£¯²©sVTCJK_`ga][PEKJ\\b¶¾©¨¾±x_PNMMP\\gbfWZGNNSa±®¬±»°ri[OHJReibegVTPJYXr~ª·­¢´²ylSRMPOV[ne`XWGJKZf~´«©°²~vZMVTVY_mlf]RWUP\\mu¢®¬¤ª´i[RNO`cjplfXVONTcw±«¦¦ pgV[Z_iirkh\\]SV[am£¢¨¡yk[VZdedshpeaXXZfs£¡¦vm_c[fciknngc_`\\hl|~~tgdacjktrslkjdeesv~~wokhjloqttstkijnnx|~|vtpoquxwzxutqoqvw||yvvuyz||z|xxwwz|~~~|||~~~~~~~~~~~~~"
+    },
+    {
+      "path": "/home/ada/Videos/promo-ep{{ep}}/interview-take2.wav",
+      "content": "RIFF$p\u0000\u0000WAVEfmt \u0010\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0010\u0000\u0000\u0000\u0010\u0000\u0000\u0001\u0000\b\u0000data\u0000p\u0000\u0000~~|||~~|||zz|~yxtvyz|zvruvz~upmsvxzunnks|~~wlkglsqpqnchs~xlfelrsoghegk¦~oeZ^igpmd[\\_h¨¤~o[XaaoidbXYbh­ «zcXTTdhpda]Q\\u°£©­t`ZR_gjff\\UW^w©¤¦±ueZL\\`ph\\VRNcr±«²wcXT\\bdn_TQXgs«´¢¨¯mZLXX_dn^ZKVi~¦²¨¢f`NNaambXYT[l~¦¯¥ªi\\ZZ]hhfbYWbt~¨¬®e`Z\\gqrgdVXhu~£¢£d^_`hnpgfYagt~¡h`cgpprlgbai~zniiirsrllkmq~ulknoxuxqqnrv~xtsrwx|yvutu|~|yyz||~|||||~~~~~~~~~~~~~~~~~||||~~||xuvwvxzzywrrqtz||wmpkqvswxurnklqx~wjhgdinpsnllfcbjw~ ¥qj\\deelntrhfZYefy~¡¤ªl`^U_]esgmi_^Takx~§«¡«~yl`PU][bombb\\QVad¯²°©~pgQRQ]hjqmbWNOR_tª¯¡«¯xpYOPX\\abi_`RUVSgr²²£ ®¨vaUMRObgppkeTWP]]w±±¤±ª~hZMSW[cgcecYYZ]ds±£¤­saWOYafliie[SZXep|« £©vibWZdflmpe\\a\\ccm|©§mi^^flkoqmfaaaiit~uhjejmprtvnlkglp~yvpkmrtvyzxroqquz~zzvvwwxz||zyxyyz|~~~~~~~~~~~~~~|||~~~~||||~~|ywxy|z|yxuty|~~|xtppsyvxwqooqz|tpmosutusmjkqv|skiekrsuljjfkp |rab_hlssoebdbl~¢¥g`a\\bgolk`aWar¦¤~j\\^Xagikd\\^\\an~¥¤¨e]W]dmggb[STTg§¢©©w_WOP\\cnh`WXUVmw£µ ª§j[LQ[hekfZNRVn¶¤ª¶q`TIQQ]li\\OVP[e~¬®¡©µ¡\\MNM^bgcgOSNW`¯§ ¬¬~cUEKS^bfg\\QLL]~¤­«­µ¢aWHGPeka]PKOZb¬¦ª´zcYSI^[bggYFDQh~§¶¡©°¢bTLLY[laZPRMZa¸¨¢´­v\\TINSjmoeWTUYc~¶ §³ iZLT__omi]YQ_f¬£¬­~`WZT^anoa[PYbh~¢¯ªcWVTcgmim\\V]bp¦  §uf^^\\aoorfbbZbi~ j^d_iionndgfjo|mggfmrtomhhdjs~~zqnmloutxsllkmt~xpmorvzztsoruz~~||xttyzz|zyuvw|~||z||~~~~~|||~~~~~~~~~~~~|zz||||zyyx|~yvtsuzxxwspsu~yspjpsxytqlksy~pkbjmspqpibjr~ug^ahopth`dflz£rg_^`fooo_YWfw£¢¤|nVUT^hroc^[Zo¦¨~o[XN[jlp^VPX\\ª£¡±iUTVameb_NQRd~¯¦¬©fYFT]joi`LJXfz¤·¤®¯oaRI\\fjj`RLT^w¹ª¥·zZPTLc_gcQTIQn¸©¦±~jXKU_ghmbXFM\\´¡ °¢~s\\XMZYej``MO_¯©¬¤mURP[hoeXQV\\i|¡¥®®v]T\\XhohgYY]^z£¦£xgXUYakljdV^]t ¨~jeY^fklpibZbq¢~sj`dlpspkkfenu~rnilnqssrlhpv~xqpsuvwzurstw~~yvxwz|||zxzz~~~~~~~~~~~~~~~~~~~~~~~~~|||~|yxyx|||zvuux|~|uqtvwzxxsopsz~|umnlssvvskhotojilnpvsolicky ~sk^`jlpqlk_\\eq~ ¡xk\\afgiqneY]ei££c\\VX`hhndWUYbv¢®£©~iXZ[Yijp`_RUar~««¦¥oXXZZcon_YTK^n°¦§«¡YOWZ[nk^XKNRgy£¯¬±rcLNM\\fibZNTKdª®´¥eROIW^cm_LRV`k¨µ«¢´ ~mVPTXddnXROMWf|«°¤­°p_JGOchg_XJFP`¶¨¢¯¦jSFR[`d`XXFS_r¨º¨®·~h]QIQ^hmgOROUt~ª¥¢¬²m^XWV`ne``TUXi¬¨¦´¥[[Q]glecbXSRfz ®¦«zkZ[^dlpdaVPYhs~­¤ £j_UW[chhmcYWgr©¨~sgZc`grohb`]ir~ ~p``ghqrqkgaclx~rgjiosstpkglow~zrmortvuusmotx~|vqprvx|ywttv|zxvyz|||zyyz|~~~~|~~~~~~~~~~~~~~~~~~~~~~~|||~~~|zzxzz|||zwwwx|~zxussvvw|vtsprw|~zoonloryssmjiopy~sofdjqortnibiktife`iprpmff_]gs~¤ve]\\balnre`YV\\iwª¨ª~tdZ]^afphd^XVbpw~¢¡¡©e^\\VY_mgbh`SZ[oz±¦«scWPY\\`dnhWURV]x´¥¥¶|mXUVO^_lnh^MSPc¬µ¨µlRJQVZlm`dUHVXdu´«¤¯²zePHOZdonj^WUSSe²´ ¦±£~kXTTXXamhbWKEN[z~¯¶ ¤¸j`LQM^mfiaRVRVi|£±¢³¯~hPIRQYdoacUULZn±© ¬~mfWMU_`ii`YSMY_s~¨®°nYWW^aaim`ZRZYdt¨§¨£zmdW[]bnhj_aST]g¦££¥~wmb\\YcninqkZV[bx~£¡xfecejrtulbb]aot|vibgknrwrkjidhu~zujlklotxtpliksv~zssqrsxvxursqtvz~|wuuvxzz|ywuvw|~|z||~~~~~|||~~~~~~~~~~~~~~~~~~zxwzz|zyxvy|~~~uspsyxxusnryzoilorysmjinw~~vmfgksonnefgq¢vdddfkopfa\\`k~ £¤~q`\\_eolmaWT_q¬¤¦x\\WYdhjme[Z`l~¡¬«~leXS^hmg_RQZj³§±n_UXZiraXXT]e~°ª±¡~x[LUW`gheXT\\d¯¬³taSPajnh[]TSc~©¢±~ncZT`ekgaTO]f¦¤¯qa]Uckmd_VZag~ª¡ª~pdVYcjlh`[Zes¤tg[_iilldc[br~jedlkotkealqxpjlorvqmjmju~~|qqmpvxvrpruz~vuuyz|zzwvy|~~~||||~~~~~~~~~~~||~|~~~~|||||~~|zwvxxzz|zzvvwwy|~~~wrrqvvywywuprpvy|xpnkqtsuvuqkkimt~voghlmrquvpicijq~yhacclluusieb_`lr£yi`]degmtshi\\\\[fn|¥rbZWZdmjqla[W\\\\n|~¡¤ª~oc^WXbkhnph`V^_kw¤®xgaYX]jishe``]Y_q~¨ ¬faUZ]bknqghWQ[[e¤¨¨§~sfXQ]^feflicYXXfuª¤ª£yh[RU``nmolfTS]^l|¦£¬i_\\]\\_gkod`YYX^f¡¨¤~qj^V``mpskjabZ]iw£ ve_^[dfqojha\\Zdbv~¡¢kicdfflsskmgcchm¡~whgedintsqokdghlwyqjjlmqssqtkkhorv~wnnlpsswzwssnrsx~zvtqvuwzzwvtuuwz~~zzyyy|||~||zzz|~~~~~~~~~~~~~~~~~~~~~~~~~~~~|zzy||~~zzyxz~zvuuvwzywstsvxxpmpqvwtvnjknqznegiktqokggdqyoc]fgoqohb_eku~¡¡yod`camrqdfa]cl~¢¦¡¦~oaU[^hjhk^\\]bmy£¤§~u_[Pa]mhi]^X\\gq§§¢hVPX^dekfWVO`l¡¯¥´¥kRPQ]kno\\WMRbh °­¢¯­oRNY_egghaOTUc®¥¡­°kcTU\\floe_ORXe±£¨¥vZPQTdaoc\\QLW[q~£­¡ªxeZU][ijq^[VV`q~£¤¨¦~nYYX\\mnofbYWds|£¦~piX_agqqhh_Y\\i~§keabmpolkf^antsgghmqwvnmjekzvonlsqvyrolnoxxwpruwy|zvutwx|yyxyz|||||zz~~~~~~~~~~~~~~~~~~~|||~~~zywzz|~|xxvxz~ztsvuxzyussux~xsnruvzwonnsu~unkonqtvohgis~tgfdoopshe`ju~tdbednsrkccgp~¤¡s^bZdipsi^_]py£ ¦l[V`gfoh`XW`h~¤¥¤saU\\dlhdhUPVj~ ««ªp^RS]kkd\\SW\\ft¨±£¤®wcWN[ann]TPN`v¦©£·n]NKQcfng[HJYw¦µ­«z]REN_a_`TIG^m¡°ª¯z_RIT^`nYUNOQk¥»£µ¼tXJRT^df_TRKXs¥¿¡¦½~eKOSTfjZ[LJUi¢º«´¿t_N@S^h]fOGBKa¾¢®µwXMGGZfgbZJPYn¢¿¡¢£°~ePBUX]j[XQPSf±¤ » ~fTIGQel]PLRM^¼¦­°|cOEU]\\n^TJMVe¶¦¢´|lNPK[hnm`RJVb°¥¢©¡~rYUQ[jpc]XMX_¯¤¨~mUOOW_jnhTQ[b¯¦¡¨~paS^_jkofXSZk¤£¥~phV]annmd]_ak¨¢¦~tk]Zaitmoa[dn ~yff_elvnlgdal~|qdblqsrpiihmonllouspqlon|~rmmnvywvtpouztssvz|xxvux~~zxyyz|||zzz|~~~~~~~~~~~~~~~~~~~~~~~~||||~~~|zz|~~|wxyz|||wwuv|~|srrux|wvutuv~|pompxuwrrmnvohmnttxumjlm|~rifkkottheamv~ujeiltnkle_gu~pg_dhqusffddj~££wf]Z_isql``Xj|§¦veY]eeonk`XXgn§¤§xd^[`dkje`Y\\[t­«ze\\X^]eqo[WQ\\p©¥­~pbSTcbli]VTZb¯¤£¨~lYVO`ekdi^VZds~®©®]SZUbgm``WYcr~«£±§gSOWfilfbQY[s~¤®©ªc\\RRdcpd`YN\\o|¥§£§l_TT[lml^YTXk~¬©§n^]X^khhh\\T]ex§«ykW^`gmlh\\UYby¤¨~kZ`elknkaZ^au¦ zo_b`dmmni^^go~vkgfksnnmfdel~xkdfjttsmjjgmw~rhjnqttrpoinsmmquzvtqqqtw~zvtuwwzyysuwx~|zvxyz||zzxy|~~||||~~~~~~~~~~~~~~~~~~~~~|~~~~~~|zzz|||~~|yzz|~~~|xxxyz|zzzxvwwz~~zttuvyzyyyvrrux|tqpttuvwvvsnntz~zqmolnvuuspmjmox~ztmikooutwtkjlmquohkjotxrqkdjfpy~wrfaiisoomhjcdhr~wrdbgjomrmlh``km¡rc_eajntlocf^cpu¥~re`Z\\boumpba_]fv~¢£tl`a]delqjdeYYen§¥¡lg[\\_bojqkc]\\enwª¢~of_\\`cioml`\\_`e¡§§¡ueX^W`hiiof`W[^j¡¢¤n]\\acblpgle_[ef~¦¢¢~u_]V`jkpkjf`W]eª¤¢u`YZ]`isqdibX^fn§©j`aW^fkkncd\\bgk|©¡ ~ie`]bdporhcabdl §si\\Y`cpsofbeb`dv¤¤md`^eiopkja_]bp~¡ yoc]ddmqmngiebjprehcggqwusjgeblv~xnhicmtpvopfgkjr~~ujiijouxpsklgjuwrhjkqsuvunnjqq|~zrllotvyztsnmotz~~vqrrrux|vxsrtwyzwuswyy|zzvvtxy~~|zxwyy|||zzxxyz~~z||||~~~||||~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~||z||~||zyzyxvx||ywwwy~~uuqwz|ysrtvtrptwzwulqt~zrjlqsxulnkpqkgnttqnkjp|~kbhfovthdcknd]elvojebg| yh^bdommkaac¢m^]fosjdW^iy¦¥zlXTZcpjiV^ep~¤¢¦mY][eoh\\]X[z¢ª©|oSRZeie[]XZn~¥£¨p[ZYajg`TRWo©©~eVT_jekaUM\\v~¬¢ª¨nXLQ^mn_QLTi¢®¡¯¢~fWKTgdkcST[q~³¨¡«fVTXbef_TKXs ¨´~j^VW[joZTXSr~¦ª ±pYKZ^nf]RX]r­² ~i[MUelgh^O\\o~­¥ ¦tbWR`fmdZVSm±«¢~oXQVfmqg_SYo~¦¨£nbYZfengcT`f­ ~r^][irnh]UZm~¥ saZcbmpheWem£¡~tdbdlsqfa\\ep~zh_bmlqng`cp¡hfditsnfgjq~znjhqttqjkgp~xnliquwvllkw~zuomtvzvspswvsquxzyutuw~~zwuyzzyzvv||zz||~||z|~~~~~~~~~~~~~~~~~~~~~~~~~~||||~~~|yvwuyz||xxwsvxz~~xrnnrsswzutpmotw~~vjkejpsrusmeffpx~~nf^fjpmtqldcafkv~ ¡ xj^]`_mhkjc\\X[ap¤¥« l`[]Z\\dqkeeWRScm°¤² rZXOUdmedfbSTRdp©°¢£°gZLTRYdihYVJGTerº´©µYLNDNdlaicVDNUZ|»©³¶~uXSHFOfhm\\QVOKR^~²¾­»´~bNC@TOZ`g`KP<EYa~®³° ´¼wcJDCJV_dcUI?HHbg~ª³¯®´²nVPFJJ^_j^\\U@MVe½³®ª²¯k\\G@@PaeleZUCBIa¸²­½®hRNKJO^i`YTEFPNb¶«¦­µ¨iZKKJQ\\hmWYSFSXo´ª¢¢¯ªaMLRYalehXPSH[ip£®®¯¬¢f\\LLZbmcg[^OQUnz¦² ¨~o]SPRdcgffc_QVdjz£¤ ~kb[_aampljhcXdir~¢~qad_ihlntnef`clw~|nfigmputwqkhilv|sonmtuwytspnqtvzvssuvxz|xxxwwz|~||||~~~~~||~~~~~~~~~~~~~~|yxxxyzzzvwtvw~yqljnvyxvnigkq|rhadelspre_bis£|gb]X^omsc`_S[kz©¯~tkTN]bgjo_TPRSi¬¥¡°¦q\\XQR^\\i_`TJQSe|­¯¤¾§\\MCSP_bk[KBQMh£½®¡¥½®q]RHHZ]][XOPIN¬³¡¢§¹~jXAFNP`g]TEER\\m¾³¦²²dZECIU`m_SPMLX··¥­®~bPQQU`adjWURW`m¥°§°¢eWJRSallc]ZQ\\]¨¦«°|q_ZZWcemhg^Q`bx¡¡ §ifX_agsnqce\\do~qkafhstusjhjks~spqsqwzwvsqptz~zyxz||~||||||~~~~~~~~~~~~||~~|zzzz||zzzyxy|yxtvvzzyzwurtzxqqpswvxttolosvmlioorvwpkhoruljhgouxqkihfl|ng_hhqoqidbfh£|na_bhmnon`a^et~¡zkda\\dhtrih[bgs~¥¤~jf\\Z^hsnn`\\]br~  ~rc^`]konega\\^kz  ~rf[_cdjqke]^ck| ªlY^_aknoeZ_clz¡o[Ybbqmpfe_`cw£¢kbY]iosqfbcdiu¡qjedkoslnhc`ft¡whbiirpqnkjdguvqhdlopqorhejrwtjnlpwtvomlnvz~|wsppvyzwvusswz~|ywvuwz|zzxxvy~~~|zzz|~~~|||||~~~~~~~~~~~~~~~~~~~~~~~~~~|~~z|||~~||zzz~~|zyxz|||zyxxz~|yvtuy|zzvstxy~xrspuzwyuqrrx~zrmqssxvxsmmsy~trjnowyupnklt||silkttusnfkrz~qgiiopvslghjo~tihdlnqvnkbhot~odcdhrtllh`cm~zhd_dkqmojffgw£¡wrb`dhnsmc^_gt£~vd_\\hnltfc]eh¥ lb^fmkkifd^_k~¢£rbY_cpnnl`\\dnz§~ma[]eomia]bcr¨~thb\\ipmqhe`^f  hbafkplgc[b`t~rb[dhmpljca]p~£|j_dcllumbbbko¤~medakptnmh^dn ~zf_egitvik^aer~pieihmvmicaft|vnechppqlmhipv|tfghovxoqjghr~ungjmusvpkjltx~uplptstxtnlot~|smopwyvsppns||wqoqwy|wsrss|~|xvuwx|zxvvvw~~zywzy||zzwyy|~~|zz||~~|||z~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|zzz|||||zyxzy||zwutxz|yzwutvvz|vprqsuvwyrspmtx|ulnomuuswonglqsz~"
+    },
+    {
+      "path": "/home/ada/Videos/promo-ep{{ep}}/interview-take3.wav",
+      "content": "RIFF$p\u0000\u0000WAVEfmt \u0010\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0010\u0000\u0000\u0000\u0010\u0000\u0000\u0001\u0000\b\u0000data\u0000p\u0000\u0000~~~~~~~~~~~~||||~|||z~zxyz||zxwzzvwxz|xutxztstvxzusuy~~tpqtywrmnx~~xqkputrkmpz~vkjlqwuphnypdiovqqjkurjbjstmhak¡xibbonqhdhp~ ze_bjlmf\\cj~¤~ndcklqjd\\k~¡£d]dotg\\\\_v¢£`_Zbli`T\\p«§iY]`jpdV\\f©¨naR]fnfVPao~« ¦zbSXdel\\XYh~¬¤«¡~hXOccg`ZZ_u§¤­¥~pWWU_jaSJZq¤§©«`WRcnh^RTm¤¬¥«aXPbfcYMP_© £®rWURgpgXQZ´±ySOZY`_YGXh~±©¸¦~iWJb`f]UF`~²­®­~mNK\\jmeRMYv©©±§YQYYigZTLc¥·¡«ZOLWlbaWIX«¨¯oTJ\\_bdOGSs~¶¢¤²lWLK_fb[SN`~¯  ²¡xcPS^`abQRd~¯¤²¨~iYQQio_OHTw°¬ª¯YNT_i_ZMWo¦®¥¨gVK^am[WKc¡¯®cVR_ilh[SZq~­°s^SYghhXTZg~ª®zhXVakohSW_~£¤£~p]W\\mkbZXct¦¨¦~pcU]ckod^Zp¦¨j[]hnq_^[bª«mZYbgik_Wh¡¤th`emmobact~¤¤~l^_fqoi`eo~¡~pbedrnij^i~~ufdfktnhidrljikuvrflqxlgmvvooks|qmmwywqmmx~~smrtwyssrw~~zrqwy|wrrw|~zvuwxzzwtxzzxwzz|zzyz~|||~~~||~~~~~~~~~~~~~~~~~~~~~~~~~~~|z|~~||y|~yvxz||xuxz|vtvxyvtpsy~~trovuzwpmu~nllsvvnhirtjeppwphhkz~|ldcjssldbk~d_dkurd\\at¢ncbfjtfdbir~¡wjXaglshX\\d~¦~mZ]\\ksh[Z^p«£¥gTYegnb^Te± °q]NYefncYX`|°§¦~dYLXepiPJWp¤°¤²`IMdafcNI^°¡¥´qWEP[eg]QL`~¸§¬¢~iPKN\\cWTFQt¯°¤´YNQVdaWINW¼¡µoVAWgcZMAKm~³­¾~XMPSikTLBVk¸²¬ª\\BI]faWLO^ª°¾bMNHd]_MCFg~´ ·t_FNZedXQEa~¶¨³ªJMJ[l\\ODC[¦½°°dNAKcn`FNL±£¿x[NOWfbVEDY|¬£¬§KHUdm^RAVp¢³¯²_TJQbd^IMX½¡³y]QOV`^\\UU\\~¬ µ§~lST\\\\h\\XTZh¦©ª´aTTbce_OSb«  ­xZNQbga_UVe~¨°~nZNZfr`TVXw©¤¦`T\\bfjh[[g«¢t`Temth^`a¨~f[beroj_`av¡¡gbflmkfd^nsffikqkddet~~pdgqvqklfs~nlkpsvrlkxvmmtxxxqqr|utquzyutuv~~zxvyz||wuw||zy||~|z||~~~~~~~~~~~~~~~~~~|z||~||yy|ytwxzyxstzupttvwsmnyoinpsplfmy~yfamutpjck~~rhfdmmi__hv¡~qd\\gslma`d|§£~g_`dpj_Z]jz¥£©|eRWeon_X]j~¥¤¨wgWThpj^W[m~³®s^L[dqf^WWl~© ©n\\U[jhc]WP³ªmSL[]cdVTY³³mZQ^fofUQ^©¡¨fQX[eieTKXµ²cUO_lgd[M[­°jSXZiihZXf® ®d^^_fng[Ui«£¥iV\\ksl_abr¤lbdgmsdZaqg_gqpmibgticlpwrkemy~vniqvytpkr|tstyxutsu~~zvxz||zxxz~~~~|~~~~~~~~~~~~~~~~~|~~~|xwxy||xwvxz~wqostxvtrmp|~uljiurpmgelidbjnrqc\\`oy§|i]Y`msocYcp§¦£~mcX^_hrc`Xai~¯¦l\\YY`mbc]PYk¥¯³¢~lTUPfpg\\LSV²«§¨iKT^\\c`\\NNYy©²¦¹tdOQ\\dofYPPh°¢¬¨~kaLHbhdgQMJk~²¯¢¶l\\GPdanZNHOr³³~eQWXglkcXNak~© ¥¤iSV^jki\\QX\\q¤¦¥zk_Ucdmkd_Uf¢~xb]ddlph`^^i|tfhfktsmffiw~vpkjrvxuqjq|~yrqty|xvtuv|~zzxy|~~||||~~~~~~~~~~~~~~||||~~||zz~~|zwzz|zyxwz~zutty|xxuqv~~snpuvzsrppy~tlkrsysnmls~wmflnsrnkhmz~nfgiuwriigs~rdelpwrmabkv|icammuoie`r£~h^ailnjjZ^l¦~vg\\eippf^^d¦~taWZkknob\\ek~  i[Y_fpnh_^h|¥¦pg]bjlne^_gr¥¢vh`^`qkde]^m £~rb`dlmj`YWa ~rh]]hojm[Ygt~§k`bfkqkh]^iz¡ u_cciplgddhx ¡yjf`gqtrbaiv ~qcekluskehjihkmvvmhejv~rmgqstsnmjt~ulnqsxvumlrz|rprwxxwuquz~xttwyzxvvwz~|xyx|||zyyz||||~~~~|~~~~~~~~~~~~~~~~~~~~|~~~|zzz|~~zzzz|yywy||zxwy~~|tstz|yusrvz~yqquwzztsoty~zoonuwvtmmrx~tpjnqwtpnjpy~uplorrvmhhkt~yofgoqtkicepjfcnnsnkghn~xmefknuii^fmfechomka^fh|£wdZ_ejplb`dj¨db^egtn^aZny¤©|f[Z^mjjgXah¨ §¢dW\\\\ikl\\_\\gy¦§~d\\Udgokf[U_£¦¤nXV\\ehhf[R]qª¦~eZQ[`qkdYSft~¬¥¢kUSYakqhXWYt¨£~qVVWdkneUVYr~­£©mYVa`rof[W[h­­~lbX]ferbbXbm~¢¨vZ]Wiomca\\bo¥¨~v]R[ehmj_[]p~¢¡zgY]igmd]^Xp¨¢£~rc`X_pkoe\\^k~¡ve\\Wborih^akª d`Yckppe\\`e~§ye``epqmb`]fqc`dnrlicbiv¢~rdfdloqh`dnpigiprqlgfm|~ufghoxwpfjnv~vkmnsvwtlipw~uqmltxtsqkr|~|rnqvxwuprrz~ysruwyxvvru|~|ywwwzzzxvvz~|yyy||||yzz|~~|||~~~~|||~~~~~~~~~~~~~~~~~~~~~~~~~||||~~|zz|~~zyw|zzzxwy~|vtuvxyyuuy~|srruxztqss~tmonruxrmoq~rohnssvmiho|nefinsnndhu~qbagmopjghv¢wm^fktnhh^ap¡ulcbejulebhm§¤|iaXbnngb^ep¡¨yaT^ihga]Zaz§ ­l_Q]fkibTW[w¥¦¬hXN[iqjcPZa~­¬©²l[PUceg]RTgu§«ª´nPW^andXOO`~±¢£¬gVUY`hcRSY^~ª¥ª©eRM[]eaSGU_~®®±µcRH^hm]TIK`~¬­ ³«VGHZkefJPPg~±­¡²®~n]OQbekVGGZj~¶£­®~s^BF_l_bNLMp~¾¦¶«SNKS]dQFF[·¦°«~eMBP^ihYMM\\¹¹«~eL@VWj]UEMa±ª¦¾¥~_LPZZi\\NDC_¤»§§°¦~_UNW_e\\QIJaº¦®~ZTRO\\nhZRHi±£³zeSH\\_`fWPLj¬¥´sXRH[lea[FOp¬° °tcGNcacfVKSm«¥¹sSIRZbk]RMZu¦°¡«o^PWefl`TO\\m¦«¤±i]R]fklY\\Wc| ®¬qUY_jmjcZXcz¡£¥¬g^Y`bpe\\XWc~¨£ q]Xdlnm]TWj~ ¢¡ja]`psn_^^k~¢i^djrsga`^m~kbdhqmnd_iq~mginuqnkflw~odlqrrljenu~~voklrtspnhsw~qoowztuomr~wqqstzxwrrw~zuvvxzzxuww~|xwy||zzzy|~~|||~~~~||~~~~~~~~~~~~~~~~~~~~~~~~~~~~|z||~~||yz|~zwyz|zzxwx||xttwzzwusw|~vsqwxwwsqs|zqmruwywrpszxsolustsmnpyvjikouroghnyzldgpqtqdfo|xhhjkpumghj|pbfdlvlmcck~¢na[hllqj`aly£o``fhkmaa]mz¥¤gb[ahop`XYn~£¢¤n_]]njg`[_l~¦ªkW[[igf]Saq~¦¡ gSS[hhl[TZq~§¤¦cPY_fplaQ^q~¬¦¥¥eVSfnokVN\\q~§¥¢XU\\ZodfXN]k~³¯¥bMT]fd^XP\\®¡¦¨~vYLS^ni`\\SZo~´ ¦¤~lTVXeed^SUV«°¥TQScgi]ZPa©¡«¦RTRednYQXZ­¤± ~pYXQ_em_VSe¨°~kSOZefe[UQf¬©~kSPZ^fdcTTg¯®~iUNXjiaZXSc²¬~fQX]dgd_S^n®¬~d^Vdbng^\\Ui£°~aVVfdjhcY[p¨¥yeSUfonc[Y_i ¨tbU[fpmc^^cv ©§|g^[jlsec_]x xiabcmre`Zhz¡rk\\dgtkoc^cv¡ vddhmtvkd_nwuihfkwtngdjyxlihmrrofgrzvojittuskjt|unjorusrnnr|woppwzwrnow~vrrtwzxsrsx~yutxz|zwwxz~zyxz|||zxz|~||||~~||z|~~~~~~~~~~~~~~~~~~~~~~~~~~~~||z||~|zyz|~~|wwvy|zzuvwz~~yrtuwxwxrrs|~~vnpuvuvsnnrxrnltswvllkvvjiiouumhfnr~wkhjnttshdel|~ygfhnusnfeej~ ~nadhlnqpa\\dp| zof_bisokf_et~ rc_\\emrpf^]eu~¢t^`dlrnof]^j§ic\\cjqsleYhq¥¢jbaalmrb\\]lr¥~qb`]ekpi_beh|£¢|nfdbollf`chr~xk^\\hjptkabewefhmnvli_ahvl`kkrumefdurgcgrwupfekvnhknvvqmjln|~womlttytqkov|~yppsxxwtqruy~|ysvuzzzytvx|~~yxxzz||yzyz~||||~~~|||~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|||~~~|||~~~~zz||~||yy|~zwx||zxvy|~zuxx|yywtw~wtsyyzwtux~wqqxwwuqsw~tsrvyztspszvnpsuwvqktx~~rmmpxuronrzskhmsyqnknw~~vlkoturlijsyneitstjelw~~vgenmvtijgqvmbknqsndhp~~tnccqpribisxjgdlummg`hymeclsliadn~febirpl`fj|¡gbajnsfd]kt~ ~ncbdoome^jtmbbekpjh\\du~ ~j_ccosp`^`wtd^fpnkb\\fq~ ¤~te[_jqqbb`q¤¢udZfhmofZbs~¢~wdZ_krrd^`i ygccklkcdeo~  d`_lpsm_ek ¡yhddgnleb^gz¢kdbhushadf£yn`ckopjcak|kabjprof_ew~|k`dipqjj`ewujaksvqgbfs~~ughmttnjiiyvgcnnxqifju~~uneirxrkjkuxpjlquspmjv~~zpklpusnmlu|onpqyytnmv|umrsuwtnos~vspuxzutqu|xrrvz|xsuv~ysuy|zwwuw|zwwyz|yxvy~~~zywz|||zxz~~z||~|~|||~~~~||~~~~~|~~~~~~~~~~~~~~~~~~~~~~~~|~|~~~~|zyxzz||zyywz|~~yvvtxzzzwurrsz~~zsrotsxwxqplnu~~|qnhorwtwqmlkp|~wkliknsqvqlgij|~zmfahnqqppjdfgv¢¥oca\\cqkll_]^hp¢i`Yagnkok`\\_ei¨«¦sb[Udfmmm^^\\aj¤¨«¦oZZ\\^digmfWXYi®¡¥®xeNMRaonbdWNZeq~®©¨°qgTMOdhcg`OKM]q~°°­±rbSROT^bm\\PIOYv~©§¡©ª~`\\PR`en_d[NKXf|§¬¤£¬~gONTWegd_]QKVn|¨³¢ £³~h[TLT[ih]XWIN`z¤²§º~kYRNVagk]VLHQfr¬¶¢®¢~t_ILYVjcc`TLYfn¡¯£¥«¨~rdXPM__kbYSJMay­©¦c\\VZ\\fhbe]LTWr¶¥³¨dULUYfpf`WQQUo²¨¤¢i]UVW`npj\\ZYUqª¤¤¨l`RVc`qlnb]VYk¤¤¦¨wbZV[clljeaX]f¢ ribY_ciloig]cj¢|oh``mmtuoc_emu~|mgichmvsomiflz~~tpjlmqxurqmklv~~zspmswvwtpmpqy~~ywssvyxyzvuruy~~|xvwwz||zzyyxz~|||||~~~~|~~~~~~~~~~~~~~~~~~||||~~~||z|~~|xwxy|||yxxw|~|wtvwz|zwuquy~zrnsvxzytprrx~uskmqwvsqnkpv~sojgkouwrkfgs~tofjlqosqdcjq~ufaggnqoii`bk¢£~vc^cbiojjg\\ei§~uh^`_gqne`]^c¨¥~ud_\\[fljib^Zev~©¡«¡b[QWcookYXUfm~£¤¯]]P]flli`NPbw~¥­²§hXWRcndjXYU`k~§§´¦g[PTcbfe[NV`p~¨²®¬\\[I[\\dmiTVVYf~®¥®§hZRKWgfiZVRTg~§´¡©ªdMPUVfgb]PLWj|¬¶¡¯«hPMRY_hi^JPSez©«µ®fZLT[]oe\\NRM_~´²®®iYROWjmj\\TRQ\\~ª³¥ ¯§i\\TSSgcgWLGXcv¬´ ·¬s^EL\\_pmbMGR[|¢«£§®mUGLRfoc\\XKS]s¥¶¡ ²±u]NW^cdn`QSRcpµ£°¯mbLV^aeddSNTfz®¢­©uaWO`cpgdUVVZv³¨­nZYV\\_pqb^NZ\\p¬¬|dUX_hindY][_z­£¦zkU^acokkb[^ep£©wfZ_]frth`]]fx¤|fb]_dnnoe[d`p¤£|ibagfqsjkdddv~qgdimmqrgjflq~ojggptwsnikmu~skkjquurqplnt~vnnoqwzvtpmqv~zvtstwzzystty~zwvwx||zyxxy|~||zz||~~||||~~~~~~~~~~~~~~~~~~~~~~~~~~~~|z||~||zz|~|xyy||zzxxz~yuvwzywttuy~vqrtwwtsor~|omnwxusolv~uklorwupjjp~rhjjpvrhhgvxmadpusqjgfuyifiltlmb_o~l^\\appqc^_h~¡maZgokgc__o~¡f]Zikidc_d¤~oc\\XclghYXb¦¦~l`^aknk_[_c¨­~bUZahil[Ybo¦¥|`\\^^nrhUS`k¡©w[WW^gndV\\_z¤¡¥­kaU]figeZWl|£©¬h^Y\\mhm\\WXq~­§]VW^dhk`T_¨¡~m\\P^fljhT\\^s~¤¦~t[S_jpneW[h¥¬|d\\Y_gld[]\\n¦¡xk[Vcikkb^dq¤¥rfX\\hilgc`f|¡ofZekkiddci~¢k^adpniidbp~kagirnkk_iu~~wiadjosjdch~viglpwtqhhq~vlipqusrljt~vmkqwzusmsyzvppwywvsqv||uswx|zxwvy~|wvzz||zxzz~~|||~~|||~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|||~~|||z|~zyz||zxxvy~xvsyzxxusv~xupquywqoqwzqmlrwutolu|ummlrwuikou~~uginnqpoheq|idiknrlg`g|lfdjtqlhadu~~rfbamnkdc]j¡|kZ\\loph]]gu¢¥ob_aoup`\\cn~¥~x_\\]floaZ[e¢©vd^]drqk_Xcs¥¢n]_hhki^[\\o~¨¤ _\\ehsnaa^k¤¥zg\\adsrna`gq ¢£pf]arqmb]`n~¤~rj_eptriabm£~pdbjotng_exrkbhlwnjhjt~ieioqwojlp~ohgrvtvkkkuxpposvsrons~tqtvzwwsqw~xvsvz|zvtwz~zxz|||yyz|~|||~~~~||~~~~~~~~~~~~~~~~~~|||~~~|wyzz||xxvxztuvvxzurts~~wpmrsvwtnpnz~yminnqxulinumcglnrtfahn~¢|qaefotphcbhv~ib[hmlrd\\`iw¦~u^X[eonf[Uai~¨©v_^U`ogbV\\Zj¨¨¢~r]P]]kgl]XVju ®¬~gYZ`hgjdXYX°¢«©fRW[joabXU\\q¢²µ~pTQ[ammgRQ^l~°¤¤±kaQNdbig[NTl¶¬ªXTP^fqc[RXay£­­u`VQY_ni]OTb­¦¥©m[X\\^ni[]X`s¬¨ ~qWW^aqpf][Vl~¥£®vcS[bjmfYUXl¥¥l[W^pnf^W_hv¡¦¢~ibbgmtnh`ads~mebdomnog_fv~wmckoprsjeis~xpmknutsnmkrurrtwxvqqpt~~xtsxy|zyvux|yyz||~||z|~~~~~~~~~~~~~~~~~~~~~~~~~~||~~||zz|~|||zzzz~~yxvxz||zyvwuy|ywuuwyxxzvsqry|xsorswwvxrrqtx~qpnlttwsrpllsxxqnijnrutrmljn~vlfllssxtieejq~mfbekppnpjhfgrzgcccnpplmfbfjs~~vd`eckrqnjd`flz¢mf`_inlliddcft¡  ¡rmb_girsqm`c\\mq~¦£~u`aYcjkrgeaY_hu¥¨q_[dbmtsfh[XdoqldZdlnlqkfb]fq~§~vac_^llrpi`b]ew¢p__[dimtkd[Ygr¤|eb`edkvneg`]jq~¡~oia^ifppljg_`i|¢tdedlouqjkcacrypg`gksuuqgfdgp~~ulgdlpvsnlghgqvwlklkourskkjku|vpglrrusuonjru~~yrppntyvxrqmpuzwqrqruzywsrsrv|~"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Read the cut sheet",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:files"
+          }
+        },
+        {
+          "do": "double_click",
+          "target": {
+            "label": "Videos/",
+            "app": "files"
+          }
+        },
+        {
+          "do": "double_click",
+          "target": {
+            "label": "promo-ep{{ep}}/",
+            "app": "files"
+          }
+        },
+        {
+          "do": "double_click",
+          "target": {
+            "label": "cut-sheet.txt",
+            "app": "files"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Open Kdenlive",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Show applications"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:kdenlive"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Bring the reels into the Project Bin",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Add Clip or Folder",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "promo-ep{{ep}}/",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "sting.wav",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "interview-take{{take}}.wav",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "music-bed.wav",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Done",
+            "app": "kdenlive"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Lay the sting and the interview take on A1",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Add sting.wav to the timeline"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Add interview-take{{take}}.wav to the timeline"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Zoom in",
+            "app": "kdenlive"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Cut the head of the take at its source in point",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "text": "00:00:0{{rec_in}}:00",
+            "app": "kdenlive"
+          },
+          "at": [
+            0,
+            500
+          ]
+        },
+        {
+          "do": "key",
+          "key": "ArrowLeft"
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "interview-take{{take}}.wav",
+            "interaction": "*:clip:*"
+          }
+        },
+        {
+          "do": "key",
+          "key": "Shift+r"
+        },
+        {
+          "do": "key",
+          "key": "Shift+Delete"
+        }
+      ]
+    },
+    {
+      "label": "Trim the tail of the take to its source out point",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "text": "00:00:0{{rec_out}}:00",
+            "app": "kdenlive"
+          },
+          "at": [
+            0,
+            500
+          ]
+        },
+        {
+          "do": "key",
+          "key": "ArrowLeft"
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "interview-take{{take}}.wav",
+            "interaction": "*:clip:*"
+          }
+        },
+        {
+          "do": "drag",
+          "from": {
+            "label": "Trim end",
+            "app": "kdenlive"
+          },
+          "to": {
+            "text": "00:00:0{{rec_out}}:00",
+            "app": "kdenlive"
+          },
+          "to_at": [
+            0,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Add the music bed and fade it out",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Add music-bed.wav to the timeline"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Fade",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Increase Fade out"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Increase Fade out"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Increase Fade out"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Increase Fade out"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Run a black colour clip under the whole promo",
+      "gui": [
+        {
+          "do": "key",
+          "key": "Home"
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Add Color Clip",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "drag",
+          "from": {
+            "label": "Trim end",
+            "app": "kdenlive"
+          },
+          "to": {
+            "label": "music-bed.wav",
+            "interaction": "*:clip:*"
+          },
+          "to_at": [
+            990,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Title the promo",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Add Title Clip",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "type",
+          "text": "{{show}} | Ep {{ep}}"
+        },
+        {
+          "do": "drag",
+          "from": {
+            "label": "Trim end",
+            "app": "kdenlive"
+          },
+          "to": {
+            "label": "music-bed.wav",
+            "interaction": "*:clip:*"
+          },
+          "to_at": [
+            990,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Save the project",
+      "gui": [
+        {
+          "do": "key",
+          "key": "Ctrl+s"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "type",
+          "text": "promo-ep{{ep}}\n"
+        }
+      ],
+      "tool": [
+        {
+          "family": "filesystem.v1",
+          "op": "write",
+          "payload": {
+            "path": "/home/ada/Videos/promo-ep{{ep}}/promo-ep{{ep}}.cwvideo",
+            "content": "{\n  \"format\": \"computerworld-video-project\",\n  \"version\": 1,\n  \"name\": \"promo-ep{{ep}}\",\n  \"width\": 320,\n  \"height\": 180,\n  \"fps\": 24,\n  \"sample_rate\": 22050,\n  \"background\": \"000000\",\n  \"media\": [\n    {\n      \"id\": 3,\n      \"path\": \"Videos/promo-ep{{ep}}/sting.wav\",\n      \"kind\": \"audio\"\n    },\n    {\n      \"id\": 4,\n      \"path\": \"Videos/promo-ep{{ep}}/interview-take{{take}}.wav\",\n      \"kind\": \"audio\"\n    },\n    {\n      \"id\": 5,\n      \"path\": \"Videos/promo-ep{{ep}}/music-bed.wav\",\n      \"kind\": \"audio\"\n    }\n  ],\n  \"tracks\": [\n    {\n      \"id\": 1,\n      \"kind\": \"video\",\n      \"name\": \"V1\",\n      \"muted\": false,\n      \"hidden\": false,\n      \"locked\": false\n    },\n    {\n      \"id\": 2,\n      \"kind\": \"audio\",\n      \"name\": \"A1\",\n      \"muted\": false,\n      \"hidden\": false,\n      \"locked\": false\n    },\n    {\n      \"id\": 11,\n      \"kind\": \"video\",\n      \"name\": \"V2\",\n      \"muted\": false,\n      \"hidden\": false,\n      \"locked\": false\n    }\n  ],\n  \"clips\": [\n    {\n      \"id\": 10,\n      \"track\": 1,\n      \"source\": {\n        \"type\": \"color\",\n        \"color\": \"000000\"\n      },\n      \"start\": 0,\n      \"length\": {{total}},\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"Color\"\n    },\n    {\n      \"id\": 6,\n      \"track\": 2,\n      \"source\": {\n        \"type\": \"media\",\n        \"media\": 3\n      },\n      \"start\": 0,\n      \"length\": 48,\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"sting.wav\"\n    },\n    {\n      \"id\": 8,\n      \"track\": 2,\n      \"source\": {\n        \"type\": \"media\",\n        \"media\": 4\n      },\n      \"start\": 48,\n      \"length\": {{bite}},\n      \"offset\": {{offset}},\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"interview-take{{take}}.wav\"\n    },\n    {\n      \"id\": 9,\n      \"track\": 2,\n      \"source\": {\n        \"type\": \"media\",\n        \"media\": 5\n      },\n      \"start\": {{bed_at}},\n      \"length\": 72,\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 20,\n      \"name\": \"music-bed.wav\"\n    },\n    {\n      \"id\": 12,\n      \"track\": 11,\n      \"source\": {\n        \"type\": \"title\",\n        \"text\": \"{{show}} | Ep {{ep}}\",\n        \"size\": 20,\n        \"bold\": false,\n        \"color\": \"ffffff\",\n        \"background\": null,\n        \"position\": \"center\"\n      },\n      \"start\": 0,\n      \"length\": {{total}},\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"{{show}} | Ep {{ep}}\"\n    }\n  ],\n  \"transitions\": [],\n  \"next_id\": 13\n}"
+          }
+        }
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "file_has_line": {
+        "path": "/home/ada/Videos/promo-ep{{ep}}/promo-ep{{ep}}.cwvideo",
+        "line": "  \"name\": \"promo-ep{{ep}}\","
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/promo-ep{{ep}}/promo-ep{{ep}}.cwvideo",
+        "text": "\"path\": \"Videos/promo-ep{{ep}}/sting.wav\""
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/promo-ep{{ep}}/promo-ep{{ep}}.cwvideo",
+        "text": "\"path\": \"Videos/promo-ep{{ep}}/interview-take{{take}}.wav\""
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/promo-ep{{ep}}/promo-ep{{ep}}.cwvideo",
+        "text": "\"path\": \"Videos/promo-ep{{ep}}/music-bed.wav\""
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/promo-ep{{ep}}/promo-ep{{ep}}.cwvideo",
+        "text": "      \"start\": 0,\n      \"length\": 48,\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"sting.wav\""
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/promo-ep{{ep}}/promo-ep{{ep}}.cwvideo",
+        "text": "      \"start\": 48,\n      \"length\": {{bite}},\n      \"offset\": {{offset}},\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"interview-take{{take}}.wav\""
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/promo-ep{{ep}}/promo-ep{{ep}}.cwvideo",
+        "text": "      \"start\": {{bed_at}},\n      \"length\": 72,\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 20,\n      \"name\": \"music-bed.wav\""
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/promo-ep{{ep}}/promo-ep{{ep}}.cwvideo",
+        "text": "      \"start\": 0,\n      \"length\": {{total}},\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"Color\""
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/promo-ep{{ep}}/promo-ep{{ep}}.cwvideo",
+        "text": "      \"start\": 0,\n      \"length\": {{total}},\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"{{show}} | Ep {{ep}}\""
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/promo-ep{{ep}}/promo-ep{{ep}}.cwvideo",
+        "text": "\"text\": \"{{show}} | Ep {{ep}}\","
+      }
+    },
+    {
+      "file_has_line": {
+        "path": "/home/ada/Videos/promo-ep{{ep}}/promo-ep{{ep}}.cwvideo",
+        "line": "  \"transitions\": [],"
+      }
+    }
+  ]
+}

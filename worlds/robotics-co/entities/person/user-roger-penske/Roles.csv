@@ -1,0 +1,3 @@
+org,ticker,title,relationship,shares,shares as of,last filed,source,via,read_by,observed_at
+org-penske-automotive-group-inc-de,PAG,Chair & CEO,"Director,Officer,TenPercentOwner",152379,2026-06-01,2026-06-03,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+org-penske-automotive-group-inc-de,PAG,Founder,Wikidata,,,,https://www.wikidata.org/wiki/Q1975799,sparql,script:extract-wikidata,2026-10-07

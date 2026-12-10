@@ -1,0 +1,32 @@
+{
+ "entity": "user-andrew-hirsch",
+ "kind": "person",
+ "modules": [
+  "identity"
+ ],
+ "terms": [
+  "sec-edgar"
+ ],
+ "identity": {
+  "name": "Andrew Hirsch",
+  "kind": "human",
+  "title": "President & CEO"
+ },
+ "sources": [
+  {
+   "fact": "name and roles",
+   "url": "seed/drive/public-record/people/user-andrew-hirsch",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "Roles come from SEC Forms 3, 4 and 5 and Wikidata, as the seed's README says"
+  },
+  {
+   "fact": "1 role(s) at companies outside this selection left out",
+   "url": "seed/drive/public-record/people/user-andrew-hirsch/Roles.csv",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07"
+  }
+ ]
+}

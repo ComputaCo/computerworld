@@ -1,0 +1,30 @@
+{
+ "entity": "org-inmune-bio-inc-nv--xpro1595",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "XPro1595"
+ },
+ "product": {
+  "maker": "org-inmune-bio-inc-nv",
+  "summary": "Protein therapeutic targeting neuroinflammation in Alzheimer's disease",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-inmune-bio-inc-nv/Products/xpro1595/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

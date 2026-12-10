@@ -8,8 +8,9 @@ Placeholders that hold ComputaCo's names on the package registries until each ha
 | `computaco` | placeholder | placeholder | placeholder |
 | `computatrum` | placeholder | placeholder | placeholder |
 | `computaco-core` | placeholder | placeholder | placeholder |
-| `computerworld` | the owner's engine wheels (JacobFV/computerworld) | the owner's engine for Wasm (JacobFV/computerworld) | placeholder: the engine's crate takes it |
-| `computerworld-cloud` | the Python client, `python/` | the JS client, this repository's root | — |
+| `computerworld` | real package (Python/Rust wheels + sdist, repo root, `publish.yml` env `pypi`) | real package (repo root, `publish.yml` env `npm`) | engine crate at `crates/computerworld` |
+| `computerworld-cloud` | Python cloud client, `python/` (`publish.yml`) | bundled inside `computerworld` | — |
+| `computerworld-harnesses` | compiled binary-only harness wheel (no source; published from `ComputaCo/computaco-service`) | — | — |
 
 The npm scope `@computaco` is the npm organisation `computaco`.
 

@@ -1,0 +1,111 @@
+{
+ "entity": "org-1-800-flowers-com-inc-de",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "1 800 Flowers.com Inc.",
+  "legal_names": [
+   "1 800 FLOWERS COM INC"
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-DE",
+  "fiscal_year_end": "06-28",
+  "headquarters": {
+   "city": "Jericho",
+   "region": "NY"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "5990",
+   "label": "Retail-Retail Stores, NEC"
+  },
+  "ids": {
+   "sec_cik": "0001084869",
+   "ein": "113117311",
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "FLWS"
+   }
+  ],
+  "about": "1 800 Flowers.com Inc. is an operating company that trades as FLWS (Nasdaq). Its SEC industry code is 5990 (Retail-Retail Stores, NEC). It is based in Jericho, NY and is incorporated in Delaware. Its fiscal year ends on 28 June. Category: public-company (rank 1186 by revenue). Revenue for the year ended 2026-06-28: USD 1.5 billion. Net income: USD -134765000. Total assets: USD 637 million. Source: 10-K filed 2026-09-11, accession 0001084869-26-000029.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": null,
+    "sharesAsOf": null,
+    "publicFloat": 103511000,
+    "publicFloatAsOf": "2025-12-28"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-1-800-flowers-com-inc-de/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @1800FlowersCo",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-1-800-flowers-com-inc-de/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report for the year ended 2026-06-28",
+   "status": "accepted",
+   "reference": "0001084869-26-000029"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "1800FlowersCo",
+   "bio": "Retail-Retail Stores, NEC"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-1-800-flowers-com-inc-de",
+    "text": "1 800 Flowers.com Inc. reported revenue of USD 1.5 billion for the year to 2026-06-28 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

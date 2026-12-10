@@ -1,0 +1,102 @@
+{
+  "id": "tracker",
+  "kind": "issues",
+  "node": "halyard-tracker",
+  "domains": [
+    "tracker.halyardrobotics.example"
+  ],
+  "port": 80,
+  "initial_state": {
+    "workspace": "Halyard Robotics",
+    "projects": {
+      "OPS": {
+        "name": "Operations",
+        "issues": {
+          "1": {
+            "id": 1,
+            "title": "Book freight for the pilot lot",
+            "body": "25 rovers from Pearl River to Oakland, after PB2 ships.",
+            "status": "open",
+            "kind": "issue",
+            "author": "omar",
+            "assignee": "omar",
+            "comments": [],
+            "reviews": []
+          }
+        }
+      },
+      "SUP": {
+        "name": "Supplier orders: Pearl River Assembly",
+        "issues": {
+          "1": {
+            "id": 1,
+            "title": "PO HR-EVT1: EVT build kit x 5",
+            "body": "Closed: shipped 2026-08-14.",
+            "status": "closed",
+            "kind": "issue",
+            "author": "omar",
+            "assignee": "lin",
+            "comments": [
+              {
+                "author": "lin",
+                "body": "Shipped 2026-08-14, AWB 7781 2231.",
+                "tick": 40
+              }
+            ],
+            "reviews": []
+          },
+          "2": {
+            "id": 2,
+            "title": "PO HR-PB1: HR-300 main board rev B x 30",
+            "body": "Closed: shipped 2026-09-22.",
+            "status": "closed",
+            "kind": "issue",
+            "author": "omar",
+            "assignee": "lin",
+            "comments": [
+              {
+                "author": "lin",
+                "body": "Shipped 2026-09-22.",
+                "tick": 80
+              }
+            ],
+            "reviews": []
+          }
+        }
+      },
+      "HW": {
+        "name": "Hardware",
+        "issues": {
+          "1": {
+            "id": 1,
+            "title": "Motor bracket rev for the pilot build",
+            "body": "6 mm plate, fillet in the inside corner, cable hole through the upright.",
+            "status": "in_progress",
+            "kind": "issue",
+            "author": "rosa",
+            "assignee": "maya",
+            "comments": [],
+            "reviews": []
+          },
+          "2": {
+            "id": 2,
+            "title": "Battery sense divider and light-bar LED circuits",
+            "body": "Capture both in KiCad for the main board rev C.",
+            "status": "in_progress",
+            "kind": "issue",
+            "author": "rosa",
+            "assignee": "dev",
+            "comments": [],
+            "reviews": []
+          }
+        }
+      }
+    }
+  },
+  "place": {
+    "address": "198.51.100.241",
+    "link": {
+      "from": "pop-west"
+    }
+  }
+}

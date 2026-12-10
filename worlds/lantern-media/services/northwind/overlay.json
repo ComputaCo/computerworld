@@ -1,0 +1,22 @@
+{
+  "initial_state": {
+    "accounts": {
+      "google-creator-payouts": {
+        "id": "google-creator-payouts",
+        "owner": "google-treasury",
+        "kind": "checking",
+        "name": "Google LLC creator payouts (...7781)",
+        "holder": "GOOGLE LLC",
+        "number": "7300017781",
+        "balance_cents": 2500000000,
+        "ach_origination": false
+      }
+    },
+    "originators": {
+      "service:youtube": {
+        "account": "google-creator-payouts",
+        "entry_limit_cents": 100000000
+      }
+    }
+  }
+}

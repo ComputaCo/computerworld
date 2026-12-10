@@ -1,0 +1,2016 @@
+{
+ "id": "eda-555-astable",
+ "domain": "eda",
+ "instruction": "Capture the 555 astable oscillator specified in ~/Documents/KiCad/{{project}}/design-spec.txt as a new KiCad project named {{project}} in that folder: draw the schematic with the parts, values, power symbols, connections and net labels the spec gives, make it pass the electrical rules check, save it, and export the netlist and the bill of materials from the Schematic Editor.",
+ "machine": "workstation",
+ "params": [
+  {
+   "name": "project",
+   "kind": "choice",
+   "choices": [
+    "blinker-555",
+    "buzzer-driver-555",
+    "clock-gen-555",
+    "pwm-dimmer-osc",
+    "metronome-555",
+    "heartbeat-led-osc",
+    "test-tone-555",
+    "watchdog-kick-osc"
+   ]
+  },
+  {
+   "name": "r1",
+   "kind": "choice",
+   "choices": [
+    "1000",
+    "2200",
+    "4700",
+    "10000"
+   ]
+  },
+  {
+   "name": "r2",
+   "kind": "choice",
+   "choices": [
+    "6800",
+    "15000",
+    "33000",
+    "47000",
+    "68000",
+    "100000"
+   ]
+  },
+  {
+   "name": "freq",
+   "kind": "choice",
+   "choices": [
+    "1",
+    "2",
+    "5",
+    "10",
+    "50",
+    "100",
+    "440",
+    "1000"
+   ]
+  },
+  {
+   "name": "c1_nf",
+   "kind": "expr",
+   "expr": "round(1440000000 / ((r1 + 2 * r2) * freq), 1)",
+   "decimals": 1
+  },
+  {
+   "name": "c1",
+   "kind": "format",
+   "template": "{{c1_nf}}n"
+  }
+ ],
+ "setup": [
+  {
+   "path": "/home/ada/Documents/KiCad/{{project}}/design-spec.txt",
+   "content": "DESIGN SPEC: {{project}}\nNE555 astable oscillating at {{freq}} Hz, output on the connector.\nR1 = {{r1}} ohms and R2 = {{r2}} ohms. f = 1.44 / ((R1 + 2 R2) C1): size the timing\ncapacitor C1 in nF rounded to one decimal, value as that number followed by n.\n\nParts\n  U1  Timer:NE555P          NE555P\n  R1  Device:R              value {{r1}} (+5V to DIS)\n  R2  Device:R              value {{r2}} (DIS to THR/TR)\n  C1  Device:C              timing capacitor from f (THR/TR to ground)\n  C2  Device:C              10n (CV decoupling, to ground)\n  J1  Connector:Conn_01x03  pin 1 +5V, pin 2 OUT, pin 3 ground\n\nNets (use power:+5V and power:GND symbols, net labels for the rest)\n  +5V   J1 pin 1, U1 VCC (8), U1 RESET (4), R1 pin 1\n  OUT   U1 Q (3), J1 pin 2\n  DIS   U1 DIS (7), R1 pin 2, R2 pin 1\n  TRIG  U1 TR (2), U1 THR (6), R2 pin 2, C1 pin 1\n  CV    U1 CV (5), C2 pin 2 (no label needed)\n  GND   U1 GND (1), C1 pin 2, C2 pin 1, J1 pin 3\nFlag +5V and GND with PWR_FLAG at the connector.\n"
+  }
+ ],
+ "phases": [
+  {
+   "label": "Open KiCad from the application grid",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "label": "Show applications"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "KiCad"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Create the project",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pm:new"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:field:name"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "type",
+     "text": "{{project}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pro",
+      "content": "{\n  \"board\": {\n    \"design_settings\": {\n      \"defaults\": {\n        \"board_outline_line_width\": 0.05,\n        \"copper_line_width\": 0.2\n      },\n      \"rules\": {\n        \"min_clearance\": 0.2,\n        \"min_copper_edge_clearance\": 0.5,\n        \"min_hole_to_hole\": 0.25,\n        \"min_through_hole_diameter\": 0.3,\n        \"min_track_width\": 0.2,\n        \"min_via_annular_width\": 0.1,\n        \"min_via_diameter\": 0.5\n      },\n      \"track_widths\": [],\n      \"via_dimensions\": []\n    }\n  },\n  \"boards\": [],\n  \"libraries\": {\n    \"pinned_footprint_libs\": [],\n    \"pinned_symbol_libs\": []\n  },\n  \"meta\": {\n    \"filename\": \"{{project}}.kicad_pro\",\n    \"version\": 1\n  },\n  \"net_settings\": {\n    \"classes\": [\n      {\n        \"bus_width\": 12,\n        \"clearance\": 0.2,\n        \"diff_pair_gap\": 0.25,\n        \"diff_pair_width\": 0.2,\n        \"line_style\": 0,\n        \"microvia_diameter\": 0.3,\n        \"microvia_drill\": 0.1,\n        \"name\": \"Default\",\n        \"pcb_color\": \"rgba(0, 0, 0, 0.000)\",\n        \"schematic_color\": \"rgba(0, 0, 0, 0.000)\",\n        \"track_width\": 0.25,\n        \"via_diameter\": 0.6,\n        \"via_drill\": 0.3,\n        \"wire_width\": 6\n      }\n    ],\n    \"meta\": {\n      \"version\": 3\n    }\n  },\n  \"pcbnew\": {\n    \"last_paths\": {\n      \"gencad\": \"\",\n      \"idf\": \"\",\n      \"netlist\": \"\",\n      \"plot\": \"gerbers/\",\n      \"specctra_dsn\": \"\",\n      \"step\": \"\",\n      \"svg\": \"\",\n      \"vrml\": \"\"\n    }\n  },\n  \"schematic\": {\n    \"legacy_lib_dir\": \"\",\n    \"legacy_lib_list\": []\n  },\n  \"sheets\": [\n    [\n      \"\",\n      \"Root\"\n    ]\n  ],\n  \"text_variables\": {}\n}\n"
+     }
+    },
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+      "content": "(kicad_sch\n\t(version 20231120)\n\t(generator \"eeschema\")\n\t(generator_version \"8.0\")\n\t(uuid \"eb3f5322-6efa-476a-8000-000000000000\")\n\t(paper \"A4\")\n\t(title_block\n\t\t(title \"\")\n\t\t(date \"\")\n\t\t(rev \"\")\n\t\t(company \"\")\n\t)\n\t(lib_symbols)\n\t(sheet_instances\n\t\t(path \"/\" (page \"1\"))\n\t)\n)\n"
+     }
+    },
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+      "content": "(kicad_pcb\n\t(version 20240108)\n\t(generator \"pcbnew\")\n\t(generator_version \"8.0\")\n\t(general (thickness 1.6) (legacy_teardrops no))\n\t(paper \"A4\")\n\t(layers\n\t\t(0 \"F.Cu\" signal)\n\t\t(31 \"B.Cu\" signal)\n\t\t(34 \"F.Paste\" user)\n\t\t(35 \"B.Paste\" user)\n\t\t(36 \"B.SilkS\" user \"B.Silkscreen\")\n\t\t(37 \"F.SilkS\" user \"F.Silkscreen\")\n\t\t(38 \"B.Mask\" user)\n\t\t(39 \"F.Mask\" user)\n\t\t(44 \"Edge.Cuts\" user)\n\t\t(46 \"B.CrtYd\" user \"B.Courtyard\")\n\t\t(47 \"F.CrtYd\" user \"F.Courtyard\")\n\t\t(48 \"B.Fab\" user)\n\t\t(49 \"F.Fab\" user)\n\t)\n\t(setup\n\t\t(pad_to_mask_clearance 0)\n\t\t(allow_soldermask_bridges_in_footprints no)\n\t\t(pcbplotparams\n\t\t\t(layerselection 0x00010fc_ffffffff)\n\t\t\t(plot_on_all_layers_selection 0x0000000_00000000)\n\t\t\t(outputformat 1)\n\t\t\t(outputdirectory \"gerbers/\")\n\t\t)\n\t)\n\t(net 0 \"\")\n)\n"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the Schematic Editor and frame the work area",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pm:launch:sch"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Maximize or restore window",
+      "app": "kicad"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      500,
+      500
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      455,
+      526
+     ]
+    },
+    {
+     "do": "key",
+     "key": "F1"
+    },
+    {
+     "do": "key",
+     "key": "F1"
+    }
+   ]
+  },
+  {
+   "label": "Place the parts and give them their values",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:symbol"
+     }
+    },
+    {
+     "do": "type",
+     "text": "555"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:Timer:NE555P"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      568,
+      427
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:symbol"
+     }
+    },
+    {
+     "do": "type",
+     "text": "resistor"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:Device:R"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      311
+     ]
+    },
+    {
+     "do": "key",
+     "key": "e"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:field:Value"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "type",
+     "text": "{{r1}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:symbol"
+     }
+    },
+    {
+     "do": "type",
+     "text": "resistor"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:Device:R"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      486
+     ]
+    },
+    {
+     "do": "key",
+     "key": "e"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:field:Value"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "type",
+     "text": "{{r2}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:symbol"
+     }
+    },
+    {
+     "do": "type",
+     "text": "capacitor"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:Device:C"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      660
+     ]
+    },
+    {
+     "do": "key",
+     "key": "e"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:field:Value"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "type",
+     "text": "{{c1}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:symbol"
+     }
+    },
+    {
+     "do": "type",
+     "text": "capacitor"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:Device:C"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "key",
+     "key": "r"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      412,
+      427
+     ]
+    },
+    {
+     "do": "key",
+     "key": "e"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:field:Value"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "type",
+     "text": "10n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:symbol"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Conn_01x03"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:Connector:Conn_01x03"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "key",
+     "key": "x"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      236,
+      311
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:power"
+     }
+    },
+    {
+     "do": "type",
+     "text": "+5V"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:power:+5V"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      315,
+      282
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:power"
+     }
+    },
+    {
+     "do": "type",
+     "text": "+5V"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:power:+5V"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      568,
+      252
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:power"
+     }
+    },
+    {
+     "do": "type",
+     "text": "+5V"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:power:+5V"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      432,
+      486
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:power"
+     }
+    },
+    {
+     "do": "type",
+     "text": "+5V"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:power:+5V"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      223
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:power"
+     }
+    },
+    {
+     "do": "type",
+     "text": "GND"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:power:GND"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      295,
+      384
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:power"
+     }
+    },
+    {
+     "do": "type",
+     "text": "GND"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:power:GND"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      568,
+      602
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:power"
+     }
+    },
+    {
+     "do": "type",
+     "text": "GND"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:power:GND"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      353,
+      486
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:power"
+     }
+    },
+    {
+     "do": "type",
+     "text": "GND"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:power:GND"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      763
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:power"
+     }
+    },
+    {
+     "do": "type",
+     "text": "PWR_FLAG"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:power:PWR_FLAG"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      315,
+      282
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:power"
+     }
+    },
+    {
+     "do": "type",
+     "text": "PWR_FLAG"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:pick:power:PWR_FLAG"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      295,
+      384
+     ]
+    },
+    {
+     "do": "key",
+     "key": "Escape"
+    }
+   ]
+  },
+  {
+   "label": "Wire the nets pin to pin",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:wire"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      275,
+      282
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      315,
+      282
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      275,
+      311
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      315,
+      311
+     ]
+    },
+    {
+     "do": "key",
+     "key": "End"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      275,
+      340
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      295,
+      340
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      295,
+      384
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      568,
+      311
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      568,
+      252
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      490,
+      486
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      432,
+      486
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      568,
+      543
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      568,
+      602
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      490,
+      427
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      441,
+      427
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      383,
+      427
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      353,
+      427
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      353,
+      486
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      490,
+      368
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      432,
+      368
+     ]
+    },
+    {
+     "do": "key",
+     "key": "End"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      648,
+      368
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      686,
+      368
+     ]
+    },
+    {
+     "do": "key",
+     "key": "End"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      266
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      223
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      354
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      442
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      648,
+      427
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      427
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      529
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      617
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      648,
+      486
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      706,
+      486
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      706,
+      574
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      574
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      704
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      764,
+      763
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Name the nets",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:label"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      315,
+      311
+     ]
+    },
+    {
+     "do": "type",
+     "text": "OUT"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      315,
+      311
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:label"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      686,
+      368
+     ]
+    },
+    {
+     "do": "type",
+     "text": "OUT"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      686,
+      368
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:label"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      432,
+      368
+     ]
+    },
+    {
+     "do": "type",
+     "text": "TRIG"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      432,
+      368
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:label"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      735,
+      574
+     ]
+    },
+    {
+     "do": "type",
+     "text": "TRIG"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      735,
+      574
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:tool:label"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      706,
+      427
+     ]
+    },
+    {
+     "do": "type",
+     "text": "DIS"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:sch:*"
+     },
+     "at": [
+      706,
+      427
+     ]
+    },
+    {
+     "do": "key",
+     "key": "Escape"
+    }
+   ]
+  },
+  {
+   "label": "Run the electrical rules check",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:erc"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:run"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Save the schematic",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+s"
+    }
+   ],
+   "tool": [
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+      "content": "(kicad_sch\n\t(version 20231120)\n\t(generator \"eeschema\")\n\t(generator_version \"8.0\")\n\t(uuid \"eb3f5322-6efa-476a-8000-000000000000\")\n\t(paper \"A4\")\n\t(title_block\n\t\t(title \"\")\n\t\t(date \"\")\n\t\t(rev \"\")\n\t\t(company \"\")\n\t)\n\t(lib_symbols\n\t\t(symbol \"Connector:Conn_01x03\"\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim yes)\n\t\t\t(in_bom yes)\n\t\t\t(on_board yes)\n\t\t\t(property \"Reference\" \"J\"\n\t\t\t\t(at 0 6.35 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"Conn_01x03\"\n\t\t\t\t(at 0 -6.35 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"~\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Generic connector, single row, 01x03\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"connector\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"Conn_01x03_0_1\"\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.27 3.81)\n\t\t\t\t\t(end 1.27 -3.81)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type background))\n\t\t\t\t)\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.27 2.794)\n\t\t\t\t\t(end 0 2.286)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type outline))\n\t\t\t\t)\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.27 0.254)\n\t\t\t\t\t(end 0 -0.254)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type outline))\n\t\t\t\t)\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.27 -2.286)\n\t\t\t\t\t(end 0 -2.794)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type outline))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"Conn_01x03_1_1\"\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at -5.08 2.54 0)\n\t\t\t\t\t(length 3.81)\n\t\t\t\t\t(name \"Pin_1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at -5.08 0 0)\n\t\t\t\t\t(length 3.81)\n\t\t\t\t\t(name \"Pin_2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at -5.08 -2.54 0)\n\t\t\t\t\t(length 3.81)\n\t\t\t\t\t(name \"Pin_3\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"3\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"Device:C\"\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom yes)\n\t\t\t(on_board yes)\n\t\t\t(property \"Reference\" \"C\"\n\t\t\t\t(at 2.54 1.27 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"100n\"\n\t\t\t\t(at 2.54 -1.27 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"~\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Unpolarized capacitor\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"cap capacitor\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_fp_filters\" \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm Capacitor_SMD:C_0805_2012Metric\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Sim.Device\" \"C\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"C_0_1\"\n\t\t\t\t(polyline\n\t\t\t\t\t(pts (xy -2.032 0.762) (xy 2.032 0.762))\n\t\t\t\t\t(stroke (width 0.508) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t\t(polyline\n\t\t\t\t\t(pts (xy -2.032 -0.762) (xy 2.032 -0.762))\n\t\t\t\t\t(stroke (width 0.508) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"C_1_1\"\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at 0 3.81 270)\n\t\t\t\t\t(length 3.048)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at 0 -3.81 90)\n\t\t\t\t\t(length 3.048)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"Device:R\"\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom yes)\n\t\t\t(on_board yes)\n\t\t\t(property \"Reference\" \"R\"\n\t\t\t\t(at 2.54 1.27 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"10k\"\n\t\t\t\t(at 2.54 -1.27 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"~\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Resistor\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"R res resistor\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_fp_filters\" \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal Resistor_SMD:R_0805_2012Metric\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Sim.Device\" \"R\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"R_0_1\"\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.016 -2.54)\n\t\t\t\t\t(end 1.016 2.54)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"R_1_1\"\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at 0 3.81 270)\n\t\t\t\t\t(length 1.27)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at 0 -3.81 90)\n\t\t\t\t\t(length 1.27)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"Timer:NE555P\"\n\t\t\t(pin_names (offset 0))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom yes)\n\t\t\t(on_board yes)\n\t\t\t(property \"Reference\" \"U\"\n\t\t\t\t(at -7.62 8.89 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"NE555P\"\n\t\t\t\t(at 2.54 8.89 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"Package_DIP:DIP-8_W7.62mm\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"http://www.ti.com/lit/ds/symlink/ne555.pdf\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Precision Timers, 555 compatible, PDIP-8\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"single timer 555\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Sim.Device\" \"SPICE\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Sim.Type\" \"kicad_ne555\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"NE555P_0_1\"\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -7.62 7.62)\n\t\t\t\t\t(end 7.62 -7.62)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type background))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"NE555P_1_1\"\n\t\t\t\t(pin power_in line\n\t\t\t\t\t(at 0 -10.16 90)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"GND\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin input line\n\t\t\t\t\t(at -10.16 5.08 0)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"TR\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin output line\n\t\t\t\t\t(at 10.16 5.08 180)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"Q\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"3\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin input line\n\t\t\t\t\t(at -10.16 -5.08 0)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"R\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"4\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin input line\n\t\t\t\t\t(at -10.16 0 0)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"CV\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"5\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin input line\n\t\t\t\t\t(at 10.16 -5.08 180)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"THR\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"6\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin open_collector line\n\t\t\t\t\t(at 10.16 0 180)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"DIS\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"7\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin power_in line\n\t\t\t\t\t(at 0 10.16 270)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"VCC\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"8\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"power:+5V\"\n\t\t\t(power)\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom no)\n\t\t\t(on_board no)\n\t\t\t(property \"Reference\" \"#PWR\"\n\t\t\t\t(at 0 -3.81 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"+5V\"\n\t\t\t\t(at 0 3.81 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Power symbol creates a global label with name \\\"+5V\\\"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"global power\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"+5V_0_1\"\n\t\t\t\t(polyline\n\t\t\t\t\t(pts (xy 0 0) (xy 0 1.778))\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t\t(polyline\n\t\t\t\t\t(pts (xy -0.762 1.27) (xy 0 2.54) (xy 0.762 1.27))\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"+5V_1_1\"\n\t\t\t\t(pin power_in line\n\t\t\t\t\t(at 0 0 270)\n\t\t\t\t\t(length 0)\n\t\t\t\t\t(hide yes)\n\t\t\t\t\t(name \"+5V\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"power:GND\"\n\t\t\t(power)\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom no)\n\t\t\t(on_board no)\n\t\t\t(property \"Reference\" \"#PWR\"\n\t\t\t\t(at 0 -6.35 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"GND\"\n\t\t\t\t(at 0 -3.81 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Power symbol creates a global label with name \\\"GND\\\" , ground\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"global power\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"GND_0_1\"\n\t\t\t\t(polyline\n\t\t\t\t\t(pts\n\t\t\t\t\t\t(xy 0 0)\n\t\t\t\t\t\t(xy 0 -1.27)\n\t\t\t\t\t\t(xy 1.27 -1.27)\n\t\t\t\t\t\t(xy 0 -2.54)\n\t\t\t\t\t\t(xy -1.27 -1.27)\n\t\t\t\t\t\t(xy 0 -1.27)\n\t\t\t\t\t)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"GND_1_1\"\n\t\t\t\t(pin power_in line\n\t\t\t\t\t(at 0 0 90)\n\t\t\t\t\t(length 0)\n\t\t\t\t\t(hide yes)\n\t\t\t\t\t(name \"GND\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"power:PWR_FLAG\"\n\t\t\t(power)\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom no)\n\t\t\t(on_board no)\n\t\t\t(property \"Reference\" \"#FLG\"\n\t\t\t\t(at 0 4.826 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"PWR_FLAG\"\n\t\t\t\t(at 0 4.318 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"~\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Special symbol for telling ERC where power comes from\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"flag power\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"PWR_FLAG_0_1\"\n\t\t\t\t(polyline\n\t\t\t\t\t(pts\n\t\t\t\t\t\t(xy 0 0)\n\t\t\t\t\t\t(xy 0 1.27)\n\t\t\t\t\t\t(xy -1.016 1.905)\n\t\t\t\t\t\t(xy 0 2.54)\n\t\t\t\t\t\t(xy 1.016 1.905)\n\t\t\t\t\t\t(xy 0 1.27)\n\t\t\t\t\t)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"PWR_FLAG_1_1\"\n\t\t\t\t(pin power_out line\n\t\t\t\t\t(at 0 0 90)\n\t\t\t\t\t(length 0)\n\t\t\t\t\t(hide yes)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)\n\t(junction\n\t\t(at 106.68 100.33)\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000016\")\n\t)\n\t(junction\n\t\t(at 109.22 91.44)\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000012\")\n\t)\n\t(junction\n\t\t(at 167.64 104.14)\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000022\")\n\t)\n\t(junction\n\t\t(at 167.64 116.84)\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000027\")\n\t)\n\t(wire\n\t\t(pts (xy 104.14 91.44) (xy 109.22 91.44))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000011\")\n\t)\n\t(wire\n\t\t(pts (xy 104.14 93.98) (xy 109.22 93.98))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000013\")\n\t)\n\t(wire\n\t\t(pts (xy 104.14 96.52) (xy 106.68 96.52))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000014\")\n\t)\n\t(wire\n\t\t(pts (xy 106.68 96.52) (xy 106.68 100.33))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000015\")\n\t)\n\t(wire\n\t\t(pts (xy 142.24 93.98) (xy 142.24 88.9))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000017\")\n\t)\n\t(wire\n\t\t(pts (xy 132.08 109.22) (xy 124.46 109.22))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000018\")\n\t)\n\t(wire\n\t\t(pts (xy 142.24 114.3) (xy 142.24 119.38))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000019\")\n\t)\n\t(wire\n\t\t(pts (xy 132.08 104.14) (xy 125.73 104.14))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000001a\")\n\t)\n\t(wire\n\t\t(pts (xy 118.11 104.14) (xy 114.3 104.14))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000001b\")\n\t)\n\t(wire\n\t\t(pts (xy 114.3 104.14) (xy 114.3 109.22))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000001c\")\n\t)\n\t(wire\n\t\t(pts (xy 132.08 99.06) (xy 124.46 99.06))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000001d\")\n\t)\n\t(wire\n\t\t(pts (xy 152.4 99.06) (xy 157.48 99.06))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000001e\")\n\t)\n\t(wire\n\t\t(pts (xy 167.64 90.17) (xy 167.64 86.36))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000001f\")\n\t)\n\t(wire\n\t\t(pts (xy 167.64 97.79) (xy 167.64 105.41))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000020\")\n\t)\n\t(wire\n\t\t(pts (xy 152.4 104.14) (xy 167.64 104.14))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000021\")\n\t)\n\t(wire\n\t\t(pts (xy 167.64 113.03) (xy 167.64 120.65))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000023\")\n\t)\n\t(wire\n\t\t(pts (xy 152.4 109.22) (xy 160.02 109.22))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000024\")\n\t)\n\t(wire\n\t\t(pts (xy 160.02 109.22) (xy 160.02 116.84))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000025\")\n\t)\n\t(wire\n\t\t(pts (xy 160.02 116.84) (xy 167.64 116.84))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000026\")\n\t)\n\t(wire\n\t\t(pts (xy 167.64 128.27) (xy 167.64 133.35))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000028\")\n\t)\n\t(label \"OUT\"\n\t\t(at 109.22 93.98 0)\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font (size 1.27 1.27))\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000029\")\n\t)\n\t(label \"OUT\"\n\t\t(at 157.48 99.06 0)\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font (size 1.27 1.27))\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000002a\")\n\t)\n\t(label \"TRIG\"\n\t\t(at 124.46 99.06 0)\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font (size 1.27 1.27))\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000002b\")\n\t)\n\t(label \"TRIG\"\n\t\t(at 163.83 116.84 0)\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font (size 1.27 1.27))\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000002c\")\n\t)\n\t(label \"DIS\"\n\t\t(at 160.02 104.14 0)\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font (size 1.27 1.27))\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000002d\")\n\t)\n\t(symbol\n\t\t(lib_id \"Timer:NE555P\")\n\t\t(at 142.24 104.14 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000001\")\n\t\t(property \"Reference\" \"U1\"\n\t\t\t(at 134.62 95.25 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"NE555P\"\n\t\t\t(at 144.78 95.25 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Package_DIP:DIP-8_W7.62mm\"\n\t\t\t(at 142.24 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"http://www.ti.com/lit/ds/symlink/ne555.pdf\"\n\t\t\t(at 142.24 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000001\"))\n\t\t(pin \"2\" (uuid \"accd6dbf-19f4-4d7f-8000-000000000001\"))\n\t\t(pin \"3\" (uuid \"accd6cbf-19f4-4bcc-8000-000000000001\"))\n\t\t(pin \"4\" (uuid \"accd6bbf-19f4-4a19-8000-000000000001\"))\n\t\t(pin \"5\" (uuid \"accd6abf-19f4-4866-8000-000000000001\"))\n\t\t(pin \"6\" (uuid \"accd69bf-19f4-46b3-8000-000000000001\"))\n\t\t(pin \"7\" (uuid \"accd68bf-19f4-4500-8000-000000000001\"))\n\t\t(pin \"8\" (uuid \"accd77bf-19f4-4e7d-8000-000000000001\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"U1\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"Device:R\")\n\t\t(at 167.64 93.98 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000002\")\n\t\t(property \"Reference\" \"R1\"\n\t\t\t(at 170.18 92.71 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"{{r1}}\"\n\t\t\t(at 170.18 95.25 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t\t(at 167.64 93.98 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 167.64 93.98 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000002\"))\n\t\t(pin \"2\" (uuid \"accd6dbf-19f4-4d7f-8000-000000000002\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"R1\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"Device:R\")\n\t\t(at 167.64 109.22 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000003\")\n\t\t(property \"Reference\" \"R2\"\n\t\t\t(at 170.18 107.95 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"{{r2}}\"\n\t\t\t(at 170.18 110.49 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t\t(at 167.64 109.22 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 167.64 109.22 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000003\"))\n\t\t(pin \"2\" (uuid \"accd6dbf-19f4-4d7f-8000-000000000003\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"R2\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"Device:C\")\n\t\t(at 167.64 124.46 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000004\")\n\t\t(property \"Reference\" \"C1\"\n\t\t\t(at 170.18 123.19 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"{{c1}}\"\n\t\t\t(at 170.18 125.73 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\"\n\t\t\t(at 167.64 124.46 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 167.64 124.46 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000004\"))\n\t\t(pin \"2\" (uuid \"accd6dbf-19f4-4d7f-8000-000000000004\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"C1\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"Device:C\")\n\t\t(at 121.92 104.14 90)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000005\")\n\t\t(property \"Reference\" \"C2\"\n\t\t\t(at 120.65 101.6 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"10n\"\n\t\t\t(at 123.19 101.6 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\"\n\t\t\t(at 121.92 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 121.92 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000005\"))\n\t\t(pin \"2\" (uuid \"accd6dbf-19f4-4d7f-8000-000000000005\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"C2\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"Connector:Conn_01x03\")\n\t\t(at 99.06 93.98 0)\n\t\t(mirror y)\n\t\t(unit 1)\n\t\t(exclude_from_sim yes)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000006\")\n\t\t(property \"Reference\" \"J1\"\n\t\t\t(at 99.06 87.63 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"Conn_01x03\"\n\t\t\t(at 99.06 100.33 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical\"\n\t\t\t(at 99.06 93.98 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 99.06 93.98 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000006\"))\n\t\t(pin \"2\" (uuid \"accd6dbf-19f4-4d7f-8000-000000000006\"))\n\t\t(pin \"3\" (uuid \"accd6cbf-19f4-4bcc-8000-000000000006\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"J1\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:+5V\")\n\t\t(at 109.22 91.44 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000007\")\n\t\t(property \"Reference\" \"#PWR01\"\n\t\t\t(at 109.22 95.25 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"+5V\"\n\t\t\t(at 109.22 87.63 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 109.22 91.44 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 109.22 91.44 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000007\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#PWR01\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:+5V\")\n\t\t(at 142.24 88.9 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000008\")\n\t\t(property \"Reference\" \"#PWR02\"\n\t\t\t(at 142.24 92.71 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"+5V\"\n\t\t\t(at 142.24 85.09 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 142.24 88.9 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 142.24 88.9 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000008\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#PWR02\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:+5V\")\n\t\t(at 124.46 109.22 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000009\")\n\t\t(property \"Reference\" \"#PWR03\"\n\t\t\t(at 124.46 113.03 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"+5V\"\n\t\t\t(at 124.46 105.41 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 124.46 109.22 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 124.46 109.22 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000009\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#PWR03\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:+5V\")\n\t\t(at 167.64 86.36 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000000a\")\n\t\t(property \"Reference\" \"#PWR04\"\n\t\t\t(at 167.64 90.17 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"+5V\"\n\t\t\t(at 167.64 82.55 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 167.64 86.36 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 167.64 86.36 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-00000000000a\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#PWR04\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:GND\")\n\t\t(at 106.68 100.33 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000000b\")\n\t\t(property \"Reference\" \"#PWR05\"\n\t\t\t(at 106.68 106.68 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"GND\"\n\t\t\t(at 106.68 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 106.68 100.33 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 106.68 100.33 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-00000000000b\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#PWR05\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:GND\")\n\t\t(at 142.24 119.38 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000000c\")\n\t\t(property \"Reference\" \"#PWR06\"\n\t\t\t(at 142.24 125.73 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"GND\"\n\t\t\t(at 142.24 123.19 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 142.24 119.38 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 142.24 119.38 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-00000000000c\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#PWR06\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:GND\")\n\t\t(at 114.3 109.22 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000000d\")\n\t\t(property \"Reference\" \"#PWR07\"\n\t\t\t(at 114.3 115.57 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"GND\"\n\t\t\t(at 114.3 113.03 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 114.3 109.22 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 114.3 109.22 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-00000000000d\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#PWR07\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:GND\")\n\t\t(at 167.64 133.35 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000000e\")\n\t\t(property \"Reference\" \"#PWR08\"\n\t\t\t(at 167.64 139.7 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"GND\"\n\t\t\t(at 167.64 137.16 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 167.64 133.35 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 167.64 133.35 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-00000000000e\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#PWR08\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:PWR_FLAG\")\n\t\t(at 109.22 91.44 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000000f\")\n\t\t(property \"Reference\" \"#FLG01\"\n\t\t\t(at 109.22 86.614 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"PWR_FLAG\"\n\t\t\t(at 109.22 87.122 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 109.22 91.44 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 109.22 91.44 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-00000000000f\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#FLG01\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:PWR_FLAG\")\n\t\t(at 106.68 100.33 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000010\")\n\t\t(property \"Reference\" \"#FLG02\"\n\t\t\t(at 106.68 95.504 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"PWR_FLAG\"\n\t\t\t(at 106.68 96.012 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 106.68 100.33 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 106.68 100.33 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000010\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#FLG02\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(sheet_instances\n\t\t(path \"/\" (page \"1\"))\n\t)\n)\n"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Export the netlist",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:netlist"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:export"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.net",
+      "content": "(export\n\t(version \"E\")\n\t(design\n\t\t(source \"/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch\")\n\t\t(date \"2026-09-17\")\n\t\t(tool \"Eeschema 8.0.4\")\n\t\t(sheet\n\t\t\t(number \"1\")\n\t\t\t(name \"/\")\n\t\t\t(tstamps \"/\")\n\t\t\t(title_block\n\t\t\t\t(title \"\")\n\t\t\t\t(company \"\")\n\t\t\t\t(rev \"\")\n\t\t\t\t(date \"\")\n\t\t\t\t(source \"{{project}}.kicad_sch\")\n\t\t\t)\n\t\t)\n\t)\n\t(components\n\t\t(comp\n\t\t\t(ref \"C1\")\n\t\t\t(value \"{{c1}}\")\n\t\t\t(footprint \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\")\n\t\t\t(datasheet \"~\")\n\t\t\t(description \"Unpolarized capacitor\")\n\t\t\t(fields\n\t\t\t\t(field (name \"Footprint\") \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\")\n\t\t\t\t(field (name \"Datasheet\") \"~\")\n\t\t\t)\n\t\t\t(libsource (lib \"Device\") (part \"C\") (description \"Unpolarized capacitor\"))\n\t\t\t(property (name \"Sheetname\") (value \"Root\"))\n\t\t\t(sheetpath (names \"/\") (tstamps \"/\"))\n\t\t\t(tstamps \"eb3f5322-6efa-476a-8000-000000000004\")\n\t\t)\n\t\t(comp\n\t\t\t(ref \"C2\")\n\t\t\t(value \"10n\")\n\t\t\t(footprint \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\")\n\t\t\t(datasheet \"~\")\n\t\t\t(description \"Unpolarized capacitor\")\n\t\t\t(fields\n\t\t\t\t(field (name \"Footprint\") \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\")\n\t\t\t\t(field (name \"Datasheet\") \"~\")\n\t\t\t)\n\t\t\t(libsource (lib \"Device\") (part \"C\") (description \"Unpolarized capacitor\"))\n\t\t\t(property (name \"Sheetname\") (value \"Root\"))\n\t\t\t(sheetpath (names \"/\") (tstamps \"/\"))\n\t\t\t(tstamps \"eb3f5322-6efa-476a-8000-000000000005\")\n\t\t)\n\t\t(comp\n\t\t\t(ref \"J1\")\n\t\t\t(value \"Conn_01x03\")\n\t\t\t(footprint \"Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical\")\n\t\t\t(datasheet \"~\")\n\t\t\t(description \"Generic connector, single row, 01x03\")\n\t\t\t(fields\n\t\t\t\t(field\n\t\t\t\t\t(name \"Footprint\")\n\t\t\t\t\t\"Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical\"\n\t\t\t\t)\n\t\t\t\t(field (name \"Datasheet\") \"~\")\n\t\t\t)\n\t\t\t(libsource\n\t\t\t\t(lib \"Connector\")\n\t\t\t\t(part \"Conn_01x03\")\n\t\t\t\t(description \"Generic connector, single row, 01x03\")\n\t\t\t)\n\t\t\t(property (name \"Sheetname\") (value \"Root\"))\n\t\t\t(sheetpath (names \"/\") (tstamps \"/\"))\n\t\t\t(tstamps \"eb3f5322-6efa-476a-8000-000000000006\")\n\t\t)\n\t\t(comp\n\t\t\t(ref \"R1\")\n\t\t\t(value \"{{r1}}\")\n\t\t\t(footprint \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\")\n\t\t\t(datasheet \"~\")\n\t\t\t(description \"Resistor\")\n\t\t\t(fields\n\t\t\t\t(field\n\t\t\t\t\t(name \"Footprint\")\n\t\t\t\t\t\"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t\t\t)\n\t\t\t\t(field (name \"Datasheet\") \"~\")\n\t\t\t)\n\t\t\t(libsource (lib \"Device\") (part \"R\") (description \"Resistor\"))\n\t\t\t(property (name \"Sheetname\") (value \"Root\"))\n\t\t\t(sheetpath (names \"/\") (tstamps \"/\"))\n\t\t\t(tstamps \"eb3f5322-6efa-476a-8000-000000000002\")\n\t\t)\n\t\t(comp\n\t\t\t(ref \"R2\")\n\t\t\t(value \"{{r2}}\")\n\t\t\t(footprint \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\")\n\t\t\t(datasheet \"~\")\n\t\t\t(description \"Resistor\")\n\t\t\t(fields\n\t\t\t\t(field\n\t\t\t\t\t(name \"Footprint\")\n\t\t\t\t\t\"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t\t\t)\n\t\t\t\t(field (name \"Datasheet\") \"~\")\n\t\t\t)\n\t\t\t(libsource (lib \"Device\") (part \"R\") (description \"Resistor\"))\n\t\t\t(property (name \"Sheetname\") (value \"Root\"))\n\t\t\t(sheetpath (names \"/\") (tstamps \"/\"))\n\t\t\t(tstamps \"eb3f5322-6efa-476a-8000-000000000003\")\n\t\t)\n\t\t(comp\n\t\t\t(ref \"U1\")\n\t\t\t(value \"NE555P\")\n\t\t\t(footprint \"Package_DIP:DIP-8_W7.62mm\")\n\t\t\t(datasheet \"http://www.ti.com/lit/ds/symlink/ne555.pdf\")\n\t\t\t(description \"Precision Timers, 555 compatible, PDIP-8\")\n\t\t\t(fields\n\t\t\t\t(field (name \"Footprint\") \"Package_DIP:DIP-8_W7.62mm\")\n\t\t\t\t(field (name \"Datasheet\") \"http://www.ti.com/lit/ds/symlink/ne555.pdf\")\n\t\t\t)\n\t\t\t(libsource\n\t\t\t\t(lib \"Timer\")\n\t\t\t\t(part \"NE555P\")\n\t\t\t\t(description \"Precision Timers, 555 compatible, PDIP-8\")\n\t\t\t)\n\t\t\t(property (name \"Sheetname\") (value \"Root\"))\n\t\t\t(sheetpath (names \"/\") (tstamps \"/\"))\n\t\t\t(tstamps \"eb3f5322-6efa-476a-8000-000000000001\")\n\t\t)\n\t)\n\t(libparts\n\t\t(libpart\n\t\t\t(lib \"Device\")\n\t\t\t(part \"C\")\n\t\t\t(description \"Unpolarized capacitor\")\n\t\t\t(docs \"~\")\n\t\t\t(pins\n\t\t\t\t(pin (num \"1\") (name \"~\") (type \"passive\"))\n\t\t\t\t(pin (num \"2\") (name \"~\") (type \"passive\"))\n\t\t\t)\n\t\t)\n\t\t(libpart\n\t\t\t(lib \"Connector\")\n\t\t\t(part \"Conn_01x03\")\n\t\t\t(description \"Generic connector, single row, 01x03\")\n\t\t\t(docs \"~\")\n\t\t\t(pins\n\t\t\t\t(pin (num \"1\") (name \"Pin_1\") (type \"passive\"))\n\t\t\t\t(pin (num \"2\") (name \"Pin_2\") (type \"passive\"))\n\t\t\t\t(pin (num \"3\") (name \"Pin_3\") (type \"passive\"))\n\t\t\t)\n\t\t)\n\t\t(libpart\n\t\t\t(lib \"Device\")\n\t\t\t(part \"R\")\n\t\t\t(description \"Resistor\")\n\t\t\t(docs \"~\")\n\t\t\t(pins\n\t\t\t\t(pin (num \"1\") (name \"~\") (type \"passive\"))\n\t\t\t\t(pin (num \"2\") (name \"~\") (type \"passive\"))\n\t\t\t)\n\t\t)\n\t\t(libpart\n\t\t\t(lib \"Timer\")\n\t\t\t(part \"NE555P\")\n\t\t\t(description \"Precision Timers, 555 compatible, PDIP-8\")\n\t\t\t(docs \"http://www.ti.com/lit/ds/symlink/ne555.pdf\")\n\t\t\t(pins\n\t\t\t\t(pin (num \"1\") (name \"GND\") (type \"power_in\"))\n\t\t\t\t(pin (num \"2\") (name \"TR\") (type \"input\"))\n\t\t\t\t(pin (num \"3\") (name \"Q\") (type \"output\"))\n\t\t\t\t(pin (num \"4\") (name \"R\") (type \"input\"))\n\t\t\t\t(pin (num \"5\") (name \"CV\") (type \"input\"))\n\t\t\t\t(pin (num \"6\") (name \"THR\") (type \"input\"))\n\t\t\t\t(pin (num \"7\") (name \"DIS\") (type \"open_collector\"))\n\t\t\t\t(pin (num \"8\") (name \"VCC\") (type \"power_in\"))\n\t\t\t)\n\t\t)\n\t)\n\t(nets\n\t\t(net\n\t\t\t(code \"1\")\n\t\t\t(name \"+5V\")\n\t\t\t(class \"Default\")\n\t\t\t(node\n\t\t\t\t(ref \"J1\")\n\t\t\t\t(pin \"1\")\n\t\t\t\t(pinfunction \"Pin_1\")\n\t\t\t\t(pintype \"passive\")\n\t\t\t)\n\t\t\t(node (ref \"R1\") (pin \"1\") (pintype \"passive\"))\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"4\")\n\t\t\t\t(pinfunction \"R\")\n\t\t\t\t(pintype \"input\")\n\t\t\t)\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"8\")\n\t\t\t\t(pinfunction \"VCC\")\n\t\t\t\t(pintype \"power_in\")\n\t\t\t)\n\t\t)\n\t\t(net\n\t\t\t(code \"2\")\n\t\t\t(name \"DIS\")\n\t\t\t(class \"Default\")\n\t\t\t(node (ref \"R1\") (pin \"2\") (pintype \"passive\"))\n\t\t\t(node (ref \"R2\") (pin \"1\") (pintype \"passive\"))\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"7\")\n\t\t\t\t(pinfunction \"DIS\")\n\t\t\t\t(pintype \"open_collector\")\n\t\t\t)\n\t\t)\n\t\t(net\n\t\t\t(code \"3\")\n\t\t\t(name \"GND\")\n\t\t\t(class \"Default\")\n\t\t\t(node (ref \"C1\") (pin \"2\") (pintype \"passive\"))\n\t\t\t(node (ref \"C2\") (pin \"1\") (pintype \"passive\"))\n\t\t\t(node\n\t\t\t\t(ref \"J1\")\n\t\t\t\t(pin \"3\")\n\t\t\t\t(pinfunction \"Pin_3\")\n\t\t\t\t(pintype \"passive\")\n\t\t\t)\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"1\")\n\t\t\t\t(pinfunction \"GND\")\n\t\t\t\t(pintype \"power_in\")\n\t\t\t)\n\t\t)\n\t\t(net\n\t\t\t(code \"4\")\n\t\t\t(name \"Net-(C2-Pad2)\")\n\t\t\t(class \"Default\")\n\t\t\t(node (ref \"C2\") (pin \"2\") (pintype \"passive\"))\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"5\")\n\t\t\t\t(pinfunction \"CV\")\n\t\t\t\t(pintype \"input\")\n\t\t\t)\n\t\t)\n\t\t(net\n\t\t\t(code \"5\")\n\t\t\t(name \"OUT\")\n\t\t\t(class \"Default\")\n\t\t\t(node\n\t\t\t\t(ref \"J1\")\n\t\t\t\t(pin \"2\")\n\t\t\t\t(pinfunction \"Pin_2\")\n\t\t\t\t(pintype \"passive\")\n\t\t\t)\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"3\")\n\t\t\t\t(pinfunction \"Q\")\n\t\t\t\t(pintype \"output\")\n\t\t\t)\n\t\t)\n\t\t(net\n\t\t\t(code \"6\")\n\t\t\t(name \"TRIG\")\n\t\t\t(class \"Default\")\n\t\t\t(node (ref \"C1\") (pin \"1\") (pintype \"passive\"))\n\t\t\t(node (ref \"R2\") (pin \"2\") (pintype \"passive\"))\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"2\")\n\t\t\t\t(pinfunction \"TR\")\n\t\t\t\t(pintype \"input\")\n\t\t\t)\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"6\")\n\t\t\t\t(pinfunction \"THR\")\n\t\t\t\t(pintype \"input\")\n\t\t\t)\n\t\t)\n\t)\n)\n"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Export the bill of materials",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:sch:bom"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:export"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:cancel"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.csv",
+      "content": "\"Reference\",\"Value\",\"Datasheet\",\"Footprint\",\"Qty\",\"DNP\"\n\"C1\",\"{{c1}}\",\"~\",\"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\",\"1\",\"\"\n\"C2\",\"10n\",\"~\",\"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\",\"1\",\"\"\n\"J1\",\"Conn_01x03\",\"~\",\"Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical\",\"1\",\"\"\n\"R1\",\"{{r1}}\",\"~\",\"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\",\"1\",\"\"\n\"R2\",\"{{r2}}\",\"~\",\"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\",\"1\",\"\"\n\"U1\",\"NE555P\",\"http://www.ti.com/lit/ds/symlink/ne555.pdf\",\"Package_DIP:DIP-8_W7.62mm\",\"1\",\"\"\n"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "file_equals": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pro",
+    "content": "{\n  \"board\": {\n    \"design_settings\": {\n      \"defaults\": {\n        \"board_outline_line_width\": 0.05,\n        \"copper_line_width\": 0.2\n      },\n      \"rules\": {\n        \"min_clearance\": 0.2,\n        \"min_copper_edge_clearance\": 0.5,\n        \"min_hole_to_hole\": 0.25,\n        \"min_through_hole_diameter\": 0.3,\n        \"min_track_width\": 0.2,\n        \"min_via_annular_width\": 0.1,\n        \"min_via_diameter\": 0.5\n      },\n      \"track_widths\": [],\n      \"via_dimensions\": []\n    }\n  },\n  \"boards\": [],\n  \"libraries\": {\n    \"pinned_footprint_libs\": [],\n    \"pinned_symbol_libs\": []\n  },\n  \"meta\": {\n    \"filename\": \"{{project}}.kicad_pro\",\n    \"version\": 1\n  },\n  \"net_settings\": {\n    \"classes\": [\n      {\n        \"bus_width\": 12,\n        \"clearance\": 0.2,\n        \"diff_pair_gap\": 0.25,\n        \"diff_pair_width\": 0.2,\n        \"line_style\": 0,\n        \"microvia_diameter\": 0.3,\n        \"microvia_drill\": 0.1,\n        \"name\": \"Default\",\n        \"pcb_color\": \"rgba(0, 0, 0, 0.000)\",\n        \"schematic_color\": \"rgba(0, 0, 0, 0.000)\",\n        \"track_width\": 0.25,\n        \"via_diameter\": 0.6,\n        \"via_drill\": 0.3,\n        \"wire_width\": 6\n      }\n    ],\n    \"meta\": {\n      \"version\": 3\n    }\n  },\n  \"pcbnew\": {\n    \"last_paths\": {\n      \"gencad\": \"\",\n      \"idf\": \"\",\n      \"netlist\": \"\",\n      \"plot\": \"gerbers/\",\n      \"specctra_dsn\": \"\",\n      \"step\": \"\",\n      \"svg\": \"\",\n      \"vrml\": \"\"\n    }\n  },\n  \"schematic\": {\n    \"legacy_lib_dir\": \"\",\n    \"legacy_lib_list\": []\n  },\n  \"sheets\": [\n    [\n      \"\",\n      \"Root\"\n    ]\n  ],\n  \"text_variables\": {}\n}\n"
+   }
+  },
+  {
+   "file_equals": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.csv",
+    "content": "\"Reference\",\"Value\",\"Datasheet\",\"Footprint\",\"Qty\",\"DNP\"\n\"C1\",\"{{c1}}\",\"~\",\"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\",\"1\",\"\"\n\"C2\",\"10n\",\"~\",\"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\",\"1\",\"\"\n\"J1\",\"Conn_01x03\",\"~\",\"Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical\",\"1\",\"\"\n\"R1\",\"{{r1}}\",\"~\",\"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\",\"1\",\"\"\n\"R2\",\"{{r2}}\",\"~\",\"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\",\"1\",\"\"\n\"U1\",\"NE555P\",\"http://www.ti.com/lit/ds/symlink/ne555.pdf\",\"Package_DIP:DIP-8_W7.62mm\",\"1\",\"\"\n"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "(kicad_sch\n\t(version 20231120)\n\t(generator \"eeschema\")\n\t(generator_version \"8.0\")\n\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t(paper \"A4\")\n\t(title_block\n\t\t(title \"\")\n\t\t(date \"\")\n\t\t(rev \"\")\n\t\t(company \"\")\n\t)\n\t(lib_symbols\n\t\t(symbol \"Connector:Conn_01x03\"\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim yes)\n\t\t\t(in_bom yes)\n\t\t\t(on_board yes)\n\t\t\t(property \"Reference\" \"J\"\n\t\t\t\t(at 0 6.35 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"Conn_01x03\"\n\t\t\t\t(at 0 -6.35 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"~\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Generic connector, single row, 01x03\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"connector\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"Conn_01x03_0_1\"\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.27 3.81)\n\t\t\t\t\t(end 1.27 -3.81)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type background))\n\t\t\t\t)\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.27 2.794)\n\t\t\t\t\t(end 0 2.286)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type outline))\n\t\t\t\t)\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.27 0.254)\n\t\t\t\t\t(end 0 -0.254)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type outline))\n\t\t\t\t)\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.27 -2.286)\n\t\t\t\t\t(end 0 -2.794)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type outline))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"Conn_01x03_1_1\"\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at -5.08 2.54 0)\n\t\t\t\t\t(length 3.81)\n\t\t\t\t\t(name \"Pin_1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at -5.08 0 0)\n\t\t\t\t\t(length 3.81)\n\t\t\t\t\t(name \"Pin_2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at -5.08 -2.54 0)\n\t\t\t\t\t(length 3.81)\n\t\t\t\t\t(name \"Pin_3\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"3\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"Device:C\"\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom yes)\n\t\t\t(on_board yes)\n\t\t\t(property \"Reference\" \"C\"\n\t\t\t\t(at 2.54 1.27 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"100n\"\n\t\t\t\t(at 2.54 -1.27 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"~\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Unpolarized capacitor\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"cap capacitor\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_fp_filters\" \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm Capacitor_SMD:C_0805_2012Metric\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Sim.Device\" \"C\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"C_0_1\"\n\t\t\t\t(polyline\n\t\t\t\t\t(pts (xy -2.032 0.762) (xy 2.032 0.762))\n\t\t\t\t\t(stroke (width 0.508) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t\t(polyline\n\t\t\t\t\t(pts (xy -2.032 -0.762) (xy 2.032 -0.762))\n\t\t\t\t\t(stroke (width 0.508) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"C_1_1\"\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at 0 3.81 270)\n\t\t\t\t\t(length 3.048)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at 0 -3.81 90)\n\t\t\t\t\t(length 3.048)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"Device:R\"\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom yes)\n\t\t\t(on_board yes)\n\t\t\t(property \"Reference\" \"R\"\n\t\t\t\t(at 2.54 1.27 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"10k\"\n\t\t\t\t(at 2.54 -1.27 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"~\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Resistor\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"R res resistor\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_fp_filters\" \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal Resistor_SMD:R_0805_2012Metric\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Sim.Device\" \"R\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"R_0_1\"\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.016 -2.54)\n\t\t\t\t\t(end 1.016 2.54)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"R_1_1\"\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at 0 3.81 270)\n\t\t\t\t\t(length 1.27)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at 0 -3.81 90)\n\t\t\t\t\t(length 1.27)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"Timer:NE555P\"\n\t\t\t(pin_names (offset 0))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom yes)\n\t\t\t(on_board yes)\n\t\t\t(property \"Reference\" \"U\"\n\t\t\t\t(at -7.62 8.89 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"NE555P\"\n\t\t\t\t(at 2.54 8.89 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"Package_DIP:DIP-8_W7.62mm\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"http://www.ti.com/lit/ds/symlink/ne555.pdf\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Precision Timers, 555 compatible, PDIP-8\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"single timer 555\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Sim.Device\" \"SPICE\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Sim.Type\" \"kicad_ne555\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"NE555P_0_1\"\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -7.62 7.62)\n\t\t\t\t\t(end 7.62 -7.62)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type background))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"NE555P_1_1\"\n\t\t\t\t(pin power_in line\n\t\t\t\t\t(at 0 -10.16 90)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"GND\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin input line\n\t\t\t\t\t(at -10.16 5.08 0)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"TR\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin output line\n\t\t\t\t\t(at 10.16 5.08 180)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"Q\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"3\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin input line\n\t\t\t\t\t(at -10.16 -5.08 0)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"R\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"4\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin input line\n\t\t\t\t\t(at -10.16 0 0)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"CV\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"5\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin input line\n\t\t\t\t\t(at 10.16 -5.08 180)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"THR\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"6\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin open_collector line\n\t\t\t\t\t(at 10.16 0 180)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"DIS\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"7\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin power_in line\n\t\t\t\t\t(at 0 10.16 270)\n\t\t\t\t\t(length 2.54)\n\t\t\t\t\t(name \"VCC\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"8\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"power:+5V\"\n\t\t\t(power)\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom no)\n\t\t\t(on_board no)\n\t\t\t(property \"Reference\" \"#PWR\"\n\t\t\t\t(at 0 -3.81 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"+5V\"\n\t\t\t\t(at 0 3.81 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Power symbol creates a global label with name \\\"+5V\\\"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"global power\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"+5V_0_1\"\n\t\t\t\t(polyline\n\t\t\t\t\t(pts (xy 0 0) (xy 0 1.778))\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t\t(polyline\n\t\t\t\t\t(pts (xy -0.762 1.27) (xy 0 2.54) (xy 0.762 1.27))\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"+5V_1_1\"\n\t\t\t\t(pin power_in line\n\t\t\t\t\t(at 0 0 270)\n\t\t\t\t\t(length 0)\n\t\t\t\t\t(hide yes)\n\t\t\t\t\t(name \"+5V\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"power:GND\"\n\t\t\t(power)\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom no)\n\t\t\t(on_board no)\n\t\t\t(property \"Reference\" \"#PWR\"\n\t\t\t\t(at 0 -6.35 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"GND\"\n\t\t\t\t(at 0 -3.81 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Power symbol creates a global label with name \\\"GND\\\" , ground\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"global power\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"GND_0_1\"\n\t\t\t\t(polyline\n\t\t\t\t\t(pts\n\t\t\t\t\t\t(xy 0 0)\n\t\t\t\t\t\t(xy 0 -1.27)\n\t\t\t\t\t\t(xy 1.27 -1.27)\n\t\t\t\t\t\t(xy 0 -2.54)\n\t\t\t\t\t\t(xy -1.27 -1.27)\n\t\t\t\t\t\t(xy 0 -1.27)\n\t\t\t\t\t)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"GND_1_1\"\n\t\t\t\t(pin power_in line\n\t\t\t\t\t(at 0 0 90)\n\t\t\t\t\t(length 0)\n\t\t\t\t\t(hide yes)\n\t\t\t\t\t(name \"GND\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"power:PWR_FLAG\"\n\t\t\t(power)\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom no)\n\t\t\t(on_board no)\n\t\t\t(property \"Reference\" \"#FLG\"\n\t\t\t\t(at 0 4.826 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"PWR_FLAG\"\n\t\t\t\t(at 0 4.318 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"~\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Special symbol for telling ERC where power comes from\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"flag power\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"PWR_FLAG_0_1\"\n\t\t\t\t(polyline\n\t\t\t\t\t(pts\n\t\t\t\t\t\t(xy 0 0)\n\t\t\t\t\t\t(xy 0 1.27)\n\t\t\t\t\t\t(xy -1.016 1.905)\n\t\t\t\t\t\t(xy 0 2.54)\n\t\t\t\t\t\t(xy 1.016 1.905)\n\t\t\t\t\t\t(xy 0 1.27)\n\t\t\t\t\t)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"PWR_FLAG_1_1\"\n\t\t\t\t(pin power_out line\n\t\t\t\t\t(at 0 0 90)\n\t\t\t\t\t(length 0)\n\t\t\t\t\t(hide yes)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)\n\t(junction\n\t\t(at 106.68 100.33)\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(junction\n\t\t(at 109.22 91.44)\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(junction\n\t\t(at 167.64 104.14)\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(junction\n\t\t(at 167.64 116.84)\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 104.14 91.44) (xy 109.22 91.44))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 104.14 93.98) (xy 109.22 93.98))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 104.14 96.52) (xy 106.68 96.52))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 106.68 96.52) (xy 106.68 100.33))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 142.24 93.98) (xy 142.24 88.9))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 132.08 109.22) (xy 124.46 109.22))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 142.24 114.3) (xy 142.24 119.38))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 132.08 104.14) (xy 125.73 104.14))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 118.11 104.14) (xy 114.3 104.14))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 114.3 104.14) (xy 114.3 109.22))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 132.08 99.06) (xy 124.46 99.06))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 152.4 99.06) (xy 157.48 99.06))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 167.64 90.17) (xy 167.64 86.36))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 167.64 97.79) (xy 167.64 105.41))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 152.4 104.14) (xy 167.64 104.14))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 167.64 113.03) (xy 167.64 120.65))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 152.4 109.22) (xy 160.02 109.22))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 160.02 109.22) (xy 160.02 116.84))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 160.02 116.84) (xy 167.64 116.84))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(wire\n\t\t(pts (xy 167.64 128.27) (xy 167.64 133.35))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(label \"OUT\"\n\t\t(at 109.22 93.98 0)\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font (size 1.27 1.27))\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(label \"OUT\"\n\t\t(at 157.48 99.06 0)\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font (size 1.27 1.27))\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(label \"TRIG\"\n\t\t(at 124.46 99.06 0)\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font (size 1.27 1.27))\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(label \"TRIG\"\n\t\t(at 163.83 116.84 0)\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font (size 1.27 1.27))\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(label \"DIS\"\n\t\t(at 160.02 104.14 0)\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font (size 1.27 1.27))\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t)\n\t(symbol\n\t\t(lib_id \"Timer:NE555P\")\n\t\t(at 142.24 104.14 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"U1\"\n\t\t\t(at 134.62 95.25 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"NE555P\"\n\t\t\t(at 144.78 95.25 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Package_DIP:DIP-8_W7.62mm\"\n\t\t\t(at 142.24 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"http://www.ti.com/lit/ds/symlink/ne555.pdf\"\n\t\t\t(at 142.24 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"U1\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"Device:R\")\n\t\t(at 167.64 93.98 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"R1\"\n\t\t\t(at 170.18 92.71 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"{{r1}}\"\n\t\t\t(at 170.18 95.25 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t\t(at 167.64 93.98 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 167.64 93.98 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"R1\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"Device:R\")\n\t\t(at 167.64 109.22 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"R2\"\n\t\t\t(at 170.18 107.95 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"{{r2}}\"\n\t\t\t(at 170.18 110.49 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t\t(at 167.64 109.22 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 167.64 109.22 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"R2\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"Device:C\")\n\t\t(at 167.64 124.46 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"C1\"\n\t\t\t(at 170.18 123.19 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"{{c1}}\"\n\t\t\t(at 170.18 125.73 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\"\n\t\t\t(at 167.64 124.46 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 167.64 124.46 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"C1\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"Device:C\")\n\t\t(at 121.92 104.14 90)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"C2\"\n\t\t\t(at 120.65 101.6 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"10n\"\n\t\t\t(at 123.19 101.6 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\"\n\t\t\t(at 121.92 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 121.92 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"C2\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"Connector:Conn_01x03\")\n\t\t(at 99.06 93.98 0)\n\t\t(mirror y)\n\t\t(unit 1)\n\t\t(exclude_from_sim yes)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"J1\"\n\t\t\t(at 99.06 87.63 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"Conn_01x03\"\n\t\t\t(at 99.06 100.33 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical\"\n\t\t\t(at 99.06 93.98 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 99.06 93.98 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"J1\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:+5V\")\n\t\t(at 109.22 91.44 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"#PWR01\"\n\t\t\t(at 109.22 95.25 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"+5V\"\n\t\t\t(at 109.22 87.63 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 109.22 91.44 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 109.22 91.44 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"#PWR01\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:+5V\")\n\t\t(at 142.24 88.9 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"#PWR02\"\n\t\t\t(at 142.24 92.71 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"+5V\"\n\t\t\t(at 142.24 85.09 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 142.24 88.9 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 142.24 88.9 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"#PWR02\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:+5V\")\n\t\t(at 124.46 109.22 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"#PWR03\"\n\t\t\t(at 124.46 113.03 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"+5V\"\n\t\t\t(at 124.46 105.41 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 124.46 109.22 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 124.46 109.22 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"#PWR03\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:+5V\")\n\t\t(at 167.64 86.36 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"#PWR04\"\n\t\t\t(at 167.64 90.17 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"+5V\"\n\t\t\t(at 167.64 82.55 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 167.64 86.36 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 167.64 86.36 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"#PWR04\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:GND\")\n\t\t(at 106.68 100.33 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"#PWR05\"\n\t\t\t(at 106.68 106.68 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"GND\"\n\t\t\t(at 106.68 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 106.68 100.33 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 106.68 100.33 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"#PWR05\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:GND\")\n\t\t(at 142.24 119.38 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"#PWR06\"\n\t\t\t(at 142.24 125.73 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"GND\"\n\t\t\t(at 142.24 123.19 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 142.24 119.38 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 142.24 119.38 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"#PWR06\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:GND\")\n\t\t(at 114.3 109.22 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"#PWR07\"\n\t\t\t(at 114.3 115.57 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"GND\"\n\t\t\t(at 114.3 113.03 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 114.3 109.22 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 114.3 109.22 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"#PWR07\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:GND\")\n\t\t(at 167.64 133.35 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"#PWR08\"\n\t\t\t(at 167.64 139.7 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"GND\"\n\t\t\t(at 167.64 137.16 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 167.64 133.35 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 167.64 133.35 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"#PWR08\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:PWR_FLAG\")\n\t\t(at 109.22 91.44 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"#FLG01\"\n\t\t\t(at 109.22 86.614 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"PWR_FLAG\"\n\t\t\t(at 109.22 87.122 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 109.22 91.44 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 109.22 91.44 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"#FLG01\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:PWR_FLAG\")\n\t\t(at 106.68 100.33 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\")\n\t\t(property \"Reference\" \"#FLG02\"\n\t\t\t(at 106.68 95.504 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"PWR_FLAG\"\n\t\t\t(at 106.68 96.012 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 106.68 100.33 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 106.68 100.33 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+    "text": "\" (reference \"#FLG02\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(sheet_instances\n\t\t(path \"/\" (page \"1\"))\n\t)\n)\n"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.net",
+    "text": "(export\n\t(version \"E\")\n\t(design\n\t\t(source \"/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch\")\n\t\t"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.net",
+    "text": "\n\t\t(tool \"Eeschema 8.0.4\")\n\t\t(sheet\n\t\t\t(number \"1\")\n\t\t\t(name \"/\")\n\t\t\t(tstamps \"/\")\n\t\t\t(title_block\n\t\t\t\t(title \"\")\n\t\t\t\t(company \"\")\n\t\t\t\t(rev \"\")\n\t\t\t\t(date \"\")\n\t\t\t\t(source \"{{project}}.kicad_sch\")\n\t\t\t)\n\t\t)\n\t)\n\t(components\n\t\t(comp\n\t\t\t(ref \"C1\")\n\t\t\t(value \"{{c1}}\")\n\t\t\t(footprint \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\")\n\t\t\t(datasheet \"~\")\n\t\t\t(description \"Unpolarized capacitor\")\n\t\t\t(fields\n\t\t\t\t(field (name \"Footprint\") \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\")\n\t\t\t\t(field (name \"Datasheet\") \"~\")\n\t\t\t)\n\t\t\t(libsource (lib \"Device\") (part \"C\") (description \"Unpolarized capacitor\"))\n\t\t\t(property (name \"Sheetname\") (value \"Root\"))\n\t\t\t(sheetpath (names \"/\") (tstamps \"/\"))\n\t\t\t(tstamps \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.net",
+    "text": "\")\n\t\t)\n\t\t(comp\n\t\t\t(ref \"C2\")\n\t\t\t(value \"10n\")\n\t\t\t(footprint \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\")\n\t\t\t(datasheet \"~\")\n\t\t\t(description \"Unpolarized capacitor\")\n\t\t\t(fields\n\t\t\t\t(field (name \"Footprint\") \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\")\n\t\t\t\t(field (name \"Datasheet\") \"~\")\n\t\t\t)\n\t\t\t(libsource (lib \"Device\") (part \"C\") (description \"Unpolarized capacitor\"))\n\t\t\t(property (name \"Sheetname\") (value \"Root\"))\n\t\t\t(sheetpath (names \"/\") (tstamps \"/\"))\n\t\t\t(tstamps \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.net",
+    "text": "\")\n\t\t)\n\t\t(comp\n\t\t\t(ref \"J1\")\n\t\t\t(value \"Conn_01x03\")\n\t\t\t(footprint \"Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical\")\n\t\t\t(datasheet \"~\")\n\t\t\t(description \"Generic connector, single row, 01x03\")\n\t\t\t(fields\n\t\t\t\t(field\n\t\t\t\t\t(name \"Footprint\")\n\t\t\t\t\t\"Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical\"\n\t\t\t\t)\n\t\t\t\t(field (name \"Datasheet\") \"~\")\n\t\t\t)\n\t\t\t(libsource\n\t\t\t\t(lib \"Connector\")\n\t\t\t\t(part \"Conn_01x03\")\n\t\t\t\t(description \"Generic connector, single row, 01x03\")\n\t\t\t)\n\t\t\t(property (name \"Sheetname\") (value \"Root\"))\n\t\t\t(sheetpath (names \"/\") (tstamps \"/\"))\n\t\t\t(tstamps \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.net",
+    "text": "\")\n\t\t)\n\t\t(comp\n\t\t\t(ref \"R1\")\n\t\t\t(value \"{{r1}}\")\n\t\t\t(footprint \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\")\n\t\t\t(datasheet \"~\")\n\t\t\t(description \"Resistor\")\n\t\t\t(fields\n\t\t\t\t(field\n\t\t\t\t\t(name \"Footprint\")\n\t\t\t\t\t\"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t\t\t)\n\t\t\t\t(field (name \"Datasheet\") \"~\")\n\t\t\t)\n\t\t\t(libsource (lib \"Device\") (part \"R\") (description \"Resistor\"))\n\t\t\t(property (name \"Sheetname\") (value \"Root\"))\n\t\t\t(sheetpath (names \"/\") (tstamps \"/\"))\n\t\t\t(tstamps \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.net",
+    "text": "\")\n\t\t)\n\t\t(comp\n\t\t\t(ref \"R2\")\n\t\t\t(value \"{{r2}}\")\n\t\t\t(footprint \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\")\n\t\t\t(datasheet \"~\")\n\t\t\t(description \"Resistor\")\n\t\t\t(fields\n\t\t\t\t(field\n\t\t\t\t\t(name \"Footprint\")\n\t\t\t\t\t\"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t\t\t)\n\t\t\t\t(field (name \"Datasheet\") \"~\")\n\t\t\t)\n\t\t\t(libsource (lib \"Device\") (part \"R\") (description \"Resistor\"))\n\t\t\t(property (name \"Sheetname\") (value \"Root\"))\n\t\t\t(sheetpath (names \"/\") (tstamps \"/\"))\n\t\t\t(tstamps \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.net",
+    "text": "\")\n\t\t)\n\t\t(comp\n\t\t\t(ref \"U1\")\n\t\t\t(value \"NE555P\")\n\t\t\t(footprint \"Package_DIP:DIP-8_W7.62mm\")\n\t\t\t(datasheet \"http://www.ti.com/lit/ds/symlink/ne555.pdf\")\n\t\t\t(description \"Precision Timers, 555 compatible, PDIP-8\")\n\t\t\t(fields\n\t\t\t\t(field (name \"Footprint\") \"Package_DIP:DIP-8_W7.62mm\")\n\t\t\t\t(field (name \"Datasheet\") \"http://www.ti.com/lit/ds/symlink/ne555.pdf\")\n\t\t\t)\n\t\t\t(libsource\n\t\t\t\t(lib \"Timer\")\n\t\t\t\t(part \"NE555P\")\n\t\t\t\t(description \"Precision Timers, 555 compatible, PDIP-8\")\n\t\t\t)\n\t\t\t(property (name \"Sheetname\") (value \"Root\"))\n\t\t\t(sheetpath (names \"/\") (tstamps \"/\"))\n\t\t\t(tstamps \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.net",
+    "text": "\")\n\t\t)\n\t)\n\t(libparts\n\t\t(libpart\n\t\t\t(lib \"Device\")\n\t\t\t(part \"C\")\n\t\t\t(description \"Unpolarized capacitor\")\n\t\t\t(docs \"~\")\n\t\t\t(pins\n\t\t\t\t(pin (num \"1\") (name \"~\") (type \"passive\"))\n\t\t\t\t(pin (num \"2\") (name \"~\") (type \"passive\"))\n\t\t\t)\n\t\t)\n\t\t(libpart\n\t\t\t(lib \"Connector\")\n\t\t\t(part \"Conn_01x03\")\n\t\t\t(description \"Generic connector, single row, 01x03\")\n\t\t\t(docs \"~\")\n\t\t\t(pins\n\t\t\t\t(pin (num \"1\") (name \"Pin_1\") (type \"passive\"))\n\t\t\t\t(pin (num \"2\") (name \"Pin_2\") (type \"passive\"))\n\t\t\t\t(pin (num \"3\") (name \"Pin_3\") (type \"passive\"))\n\t\t\t)\n\t\t)\n\t\t(libpart\n\t\t\t(lib \"Device\")\n\t\t\t(part \"R\")\n\t\t\t(description \"Resistor\")\n\t\t\t(docs \"~\")\n\t\t\t(pins\n\t\t\t\t(pin (num \"1\") (name \"~\") (type \"passive\"))\n\t\t\t\t(pin (num \"2\") (name \"~\") (type \"passive\"))\n\t\t\t)\n\t\t)\n\t\t(libpart\n\t\t\t(lib \"Timer\")\n\t\t\t(part \"NE555P\")\n\t\t\t(description \"Precision Timers, 555 compatible, PDIP-8\")\n\t\t\t(docs \"http://www.ti.com/lit/ds/symlink/ne555.pdf\")\n\t\t\t(pins\n\t\t\t\t(pin (num \"1\") (name \"GND\") (type \"power_in\"))\n\t\t\t\t(pin (num \"2\") (name \"TR\") (type \"input\"))\n\t\t\t\t(pin (num \"3\") (name \"Q\") (type \"output\"))\n\t\t\t\t(pin (num \"4\") (name \"R\") (type \"input\"))\n\t\t\t\t(pin (num \"5\") (name \"CV\") (type \"input\"))\n\t\t\t\t(pin (num \"6\") (name \"THR\") (type \"input\"))\n\t\t\t\t(pin (num \"7\") (name \"DIS\") (type \"open_collector\"))\n\t\t\t\t(pin (num \"8\") (name \"VCC\") (type \"power_in\"))\n\t\t\t)\n\t\t)\n\t)\n\t(nets\n\t\t(net\n\t\t\t(code \"1\")\n\t\t\t(name \"+5V\")\n\t\t\t(class \"Default\")\n\t\t\t(node\n\t\t\t\t(ref \"J1\")\n\t\t\t\t(pin \"1\")\n\t\t\t\t(pinfunction \"Pin_1\")\n\t\t\t\t(pintype \"passive\")\n\t\t\t)\n\t\t\t(node (ref \"R1\") (pin \"1\") (pintype \"passive\"))\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"4\")\n\t\t\t\t(pinfunction \"R\")\n\t\t\t\t(pintype \"input\")\n\t\t\t)\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"8\")\n\t\t\t\t(pinfunction \"VCC\")\n\t\t\t\t(pintype \"power_in\")\n\t\t\t)\n\t\t)\n\t\t(net\n\t\t\t(code \"2\")\n\t\t\t(name \"DIS\")\n\t\t\t(class \"Default\")\n\t\t\t(node (ref \"R1\") (pin \"2\") (pintype \"passive\"))\n\t\t\t(node (ref \"R2\") (pin \"1\") (pintype \"passive\"))\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"7\")\n\t\t\t\t(pinfunction \"DIS\")\n\t\t\t\t(pintype \"open_collector\")\n\t\t\t)\n\t\t)\n\t\t(net\n\t\t\t(code \"3\")\n\t\t\t(name \"GND\")\n\t\t\t(class \"Default\")\n\t\t\t(node (ref \"C1\") (pin \"2\") (pintype \"passive\"))\n\t\t\t(node (ref \"C2\") (pin \"1\") (pintype \"passive\"))\n\t\t\t(node\n\t\t\t\t(ref \"J1\")\n\t\t\t\t(pin \"3\")\n\t\t\t\t(pinfunction \"Pin_3\")\n\t\t\t\t(pintype \"passive\")\n\t\t\t)\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"1\")\n\t\t\t\t(pinfunction \"GND\")\n\t\t\t\t(pintype \"power_in\")\n\t\t\t)\n\t\t)\n\t\t(net\n\t\t\t(code \"4\")\n\t\t\t(name \"Net-(C2-Pad2)\")\n\t\t\t(class \"Default\")\n\t\t\t(node (ref \"C2\") (pin \"2\") (pintype \"passive\"))\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"5\")\n\t\t\t\t(pinfunction \"CV\")\n\t\t\t\t(pintype \"input\")\n\t\t\t)\n\t\t)\n\t\t(net\n\t\t\t(code \"5\")\n\t\t\t(name \"OUT\")\n\t\t\t(class \"Default\")\n\t\t\t(node\n\t\t\t\t(ref \"J1\")\n\t\t\t\t(pin \"2\")\n\t\t\t\t(pinfunction \"Pin_2\")\n\t\t\t\t(pintype \"passive\")\n\t\t\t)\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"3\")\n\t\t\t\t(pinfunction \"Q\")\n\t\t\t\t(pintype \"output\")\n\t\t\t)\n\t\t)\n\t\t(net\n\t\t\t(code \"6\")\n\t\t\t(name \"TRIG\")\n\t\t\t(class \"Default\")\n\t\t\t(node (ref \"C1\") (pin \"1\") (pintype \"passive\"))\n\t\t\t(node (ref \"R2\") (pin \"2\") (pintype \"passive\"))\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"2\")\n\t\t\t\t(pinfunction \"TR\")\n\t\t\t\t(pintype \"input\")\n\t\t\t)\n\t\t\t(node\n\t\t\t\t(ref \"U1\")\n\t\t\t\t(pin \"6\")\n\t\t\t\t(pinfunction \"THR\")\n\t\t\t\t(pintype \"input\")\n\t\t\t)\n\t\t)\n\t)\n)\n"
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "initial_state": {
+  "accounts": {
+   "tb-halyard": {
+    "id": "tb-halyard",
+    "owner": "nina",
+    "users": [
+     "omar",
+     "rosa"
+    ],
+    "kind": "checking",
+    "name": "Halyard Europe BV (...0001)",
+    "holder": "HALYARD EUROPE BV",
+    "iban": "NL96CWTU0000000001",
+    "balance_cents": 5000000
+   },
+   "tb-buyer-rahman": {
+    "id": "tb-buyer-rahman",
+    "owner": "buyer-rahman",
+    "kind": "checking",
+    "name": "Gulf Logistics Robotics BV (...0206)",
+    "holder": "GULF LOGISTICS ROBOTICS BV",
+    "iban": "NL93CWTU0000910206",
+    "balance_cents": 20000000
+   }
+  }
+ }
+}

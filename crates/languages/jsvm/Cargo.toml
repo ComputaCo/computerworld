@@ -1,0 +1,14 @@
+[package]
+name = "cw-jsvm"
+version.workspace = true
+edition.workspace = true
+license = "MIT AND Unicode-3.0"
+description = "A deterministic JavaScript (ES2020 core, Node-flavoured) interpreter for simulated computers."
+repository.workspace = true
+homepage.workspace = true
+[dependencies]
+cw-script-host = { version = "0.4.0", path = "../script-host" }
+cw-regex = { version = "0.4.0", path = "../regex" }
+cw-tz = { version = "0.4.0", path = "../tz" }
+cw-zlib = { version = "0.4.0", path = "../zlib" }
+sha2.workspace = true

@@ -1,0 +1,107 @@
+/* Government portals: the official-site banner, a seal and the office's name, a plain
+   navigation bar, cards for each step. The office's colour comes in as custom
+   properties on <html>; a skin is a class on <body>. */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html {
+  --accent: #1a4480; --ink: #1b1b1b; --muted: #565c65; --surface: #f0f0f0; --paper: #ffffff;
+  --rule: #dfe1e2; --good: #00a91c; --warn: #b38c00; --bad: #b50909;
+}
+body {
+  font-family: "Source Sans 3", Arial, sans-serif; font-size: 15px; line-height: 22px; color: var(--ink);
+  background: var(--surface);
+}
+a { color: var(--accent); }
+h1, h2, h3, p { margin: 0; }
+ul, ol { margin: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+.banner { background: #f0f0f0; color: #1b1b1b; font-size: 12px; line-height: 24px; border-bottom: 1px solid var(--rule); }
+.banner .flag { color: var(--accent); margin-right: 6px; }
+header.top { background: var(--paper); }
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.seal {
+  width: 44px; height: 44px; border-radius: 22px; background: var(--accent); color: #fff;
+  font-weight: 700; font-size: 15px; line-height: 44px; text-align: center; display: block;
+}
+.names { display: flex; flex-direction: column; }
+.jur { color: var(--muted); font-size: 13px; line-height: 16px; }
+.agency { font-size: 20px; line-height: 26px; font-weight: 700; }
+.who { color: var(--muted); font-size: 13px; }
+nav.nav { background: var(--accent); }
+.navrow { display: flex; gap: 4px; }
+nav.nav a { color: #fff; text-decoration: none; padding: 10px 14px; font-weight: 600; display: block; }
+nav.nav a.on { background: rgba(0, 0, 0, 0.25); }
+
+main.main { padding-top: 24px; padding-bottom: 32px; }
+.head { margin-bottom: 18px; }
+.head h1, .hero h1 { font-size: 28px; line-height: 36px; font-weight: 700; }
+.sub { color: var(--muted); margin-top: 4px; }
+.hero { margin-bottom: 18px; }
+.card { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 20px; margin-bottom: 18px; }
+.card h2 { font-size: 18px; line-height: 24px; font-weight: 700; margin-bottom: 10px; }
+.card h3 { font-size: 16px; line-height: 22px; margin: 12px 0 6px 0; }
+.card p { margin-bottom: 6px; }
+.card.error { border-left: 6px solid var(--bad); }
+.card.good { border-left: 6px solid var(--good); }
+.card.warnbox { border-left: 6px solid var(--warn); }
+.notice { background: #e7f6f8; border-left: 6px solid #00bde3; padding: 12px 16px; margin-bottom: 18px; }
+.muted { color: var(--muted); }
+.meta { color: var(--muted); font-size: 13px; }
+.empty { color: var(--muted); }
+.big { font-size: 24px; line-height: 32px; font-weight: 700; font-family: "JetBrains Mono", "Courier New", monospace; }
+.big-link { font-size: 17px; font-weight: 700; }
+ul.services { padding: 0; list-style-type: none; }
+ul.services li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+ul.list { padding: 0; list-style-type: none; }
+ul.list li { padding: 10px 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; }
+
+.field { margin-bottom: 16px; }
+.field label { display: block; font-weight: 700; margin-bottom: 4px; }
+.field input, .field textarea {
+  width: 100%; border: 1px solid #565c65; border-radius: 0; padding: 8px 10px; font-size: 15px;
+  line-height: 22px; color: var(--ink); background: #fff; font-family: inherit;
+}
+.field textarea { font-family: "JetBrains Mono", "Courier New", monospace; font-size: 13px; }
+.field.invalid { border-left: 4px solid var(--bad); padding-left: 12px; }
+.err { color: var(--bad); font-weight: 700; }
+.hint { color: var(--muted); font-size: 13px; }
+.row { display: flex; gap: 12px; }
+.row .field { flex: 1; }
+button {
+  background: var(--accent); color: #fff; border: 0; border-radius: 4px; padding: 10px 20px;
+  font-weight: 700; font-size: 15px; line-height: 22px; cursor: pointer;
+}
+button.quiet { background: var(--paper); color: var(--ink); border: 1px solid #565c65; }
+.inline-forms { display: flex; gap: 8px; }
+.attest { font-style: italic; }
+.steps { padding-left: 20px; margin-bottom: 14px; }
+.progress { display: flex; gap: 8px; padding: 0; list-style-type: none; margin-bottom: 18px; flex-wrap: wrap; }
+.progress li { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 2px 12px; font-size: 13px; }
+.progress li.on { border-color: var(--accent); font-weight: 700; }
+.edit-links { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.comments { margin-bottom: 10px; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; color: var(--muted); font-size: 13px; font-weight: 700; padding: 8px; border-bottom: 2px solid var(--rule); }
+td { padding: 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.kv th { width: 34%; border-bottom: 1px solid var(--rule); color: var(--ink); }
+
+.badge { display: inline-block; border-radius: 2px; padding: 0 8px; font-size: 13px; font-weight: 700; background: #dfe1e2; color: var(--ink); margin-bottom: 8px; }
+.badge.good { background: #ecf3ec; color: #154c21; }
+.badge.warn { background: #faf3d1; color: #6b5a00; }
+.badge.bad { background: #f4e3db; color: var(--bad); }
+
+.letter { background: #fff; border: 1px solid var(--rule); padding: 32px; max-width: 760px; }
+.letter .lh { border-bottom: 2px solid var(--accent); padding-bottom: 8px; margin-bottom: 16px; }
+.letter .ldate, .letter .ref { color: var(--muted); }
+.letter .to { white-space: pre-wrap; margin: 12px 0; }
+.letter h2 { font-size: 18px; margin: 12px 0; }
+pre.body { white-space: pre-wrap; font-family: inherit; font-size: 15px; line-height: 22px; margin: 0; }
+
+footer.foot { background: #dfe1e2; padding: 20px 0; font-size: 13px; color: var(--ink); }
+
+body.skin-federal nav.nav { background: #162e51; }
+body.skin-city .seal { border-radius: 4px; }
+body.skin-post nav.nav { background: #333366; }

@@ -1,0 +1,271 @@
+{
+  "id": "office-code-change-control",
+  "domain": "regulatory",
+  "instruction": "QA has accepted change request CR-2026-{{cr}} (~/QA/requests). Open ~/QA in Visual Studio Code and write its change-control record, CC-2026-{{cr}}.md in ~/QA/records, from the request memo, following ~/QA/templates/change-control-format.txt and the layout of the last approved record, CC-2026-0398.md. Save it.",
+  "machine": "workstation",
+  "params": [
+    {
+      "name": "crn",
+      "kind": "integer",
+      "min": 401,
+      "max": 489
+    },
+    {
+      "name": "equipment",
+      "kind": "choice",
+      "choices": [
+        "HPLC system",
+        "dissolution tester",
+        "UV-Vis spectrophotometer",
+        "Karl Fischer titrator",
+        "particle size analyzer"
+      ]
+    },
+    {
+      "name": "assetn",
+      "kind": "integer",
+      "min": 120,
+      "max": 860
+    },
+    {
+      "name": "roomn",
+      "kind": "integer",
+      "min": 101,
+      "max": 148
+    },
+    {
+      "name": "requester",
+      "kind": "choice",
+      "choices": [
+        "Priya Raman",
+        "Tomasz Nowak",
+        "Grace Adeyemi",
+        "Luis Ortega",
+        "Hannah Becker"
+      ]
+    },
+    {
+      "name": "vo",
+      "kind": "integer",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "name": "vn",
+      "kind": "integer",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "reason",
+      "kind": "choice",
+      "choices": [
+        "the vendor ends support for the installed version on 2026-12-31",
+        "the installed version has a known defect in audit-trail export",
+        "site IT requires the vendor's cybersecurity patch",
+        "the installed version cannot run on the replacement controller PC"
+      ]
+    },
+    {
+      "name": "day",
+      "kind": "integer",
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "impl",
+      "kind": "integer",
+      "min": 10,
+      "max": 30
+    },
+    {
+      "name": "sopn",
+      "kind": "integer",
+      "min": 101,
+      "max": 189
+    },
+    {
+      "name": "formn",
+      "kind": "integer",
+      "min": 201,
+      "max": 289
+    },
+    {
+      "name": "cr",
+      "kind": "format",
+      "template": "0{{crn}}"
+    },
+    {
+      "name": "asset",
+      "kind": "format",
+      "template": "QCL-{{assetn}}"
+    },
+    {
+      "name": "room",
+      "kind": "format",
+      "template": "B2-{{roomn}}"
+    },
+    {
+      "name": "old",
+      "kind": "format",
+      "template": "4.{{vo}}"
+    },
+    {
+      "name": "new",
+      "kind": "format",
+      "template": "5.{{vn}}"
+    },
+    {
+      "name": "sop",
+      "kind": "format",
+      "template": "SOP-QC-{{sopn}}"
+    },
+    {
+      "name": "form",
+      "kind": "format",
+      "template": "FRM-QC-{{formn}}"
+    }
+  ],
+  "setup": [
+    {
+      "path": "/home/ada/QA/requests/CR-2026-{{cr}}.txt",
+      "content": "CHANGE REQUEST CR-2026-{{cr}}\nTo: Quality Assurance - Change Control\nFrom: {{requester}}, Quality Control\nDate: 2026-09-{{day}}\nSubject: {{equipment}} {{asset}} - controller firmware upgrade\n\nHi QA,\n\nWe need to upgrade the controller firmware on our {{equipment}} (asset {{asset}}, room {{room}}) from version {{old}} to version {{new}}, because {{reason}}. The vendor's release notes list no change to the measurement method. The instrument stores GMP data, so the audit trail has to be re-verified after the upgrade, and the verification protocol for the instrument is VP-{{asset}}.\n\nWe would like to do it on 2026-10-{{impl}}. It touches {{sop}} (operation) and the instrument logbook form {{form}}; analysts will need a read-and-understand on the revised SOP.\n\nThanks,\n{{requester}}\n"
+    },
+    {
+      "path": "/home/ada/QA/templates/change-control-format.txt",
+      "content": "CHANGE CONTROL RECORDS - FORMAT (SOP-QA-012, section 6)\n\n1. One Markdown file per change in ~/QA/records, named CC-2026-<request number>.md.\n2. First line: \"# Change Control CC-2026-<number>\", then these level-2 headings in order:\n   1. Summary, 2. Description of Change, 3. Impact Assessment, 4. Implementation Plan,\n   5. Regulatory Statement, 6. Approvals.\n3. Summary is a Field | Value table with the rows Change number, Title, Requested by,\n   Asset, Location, Classification, Target date.\n4. Classification: Major for any change to the software or firmware of a GxP\n   computerized system; Minor for a like-for-like replacement.\n5. Impact Assessment is an Area | Impact | Action table with the rows Validation,\n   Data integrity, Documentation, Training.\n6. The Regulatory Statement reads exactly:\n   This change has been assessed for its impact on product quality, patient safety and data integrity in accordance with SOP-QA-012 and 21 CFR Part 11.\n7. Approvals is a Role | Name | Signature | Date table: Change owner (the requester)\n   and QA reviewer. Leave signatures and dates blank; they are signed in the eQMS.\n8. Follow the layout of the last approved record exactly.\n"
+    },
+    {
+      "path": "/home/ada/QA/records/CC-2026-0398.md",
+      "content": "# Change Control CC-2026-0398\n\n## 1. Summary\n\n| Field | Value |\n|---|---|\n| Change number | CC-2026-0398 |\n| Title | Karl Fischer titrator QCL-207 controller firmware upgrade 2.3 to 2.4 |\n| Requested by | Daniel Okoro, Quality Control |\n| Asset | QCL-207 |\n| Location | Room B2-117 |\n| Classification | Major |\n| Target date | 2026-08-21 |\n\n## 2. Description of Change\n\nUpgrade the controller firmware of the Karl Fischer titrator QCL-207 in room B2-117 from version 2.3 to version 2.4, because the installed version mislabels drift values in printed reports.\n\n## 3. Impact Assessment\n\n| Area | Impact | Action |\n|---|---|---|\n| Validation | Yes | Execute verification protocol VP-QCL-207 before release to use |\n| Data integrity | Yes | Re-verify the audit trail and electronic records after the upgrade |\n| Documentation | Yes | Revise SOP-QC-114 and FRM-QC-231 |\n| Training | Yes | Read-and-understand on the revised SOP-QC-114 before release to use |\n\n## 4. Implementation Plan\n\n1. Back up the instrument configuration and data.\n2. Install firmware 2.4 under vendor supervision.\n3. Execute VP-QCL-207 and the audit-trail check.\n4. Release the instrument to use after QA approval.\n\n## 5. Regulatory Statement\n\nThis change has been assessed for its impact on product quality, patient safety and data integrity in accordance with SOP-QA-012 and 21 CFR Part 11.\n\n## 6. Approvals\n\n| Role | Name | Signature | Date |\n|---|---|---|---|\n| Change owner | Daniel Okoro | | |\n| QA reviewer | | | |\n"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Open the QA folder in Visual Studio Code",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:code"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Open Folder...",
+            "app": "code"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "QA",
+            "app": "code"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "OK",
+            "app": "code"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Read the request memo, the format rules and the last record",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "requests",
+            "app": "code"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "CR-2026-{{cr}}.txt",
+            "app": "code"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "templates",
+            "app": "code"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "change-control-format.txt",
+            "app": "code"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "records",
+            "app": "code"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "CC-2026-0398.md",
+            "app": "code"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Create the record beside the last one",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "New File...",
+            "app": "code"
+          }
+        },
+        {
+          "do": "type",
+          "text": "CC-2026-{{cr}}.md\n"
+        }
+      ]
+    },
+    {
+      "label": "Write the record",
+      "gui": [
+        {
+          "do": "type",
+          "text": "# Change Control CC-2026-{{cr}}\n\n## 1. Summary\n\n| Field | Value |\n|---|---|\n| Change number | CC-2026-{{cr}} |\n| Title | {{equipment}} {{asset}} controller firmware upgrade {{old}} to {{new}} |\n| Requested by | {{requester}}, Quality Control |\n| Asset | {{asset}} |\n| Location | Room {{room}} |\n| Classification | Major |\n| Target date | 2026-10-{{impl}} |\n\n## 2. Description of Change\n\nUpgrade the controller firmware of the {{equipment}} {{asset}} in room {{room}} from version {{old}} to version {{new}}, because {{reason}}.\n\n## 3. Impact Assessment\n\n| Area | Impact | Action |\n|---|---|---|\n| Validation | Yes | Execute verification protocol VP-{{asset}} before release to use |\n| Data integrity | Yes | Re-verify the audit trail and electronic records after the upgrade |\n| Documentation | Yes | Revise {{sop}} and {{form}} |\n| Training | Yes | Read-and-understand on the revised {{sop}} before release to use |\n\n## 4. Implementation Plan\n\n1. Back up the instrument configuration and data.\n2. Install firmware {{new}} under vendor supervision.\n3. Execute VP-{{asset}} and the audit-trail check.\n4. Release the instrument to use after QA approval.\n\n## 5. Regulatory Statement\n\nThis change has been assessed for its impact on product quality, patient safety and data integrity in accordance with SOP-QA-012 and 21 CFR Part 11.\n\n## 6. Approvals\n\n| Role | Name | Signature | Date |\n|---|---|---|---|\n| Change owner | {{requester}} | | |\n| QA reviewer | | | |\n"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+s"
+        }
+      ],
+      "tool": [
+        {
+          "family": "filesystem.v1",
+          "op": "write",
+          "payload": {
+            "path": "/home/ada/QA/records/CC-2026-{{cr}}.md",
+            "content": "# Change Control CC-2026-{{cr}}\n\n## 1. Summary\n\n| Field | Value |\n|---|---|\n| Change number | CC-2026-{{cr}} |\n| Title | {{equipment}} {{asset}} controller firmware upgrade {{old}} to {{new}} |\n| Requested by | {{requester}}, Quality Control |\n| Asset | {{asset}} |\n| Location | Room {{room}} |\n| Classification | Major |\n| Target date | 2026-10-{{impl}} |\n\n## 2. Description of Change\n\nUpgrade the controller firmware of the {{equipment}} {{asset}} in room {{room}} from version {{old}} to version {{new}}, because {{reason}}.\n\n## 3. Impact Assessment\n\n| Area | Impact | Action |\n|---|---|---|\n| Validation | Yes | Execute verification protocol VP-{{asset}} before release to use |\n| Data integrity | Yes | Re-verify the audit trail and electronic records after the upgrade |\n| Documentation | Yes | Revise {{sop}} and {{form}} |\n| Training | Yes | Read-and-understand on the revised {{sop}} before release to use |\n\n## 4. Implementation Plan\n\n1. Back up the instrument configuration and data.\n2. Install firmware {{new}} under vendor supervision.\n3. Execute VP-{{asset}} and the audit-trail check.\n4. Release the instrument to use after QA approval.\n\n## 5. Regulatory Statement\n\nThis change has been assessed for its impact on product quality, patient safety and data integrity in accordance with SOP-QA-012 and 21 CFR Part 11.\n\n## 6. Approvals\n\n| Role | Name | Signature | Date |\n|---|---|---|---|\n| Change owner | {{requester}} | | |\n| QA reviewer | | | |\n"
+          }
+        }
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "file_equals": {
+        "path": "/home/ada/QA/records/CC-2026-{{cr}}.md",
+        "content": "# Change Control CC-2026-{{cr}}\n\n## 1. Summary\n\n| Field | Value |\n|---|---|\n| Change number | CC-2026-{{cr}} |\n| Title | {{equipment}} {{asset}} controller firmware upgrade {{old}} to {{new}} |\n| Requested by | {{requester}}, Quality Control |\n| Asset | {{asset}} |\n| Location | Room {{room}} |\n| Classification | Major |\n| Target date | 2026-10-{{impl}} |\n\n## 2. Description of Change\n\nUpgrade the controller firmware of the {{equipment}} {{asset}} in room {{room}} from version {{old}} to version {{new}}, because {{reason}}.\n\n## 3. Impact Assessment\n\n| Area | Impact | Action |\n|---|---|---|\n| Validation | Yes | Execute verification protocol VP-{{asset}} before release to use |\n| Data integrity | Yes | Re-verify the audit trail and electronic records after the upgrade |\n| Documentation | Yes | Revise {{sop}} and {{form}} |\n| Training | Yes | Read-and-understand on the revised {{sop}} before release to use |\n\n## 4. Implementation Plan\n\n1. Back up the instrument configuration and data.\n2. Install firmware {{new}} under vendor supervision.\n3. Execute VP-{{asset}} and the audit-trail check.\n4. Release the instrument to use after QA approval.\n\n## 5. Regulatory Statement\n\nThis change has been assessed for its impact on product quality, patient safety and data integrity in accordance with SOP-QA-012 and 21 CFR Part 11.\n\n## 6. Approvals\n\n| Role | Name | Signature | Date |\n|---|---|---|---|\n| Change owner | {{requester}} | | |\n| QA reviewer | | | |\n"
+      }
+    }
+  ]
+}

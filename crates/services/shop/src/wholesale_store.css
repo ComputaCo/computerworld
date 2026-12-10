@@ -1,0 +1,18 @@
+/* store: styles of wholesale_store.rs, read after wholesale.css. */
+.store-nav { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e2e2; font-size: 13px; }
+.store-nav a { color: #1557c0; }
+.store-nav a:hover { text-decoration: underline; }
+.store-nav a[aria-current] { color: var(--ink); font-weight: 700; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0; padding: 12px 16px; border-radius: 12px; background: var(--panel); }
+.facts .fact { font-size: 14px; }
+.tr .c.n { width: 84px; overflow-wrap: anywhere; }
+.wide-table .tr .c.wide { min-width: 120px; }
+.tips { margin: 4px 0 12px; padding-left: 20px; font-size: 13px; color: var(--muted); }
+.variant { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 8px 0; padding: 10px 14px; border-radius: 12px; background: var(--panel); }
+.desk-main .variant form { margin: 0; }
+.profile .banner-line { font-size: 16px; line-height: 22px; font-weight: 700; }
+.badge + .badge { margin-left: 6px; }
+@media (max-width: 900px) {
+  .tr .c.n { width: auto; }
+  .wide-table .tr .c.wide { min-width: 0; }
+}

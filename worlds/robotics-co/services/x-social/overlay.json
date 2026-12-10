@@ -1,0 +1,107 @@
+{
+  "initial_state": {
+    "accounts": {
+      "HalyardRobotics": {
+        "handle": "HalyardRobotics",
+        "name": "Halyard Robotics",
+        "actor": "jo",
+        "bio": "Tote rovers for the aisles you already have. R1 ships this fall.",
+        "location": "Oakland, CA",
+        "followers": 2140,
+        "following": 180,
+        "verified": true,
+        "site": "http://shop.halyardrobotics.example/"
+      },
+      "rosadelgado": {
+        "handle": "rosadelgado",
+        "name": "Rosa Delgado",
+        "actor": "rosa",
+        "bio": "CTO @HalyardRobotics. Robots that carry the boring stuff.",
+        "location": "Oakland, CA",
+        "followers": 3870,
+        "following": 412,
+        "verified": false,
+        "site": ""
+      },
+      "ninasells": {
+        "handle": "ninasells",
+        "name": "Nina Petrova",
+        "actor": "nina",
+        "bio": "Sales @HalyardRobotics. Ask me about fleets.",
+        "location": "Chicago, IL",
+        "followers": 910,
+        "following": 300,
+        "verified": false,
+        "site": ""
+      },
+      "casey_dc_ops": {
+        "handle": "casey_dc_ops",
+        "name": "Casey Brooks",
+        "actor": "casey",
+        "bio": "Ops manager, Northgate Fulfillment DC2. Fewer steps per pick.",
+        "location": "Reno, NV",
+        "followers": 640,
+        "following": 520,
+        "verified": false,
+        "site": ""
+      },
+      "warehousewire": {
+        "handle": "warehousewire",
+        "name": "Warehouse Wire",
+        "actor": null,
+        "bio": "Intralogistics news, daily.",
+        "location": "",
+        "followers": 48200,
+        "following": 90,
+        "verified": true,
+        "site": ""
+      }
+    },
+    "posts": {
+      "p-901": {
+        "id": "p-901",
+        "author": "HalyardRobotics",
+        "text": "Six weeks, one rover, aisles 4-11: the Northgate pilot cut walking minutes per picker shift by 31%. More soon.",
+        "tick": 2,
+        "likes": 88,
+        "reposts": 21
+      },
+      "p-902": {
+        "id": "p-902",
+        "author": "warehousewire",
+        "text": "Autonomous tote movers are the quiet story of peak season: small fleets, no new racking.",
+        "tick": 3,
+        "likes": 410,
+        "reposts": 96
+      },
+      "p-903": {
+        "id": "p-903",
+        "author": "casey_dc_ops",
+        "text": "Our pilot rover got a name from the night shift. It is Gus. Gus is very punctual.",
+        "tick": 4,
+        "likes": 57,
+        "reposts": 4
+      }
+    },
+    "follows": {
+      "jo": [
+        "warehousewire",
+        "rosadelgado",
+        "ninasells"
+      ],
+      "rosa": [
+        "HalyardRobotics",
+        "warehousewire"
+      ],
+      "nina": [
+        "HalyardRobotics",
+        "casey_dc_ops"
+      ],
+      "casey": [
+        "HalyardRobotics",
+        "warehousewire",
+        "ninasells"
+      ]
+    }
+  }
+}

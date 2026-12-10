@@ -1,0 +1,772 @@
+{
+  "id": "media-session-opener",
+  "domain": "media",
+  "instruction": "Build the opening titles for session S{{session}} in Kdenlive from the graphics brief in ~/Videos: the three title cards in the brief's styles and timings, dissolves between them, the fades it asks for, black underneath, and save the project in ~/Videos as s{{session}}-opener.",
+  "machine": "workstation",
+  "params": [
+    {
+      "name": "event",
+      "kind": "choice",
+      "choices": [
+        "Northwind DevConf 2026",
+        "PyCascades 2026",
+        "Open Source Summit Lisbon",
+        "RustFest Zagreb",
+        "Data Engineering Days",
+        "CloudNative Nordics"
+      ]
+    },
+    {
+      "name": "talk",
+      "kind": "choice",
+      "choices": [
+        "Scaling Postgres Without Tears",
+        "Observability on a Budget",
+        "Type-Safe APIs at Scale",
+        "Shipping Wasm to Production",
+        "Zero-Downtime Schema Migrations",
+        "What We Learned Running Kafka"
+      ]
+    },
+    {
+      "name": "speaker",
+      "kind": "choice",
+      "choices": [
+        "Amara Okonkwo",
+        "Tomasz Wierzbicki",
+        "Lucia Ferreira",
+        "Hiroshi Tanabe",
+        "Grace Mbeki",
+        "Dmitri Volkov",
+        "Priya Raman"
+      ]
+    },
+    {
+      "name": "role",
+      "kind": "choice",
+      "choices": [
+        "Staff Engineer",
+        "Principal Engineer",
+        "Engineering Manager",
+        "Developer Advocate",
+        "SRE Lead"
+      ]
+    },
+    {
+      "name": "session",
+      "kind": "integer",
+      "min": 10,
+      "max": 96
+    },
+    {
+      "name": "t1",
+      "kind": "integer",
+      "min": 2,
+      "max": 3
+    },
+    {
+      "name": "n2",
+      "kind": "integer",
+      "min": 2,
+      "max": 3
+    },
+    {
+      "name": "n3",
+      "kind": "integer",
+      "min": 2,
+      "max": 3
+    },
+    {
+      "name": "t2",
+      "kind": "sum",
+      "of": [
+        "t1",
+        "n2"
+      ]
+    },
+    {
+      "name": "t3",
+      "kind": "sum",
+      "of": [
+        "t2",
+        "n3"
+      ]
+    },
+    {
+      "name": "len1",
+      "kind": "sum",
+      "of": [
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1",
+        "t1"
+      ]
+    },
+    {
+      "name": "len2",
+      "kind": "sum",
+      "of": [
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2",
+        "n2"
+      ]
+    },
+    {
+      "name": "len3",
+      "kind": "sum",
+      "of": [
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3",
+        "n3"
+      ]
+    },
+    {
+      "name": "at3",
+      "kind": "sum",
+      "of": [
+        "len1",
+        "len2"
+      ]
+    },
+    {
+      "name": "total",
+      "kind": "sum",
+      "of": [
+        "at3",
+        "len3"
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "path": "/home/ada/Videos/s{{session}}-graphics-brief.txt",
+      "content": "GRAPHICS BRIEF - session S{{session}} upload\nEvent: {{event}}\nTalk: {{talk}}\nSpeaker: {{speaker}}, {{role}}\n\nOpening titles, 24 fps, on V2 over a black colour clip on V1 that runs to the end:\n\nCard 1  \"{{event}}\"  bold, size 28, centred\n        00:00:00:00 - 00:00:0{{t1}}:00\nCard 2  \"{{talk}}\"  plain, centred\n        00:00:0{{t1}}:00 - 00:00:0{{t2}}:00\nCard 3  \"{{speaker}}, {{role}}\"  lower third, dark box\n        00:00:0{{t2}}:00 - 00:00:0{{t3}}:00\n\nDissolve (1 s) at each cut between cards. Fade card 1 up over 10 frames and\ncard 3 out over 10 frames.\nSave the Kdenlive project in ~/Videos as s{{session}}-opener.\n"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Read the graphics brief",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:files"
+          }
+        },
+        {
+          "do": "double_click",
+          "target": {
+            "label": "Videos/",
+            "app": "files"
+          }
+        },
+        {
+          "do": "double_click",
+          "target": {
+            "label": "s{{session}}-graphics-brief.txt",
+            "app": "files"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Open Kdenlive and zoom the timeline to seconds",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Show applications"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Zoom in",
+            "app": "kdenlive"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Set the event card",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Add Title Clip",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "type",
+          "text": "{{event}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "B",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "A+",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "A+",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "A+",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "A+",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "text": "00:00:0{{t1}}:00",
+            "app": "kdenlive"
+          },
+          "at": [
+            0,
+            500
+          ]
+        },
+        {
+          "do": "key",
+          "key": "ArrowLeft"
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "{{event}}",
+            "interaction": "*:clip:*"
+          }
+        },
+        {
+          "do": "drag",
+          "from": {
+            "label": "Trim end",
+            "app": "kdenlive"
+          },
+          "to": {
+            "text": "00:00:0{{t1}}:00",
+            "app": "kdenlive"
+          },
+          "to_at": [
+            0,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Set the talk card",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Add Title Clip",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "type",
+          "text": "{{talk}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "text": "00:00:0{{t2}}:00",
+            "app": "kdenlive"
+          },
+          "at": [
+            0,
+            500
+          ]
+        },
+        {
+          "do": "key",
+          "key": "ArrowLeft"
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "{{talk}}",
+            "interaction": "*:clip:*"
+          }
+        },
+        {
+          "do": "drag",
+          "from": {
+            "label": "Trim end",
+            "app": "kdenlive"
+          },
+          "to": {
+            "text": "00:00:0{{t2}}:00",
+            "app": "kdenlive"
+          },
+          "to_at": [
+            0,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Set the speaker's lower third",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Add Title Clip",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "type",
+          "text": "{{speaker}}, {{role}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Lower third",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Dark box",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "text": "00:00:0{{t3}}:00",
+            "app": "kdenlive"
+          },
+          "at": [
+            0,
+            500
+          ]
+        },
+        {
+          "do": "key",
+          "key": "ArrowLeft"
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "{{speaker}}, {{role}}",
+            "interaction": "*:clip:*"
+          }
+        },
+        {
+          "do": "drag",
+          "from": {
+            "label": "Trim end",
+            "app": "kdenlive"
+          },
+          "to": {
+            "text": "00:00:0{{t3}}:00",
+            "app": "kdenlive"
+          },
+          "to_at": [
+            0,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Dissolve between the cards",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "{{event}}",
+            "interaction": "*:clip:*"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Compositions",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Dissolve",
+            "interaction": "*:add-transition:*"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "{{talk}}",
+            "interaction": "*:clip:*"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Dissolve",
+            "interaction": "*:add-transition:*"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Fade the sequence up and out",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "{{event}}",
+            "interaction": "*:clip:*"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Effect/Composition Stack",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Fade",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Increase Fade in"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Increase Fade in"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "{{speaker}}, {{role}}",
+            "interaction": "*:clip:*"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Increase Fade out"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Increase Fade out"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Run black under the titles",
+      "gui": [
+        {
+          "do": "key",
+          "key": "Home"
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Add Color Clip",
+            "app": "kdenlive"
+          }
+        },
+        {
+          "do": "drag",
+          "from": {
+            "label": "Trim end",
+            "app": "kdenlive"
+          },
+          "to": {
+            "label": "{{speaker}}, {{role}}",
+            "interaction": "*:clip:*"
+          },
+          "to_at": [
+            990,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Save the project",
+      "gui": [
+        {
+          "do": "key",
+          "key": "Ctrl+s"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "type",
+          "text": "s{{session}}-opener\n"
+        }
+      ],
+      "tool": [
+        {
+          "family": "filesystem.v1",
+          "op": "write",
+          "payload": {
+            "path": "/home/ada/Videos/s{{session}}-opener.cwvideo",
+            "content": "{\n  \"format\": \"computerworld-video-project\",\n  \"version\": 1,\n  \"name\": \"s{{session}}-opener\",\n  \"width\": 320,\n  \"height\": 180,\n  \"fps\": 24,\n  \"sample_rate\": 22050,\n  \"background\": \"000000\",\n  \"media\": [],\n  \"tracks\": [\n    {\n      \"id\": 1,\n      \"kind\": \"video\",\n      \"name\": \"V1\",\n      \"muted\": false,\n      \"hidden\": false,\n      \"locked\": false\n    },\n    {\n      \"id\": 2,\n      \"kind\": \"audio\",\n      \"name\": \"A1\",\n      \"muted\": false,\n      \"hidden\": false,\n      \"locked\": false\n    },\n    {\n      \"id\": 3,\n      \"kind\": \"video\",\n      \"name\": \"V2\",\n      \"muted\": false,\n      \"hidden\": false,\n      \"locked\": false\n    }\n  ],\n  \"clips\": [\n    {\n      \"id\": 9,\n      \"track\": 1,\n      \"source\": {\n        \"type\": \"color\",\n        \"color\": \"000000\"\n      },\n      \"start\": 0,\n      \"length\": {{total}},\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"Color\"\n    },\n    {\n      \"id\": 4,\n      \"track\": 3,\n      \"source\": {\n        \"type\": \"title\",\n        \"text\": \"{{event}}\",\n        \"size\": 28,\n        \"bold\": true,\n        \"color\": \"ffffff\",\n        \"background\": null,\n        \"position\": \"center\"\n      },\n      \"start\": 0,\n      \"length\": {{len1}},\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 10,\n      \"fade_out\": 0,\n      \"name\": \"{{event}}\"\n    },\n    {\n      \"id\": 5,\n      \"track\": 3,\n      \"source\": {\n        \"type\": \"title\",\n        \"text\": \"{{talk}}\",\n        \"size\": 20,\n        \"bold\": false,\n        \"color\": \"ffffff\",\n        \"background\": null,\n        \"position\": \"center\"\n      },\n      \"start\": {{len1}},\n      \"length\": {{len2}},\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"{{talk}}\"\n    },\n    {\n      \"id\": 6,\n      \"track\": 3,\n      \"source\": {\n        \"type\": \"title\",\n        \"text\": \"{{speaker}}, {{role}}\",\n        \"size\": 20,\n        \"bold\": false,\n        \"color\": \"ffffff\",\n        \"background\": \"000000b0\",\n        \"position\": \"lower\"\n      },\n      \"start\": {{at3}},\n      \"length\": {{len3}},\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 10,\n      \"name\": \"{{speaker}}, {{role}}\"\n    }\n  ],\n  \"transitions\": [\n    {\n      \"id\": 7,\n      \"left\": 4,\n      \"right\": 5,\n      \"kind\": \"cross_dissolve\",\n      \"frames\": 24\n    },\n    {\n      \"id\": 8,\n      \"left\": 5,\n      \"right\": 6,\n      \"kind\": \"cross_dissolve\",\n      \"frames\": 24\n    }\n  ],\n  \"next_id\": 10\n}"
+          }
+        }
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "file_has_line": {
+        "path": "/home/ada/Videos/s{{session}}-opener.cwvideo",
+        "line": "  \"name\": \"s{{session}}-opener\","
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/s{{session}}-opener.cwvideo",
+        "text": "      \"start\": 0,\n      \"length\": {{total}},\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"Color\""
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/s{{session}}-opener.cwvideo",
+        "text": "      \"start\": 0,\n      \"length\": {{len1}},\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 10,\n      \"fade_out\": 0,\n      \"name\": \"{{event}}\""
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/s{{session}}-opener.cwvideo",
+        "text": "      \"start\": {{len1}},\n      \"length\": {{len2}},\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"{{talk}}\""
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/s{{session}}-opener.cwvideo",
+        "text": "      \"start\": {{at3}},\n      \"length\": {{len3}},\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 10,\n      \"name\": \"{{speaker}}, {{role}}\""
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/s{{session}}-opener.cwvideo",
+        "text": "{\n        \"type\": \"title\",\n        \"text\": \"{{event}}\",\n        \"size\": 28,\n        \"bold\": true,\n        \"color\": \"ffffff\",\n        \"background\": null,\n        \"position\": \"center\"\n      }"
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/s{{session}}-opener.cwvideo",
+        "text": "{\n        \"type\": \"title\",\n        \"text\": \"{{talk}}\",\n        \"size\": 20,\n        \"bold\": false,\n        \"color\": \"ffffff\",\n        \"background\": null,\n        \"position\": \"center\"\n      }"
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/s{{session}}-opener.cwvideo",
+        "text": "{\n        \"type\": \"title\",\n        \"text\": \"{{speaker}}, {{role}}\",\n        \"size\": 20,\n        \"bold\": false,\n        \"color\": \"ffffff\",\n        \"background\": \"000000b0\",\n        \"position\": \"lower\"\n      }"
+      }
+    },
+    {
+      "file_contains": {
+        "path": "/home/ada/Videos/s{{session}}-opener.cwvideo",
+        "text": "\"kind\": \"cross_dissolve\",\n      \"frames\": 24"
+      }
+    },
+    {
+      "file_lacks": {
+        "path": "/home/ada/Videos/s{{session}}-opener.cwvideo",
+        "text": "\"kind\": \"dip_to"
+      }
+    }
+  ]
+}

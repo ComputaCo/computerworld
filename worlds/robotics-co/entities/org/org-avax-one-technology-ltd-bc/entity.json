@@ -1,0 +1,112 @@
+{
+ "entity": "org-avax-one-technology-ltd-bc",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "Avax One Technology Ltd.",
+  "legal_names": [
+   "AVAX ONE TECHNOLOGY LTD.",
+   "AGRIFORCE GROWING SYSTEMS LTD."
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "BRITISH COLUMBIA, CANADA",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "West Palm Beach",
+   "region": "FL"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "6199",
+   "label": "Finance Services"
+  },
+  "ids": {
+   "sec_cik": "0001826397",
+   "ein": null,
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "AVX"
+   }
+  ],
+  "about": "Avax One Technology Ltd. is an operating company that trades as AVX (Nasdaq). Its SEC industry code is 6199 (Finance Services). It is based in West Palm Beach, FL and is incorporated in British Columbia, Canada. Its fiscal year ends on 31 December. Category: public-company (rank 3011 by revenue). Revenue for the year ended 2025-12-31: USD 2 million. Net income: USD -33195206. Total assets: USD 195 million. Source: 10-K filed 2026-03-31, accession 0001493152-26-014138.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 7397383,
+    "sharesAsOf": "2026-08-12",
+    "publicFloat": 2753005,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-avax-one-technology-ltd-bc/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @AvaxOneTechno",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-avax-one-technology-ltd-bc/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report for the year ended 2025-12-31",
+   "status": "accepted",
+   "reference": "0001493152-26-014138"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "AvaxOneTechno",
+   "bio": "Finance Services"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-avax-one-technology-ltd-bc",
+    "text": "Avax One Technology Ltd. reported revenue of USD 2 million for the year to 2025-12-31 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

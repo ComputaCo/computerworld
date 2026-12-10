@@ -1,0 +1,1752 @@
+{
+ "id": "fin-month-end-close",
+ "domain": "accounting",
+ "instruction": "Close August 2026 in Halyard Robotics' books (QuickBooks, qbo.intuit.com) as Omar on omar-win. Update the Northwind checking feed and clear every August bank line: match each to what the books already hold (the invoices it pays, the bill payments, the payroll and sales tax entries) or book the ones nobody recorded (the Stripe transfer to 1300 Stripe balance, the bank's fees to 6300, interest to 7000). Reconcile checking to the August statement, which ends on 2026-08-31 at $516,301.17. Post August depreciation of ${{dep.typed}} (6400 Depreciation to 1510 Accumulated depreciation) and accrue Bayside Power & Light's August electricity, ${{util}}.00 (6600 Utilities to 2300 Accrued expenses), both dated 2026-08-31, then close August.",
+ "machine": "omar-win",
+ "roles": {
+  "accountant": {
+   "machine": "omar-win",
+   "user": "omar",
+   "title": "Operations and purchasing"
+  }
+ },
+ "params": [
+  {
+   "name": "dep",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "500",
+     "typed": "500.00",
+     "cents": "50000"
+    },
+    {
+     "id": "650",
+     "typed": "650.00",
+     "cents": "65000"
+    },
+    {
+     "id": "750",
+     "typed": "750.00",
+     "cents": "75000"
+    },
+    {
+     "id": "833",
+     "typed": "833.33",
+     "cents": "83333"
+    }
+   ]
+  },
+  {
+   "name": "util",
+   "kind": "integer",
+   "min": 380,
+   "max": 640
+  },
+  {
+   "name": "util_cents",
+   "kind": "expr",
+   "expr": "util * 100",
+   "decimals": 0
+  },
+  {
+   "name": "net",
+   "kind": "expr",
+   "expr": "-6628038 - dep.cents - util_cents",
+   "decimals": 0
+  }
+ ],
+ "desktops": {
+  "omar-win": "windows"
+ },
+ "phases": [
+  {
+   "label": "Pull the bank feed",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:sync-1000-go"
+     }
+    },
+    {
+     "do": "wait",
+     "seconds": 1
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "sync-1000"
+     }
+    },
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "seconds": 1
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "fl0",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+       "where": {
+        "/bank_tx": "tx-h001"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "fl1",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+       "where": {
+        "/bank_tx": "tx-h002"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "fl2",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+       "where": {
+        "/bank_tx": "tx-h003"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "fl3",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+       "where": {
+        "/bank_tx": "tx-h004"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "fl4",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+       "where": {
+        "/bank_tx": "tx-h005"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "fl5",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+       "where": {
+        "/bank_tx": "tx-h006"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "fl6",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+       "where": {
+        "/bank_tx": "tx-h007"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "fl7",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+       "where": {
+        "/bank_tx": "tx-h008"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "fl8",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+       "where": {
+        "/bank_tx": "tx-h009"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "fl9",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+       "where": {
+        "/bank_tx": "tx-h010"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "fl10",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+       "where": {
+        "/bank_tx": "tx-h011"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Match 2026-08-03 ACH CREDIT NORTHGATE FULFILLMENT 28,796.63 to INV-1038",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking/{{@fl0}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-target"
+     }
+    },
+    {
+     "do": "type",
+     "text": "INV-1038"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking/{{@fl0}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "match-target",
+      "value": "INV-1038"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "match"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Match 2026-08-05 ACH TO PEARL RIVER ASSEMBLY 41,600.00 to BP-0001",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking/{{@fl1}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-target"
+     }
+    },
+    {
+     "do": "type",
+     "text": "BP-0001"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking/{{@fl1}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "match-target",
+      "value": "BP-0001"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "match"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Book 2026-08-07 ACH CREDIT STRIPE 3,407.15 to 1300",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking/{{@fl2}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-account"
+     }
+    },
+    {
+     "do": "type",
+     "text": "1300"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-memo"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Stripe payout po-12"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking/{{@fl2}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "add-account",
+      "value": "1300"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "add-memo",
+      "value": "Stripe payout po-12"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "add"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Match 2026-08-14 ACH BATCH PAYROLL (9 ENTRIES) 32,113.28 to JE-0006",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking/{{@fl3}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-target"
+     }
+    },
+    {
+     "do": "type",
+     "text": "JE-0006"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking/{{@fl3}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "match-target",
+      "value": "JE-0006"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "match"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Match 2026-08-19 ACH TO ARDEN DEPT OF REVENUE 2,183.85 to JE-0007",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking/{{@fl4}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-target"
+     }
+    },
+    {
+     "do": "type",
+     "text": "JE-0007"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking/{{@fl4}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "match-target",
+      "value": "JE-0007"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "match"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Match 2026-08-20 WIRE FROM NORTHGATE FULFILLMENT 21,879.00 to INV-1039",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking/{{@fl5}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-target"
+     }
+    },
+    {
+     "do": "type",
+     "text": "INV-1039"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking/{{@fl5}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "match-target",
+      "value": "INV-1039"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "match"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Book 2026-08-20 INCOMING WIRE FEE 15.00 to 6300",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking/{{@fl6}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-account"
+     }
+    },
+    {
+     "do": "type",
+     "text": "6300"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-memo"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Incoming wire fee"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking/{{@fl6}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "add-account",
+      "value": "6300"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "add-memo",
+      "value": "Incoming wire fee"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "add"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Match 2026-08-25 ACH TO PACIFIC FLEX OFFICES 1,250.00 to BP-0002",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking/{{@fl7}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-target"
+     }
+    },
+    {
+     "do": "type",
+     "text": "BP-0002"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking/{{@fl7}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "match-target",
+      "value": "BP-0002"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "match"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Match 2026-08-31 ACH BATCH PAYROLL (9 ENTRIES) 32,060.16 to JE-0014",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking/{{@fl8}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-target"
+     }
+    },
+    {
+     "do": "type",
+     "text": "JE-0014"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking/{{@fl8}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "match-target",
+      "value": "JE-0014"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "match"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Book 2026-08-31 MONTHLY SERVICE FEE 25.00 to 6300",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking/{{@fl9}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-account"
+     }
+    },
+    {
+     "do": "type",
+     "text": "6300"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-memo"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Monthly service fee"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking/{{@fl9}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "add-account",
+      "value": "6300"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "add-memo",
+      "value": "Monthly service fee"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "add"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Book 2026-08-31 INTEREST PAYMENT 38.42 to 7000",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking/{{@fl10}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-account"
+     }
+    },
+    {
+     "do": "type",
+     "text": "7000"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-memo"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Interest, August"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:add-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking/{{@fl10}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "add-account",
+      "value": "7000"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "add-memo",
+      "value": "Interest, August"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "add"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Reconcile checking to the August statement",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/reconcile\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:rec-date"
+     }
+    },
+    {
+     "do": "type",
+     "text": "2026-08-31"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:rec-balance"
+     }
+    },
+    {
+     "do": "type",
+     "text": "516,301.17"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:rec-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/reconcile"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "rec-date",
+      "value": "2026-08-31"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "rec-balance",
+      "value": "516,301.17"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "rec"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Post August depreciation",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/journal\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-date"
+     }
+    },
+    {
+     "do": "type",
+     "text": "2026-08-31"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-memo"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Depreciation, August"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-l1-account"
+     }
+    },
+    {
+     "do": "type",
+     "text": "6400"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-l1-debit"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{dep.typed}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-l2-account"
+     }
+    },
+    {
+     "do": "type",
+     "text": "1510"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-l2-credit"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{dep.typed}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:je-l2-credit"
+     },
+     "delta_y": 300
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/journal"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "je-date",
+      "value": "2026-08-31"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "je-memo",
+      "value": "Depreciation, August"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "je-l1-account",
+      "value": "6400"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "je-l1-debit",
+      "value": "{{dep.typed}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "je-l2-account",
+      "value": "1510"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "je-l2-credit",
+      "value": "{{dep.typed}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "je"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "dep_je",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/journal",
+       "where": {
+        "/memo": "Depreciation, August",
+        "/date": "2026-08-31"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Accrue August electricity",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/journal\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-date"
+     }
+    },
+    {
+     "do": "type",
+     "text": "2026-08-31"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-memo"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Bayside Power & Light, August (accrued)"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-l1-account"
+     }
+    },
+    {
+     "do": "type",
+     "text": "6600"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-l1-debit"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{util}}.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-l2-account"
+     }
+    },
+    {
+     "do": "type",
+     "text": "2300"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-l2-credit"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{util}}.00"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:je-l2-credit"
+     },
+     "delta_y": 300
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:je-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/journal"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "je-date",
+      "value": "2026-08-31"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "je-memo",
+      "value": "Bayside Power & Light, August (accrued)"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "je-l1-account",
+      "value": "6600"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "je-l1-debit",
+      "value": "{{util}}.00"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "je-l2-account",
+      "value": "2300"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "je-l2-credit",
+      "value": "{{util}}.00"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "je"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "util_je",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/journal",
+       "where": {
+        "/memo": "Bayside Power & Light, August (accrued)",
+        "/date": "2026-08-31"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Close August",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/close\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:close-period"
+     }
+    },
+    {
+     "do": "type",
+     "text": "2026-08"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:close-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/close"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "close-period",
+      "value": "2026-08"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "close"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl0}}/status",
+     "value": "matched"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/quickbooks/state/companies/halyard/payments",
+    "where": {
+     "/applied": [
+      [
+       "INV-1038",
+       2879663
+      ]
+     ]
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/invoices/INV-1038/status",
+     "value": "paid"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+    "where": {
+     "/id": "{{@fl0}}",
+     "/je": "JE-{{*}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl1}}/status",
+     "value": "matched"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl2}}/status",
+     "value": "added"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/quickbooks/state/companies/halyard/journal",
+    "where": {
+     "/memo": "Stripe payout po-12",
+     "/date": "2026-08-07"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl3}}/status",
+     "value": "matched"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl3}}/je",
+     "value": "JE-0006"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl4}}/status",
+     "value": "matched"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl4}}/je",
+     "value": "JE-0007"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl5}}/status",
+     "value": "matched"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/quickbooks/state/companies/halyard/payments",
+    "where": {
+     "/applied": [
+      [
+       "INV-1039",
+       2187900
+      ]
+     ]
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/invoices/INV-1039/status",
+     "value": "paid"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+    "where": {
+     "/id": "{{@fl5}}",
+     "/je": "JE-{{*}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl6}}/status",
+     "value": "added"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/quickbooks/state/companies/halyard/journal",
+    "where": {
+     "/memo": "Incoming wire fee",
+     "/date": "2026-08-20"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl7}}/status",
+     "value": "matched"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl8}}/status",
+     "value": "matched"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl8}}/je",
+     "value": "JE-0014"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl9}}/status",
+     "value": "added"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/quickbooks/state/companies/halyard/journal",
+    "where": {
+     "/memo": "Monthly service fee",
+     "/date": "2026-08-31"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@fl10}}/status",
+     "value": "added"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/quickbooks/state/companies/halyard/journal",
+    "where": {
+     "/memo": "Interest, August",
+     "/date": "2026-08-31"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/reconciliations/REC-1000-2026-08-31/status",
+     "value": "completed"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/reconciliations/REC-1000-2026-08-31/statement_balance_cents",
+     "value": 51630117
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/reconciliations/REC-1000-2026-08-31/by",
+     "value": "omar"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/journal/{{@dep_je}}/date",
+     "value": "2026-08-31"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/journal/{{@dep_je}}/lines/0/account",
+     "value": "6400"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/journal/{{@dep_je}}/lines/0/debit_cents",
+     "value": "{{#dep.cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/journal/{{@dep_je}}/lines/1/account",
+     "value": "1510"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/journal/{{@dep_je}}/lines/1/credit_cents",
+     "value": "{{#dep.cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/journal/{{@util_je}}/lines/0/account",
+     "value": "6600"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/journal/{{@util_je}}/lines/0/debit_cents",
+     "value": "{{#util_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/journal/{{@util_je}}/lines/1/account",
+     "value": "2300"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/journal/{{@util_je}}/lines/1/credit_cents",
+     "value": "{{#util_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/closed_through",
+     "value": "2026-08-31"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/closes/2026-08/closed_by",
+     "value": "omar"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/closes/2026-08/net_income_cents",
+     "value": "{{#net}}"
+    }
+   }
+  }
+ ]
+}

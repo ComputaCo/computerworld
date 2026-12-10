@@ -1,0 +1,30 @@
+{
+ "entity": "org-marker-therapeutics-inc-de--mar-t-cell-technology",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "MAR-T Cell Technology"
+ },
+ "product": {
+  "maker": "org-marker-therapeutics-inc-de",
+  "summary": "Non-genetically engineered T cell product that recognizes broad range of tumor antigens",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-marker-therapeutics-inc-de/Products/mar-t-cell-technology/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

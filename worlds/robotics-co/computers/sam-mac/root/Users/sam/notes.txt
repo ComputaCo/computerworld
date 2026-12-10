@@ -1,0 +1,4 @@
+firmware todo
+- motor_step() never clamps the target; field report from Northgate
+- low battery warning threshold: wait for Dev's cold-dock numbers
+- CI: add the motor test once it exists

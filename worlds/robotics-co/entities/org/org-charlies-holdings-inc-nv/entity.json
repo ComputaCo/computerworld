@@ -1,0 +1,115 @@
+{
+ "entity": "org-charlies-holdings-inc-nv",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "Charlie's Holdings, Inc.",
+  "legal_names": [
+   "INSTANET INC",
+   "VITACUBE SYSTEMS HOLDINGS INC",
+   "XELR8 HOLDINGS, INC.",
+   "BAZI INTERNATIONAL, INC.",
+   "True Drinks Holdings, Inc."
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-NV",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Costa Mesa",
+   "region": "CA"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "2833",
+   "label": "Medicinal Chemicals & Botanical Products"
+  },
+  "ids": {
+   "sec_cik": "0001134765",
+   "ein": "841575085",
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "OTC",
+    "symbol": "CHUC"
+   }
+  ],
+  "about": "Charlie's Holdings, Inc. is an operating company that trades as CHUC (OTC). Its SEC industry code is 2833 (Medicinal Chemicals & Botanical Products). It is based in Costa Mesa, CA and is incorporated in Nevada. Its fiscal year ends on 31 December. Category: public-company. Net income: USD 4 million. Total assets: USD 12 million. Source: 10-K filed 2026-04-01, accession 0001437749-26-010761.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 280553242,
+    "sharesAsOf": "2026-08-17",
+    "publicFloat": 17900000,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-charlies-holdings-inc-nv/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @CharlieS",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-charlies-holdings-inc-nv/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report",
+   "status": "accepted",
+   "reference": "0001437749-26-010761"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "CharlieS",
+   "bio": "Medicinal Chemicals & Botanical Products"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-charlies-holdings-inc-nv",
+    "text": "Charlie's Holdings, Inc. reported revenue of USD 16 million for the year to 2023-12-31 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

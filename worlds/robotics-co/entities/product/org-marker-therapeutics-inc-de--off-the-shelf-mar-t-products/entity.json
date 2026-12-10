@@ -1,0 +1,30 @@
+{
+ "entity": "org-marker-therapeutics-inc-de--off-the-shelf-mar-t-products",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "Off-the-Shelf MAR-T Products"
+ },
+ "product": {
+  "maker": "org-marker-therapeutics-inc-de",
+  "summary": "Donor-derived MAR-T cells designed for acute myeloid leukemia and other hematologic malignancies",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-marker-therapeutics-inc-de/Products/off-the-shelf-mar-t-products/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

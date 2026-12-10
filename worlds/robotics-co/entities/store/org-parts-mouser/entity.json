@@ -1,0 +1,60 @@
+{
+ "entity": "org-parts-mouser",
+ "kind": "store",
+ "modules": [
+  "identity",
+  "storefront"
+ ],
+ "terms": [
+  "commandagi-seed"
+ ],
+ "identity": {
+  "name": "Mouser",
+  "category": "store",
+  "kind": "operating",
+  "website": "https://www.mouser.com"
+ },
+ "storefront": {
+  "service": "mouser",
+  "platform": "Mouser",
+  "real_url": "https://www.mouser.com",
+  "mirrors": "the same parts as the DigiKey account (the BOMs name Digi-Key, not Mouser, as the source; Mouser stocks most of them).",
+  "currency": "USD",
+  "category": "mouser",
+  "domain": "mouser.example",
+  "listings": "Inventory/listings.csv",
+  "default_stock": 25
+ },
+ "sources": [
+  {
+   "fact": "the API: Search API v1, part number search",
+   "url": "https://api.mouser.com/api/docs/ui/index",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07"
+  },
+  {
+   "fact": "the storefront id org-parts-mouser",
+   "url": "deployments/platform/cloudflare/api-worker/src/data/distributor-storefronts.ts",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07"
+  },
+  {
+   "fact": "identity and storefront",
+   "url": "seed/drive/stores/org-parts-mouser/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "2026-10-07: a plain fetch of a product page answered 403 (Akamai); headless Chrome got \"Access to this page has been denied\". No API key, so the API was not tried."
+  },
+  {
+   "fact": "listings: the parts read.mjs names, priced from CommandAGI's bom.csv rows",
+   "url": "seed/drive/stores/org-parts-mouser/Inventory/read.mjs",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the store's own listings.csv is not synced in the seed; quantities are unknown, so the simulated stock is storefront.default_stock"
+  }
+ ]
+}

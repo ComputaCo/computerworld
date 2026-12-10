@@ -1,0 +1,15 @@
+{
+ "initial_state": {
+  "accounts": {
+   "rb-buyer-brandt": {
+    "id": "rb-buyer-brandt",
+    "owner": "buyer-brandt",
+    "kind": "checking",
+    "name": "Brandt Automation GmbH (...0202)",
+    "holder": "BRANDT AUTOMATION GMBH",
+    "iban": "DE10990001010000910202",
+    "balance_cents": 20000000
+   }
+  }
+ }
+}

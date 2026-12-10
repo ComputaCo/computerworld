@@ -1,0 +1,100 @@
+{
+ "entity": "org-antalpha-platform-holding-company-ky",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "Antalpha Platform Holding Company",
+  "legal_names": [
+   "Antalpha Platform Holding Co"
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "CAYMAN ISLANDS",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Suntec Tower One",
+   "region": null
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "6221",
+   "label": "Commodity Contracts Brokers & Dealers"
+  },
+  "ids": {
+   "sec_cik": "0002044255",
+   "ein": null,
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "ANTA"
+   }
+  ],
+  "about": "Antalpha Platform Holding Company is an operating company that trades as ANTA (Nasdaq). Its SEC industry code is 6221 (Commodity Contracts Brokers & Dealers). It is based in Suntec Tower One and is incorporated in Cayman Islands. Its fiscal year ends on 31 December. Category: public-company. Revenue for the year ended 2025-12-31: USD 80 million. Net income: USD 24 million. Total assets: USD 2.4 billion. Source: 20-F filed 2026-04-14, accession 0001213900-26-043573.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": null,
+    "sharesAsOf": null,
+    "publicFloat": null,
+    "publicFloatAsOf": null
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-antalpha-platform-holding-company-ky/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @AntalphaPlatf",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-antalpha-platform-holding-company-ky/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "accounts": {
+  "x-social": {
+   "handle": "AntalphaPlatf",
+   "bio": "Commodity Contracts Brokers & Dealers"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-antalpha-platform-holding-company-ky",
+    "text": "Antalpha Platform Holding Company reported revenue of USD 80 million for the year to 2025-12-31 (20-F).",
+    "at": 0
+   }
+  ]
+ }
+}

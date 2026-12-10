@@ -1,0 +1,45 @@
+{
+ "entity": "org-shop-aliexpress-1905393",
+ "kind": "store",
+ "modules": [
+  "identity",
+  "storefront"
+ ],
+ "terms": [
+  "commandagi-seed"
+ ],
+ "identity": {
+  "name": "KINGROON Official Store",
+  "category": "store",
+  "kind": "operating",
+  "website": "https://www.aliexpress.com/store/1905393"
+ },
+ "storefront": {
+  "service": "aliexpress",
+  "platform": "AliExpress",
+  "real_url": "https://www.aliexpress.com/store/1905393",
+  "mirrors": "every item on the store's all-items pages.",
+  "currency": "USD",
+  "category": "kingroon-official-store",
+  "domain": "aliexpress.example",
+  "brand": "AliExpress (simulated)"
+ },
+ "sources": [
+  {
+   "fact": "a search result showed https://www.aliexpress.com/store/1905393 (or a regional/subdomain form of it) titled \"KINGROON Official Store\"",
+   "url": "https://kingroon.aliexpress.com/store/1905393",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "found by a research agent with web search on 2026-10-09"
+  },
+  {
+   "fact": "identity and storefront",
+   "url": "seed/drive/stores/org-shop-aliexpress-1905393/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "2026-10-09: not fetched (a plain fetch of an AliExpress store page that day got the \"punish\" captcha)."
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+person,name,title,relationship,shares,shares as of,last filed,source,via,read_by,observed_at
+user-abizer-gaslightwala,Abizer Gaslightwala,CEO,"Director,Officer",298574,2025-08-25,2026-06-25,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-kameel-farag,Kameel D. Farag,Interim CFO,Officer,2870,2026-06-24,2026-06-25,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-hoyoung-huh,Hoyoung Huh,Director,"Director,TenPercentOwner",4695854,2025-03-24,2025-12-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-james-neal,James R. Neal,Director,Director,36271,2025-03-24,2026-03-16,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-raymond-prudo-chlebosz,Raymond Prudo-Chlebosz,Director,Director,2484990,2025-03-24,2025-12-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-robert-bazemore,Robert B. Bazemore,Director,Director,44642,2025-03-24,2025-12-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-samir-patel,Samir Rashmikant Patel,Director,"Director,TenPercentOwner",45698,2025-03-24,2025-12-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-sandip-patel,Sandip I. Patel,Director,Director,451857,2025-03-24,2025-12-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07

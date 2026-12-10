@@ -1,0 +1,746 @@
+{
+ "id": "ops-rover-supplier-po",
+ "domain": "operations",
+ "instruction": "Omar (purchasing, Halyard Robotics) raises purchase order HR-PB{{po}} for the R1 pilot build in the supplier project SUP of the company tracker (tracker.halyardrobotics.example): {{qty}} x {{part}} {{part.title}} at the BOM's unit price, needed on the line by {{need}} November. He mails Lin Wei at Pearl River Assembly (lin.wei@pearlriver.example) the ticket. Lin reads the mail, confirms on the ticket that the parts ship on {{ship}} November, takes the ticket (in progress, assigned to herself) and replies to Omar by mail.",
+ "roles": {
+  "buyer": {
+   "machine": "omar-win",
+   "user": "omar",
+   "title": "Operations and purchasing"
+  },
+  "supplier": {
+   "machine": "lin-pc",
+   "user": "lin",
+   "title": "Account manager, Pearl River Assembly"
+  }
+ },
+ "params": [
+  {
+   "name": "part",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "HR-110",
+     "title": "Motor bracket 6 mm",
+     "cents": "620"
+    },
+    {
+     "id": "HR-120",
+     "title": "Battery bay lid",
+     "cents": "980"
+    },
+    {
+     "id": "HR-200",
+     "title": "Hub motor 125 mm 48 V",
+     "cents": "14200"
+    },
+    {
+     "id": "HR-300",
+     "title": "Main board rev C (assembled)",
+     "cents": "9600"
+    },
+    {
+     "id": "HR-310",
+     "title": "Status light bar",
+     "cents": "1140"
+    },
+    {
+     "id": "HR-400",
+     "title": "Battery pack 7S2P",
+     "cents": "21400"
+    }
+   ]
+  },
+  {
+   "name": "po",
+   "kind": "integer",
+   "min": 2,
+   "max": 9
+  },
+  {
+   "name": "qty",
+   "kind": "choice",
+   "choices": [
+    "25",
+    "50",
+    "75",
+    "100"
+   ]
+  },
+  {
+   "name": "need",
+   "kind": "integer",
+   "min": 16,
+   "max": 27
+  },
+  {
+   "name": "lead",
+   "kind": "integer",
+   "min": 3,
+   "max": 6
+  },
+  {
+   "name": "ship",
+   "kind": "expr",
+   "expr": "need - lead",
+   "decimals": 0
+  },
+  {
+   "name": "cents",
+   "kind": "format",
+   "template": "{{part.cents}}"
+  },
+  {
+   "name": "unit",
+   "kind": "expr",
+   "expr": "cents / 100",
+   "decimals": 2,
+   "grouping": true
+  },
+  {
+   "name": "total",
+   "kind": "expr",
+   "expr": "cents * qty / 100",
+   "decimals": 2,
+   "grouping": true
+  }
+ ],
+ "phases": [
+  {
+   "label": "Raise the purchase order in the supplier tracker",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "tracker.halyardrobotics.example/projects/SUP\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-issue-title"
+     }
+    },
+    {
+     "do": "type",
+     "text": "PO HR-PB{{po}}: {{part}} {{part.title}} x {{qty}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-issue-body"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Part: {{part}} {{part.title}} | Quantity: {{qty}} | Unit price: ${{unit}} | PO total: ${{total}} | Needed on the line by {{need}} November for the R1 pilot build. Drawing and BOM: http://docs.halyardrobotics.example/documents/r1-bom"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-issue-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "tracker.halyardrobotics.example/projects/SUP"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-issue-title",
+      "value": "PO HR-PB{{po}}: {{part}} {{part.title}} x {{qty}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-issue-body",
+      "value": "Part: {{part}} {{part.title}} | Quantity: {{qty}} | Unit price: ${{unit}} | PO total: ${{total}} | Needed on the line by {{need}} November for the R1 pilot build. Drawing and BOM: http://docs.halyardrobotics.example/documents/r1-bom"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "new-issue"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "issue",
+     "from": {
+      "state": {
+       "pointer": "/state/services/tracker/state/projects/SUP/issues",
+       "where": {
+        "/author": "omar",
+        "/title": "PO HR-PB{{po}}: {{part}} {{part.title}} x {{qty}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Mail Lin the ticket",
+   "role": "buyer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "mail.google.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:compose"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-to"
+     }
+    },
+    {
+     "do": "type",
+     "text": "lin.wei@pearlriver.example"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-subject"
+     }
+    },
+    {
+     "do": "type",
+     "text": "PO HR-PB{{po}} for the R1 pilot build"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-body"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Hi Lin, PO HR-PB{{po}} is raised as SUP-{{@issue}}: http://tracker.halyardrobotics.example/projects/SUP/issues/{{@issue}} - {{qty}} x {{part}} {{part.title}} at ${{unit}}, total ${{total}}, needed by {{need}} November. Please confirm the ship date on the ticket. Thanks, Omar"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "mail.google.com/?folder=inbox&compose=1"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-to",
+      "value": "lin.wei@pearlriver.example"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-subject",
+      "value": "PO HR-PB{{po}} for the R1 pilot build"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-body",
+      "value": "Hi Lin, PO HR-PB{{po}} is raised as SUP-{{@issue}}: http://tracker.halyardrobotics.example/projects/SUP/issues/{{@issue}} - {{qty}} x {{part}} {{part.title}} at ${{unit}}, total ${{total}}, needed by {{need}} November. Please confirm the ship date on the ticket. Thanks, Omar"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "new"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "request",
+     "from": {
+      "state": {
+       "pointer": "/state/services/google-mail/state/messages",
+       "where": {
+        "/sender": "omar",
+        "/subject": "PO HR-PB{{po}} for the R1 pilot build"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Read the PO mail",
+   "role": "supplier",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "mail.google.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "PO HR-PB{{po}} for the R1 pilot build",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": []
+  },
+  {
+   "label": "Open the ticket and confirm the ship date",
+   "role": "supplier",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "tracker.halyardrobotics.example/projects/SUP/issues/{{@issue}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:comment-body"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Confirmed: {{qty}} x {{part}} ship from Pearl River on {{ship}} November. Taking this ticket."
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:comment-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "tracker.halyardrobotics.example/projects/SUP/issues/{{@issue}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "comment-body",
+      "value": "Confirmed: {{qty}} x {{part}} ship from Pearl River on {{ship}} November. Taking this ticket."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "comment"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Take the ticket",
+   "role": "supplier",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:update-status"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "type",
+     "text": "in_progress"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:update-assignee"
+     }
+    },
+    {
+     "do": "type",
+     "text": "lin"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:update-assignee"
+     },
+     "delta_y": 300
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:update-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "tracker.halyardrobotics.example/projects/SUP/issues/{{@issue}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "update-status",
+      "value": "in_progress"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "update-assignee",
+      "value": "lin"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "update"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Confirm by mail",
+   "role": "supplier",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "mail.google.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "PO HR-PB{{po}} for the R1 pilot build",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:reply-body"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Hi Omar, confirmed on SUP-{{@issue}}: {{qty}} x {{part}} ship on {{ship}} November, in time for the {{need}} November line date. Best, Lin"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:reply-body"
+     },
+     "delta_y": 400
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:reply-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "mail.google.com/?folder=inbox&thread={{@request}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "reply-body",
+      "value": "Hi Omar, confirmed on SUP-{{@issue}}: {{qty}} x {{part}} ship on {{ship}} November, in time for the {{need}} November line date. Best, Lin"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "reply"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "reply",
+     "from": {
+      "state": {
+       "pointer": "/state/services/google-mail/state/messages",
+       "where": {
+        "/sender": "lin",
+        "/thread_id": "{{@request}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/tracker/state/projects/SUP/issues/{{@issue}}/author",
+     "value": "omar"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/tracker/state/projects/SUP/issues/{{@issue}}/title",
+     "value": "PO HR-PB{{po}}: {{part}} {{part.title}} x {{qty}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/tracker/state/projects/SUP/issues/{{@issue}}/body",
+     "value": "Part: {{part}} {{part.title}} | Quantity: {{qty}} | Unit price: ${{unit}} | PO total: ${{total}} | Needed on the line by {{need}} November for the R1 pilot build. Drawing and BOM: http://docs.halyardrobotics.example/documents/r1-bom"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/tracker/state/projects/SUP/issues/{{@issue}}/comments/0/author",
+     "value": "lin"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/tracker/state/projects/SUP/issues/{{@issue}}/comments/0/body",
+     "value": "Confirmed: {{qty}} x {{part}} ship from Pearl River on {{ship}} November. Taking this ticket."
+    }
+   }
+  },
+  {
+   "state": {
+    "Not": {
+     "Exists": {
+      "pointer": "/state/services/tracker/state/projects/SUP/issues/{{@issue}}/comments/1"
+     }
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/tracker/state/projects/SUP/issues/{{@issue}}/assignee",
+     "value": "lin"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/tracker/state/projects/SUP/issues/{{@issue}}/status",
+     "value": "in_progress"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/tracker/state/projects/SUP/issues",
+    "where": {
+     "/title": "PO HR-PB{{po}}: {{part}} {{part.title}} x {{qty}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@request}}/sender",
+     "value": "omar"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@request}}/to",
+     "value": [
+      "lin.wei@pearlriver.example"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@request}}/subject",
+     "value": "PO HR-PB{{po}} for the R1 pilot build"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@request}}/body",
+     "value": "Hi Lin, PO HR-PB{{po}} is raised as SUP-{{@issue}}: http://tracker.halyardrobotics.example/projects/SUP/issues/{{@issue}} - {{qty}} x {{part}} {{part.title}} at ${{unit}}, total ${{total}}, needed by {{need}} November. Please confirm the ship date on the ticket. Thanks, Omar"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@reply}}/sender",
+     "value": "lin"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@reply}}/to",
+     "value": [
+      "omar@halyardrobotics.example"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@reply}}/subject",
+     "value": "Re: PO HR-PB{{po}} for the R1 pilot build"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@reply}}/thread_id",
+     "value": "{{@request}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-mail/state/messages/{{@reply}}/body",
+     "value": "Hi Omar, confirmed on SUP-{{@issue}}: {{qty}} x {{part}} ship on {{ship}} November, in time for the {{need}} November line date. Best, Lin"
+    }
+   }
+  }
+ ],
+ "desktops": {
+  "omar-win": "windows",
+  "lin-pc": "windows"
+ }
+}

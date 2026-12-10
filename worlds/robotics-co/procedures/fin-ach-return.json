@@ -1,0 +1,388 @@
+{
+ "id": "fin-ach-return",
+ "domain": "accounting",
+ "instruction": "The ACH debit Halyard Robotics collected on 15 September for {{case.invoice}} (${{case.amount}}, {{case.customer}}) came back from the customer's bank today with return code {{case.code}}. As Omar (omar-win), update the bank feed in QuickBooks (qbo.intuit.com), book the return line against payment {{case.payment}} with a returned-item fee of {{case.fee}} (none when blank), check that {{case.invoice}} is open again, and mail {{case.email}} from Gmail with the subject \"{{case.subject}}\" and the message: {{case.body}}",
+ "machine": "omar-win",
+ "roles": {
+  "accountant": {
+   "machine": "omar-win",
+   "user": "omar",
+   "title": "Operations and purchasing"
+  }
+ },
+ "params": [
+  {
+   "name": "case",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "R01",
+     "code": "R01",
+     "customer": "Northgate Fulfillment",
+     "email": "casey.brooks@northgate-fulfillment.example",
+     "invoice": "INV-1042",
+     "payment": "PMT-0001",
+     "line": "FL-0017",
+     "fee": "35",
+     "fee_cents": "3500",
+     "body": "Hi, the ACH debit of $9,598.88 for invoice INV-1042 came back from your bank (R01). Your bank returned it for insufficient funds; we will present the debit again once you confirm the funds are there. A returned-item fee of $35.00 has been added. Omar, Halyard Robotics",
+     "subject": "Returned ACH payment for INV-1042 (R01)",
+     "fee_customer": "northgate",
+     "fee_total": "3500",
+     "amount": "9,598.88"
+    },
+    {
+     "id": "R02",
+     "code": "R02",
+     "customer": "Brightline Logistics",
+     "email": "ap@brightline-logistics.example",
+     "invoice": "INV-1043",
+     "payment": "PMT-0002",
+     "line": "FL-0018",
+     "fee": "25",
+     "fee_cents": "2500",
+     "body": "Hi, the ACH debit of $1,351.35 for invoice INV-1043 came back from your bank (R02). Your bank reports the account is closed; please send new bank details and a fresh ACH authorization. A returned-item fee of $25.00 has been added. Omar, Halyard Robotics",
+     "subject": "Returned ACH payment for INV-1043 (R02)",
+     "fee_customer": "brightline",
+     "fee_total": "2500",
+     "amount": "1,351.35"
+    },
+    {
+     "id": "R10",
+     "code": "R10",
+     "customer": "Cedar & Pine Grocers",
+     "email": "office@cedarpine.example",
+     "invoice": "INV-1044",
+     "payment": "PMT-0003",
+     "line": "FL-0019",
+     "fee": "",
+     "fee_cents": "0",
+     "body": "Hi, the ACH debit of $1,340.63 for invoice INV-1044 came back from your bank (R10). Your bank reports the debit as unauthorized, so we have stopped debiting your account; please pay by ACH credit or wire instead. Omar, Halyard Robotics",
+     "subject": "Returned ACH payment for INV-1044 (R10)",
+     "fee_customer": "cedarpine",
+     "fee_total": "134063",
+     "amount": "1,340.63"
+    }
+   ]
+  }
+ ],
+ "desktops": {
+  "omar-win": "windows"
+ },
+ "phases": [
+  {
+   "label": "Pull the bank feed",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:sync-1000-go"
+     }
+    },
+    {
+     "do": "wait",
+     "seconds": 1
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "sync-1000"
+     }
+    },
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "seconds": 1
+     }
+    }
+   ]
+  },
+  {
+   "label": "Book the return against the payment",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking/{{case.line}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-target"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{case.payment}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-fee"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{case.fee}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking/{{case.line}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "match-target",
+      "value": "{{case.payment}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "match-fee",
+      "value": "{{case.fee}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "match"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Check the invoice is open again",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/invoices/{{case.invoice}}\n"
+    }
+   ],
+   "tool": []
+  },
+  {
+   "label": "Tell the customer",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "mail.google.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:compose"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-to"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{case.email}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-subject"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{case.subject}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-body"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{case.body}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "mail.google.com/?folder=inbox&compose=1"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-to",
+      "value": "{{case.email}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-subject",
+      "value": "{{case.subject}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-body",
+      "value": "{{case.body}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "new"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/payments/{{case.payment}}/status",
+     "value": "returned"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/payments/{{case.payment}}/return_code",
+     "value": "{{case.code}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{case.line}}/status",
+     "value": "matched"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/invoices/{{case.invoice}}/status",
+     "value": "open"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/invoices/{{case.invoice}}/paid_cents",
+     "value": 0
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/quickbooks/state/companies/halyard/invoices",
+    "where": {
+     "/customer": "{{case.fee_customer}}",
+     "/total_cents": "{{#case.fee_total}}"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/google-mail/state/messages",
+    "where": {
+     "/sender": "omar",
+     "/to": "{{case.email}}",
+     "/subject": "{{case.subject}}",
+     "/body": "{{case.body}}"
+    },
+    "count": 1
+   }
+  }
+ ]
+}

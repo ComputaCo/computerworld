@@ -1,0 +1,17 @@
+person,name,title,relationship,shares,shares as of,last filed,source,via,read_by,observed_at
+user-fowler-carter,Fowler Carter,Co-CEO and President,"Director,Officer",125704,2026-02-24,2026-02-26,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-taylor-dewalch,Taylor Dewalch,Co-CEO and President,"Director,Officer",141369,2026-02-24,2026-02-26,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-chris-bonner,Chris Bonner,"SVP, CFO, and Treasurer",Officer,51108,2026-02-24,2026-02-26,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-thomas-carter-jr,Thomas L. Carter Jr,Executive Chairman,"Director,Officer",3682724,2026-05-13,2026-05-14,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-erin-phillips,Erin Leah Phillips,Controller (PAO),Officer,3911,2026-02-04,2026-02-06,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-luke-putman,Luke Stevens Putman,"SVP, General Counsel, and Sec",Officer,702645,2026-05-05,2026-05-06,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-alexander-stuart,Alexander D. Stuart,Director,Director,2054275,2026-04-02,2026-04-06,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-anne-hamman,Anne Lenoir Hamman,Director,Director,7086,2026-04-02,2026-04-06,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-ashley-longmaid,Ashley J. Longmaid,Director,Director,137335,2026-05-12,2026-05-13,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-carin-barth,Carin Marcy Barth,Director,Director,142447,2026-01-13,2026-01-15,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-d-dewalch,D. Mark Dewalch,Director,Director,431495,2026-06-02,2026-06-02,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-james-whitehead,James Whitehead,Director,Director,51865,2026-01-13,2026-01-15,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-jerry-kyle,Jerry Kyle V Jr.,Director,Director,321147,2026-04-02,2026-04-06,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-michael-linn,Michael C. Linn,Director,Director,208150,2026-01-13,2026-01-15,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-william-randall,William E. Randall,Director,Director,191774,2026-04-02,2026-04-06,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-william-mathis,William N. Mathis,Director,Director,246200,2025-10-03,2025-10-07,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07

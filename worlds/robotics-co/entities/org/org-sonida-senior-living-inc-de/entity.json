@@ -1,0 +1,114 @@
+{
+ "entity": "org-sonida-senior-living-inc-de",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "Sonida Senior Living, Inc.",
+  "legal_names": [
+   "SONIDA SENIOR LIVING, INC.",
+   "CAPITAL SENIOR LIVING CORP"
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-DE",
+  "website": "https://www.sonidaseniorliving.com",
+  "founded": "1996-01-01",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Dallas",
+   "region": "TX"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "8050",
+   "label": "Services-Nursing & Personal Care Facilities"
+  },
+  "ids": {
+   "sec_cik": "0001043000",
+   "ein": "752678809",
+   "lei": null,
+   "wikidata": "Q5035662"
+  },
+  "listings": [
+   {
+    "venue": "XNYS",
+    "symbol": "SNDA"
+   }
+  ],
+  "about": "Sonida Senior Living, Inc. is an operating company that trades as SNDA (NYSE). Its SEC industry code is 8050 (Services-Nursing & Personal Care Facilities). It is based in Dallas, TX and is incorporated in Delaware. Its fiscal year ends on 31 December. It was founded on 1996-01-01. Category: public-company (rank 1853 by revenue). Revenue for the year ended 2025-12-31: USD 381 million. Net income: USD -70779000. Total assets: USD 845 million. Source: 10-K filed 2026-03-12, accession 0001043000-26-000009.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 48047990,
+    "sharesAsOf": "2026-08-07",
+    "publicFloat": 155900000,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-sonida-senior-living-inc-de/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @SonidaSeniorL",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-sonida-senior-living-inc-de/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report for the year ended 2025-12-31",
+   "status": "accepted",
+   "reference": "0001043000-26-000009"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "SonidaSeniorL",
+   "bio": "Services-Nursing & Personal Care Facilities"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-sonida-senior-living-inc-de",
+    "text": "Sonida Senior Living, Inc. reported revenue of USD 381 million for the year to 2025-12-31 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

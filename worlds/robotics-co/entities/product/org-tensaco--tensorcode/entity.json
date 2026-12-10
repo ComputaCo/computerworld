@@ -1,0 +1,29 @@
+{
+ "entity": "org-tensaco--tensorcode",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "commandagi-seed"
+ ],
+ "identity": {
+  "name": "TensorCode"
+ },
+ "product": {
+  "maker": "org-tensaco",
+  "summary": "TensorCode builds trainable programs from callable operations and small tools that own their models. Teams collect",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/customers/org-tensaco/companies/tensaco/products/tensorcode/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

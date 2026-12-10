@@ -1,0 +1,78 @@
+[package]
+name = "computerworld"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Deterministic synthetic computer worlds with native, Wasm and Python interfaces — full application suite and synthetic internet"
+repository.workspace = true
+homepage.workspace = true
+
+[features]
+default = [
+    "os-macos", "os-windows", "os-ubuntu", "os-ios", "os-android",
+    "render", "internet", "services", "python", "node", "sqlite",
+    "code", "freecad", "kicad", "office", "video", "music", "maps",
+]
+internet = ["dep:cw-internet", "services"]
+internet-on-demand = ["internet", "cw-internet/on-demand"]
+services = ["dep:cw-services"]
+python = ["cw-environment/python"]
+node = ["cw-environment/node"]
+sqlite = ["cw-environment/sqlite"]
+os-macos = ["cw-environment/os-macos", "cw-render?/os-macos"]
+os-windows = ["cw-environment/os-windows", "cw-render?/os-windows"]
+os-ubuntu = ["cw-environment/os-ubuntu", "cw-render?/os-ubuntu"]
+os-ios = ["cw-environment/os-ios", "cw-render?/os-ios"]
+os-android = ["cw-environment/os-android", "cw-render?/os-android"]
+app-modules = ["cw-environment/app-modules"]
+python-module = ["cw-environment/python-module"]
+lazy-fonts = ["cw-render?/lazy-fonts"]
+lazy-render = ["lazy-fonts", "cw-render?/lazy-render"]
+render = ["dep:cw-render", "dep:png", "dep:jpeg-decoder"]
+# Full desktop application suite (all enabled by default).
+code = ["cw-applications-suite/code"]
+freecad = ["cw-applications-suite/freecad", "dep:cw-cad"]
+kicad = ["cw-applications-suite/kicad", "dep:cw-eda"]
+office = ["cw-applications-suite/office"]
+video = ["cw-applications-suite/video"]
+music = ["cw-applications-suite/music"]
+maps = ["cw-applications-suite/maps"]
+
+[dependencies]
+cw-packages = { version = "0.4.0", path = "../core/packages" }
+cw-protocol = { version = "0.4.0", path = "../core/protocol" }
+cw-sdk = { version = "0.4.0", path = "../core/sdk" }
+cw-kernel = { version = "0.4.0", path = "../core/kernel" }
+cw-environment = { version = "0.4.0", path = "../core/environment", default-features = false }
+cw-applications-suite = { version = "0.4.0", path = "../applications-suite", default-features = false }
+cw-cad = { version = "0.4.0", path = "../engines/cad", optional = true }
+cw-eda = { version = "0.4.0", path = "../engines/eda", optional = true }
+cw-scene = { version = "0.4.0", path = "../graphics/scene" }
+cw-evaluation = { version = "0.4.0", path = "../core/evaluation" }
+cw-render = { version = "0.4.0", path = "../graphics/render", optional = true, default-features = false }
+png = { version = "0.17", optional = true }
+jpeg-decoder = { version = "0.3", optional = true, default-features = false, features = [
+    "platform_independent",
+] }
+cw-services = { version = "0.4.0", path = "../services", optional = true }
+cw-internet = { version = "0.4.0", path = "../internet", optional = true }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+mimalloc = { version = "0.1", default-features = false }
+
+[dev-dependencies]
+proptest.workspace = true
+cw-host-adapters = { path = "../machines/host-adapters" }
+cw-browser = { path = "../web/browser" }
+
+[[example]]
+name = "custom-service"
+path = "../../examples/native/echo.rs"
+
+[[example]]
+name = "custom-app"
+path = "../../examples/native/counter.rs"

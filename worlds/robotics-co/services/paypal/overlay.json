@@ -1,0 +1,66 @@
+{
+ "initial_state": {
+  "accounts": {
+   "pp-halyard": {
+    "id": "pp-halyard",
+    "owner": "nina",
+    "users": [
+     "omar",
+     "rosa"
+    ],
+    "kind": "checking",
+    "name": "Halyard Robotics",
+    "holder": "HALYARD ROBOTICS INC",
+    "balance_cents": 2500000
+   },
+   "pp-buyer-hollis": {
+    "id": "pp-buyer-hollis",
+    "owner": "buyer-hollis",
+    "kind": "checking",
+    "name": "Kestrel Field Robotics",
+    "holder": "KESTREL FIELD ROBOTICS",
+    "balance_cents": 6000000
+   },
+   "pp-buyer-brandt": {
+    "id": "pp-buyer-brandt",
+    "owner": "buyer-brandt",
+    "kind": "checking",
+    "name": "Brandt Automation Gmbh",
+    "holder": "BRANDT AUTOMATION GMBH",
+    "balance_cents": 6000000
+   },
+   "pp-buyer-okafor": {
+    "id": "pp-buyer-okafor",
+    "owner": "buyer-okafor",
+    "kind": "checking",
+    "name": "Lagos Agridrone Works",
+    "holder": "LAGOS AGRIDRONE WORKS",
+    "balance_cents": 6000000
+   },
+   "pp-buyer-sato": {
+    "id": "pp-buyer-sato",
+    "owner": "buyer-sato",
+    "kind": "checking",
+    "name": "Sato Mobility Lab",
+    "holder": "SATO MOBILITY LAB",
+    "balance_cents": 6000000
+   },
+   "pp-buyer-mendes": {
+    "id": "pp-buyer-mendes",
+    "owner": "buyer-mendes",
+    "kind": "checking",
+    "name": "Mendes Robotica Ltda",
+    "holder": "MENDES ROBOTICA LTDA",
+    "balance_cents": 6000000
+   },
+   "pp-buyer-rahman": {
+    "id": "pp-buyer-rahman",
+    "owner": "buyer-rahman",
+    "kind": "checking",
+    "name": "Gulf Logistics Robotics",
+    "holder": "GULF LOGISTICS ROBOTICS",
+    "balance_cents": 6000000
+   }
+  }
+ }
+}

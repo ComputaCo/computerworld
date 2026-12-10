@@ -1,0 +1,18 @@
+{
+  "id": "lin-pc",
+  "profile": "windows",
+  "address": "10.0.0.28",
+  "user": "lin",
+  "installed_apps": [
+    "terminal",
+    "browser",
+    "files",
+    "editor",
+    "spreadsheet"
+  ],
+  "packages": [
+    "coreutils",
+    "git",
+    "curl"
+  ]
+}

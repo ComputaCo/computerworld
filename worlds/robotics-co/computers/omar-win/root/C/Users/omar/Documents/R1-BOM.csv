@@ -1,0 +1,10 @@
+part,description,supplier,unit_cost_usd,qty_per_rover
+HR-100,Chassis plate 4 mm 6061,Pearl River Assembly,38.50,1
+HR-110,Motor bracket 6 mm,Pearl River Assembly,6.20,2
+HR-120,Battery bay lid,Pearl River Assembly,9.80,1
+HR-200,Hub motor 125 mm 48 V,Pearl River Assembly,142.00,2
+HR-210,Caster 75 mm,Pearl River Assembly,7.10,2
+HR-300,Main board rev C (assembled),Pearl River Assembly,96.00,1
+HR-310,Status light bar,Pearl River Assembly,11.40,1
+HR-400,Battery pack 7S2P,Pearl River Assembly,214.00,1
+HR-500,Final assembly and test,Pearl River Assembly,85.00,1

@@ -1,0 +1,43 @@
+{
+  "initial_state": {
+    "channels": {
+      "lantern": {
+        "id": "lantern",
+        "name": "Lantern Media",
+        "handle": "@lanternmedia",
+        "owner": "priya",
+        "team": [
+          "kenji"
+        ],
+        "subscribers": 184000,
+        "about": "Independent reporting on the people and machines that move things: warehouses, ports, freight."
+      }
+    },
+    "studio": {
+      "policy": {
+        "payout_url": "http://northwind.example/api/ach",
+        "payout_account": "google-creator-payouts",
+        "payer": "Google LLC"
+      },
+      "keys": {
+        "ck_LnTrn7pipeQ4x2W9kd": {
+          "key": "ck_LnTrn7pipeQ4x2W9kd",
+          "channel": "lantern",
+          "created_by": "kenji",
+          "created": 0
+        }
+      },
+      "partners": {
+        "lantern": {
+          "channel": "lantern",
+          "enrolled": true,
+          "verified": true,
+          "payee": "Lantern Media LLC",
+          "bank_name": "Pinecrest Federal Credit Union",
+          "routing": "321080408",
+          "account": "88004417"
+        }
+      }
+    }
+  }
+}

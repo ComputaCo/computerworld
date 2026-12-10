@@ -1,0 +1,25 @@
+{
+ "entity": "user-darrell-owens",
+ "kind": "person",
+ "modules": [
+  "identity"
+ ],
+ "terms": [
+  "sec-edgar"
+ ],
+ "identity": {
+  "name": "Darrell Owens",
+  "kind": "human",
+  "title": "See remarks"
+ },
+ "sources": [
+  {
+   "fact": "name and roles",
+   "url": "seed/drive/public-record/people/user-darrell-owens",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "Roles come from SEC Forms 3, 4 and 5 and Wikidata, as the seed's README says"
+  }
+ ]
+}

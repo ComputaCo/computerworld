@@ -1,0 +1,15 @@
+[package]
+name = "cw-blueprint"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Resolve a world blueprint — YAML, declared inputs, included fragments and copied directories — into a hermetic world definition"
+repository.workspace = true
+homepage.workspace = true
+[dependencies]
+cw-protocol = { version = "0.4.0", path = "../protocol" }
+
+[features]
+# Runs the tests that read the reference company world (not public): ComputaCo links it at worlds/company-2026.
+reference-world = []

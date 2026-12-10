@@ -1,0 +1,13 @@
+statement,line_item,unit,period,value,filing,source,via,read_by,observed_at
+income,Operating income,USD,2025-12-31,-359106,10-K 0001213900-26-034938 filed 2026-03-27,https://data.sec.gov/api/xbrl/companyfacts/CIK0002055459.json,dataset,script:extract-facts,2026-10-07
+income,Net income,USD,2025-12-31,7718712,10-K 0001213900-26-034938 filed 2026-03-27,https://data.sec.gov/api/xbrl/companyfacts/CIK0002055459.json,dataset,script:extract-facts,2026-10-07
+balance,Total current assets,USD,2025-12-31,1115369,10-K 0001213900-26-034938 filed 2026-03-27,https://data.sec.gov/api/xbrl/companyfacts/CIK0002055459.json,dataset,script:extract-facts,2026-10-07
+balance,Total assets,USD,2025-12-31,309194555,10-K 0001213900-26-034938 filed 2026-03-27,https://data.sec.gov/api/xbrl/companyfacts/CIK0002055459.json,dataset,script:extract-facts,2026-10-07
+balance,Total current liabilities,USD,2025-12-31,80343,10-K 0001213900-26-034938 filed 2026-03-27,https://data.sec.gov/api/xbrl/companyfacts/CIK0002055459.json,dataset,script:extract-facts,2026-10-07
+balance,Total liabilities,USD,2025-12-31,12800343,10-K 0001213900-26-034938 filed 2026-03-27,https://data.sec.gov/api/xbrl/companyfacts/CIK0002055459.json,dataset,script:extract-facts,2026-10-07
+balance,Retained earnings,USD,2025-12-31,-11660355,10-K 0001213900-26-034938 filed 2026-03-27,https://data.sec.gov/api/xbrl/companyfacts/CIK0002055459.json,dataset,script:extract-facts,2026-10-07
+balance,Stockholders' equity,USD,2025-12-31,-11659605,10-K 0001213900-26-034938 filed 2026-03-27,https://data.sec.gov/api/xbrl/companyfacts/CIK0002055459.json,dataset,script:extract-facts,2026-10-07
+balance,Total liabilities and equity,USD,2025-12-31,309194555,10-K 0001213900-26-034938 filed 2026-03-27,https://data.sec.gov/api/xbrl/companyfacts/CIK0002055459.json,dataset,script:extract-facts,2026-10-07
+cash-flow,Operating cash flow,USD,2025-12-31,-387853,10-K 0001213900-26-034938 filed 2026-03-27,https://data.sec.gov/api/xbrl/companyfacts/CIK0002055459.json,dataset,script:extract-facts,2026-10-07
+cash-flow,Investing cash flow,USD,2025-12-31,-300000000,10-K 0001213900-26-034938 filed 2026-03-27,https://data.sec.gov/api/xbrl/companyfacts/CIK0002055459.json,dataset,script:extract-facts,2026-10-07
+cash-flow,Financing cash flow,USD,2025-12-31,301404566,10-K 0001213900-26-034938 filed 2026-03-27,https://data.sec.gov/api/xbrl/companyfacts/CIK0002055459.json,dataset,script:extract-facts,2026-10-07

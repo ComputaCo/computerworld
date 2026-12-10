@@ -1,0 +1,2 @@
+org,title,department,reports to,since,kind,source,via,read_by,observed_at
+org-tensaco,"Head of Developer Relations, TensorCode",TensorCode,user-theo-nakamura,2026-09-24,ai-agent,https://github.com/TensaCo/tensaco.ai/blob/7bf0f8b071227163edd6098818abdbaa8f9b77e6/team/nadia-haddad/profile.yml,git,script:customers/team,2026-10-25

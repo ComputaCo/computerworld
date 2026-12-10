@@ -1,0 +1,67 @@
+{
+ "entity": "tomas-reyes",
+ "kind": "person",
+ "modules": [
+  "identity",
+  "relations",
+  "devices",
+  "accounts",
+  "behavior"
+ ],
+ "terms": [
+  "hand-written"
+ ],
+ "identity": {
+  "name": "Tomas Reyes",
+  "kind": "human",
+  "title": "Night-shift picker",
+  "location": "San Leandro, CA",
+  "timezone": "America/Los_Angeles"
+ },
+ "relations": [
+  {
+   "rel": "follows",
+   "target": "halyard-robotics"
+  },
+  {
+   "rel": "follows",
+   "target": "org-tensaco"
+  }
+ ],
+ "devices": [
+  {
+   "id": "phone",
+   "profile": "android",
+   "apps": [
+    "x-social"
+   ]
+  }
+ ],
+ "accounts": {
+  "x-social": "tomas_reyes"
+ },
+ "behavior": {
+  "persona": {
+   "backstory": "Would like the tote carts to push themselves."
+  },
+  "policy": {
+   "kind": "scripted",
+   "repost": 0.05,
+   "like": 0.3,
+   "reply": 0.05,
+   "reply_text": "Where can I see one running?"
+  },
+  "activation": {
+   "propensity": "hours(7-21:0.7, else:0.1)"
+  }
+ },
+ "sources": [
+  {
+   "fact": "written by hand for the robotics-co demo",
+   "url": null,
+   "via": "hand",
+   "read_by": "author",
+   "observed_at": "2026-10-28"
+  }
+ ]
+}

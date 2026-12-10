@@ -1,0 +1,30 @@
+{
+ "entity": "org-marker-therapeutics-inc-de--mt-601",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "MT-601"
+ },
+ "product": {
+  "maker": "org-marker-therapeutics-inc-de",
+  "summary": "MAR-T cell therapy targeting multiple tumor antigens for relapsed lymphoma patients",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-marker-therapeutics-inc-de/Products/mt-601/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

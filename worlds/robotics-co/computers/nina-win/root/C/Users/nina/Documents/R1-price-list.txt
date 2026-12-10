@@ -1,0 +1,8 @@
+Halyard Rover R1 - list prices (USD)
+  R1 rover                 8,950.00
+  R1 charging dock         1,250.00
+  Tote adapter kit           340.00
+  Spare battery pack         420.00
+
+Fleet bundle (3+ rovers): one dock per two rovers. Orders through
+http://shop.halyardrobotics.example/ ; quotes by email.

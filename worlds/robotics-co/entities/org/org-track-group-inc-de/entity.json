@@ -1,0 +1,93 @@
+{
+ "entity": "org-track-group-inc-de",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts"
+ ],
+ "terms": [
+  "sec-edgar"
+ ],
+ "identity": {
+  "name": "Track Group, Inc.",
+  "legal_names": [
+   "VOLU SOL INC",
+   "REMOTE MDX INC",
+   "SecureAlert, Inc."
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-DE",
+  "fiscal_year_end": "09-30",
+  "headquarters": {
+   "city": "Naperville",
+   "region": "IL"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "3669",
+   "label": "Communications Equipment, NEC"
+  },
+  "ids": {
+   "sec_cik": "0001045942",
+   "ein": "870543981",
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "OTC",
+    "symbol": "TRCK"
+   }
+  ],
+  "about": "Track Group, Inc. is an operating company that trades as TRCK (OTC). Its SEC industry code is 3669 (Communications Equipment, NEC). It is based in Naperville, IL and is incorporated in Delaware. Its fiscal year ends on 30 September. Category: public-company. Net income: USD -1883753. Total assets: USD 40 million. Source: 10-K filed 2025-12-19, accession 0001437749-25-038377.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 41335187,
+    "sharesAsOf": "2026-08-03",
+    "publicFloat": 900000,
+    "publicFloatAsOf": "2025-03-31"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-track-group-inc-de/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @Track",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report",
+   "status": "accepted",
+   "reference": "0001437749-25-038377"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "Track",
+   "bio": "Communications Equipment, NEC"
+  }
+ }
+}

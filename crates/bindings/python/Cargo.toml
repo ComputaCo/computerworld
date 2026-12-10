@@ -1,0 +1,44 @@
+[package]
+name = "cw-python"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Python bindings of computerworld (full application suite and synthetic internet)"
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[features]
+default = [
+    "os-macos", "os-windows", "os-ubuntu", "os-ios", "os-android",
+    "internet", "services", "python", "node", "sqlite",
+    "code", "freecad", "kicad", "office", "video", "music", "maps",
+]
+internet = ["cw/internet"]
+services = ["cw/services"]
+python = ["cw/python"]
+node = ["cw/node"]
+sqlite = ["cw/sqlite"]
+os-macos = ["cw/os-macos"]
+os-windows = ["cw/os-windows"]
+os-ubuntu = ["cw/os-ubuntu"]
+os-ios = ["cw/os-ios"]
+os-android = ["cw/os-android"]
+code = ["cw/code"]
+freecad = ["cw/freecad"]
+kicad = ["cw/kicad"]
+office = ["cw/office"]
+video = ["cw/video"]
+music = ["cw/music"]
+maps = ["cw/maps"]
+
+[dependencies]
+cw = { package = "computerworld", version = "0.4.0", path = "../../computerworld", default-features = false, features = ["render"] }
+cw-host-adapters = { version = "0.4.0", path = "../../machines/host-adapters" }
+serde.workspace = true
+serde_json.workspace = true
+pyo3 = { version = "0.23", features = ["extension-module", "abi3-py39"] }
+mimalloc = { version = "0.1", default-features = false }

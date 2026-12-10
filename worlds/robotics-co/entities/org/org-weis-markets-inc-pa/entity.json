@@ -1,0 +1,113 @@
+{
+ "entity": "org-weis-markets-inc-pa",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "Weis Markets Inc.",
+  "legal_names": [
+   "WEIS MARKETS INC"
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-PA",
+  "website": "https://www.weismarkets.com/",
+  "founded": "1912-01-01",
+  "fiscal_year_end": "12-26",
+  "headquarters": {
+   "city": "Sunbury",
+   "region": "PA"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "5411",
+   "label": "Retail-Grocery Stores"
+  },
+  "ids": {
+   "sec_cik": "0000105418",
+   "ein": "240755415",
+   "lei": null,
+   "wikidata": "Q7980370"
+  },
+  "listings": [
+   {
+    "venue": "XNYS",
+    "symbol": "WMK"
+   }
+  ],
+  "about": "Weis Markets Inc. is an operating company that trades as WMK (NYSE). Its SEC industry code is 5411 (Retail-Grocery Stores). It is based in Sunbury, PA and is incorporated in Pennsylvania. Its fiscal year ends on 26 December. It was founded on 1912-01-01. Category: public-company (rank 618 by revenue). Revenue for the year ended 2025-12-27: USD 5.0 billion. Net income: USD 94 million. Total assets: USD 2.0 billion. Source: 10-K filed 2026-03-12, accession 0000105418-26-000024.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 24744597,
+    "sharesAsOf": "2026-08-06",
+    "publicFloat": 682000000,
+    "publicFloatAsOf": "2025-06-28"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-weis-markets-inc-pa/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @WeisMarkets",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-weis-markets-inc-pa/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report for the year ended 2025-12-27",
+   "status": "accepted",
+   "reference": "0000105418-26-000024"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "WeisMarkets",
+   "bio": "Retail-Grocery Stores"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-weis-markets-inc-pa",
+    "text": "Weis Markets Inc. reported revenue of USD 5.0 billion for the year to 2025-12-27 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

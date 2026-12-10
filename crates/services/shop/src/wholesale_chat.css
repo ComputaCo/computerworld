@@ -1,0 +1,33 @@
+/* the messenger's files, cards, panels and documents */
+.line .quote { display: block; margin: 2px 0 4px; padding-left: 8px; border-left: 3px solid #d0d0d0; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.line .auto { font-size: 12px; color: var(--muted); font-style: italic; }
+.line .file { display: block; margin-top: 4px; color: #1557c0; text-decoration: underline; overflow-wrap: anywhere; }
+.line .marks { color: var(--muted); }
+.cardbox { margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: var(--surface); }
+.cardbox .kind { display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
+.cardbox .facts { display: block; overflow-wrap: anywhere; }
+.cardbox a { display: inline-block; margin: 4px 12px 0 0; font-size: 13px; color: #1557c0; text-decoration: underline; }
+.cardbox a.strong { font-weight: 700; color: var(--accent); }
+.replying { margin-top: 10px; }
+.replying a { color: #1557c0; text-decoration: underline; }
+.compose.attach { flex-wrap: wrap; margin-top: 0; }
+.compose.attach input[type="file"] { flex: 1 1 180px; min-width: 0; max-width: 100%; font-size: 12px; }
+.compose.attach input[type="text"] { flex: 1 1 160px; height: 32px; }
+.chat-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chat-tools form.go { margin: 0; }
+.chat-tools button.ghost { height: 28px; padding: 0 12px; font-size: 12px; }
+.panel { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #fff; }
+.panel h3 { margin-bottom: 8px; font-size: 15px; line-height: 20px; }
+.panel .empty { padding: 8px 0; }
+.panel button.ghost { height: auto; min-height: 32px; padding: 4px 12px; white-space: normal; text-align: left; }
+.fld { margin-top: 8px; }
+.fld label { display: block; font-size: 12px; color: var(--muted); }
+.fld select { display: block; width: 100%; max-width: 100%; height: 34px; }
+.qline { margin: 10px 0 0; padding: 4px 10px 10px; border: 1px solid #e2e2e2; border-radius: 8px; min-width: 0; }
+.qline legend { font-size: 12px; font-weight: 700; }
+.docsheet { max-width: 760px; }
+.docfacts p { line-height: 22px; overflow-wrap: anywhere; }
+.docsheet .sum { margin-top: 8px; text-align: right; }
+.docacts { margin: 14px 0; }
+.docacts a { display: inline-block; margin: 0 16px 6px 0; color: #1557c0; text-decoration: underline; }
+.item .what { flex: 1; min-width: 0; }

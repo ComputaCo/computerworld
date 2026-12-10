@@ -1,0 +1,17 @@
+person,name,title,relationship,shares,shares as of,last filed,source,via,read_by,observed_at
+user-rohit-kapoor,Rohit Kapoor,Chairman & CEO,"Director,Officer",457214,2026-06-15,2026-06-17,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-maurizio-nicolelli,Maurizio Nicolelli,Executive Vice President & CFO,Officer,254369,2026-02-27,2026-03-03,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-narasimha-kini,Narasimha Kini,Executive Vice President,Officer,211748,2026-02-27,2026-03-03,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-vikas-bhalla,Vikas Bhalla,President of EXL,Officer,153295,2026-06-04,2026-06-08,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-vishal-chhibbar,Vishal Chhibbar,Executive Vice President,Officer,11452,2026-02-27,2026-03-03,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-vivek-jetley,Vivek Jetley,President of EXL,Officer,431472,2026-02-27,2026-03-03,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-pamela-harrison,Pamela M. Harrison,CHIEF HUMAN RESOURCES OFFICER,Officer,8414,2026-02-27,2026-03-03,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-ajay-ayyappan,Ajay Ayyappan,EVP & Gen Counsel/Corp. Sec'y.,Officer,48994,2026-05-20,2026-05-22,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-andreas-fibig,Andreas Fibig,Director,Director,600,2023-02-28,2026-06-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-bhupender-singh,Bhupender Singh,"Pres., Int'l Growth Markets",Officer,,,2026-05-13,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-kristy-pipes,Kristy Pipes,Director,Director,,,2026-06-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-michael-angelakis,Michael J. Angelakis,Director,Director,,,2025-12-15,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-patrick-geraghty,Patrick Geraghty,Director,Director,,,2026-06-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-sarah-williamson,Sarah K. Williamson,Director,Director,0,2023-06-22,2026-06-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-thomas-bartlett,Thomas A. Bartlett,Director,Director,,,2026-06-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-vikram-pandit,Vikram S. Pandit,Director,Director,,,2026-06-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07

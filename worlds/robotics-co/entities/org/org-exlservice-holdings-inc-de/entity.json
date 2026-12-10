@@ -1,0 +1,108 @@
+{
+ "entity": "org-exlservice-holdings-inc-de",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "ExlService Holdings, Inc.",
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-DE",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "New York",
+   "region": "NY"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "7389",
+   "label": "Services-Business Services, NEC"
+  },
+  "ids": {
+   "sec_cik": "0001297989",
+   "ein": "820572194",
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "EXLS"
+   }
+  ],
+  "about": "ExlService Holdings, Inc. is an operating company that trades as EXLS (Nasdaq). Its SEC industry code is 7389 (Services-Business Services, NEC). It is based in New York, NY and is incorporated in Delaware. Its fiscal year ends on 31 December. Category: public-company (rank 1023 by revenue). Revenue for the year ended 2025-12-31: USD 2.1 billion. Net income: USD 251 million. Total assets: USD 1.7 billion. Source: 10-K filed 2026-02-24, accession 0001297989-26-000008.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 152782931,
+    "sharesAsOf": "2026-04-24",
+    "publicFloat": 6886850585,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-exlservice-holdings-inc-de/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @ExlService",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-exlservice-holdings-inc-de/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report for the year ended 2025-12-31",
+   "status": "accepted",
+   "reference": "0001297989-26-000008"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "ExlService",
+   "bio": "Services-Business Services, NEC"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-exlservice-holdings-inc-de",
+    "text": "ExlService Holdings, Inc. reported revenue of USD 2.1 billion for the year to 2025-12-31 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

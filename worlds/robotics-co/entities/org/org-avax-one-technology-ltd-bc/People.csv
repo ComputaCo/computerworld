@@ -1,0 +1,12 @@
+person,name,title,relationship,shares,shares as of,last filed,source,via,read_by,observed_at
+user-jolie-kahn,Jolie Kahn,Chief Executive Officer,Officer,171597,2025-11-24,2026-02-17,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-christopher-polimeni,Christopher Vincent Polimeni,Chief Financial Officer,Officer,107985,2025-11-21,2026-02-25,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-peter-wylie-jr,Peter John Wylie Jr,Chief Operating Officer,Officer,61224,2025-11-05,2026-02-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-amy-griffith,Amy Griffith,Director,Director,51709,2025-11-05,2025-11-07,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-daniel-mendes,Daniel Mendes,Director,Director,30612,2025-11-05,2025-11-07,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-david-welch,David Ryan Welch,Director,Director,97421,2025-09-18,2025-09-30,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-elaine-goldwater,Elaine Goldwater,Director,Director,42194,2025-10-10,2025-10-10,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-jiehua-zhu,Jiehua Zhu,Director,Director,,,2025-11-12,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-william-meekison,William John Meekison,Director,Director,42194,2025-09-18,2025-09-30,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-yechuan-zhang,Yechuan Zhang,Director,"Director,Other",,,2025-11-12,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-young-cho,Young Cho,Director,Director,30612,2025-11-05,2025-11-12,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07

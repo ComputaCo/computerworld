@@ -1,0 +1,99 @@
+{
+ "entity": "org-synchrony-financial-ny",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts"
+ ],
+ "terms": [
+  "sec-edgar"
+ ],
+ "identity": {
+  "name": "Synchrony Financial",
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-NY",
+  "website": "https://www.synchronybank.com/",
+  "founded": "2003-09-12",
+  "employees": 15000,
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Stamford",
+   "region": "CT"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "6199",
+   "label": "Finance Services"
+  },
+  "ids": {
+   "sec_cik": "0001601712",
+   "ein": "510483352",
+   "lei": null,
+   "wikidata": "Q18387139"
+  },
+  "listings": [
+   {
+    "venue": "XNYS",
+    "symbol": "SYF"
+   },
+   {
+    "venue": "XNYS",
+    "symbol": "SYF-PA"
+   },
+   {
+    "venue": "XNYS",
+    "symbol": "SYF-PB"
+   }
+  ],
+  "about": "Synchrony Financial is an operating company that trades as SYF (NYSE). Its SEC industry code is 6199 (Finance Services). It is based in Stamford, CT and is incorporated in New York. Its fiscal year ends on 31 December. It was founded on 2003-09-12. Category: public-company. Net income: USD 3.6 billion. Total assets: USD 119.1 billion. Source: 10-K filed 2026-02-06, accession 0001601712-26-000006.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 325370840,
+    "sharesAsOf": "2026-07-17",
+    "publicFloat": 24823465409,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-synchrony-financial-ny/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @SynchronyFina",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report",
+   "status": "accepted",
+   "reference": "0001601712-26-000006"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "SynchronyFina",
+   "bio": "Finance Services"
+  }
+ }
+}

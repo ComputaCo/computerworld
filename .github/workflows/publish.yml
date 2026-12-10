@@ -1,28 +1,117 @@
-# Publish ComputaCo's packages from this repository by TRUSTED PUBLISHING (OIDC): no token is stored anywhere.
+# Publish ComputaCo's open-source ComputerWorld packages via OIDC Trusted Publishing (no stored secrets):
 #
-#   clients  computerworld-cloud on PyPI (python/) and on npm (this folder), at the version their manifests say
-#   names    the placeholders under names/ on PyPI: computaco, computatrum, computaco-core (0.0.1 each)
+#   all      computerworld (Python abi3 wheels + sdist on PyPI, full npm package) + computerworld-cloud (PyPI)
+#   python   computerworld (Rust/PyO3 abi3 wheels across Linux/macOS/Windows + sdist) + computerworld-cloud
+#   npm      computerworld on npm (cloud client + Browser Computers + local run engine)
+#   names    placeholder reservations under names/ on PyPI
 #
-# PyPI: each project's trusted publisher (pending until the first upload) names ComputaCo/computerworld and this file
-# (publish.yml); computerworld-cloud's environment is empty, a placeholder's is pypi-<name>. npm: a new name is made once by a person, logged in; after that the package's
-# trusted publisher names this repository and this file. The placeholders' npm and crates.io versions were made by
-# hand (names/README.md); their later, real versions publish from the repository that holds their code.
-#
-# Manual only: GitHub Actions costs money, so nothing runs it on a push. Each job skips a version the registry has.
+# Manual dispatch or version tag (`v*`): GitHub Actions costs money, so nothing runs on ordinary pushes.
 name: publish
+
 on:
   workflow_dispatch:
     inputs:
       what:
-        description: clients or names
+        description: Which packages to publish
         required: true
         type: choice
-        options: [clients, names]
+        options: [all, python, npm, names]
+  push:
+    tags:
+      - 'v*'
+
 permissions:
-  contents: read
+  contents: write
+
 jobs:
-  python:
-    if: inputs.what == 'clients'
+  # ---------------------------------------------------------------------------
+  # 1. Cross-platform Python wheels + sdist for `computerworld` (Rust + Python)
+  # ---------------------------------------------------------------------------
+  python-wheels:
+    if: github.event_name == 'push' || inputs.what == 'all' || inputs.what == 'python'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            manylinux: auto
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            manylinux: auto
+          - os: macos-15
+            target: aarch64-apple-darwin
+            manylinux: off
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            manylinux: off
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+            manylinux: off
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: PyO3/maturin-action@v1
+        with:
+          target: ${{ matrix.target }}
+          args: --release --out dist
+          manylinux: ${{ matrix.manylinux }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.target }}
+          path: dist/*.whl
+
+  python-sdist:
+    if: github.event_name == 'push' || inputs.what == 'all' || inputs.what == 'python'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: sdist
+          args: --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: dist/*.tar.gz
+
+  publish-pypi-computerworld:
+    if: github.event_name == 'push' || inputs.what == 'all' || inputs.what == 'python'
+    needs: [python-wheels, python-sdist]
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist
+          skip-existing: true
+      - name: Attach wheels to GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --generate-notes
+          gh release upload "$tag" dist/* --clobber
+
+  # ---------------------------------------------------------------------------
+  # 2. Pure-Python `computerworld-cloud` client on PyPI
+  # ---------------------------------------------------------------------------
+  publish-pypi-cloud:
+    if: github.event_name == 'push' || inputs.what == 'all' || inputs.what == 'python'
     runs-on: ubuntu-24.04
     permissions:
       id-token: write
@@ -33,15 +122,20 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install build pytest
-      - run: cd python && PYTHONPATH=src python -m pytest -q tests/test_client.py
+      - run: cd python && PYTHONPATH=src python -m unittest discover -s tests -p 'test_client.py' -v
       - run: cd python && python -m build
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: python/dist
           skip-existing: true
-  npm:
-    if: inputs.what == 'clients'
+
+  # ---------------------------------------------------------------------------
+  # 3. `computerworld` on npm (Cloud client + Browser Computers + local Run)
+  # ---------------------------------------------------------------------------
+  publish-npm:
+    if: github.event_name == 'push' || inputs.what == 'all' || inputs.what == 'npm'
     runs-on: ubuntu-24.04
+    environment: npm
     permissions:
       id-token: write
       contents: read
@@ -53,12 +147,18 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
       - run: npm install -g npm@latest
       - run: npm test
-      - name: publish unless npm has this version
+      - name: Publish computerworld to npm via OIDC provenance
         run: |
           v=$(node -p "require('./package.json').version")
-          if ! npm view computerworld-cloud name >/dev/null 2>&1; then echo "computerworld-cloud is not on npm yet: its first version is published by a person, logged in"; exit 0; fi
-          if npm view "computerworld-cloud@$v" version >/dev/null 2>&1; then echo "computerworld-cloud@$v is on npm"; exit 0; fi
+          if npm view "computerworld@$v" version >/dev/null 2>&1; then
+            echo "computerworld@$v is already on npm"
+            exit 0
+          fi
           npm publish --access public --provenance
+
+  # ---------------------------------------------------------------------------
+  # 4. Placeholder name reservations on PyPI
+  # ---------------------------------------------------------------------------
   names:
     if: inputs.what == 'names'
     strategy:
@@ -66,7 +166,6 @@ jobs:
       matrix:
         name: [computaco, computatrum, computaco-core]
     runs-on: ubuntu-24.04
-    # PyPI keeps one pending publisher per repository, workflow and environment, so each name has its environment.
     environment: pypi-${{ matrix.name }}
     permissions:
       id-token: write

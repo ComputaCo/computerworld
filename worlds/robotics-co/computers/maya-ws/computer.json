@@ -1,0 +1,20 @@
+{
+  "id": "maya-ws",
+  "profile": "ubuntu",
+  "address": "10.0.0.21",
+  "user": "maya",
+  "installed_apps": [
+    "terminal",
+    "browser",
+    "files",
+    "editor",
+    "freecad",
+    "spreadsheet",
+    "code"
+  ],
+  "packages": [
+    "coreutils",
+    "git",
+    "curl"
+  ]
+}

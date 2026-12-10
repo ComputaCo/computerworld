@@ -1,0 +1,17 @@
+LANTERN MEDIA — DELIVERY PIPELINE
+
+YouTube upload folder for the Lantern Media channel:
+  http://upload.youtube.com/dropbox/ck_LnTrn7pipeQ4x2W9kd/
+
+Deliver the sound first, then the picture, with the same name:
+  curl -T <name>.wav http://upload.youtube.com/dropbox/ck_LnTrn7pipeQ4x2W9kd/
+  curl -T <name>.apng http://upload.youtube.com/dropbox/ck_LnTrn7pipeQ4x2W9kd/
+Processing status:
+  curl http://upload.youtube.com/dropbox/ck_LnTrn7pipeQ4x2W9kd/status
+
+Floor Notes (Buzzsprout) episode folder:
+  curl -T <episode>.wav http://buzzsprout.com/upload/pk_FloorNotes7Hq2Lm4R/
+
+Music comes from Shutterstock under our account; license it as "Lantern Media" for
+the channel @lanternmedia before it goes in a cut. Keep the certificate number: the
+library's tracks are registered with Content ID.

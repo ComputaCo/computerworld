@@ -1,0 +1,1152 @@
+{
+ "id": "med-video-claim-dispute",
+ "domain": "media",
+ "instruction": "Lantern Media's editor, Kenji (kenji-ws), licenses \"{{cut.track}}\" on Shutterstock (shutterstock.com/assets/{{cut.asset}}) for the licensee Lantern Media and the channel @lanternmedia, downloads it with curl to ~/Videos/{{cut.name}}/bed.wav, opens the cut ~/Videos/{{cut.name}}/teaser.cwvideo in Kdenlive and renders it, and delivers the sound and then the picture to the channel's upload folder as ~/pipeline.txt says. Priya, the producer (priya-mac), sets the video's details in YouTube Studio: title \"{{cut.title}}\", description \"{{cut.description}}\", tags {{cut.tags}}, not made for kids; uploads English captions with two cues, 0.2-1.2 s \"{{cut.cue1}}\" and 1.3-2.4 s \"{{cut.cue2}}\"; and schedules it for 2026-09-{{day}} {{slot.at}}. When processing finishes, Content ID claims the music; Priya disputes the claim citing the license, with the certificate's JSON address and the explanation \"{{why.text}}\", then waits out the claimant's 30-day review, by the end of which the claim is released and the video has premiered.",
+ "roles": {
+  "editor": {
+   "machine": "kenji-ws",
+   "user": "kenji",
+   "title": "Video editor"
+  },
+  "producer": {
+   "machine": "priya-mac",
+   "user": "priya",
+   "title": "Producer"
+  }
+ },
+ "params": [
+  {
+   "name": "cut",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "dock",
+     "name": "r1-dock-teaser",
+     "asset": "bright-side",
+     "track": "Bright Side",
+     "title": "The R1 docks itself: a 6-second teaser",
+     "description": "Halyard's R1 tote rover finds its charging dock on its own. Full story on Lantern Daily.",
+     "tags": "robotics, warehouse, automation",
+     "cue1": "The R1 is low on battery.",
+     "cue2": "It finds the dock on its own."
+    },
+    {
+     "id": "night",
+     "name": "night-shift-cut",
+     "asset": "warehouse-pulse",
+     "track": "Warehouse Pulse",
+     "title": "One night on the warehouse floor",
+     "description": "Six seconds of the night shift at a fulfillment center in Oakland.",
+     "tags": "warehouse, night shift, logistics",
+     "cue1": "Two a.m. on the floor.",
+     "cue2": "The totes keep moving."
+    },
+    {
+     "id": "port",
+     "name": "port-open-cut",
+     "asset": "open-floor",
+     "track": "Open Floor",
+     "title": "Port of Oakland at first light",
+     "description": "The gates open at six. A short from our ports series.",
+     "tags": "ports, freight, oakland",
+     "cue1": "Six a.m., the gates open.",
+     "cue2": "The first trucks roll in."
+    }
+   ]
+  },
+  {
+   "name": "day",
+   "kind": "integer",
+   "min": 18,
+   "max": 24
+  },
+  {
+   "name": "slot",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "morning",
+     "at": "10:00",
+     "hour": "10",
+     "half": "0"
+    },
+    {
+     "id": "noon",
+     "at": "12:30",
+     "hour": "12",
+     "half": "30"
+    },
+    {
+     "id": "evening",
+     "at": "18:00",
+     "hour": "18",
+     "half": "0"
+    }
+   ]
+  },
+  {
+   "name": "publish_at",
+   "kind": "expr",
+   "expr": "((day - 17) * 24 + slot.hour - 9) * 60 * 60000000 + slot.half * 60000000",
+   "decimals": 0
+  },
+  {
+   "name": "why",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "e0",
+     "text": "We licensed this track from Shutterstock for the Lantern Media channel; the certificate is attached."
+    },
+    {
+     "id": "e1",
+     "text": "The music is licensed to Lantern Media for online video on @lanternmedia; see the license certificate."
+    }
+   ]
+  }
+ ],
+ "setup": [
+  {
+   "machine": "kenji-ws",
+   "path": "/home/kenji/Videos/{{cut.name}}/teaser.cwvideo",
+   "content": "{\n  \"format\": \"computerworld-video-project\",\n  \"version\": 1,\n  \"name\": \"teaser\",\n  \"width\": 320,\n  \"height\": 180,\n  \"fps\": 12,\n  \"sample_rate\": 22050,\n  \"background\": \"000000\",\n  \"media\": [\n    {\n      \"id\": 3,\n      \"path\": \"Videos/{{cut.name}}/bed.wav\",\n      \"kind\": \"audio\"\n    }\n  ],\n  \"tracks\": [\n    {\n      \"id\": 1,\n      \"kind\": \"video\",\n      \"name\": \"V1\",\n      \"muted\": false,\n      \"hidden\": false,\n      \"locked\": false\n    },\n    {\n      \"id\": 2,\n      \"kind\": \"audio\",\n      \"name\": \"A1\",\n      \"muted\": false,\n      \"hidden\": false,\n      \"locked\": false\n    },\n    {\n      \"id\": 4,\n      \"kind\": \"video\",\n      \"name\": \"V2\",\n      \"muted\": false,\n      \"hidden\": false,\n      \"locked\": false\n    }\n  ],\n  \"clips\": [\n    {\n      \"id\": 5,\n      \"track\": 1,\n      \"source\": {\n        \"type\": \"color\",\n        \"color\": \"1c1917\"\n      },\n      \"start\": 0,\n      \"length\": 30,\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"Color\"\n    },\n    {\n      \"id\": 6,\n      \"track\": 2,\n      \"source\": {\n        \"type\": \"media\",\n        \"media\": 3\n      },\n      \"start\": 0,\n      \"length\": 30,\n      \"offset\": 12,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"bed.wav\"\n    },\n    {\n      \"id\": 7,\n      \"track\": 4,\n      \"source\": {\n        \"type\": \"title\",\n        \"text\": \"LANTERN\",\n        \"size\": 20,\n        \"bold\": true,\n        \"color\": \"f59e0b\",\n        \"background\": null,\n        \"position\": \"center\"\n      },\n      \"start\": 0,\n      \"length\": 30,\n      \"offset\": 0,\n      \"speed\": 100,\n      \"reverse\": false,\n      \"opacity\": {\n        \"value\": 1000\n      },\n      \"x\": {\n        \"value\": 0\n      },\n      \"y\": {\n        \"value\": 0\n      },\n      \"scale\": {\n        \"value\": 1000\n      },\n      \"rotation\": {\n        \"value\": 0\n      },\n      \"volume\": {\n        \"value\": 100\n      },\n      \"crop\": {\n        \"left\": 0,\n        \"top\": 0,\n        \"right\": 0,\n        \"bottom\": 0\n      },\n      \"grade\": {\n        \"brightness\": 0,\n        \"contrast\": 0,\n        \"saturation\": 0,\n        \"temperature\": 0\n      },\n      \"fade_in\": 0,\n      \"fade_out\": 0,\n      \"name\": \"LANTERN\"\n    }\n  ],\n  \"transitions\": [],\n  \"next_id\": 8\n}"
+  }
+ ],
+ "phases": [
+  {
+   "label": "License the music bed on Shutterstock",
+   "role": "editor",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "shutterstock.com/assets/{{cut.asset}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:license-licensee"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Lantern Media"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:license-licensee"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:license-channels"
+     }
+    },
+    {
+     "do": "type",
+     "text": "@lanternmedia"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:license-channels"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:license-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "shutterstock.com/assets/{{cut.asset}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "license-licensee",
+      "value": "Lantern Media"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "license-channels",
+      "value": "@lanternmedia"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "license"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "license",
+     "from": {
+      "state": {
+       "pointer": "/state/services/shutterstock/state/licenses",
+       "where": {
+        "/asset": "{{cut.asset}}",
+        "/buyer": "kenji"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Download the licensed track into the cut's folder",
+   "role": "editor",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:terminal"
+     }
+    },
+    {
+     "do": "type",
+     "text": "curl -o Videos/{{cut.name}}/bed.wav http://shutterstock.com/download/{{@license}}\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "curl -o Videos/{{cut.name}}/bed.wav http://shutterstock.com/download/{{@license}}"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the cut in Kdenlive and render it",
+   "role": "editor",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "label": "Show applications"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:kdenlive"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Open",
+      "app": "kdenlive"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "{{cut.name}}/",
+      "app": "kdenlive"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "teaser.cwvideo",
+      "app": "kdenlive"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Render",
+      "app": "kdenlive"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "180p (320×180)",
+      "app": "kdenlive"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "12 fps",
+      "app": "kdenlive"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:video:export-start",
+      "app": "kdenlive"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "cp Videos/{{cut.name}}/bed.wav Videos/{{cut.name}}/teaser.wav"
+     }
+    },
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/kenji/Videos/{{cut.name}}/teaser.apng",
+      "base64": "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"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Read the delivery notes while it renders",
+   "role": "editor",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:files"
+     }
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "label": "pipeline.txt",
+      "app": "files"
+     }
+    }
+   ],
+   "tool": []
+  },
+  {
+   "label": "Check the render and deliver the sound, then the picture, to the channel's upload folder",
+   "role": "editor",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:focus",
+      "label": "Terminal"
+     }
+    },
+    {
+     "do": "type",
+     "text": "cat pipeline.txt\n"
+    },
+    {
+     "do": "type",
+     "text": "ls -l Videos/{{cut.name}}\n"
+    },
+    {
+     "do": "type",
+     "text": "curl -T Videos/{{cut.name}}/teaser.wav http://upload.youtube.com/dropbox/ck_LnTrn7pipeQ4x2W9kd/\n"
+    },
+    {
+     "do": "type",
+     "text": "curl -T Videos/{{cut.name}}/teaser.apng http://upload.youtube.com/dropbox/ck_LnTrn7pipeQ4x2W9kd/\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "cat pipeline.txt"
+     }
+    },
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "ls -l Videos/{{cut.name}}"
+     }
+    },
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "curl -T Videos/{{cut.name}}/teaser.wav http://upload.youtube.com/dropbox/ck_LnTrn7pipeQ4x2W9kd/"
+     }
+    },
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "curl -T Videos/{{cut.name}}/teaser.apng http://upload.youtube.com/dropbox/ck_LnTrn7pipeQ4x2W9kd/"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "upload",
+     "from": {
+      "state": {
+       "pointer": "/state/services/youtube/state/studio/uploads",
+       "where": {
+        "/uploader": "kenji",
+        "/filename": "teaser.apng"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Describe the video in Studio",
+   "role": "producer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "studio.youtube.com/videos/{{@upload}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:details-title"
+     }
+    },
+    {
+     "do": "key",
+     "key": "End"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "type",
+     "text": "{{cut.title}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:details-title"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:details-description"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{cut.description}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:details-description"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:details-tags"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{cut.tags}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:details-tags"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:kids-no"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:details-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "studio.youtube.com/videos/{{@upload}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "details-title",
+      "value": "{{cut.title}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "details-description",
+      "value": "{{cut.description}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "details-tags",
+      "value": "{{cut.tags}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "kids-no",
+      "value": "true"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "details"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Add English captions",
+   "role": "producer",
+   "gui": [
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:main"
+     },
+     "delta_y": 1100
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:captions-file"
+     }
+    },
+    {
+     "do": "type",
+     "text": "1\n00:00:00,200 --> 00:00:01,200\n{{cut.cue1}}\n\n2\n00:00:01,300 --> 00:00:02,400\n{{cut.cue2}}\n",
+     "verbatim": true
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:captions-file"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:captions-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "studio.youtube.com/videos/{{@upload}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "captions-file",
+      "value": "1\n00:00:00,200 --> 00:00:01,200\n{{cut.cue1}}\n\n2\n00:00:01,300 --> 00:00:02,400\n{{cut.cue2}}\n"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "captions"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Schedule the premiere",
+   "role": "producer",
+   "gui": [
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:main"
+     },
+     "delta_y": 700
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:schedule-at"
+     }
+    },
+    {
+     "do": "key",
+     "key": "End"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "type",
+     "text": "2026-09-{{day}} {{slot.at}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:schedule-at"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:schedule-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "studio.youtube.com/videos/{{@upload}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "schedule-at",
+      "value": "2026-09-{{day}} {{slot.at}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "schedule"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Wait a minute for processing",
+   "role": "editor",
+   "gui": [
+    {
+     "do": "wait",
+     "minutes": 1
+    }
+   ],
+   "tool": [
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "minutes": 1
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "claim",
+     "from": {
+      "state": {
+       "pointer": "/state/services/youtube/state/studio/uploads/{{@upload}}/claims/0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "Dispute the Content ID claim with the license certificate",
+   "role": "producer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "studio.youtube.com/claims/{{@claim}}\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:main"
+     },
+     "delta_y": 600
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:dispute-certificate"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://shutterstock.com/licenses/{{@license}}.json"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:dispute-certificate"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:dispute-explanation"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{why.text}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:dispute-explanation"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:dispute-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "studio.youtube.com/claims/{{@claim}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "dispute-certificate",
+      "value": "http://shutterstock.com/licenses/{{@license}}.json"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "dispute-explanation",
+      "value": "{{why.text}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "dispute"
+     }
+    }
+   ]
+  },
+  {
+   "label": "See the license certificate checked on the claim",
+   "role": "producer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "studio.youtube.com/claims/{{@claim}}\n"
+    }
+   ],
+   "tool": []
+  },
+  {
+   "label": "Wait out the claimant's 30-day review",
+   "role": "producer",
+   "gui": [
+    {
+     "do": "wait",
+     "days": 30
+    }
+   ],
+   "tool": [
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "days": 30
+     }
+    }
+   ]
+  },
+  {
+   "label": "Read the claim's outcome",
+   "role": "producer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "studio.youtube.com/claims/{{@claim}}\n"
+    }
+   ],
+   "tool": []
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/shutterstock/state/licenses/{{@license}}/buyer",
+     "value": "kenji"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/shutterstock/state/licenses/{{@license}}/channels",
+     "value": [
+      "@lanternmedia"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/uploads/{{@upload}}/uploader",
+     "value": "kenji"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/uploads/{{@upload}}/filename",
+     "value": "teaser.apng"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/uploads/{{@upload}}/sound/name",
+     "value": "teaser.wav"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/uploads/{{@upload}}/status",
+     "value": "ready"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/uploads/{{@upload}}/title",
+     "value": "{{cut.title}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/uploads/{{@upload}}/description",
+     "value": "{{cut.description}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/uploads/{{@upload}}/made_for_kids",
+     "value": "no"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/uploads/{{@upload}}/captions/en/cues/1/text",
+     "value": "{{cut.cue2}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/uploads/{{@upload}}/visibility",
+     "value": "public"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/uploads/{{@upload}}/publish_at",
+     "value": "{{#publish_at}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/uploads/{{@upload}}/claims",
+     "value": [
+      "{{@claim}}"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/claims/{{@claim}}/work",
+     "value": "{{cut.asset}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/claims/{{@claim}}/status",
+     "value": "released"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/claims/{{@claim}}/dispute/reason",
+     "value": "license"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/claims/{{@claim}}/dispute/by",
+     "value": "priya"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/claims/{{@claim}}/dispute/evidence/status",
+     "value": "valid"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/claims/{{@claim}}/dispute/evidence/licensee",
+     "value": "Lantern Media"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/studio/uploads/{{@upload}}/published_at",
+     "value": "{{#publish_at}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/items/{{@upload}}/title",
+     "value": "{{cut.title}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/youtube/state/items/{{@upload}}/preroll/placement",
+     "value": "youtube-preroll"
+    }
+   }
+  }
+ ]
+}

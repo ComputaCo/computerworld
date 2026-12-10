@@ -1,0 +1,1806 @@
+{
+ "initial_state": {
+  "companies": {
+   "halyard": {
+    "name": "Halyard Robotics",
+    "legal_name": "HALYARD ROBOTICS INC",
+    "owner": "omar",
+    "team": [
+     "omar",
+     "nina",
+     "rosa"
+    ],
+    "approvers": [
+     "rosa"
+    ],
+    "address": "2200 Embarcadero, Oakland CA",
+    "email": "omar@halyardrobotics.example",
+    "mail_host": "mail.google.com",
+    "sales_tax": {
+     "rate_bps": 725,
+     "agency": "Arden Department of Revenue",
+     "routing_number": "321080408",
+     "account_number": "7700001001"
+    },
+    "pay_frequency": "semimonthly",
+    "accounts": {
+     "1000": {
+      "name": "Northwind operating (...2210)",
+      "kind": "asset",
+      "role": "bank",
+      "bank_host": "northwind.example",
+      "bank_account": "halyard-operating",
+      "routing_number": "125000105",
+      "account_number": "5500402210"
+     }
+    },
+    "journal": {
+     "JE-0001": {
+      "id": "JE-0001",
+      "date": "2026-07-01",
+      "memo": "Opening balances",
+      "lines": [
+       {
+        "account": "1000",
+        "debit_cents": 57142726,
+        "credit_cents": 0,
+        "memo": "Operating checking",
+        "cleared": "seed",
+        "reconciled": "REC-1000-2026-07-31"
+       },
+       {
+        "account": "1500",
+        "debit_cents": 6000000,
+        "credit_cents": 0,
+        "memo": "Test rigs and tooling"
+       },
+       {
+        "account": "1510",
+        "debit_cents": 0,
+        "credit_cents": 600000,
+        "memo": "Accumulated depreciation"
+       },
+       {
+        "account": "3000",
+        "debit_cents": 0,
+        "credit_cents": 62542726,
+        "memo": "Owner's equity"
+       }
+      ],
+      "source": "opening",
+      "created_by": "omar"
+     },
+     "JE-0002": {
+      "id": "JE-0002",
+      "date": "2026-07-20",
+      "memo": "Invoice INV-1038 to Northgate Fulfillment",
+      "lines": [
+       {
+        "account": "1100",
+        "debit_cents": 2879663,
+        "credit_cents": 0,
+        "memo": "INV-1038"
+       },
+       {
+        "account": "4000",
+        "debit_cents": 0,
+        "credit_cents": 2685000,
+        "memo": "Halyard Rover R1"
+       },
+       {
+        "account": "2100",
+        "debit_cents": 0,
+        "credit_cents": 194663,
+        "memo": "Sales tax INV-1038"
+       }
+      ],
+      "source": "invoice:INV-1038",
+      "created_by": "nina"
+     },
+     "JE-0003": {
+      "id": "JE-0003",
+      "date": "2026-07-28",
+      "memo": "Bill BILL-0001 from Pearl River Assembly (PRA-2207)",
+      "lines": [
+       {
+        "account": "6700",
+        "debit_cents": 4160000,
+        "credit_cents": 0,
+        "memo": "R1 pilot lot assembly, 10 units"
+       },
+       {
+        "account": "2000",
+        "debit_cents": 0,
+        "credit_cents": 4160000,
+        "memo": "Pearl River Assembly PRA-2207"
+       }
+      ],
+      "source": "bill:BILL-0001",
+      "created_by": "rosa"
+     },
+     "JE-0004": {
+      "id": "JE-0004",
+      "date": "2026-07-31",
+      "memo": "Stripe card sales, July",
+      "lines": [
+       {
+        "account": "1300",
+        "debit_cents": 340715,
+        "credit_cents": 0,
+        "memo": "Net of Stripe fees"
+       },
+       {
+        "account": "6500",
+        "debit_cents": 10207,
+        "credit_cents": 0,
+        "memo": "Stripe fees"
+       },
+       {
+        "account": "4000",
+        "debit_cents": 0,
+        "credit_cents": 327200,
+        "memo": "Spare parts and accessories"
+       },
+       {
+        "account": "2100",
+        "debit_cents": 0,
+        "credit_cents": 23722,
+        "memo": "Sales tax collected"
+       }
+      ],
+      "source": "stripe",
+      "created_by": "omar"
+     },
+     "JE-0005": {
+      "id": "JE-0005",
+      "date": "2026-08-04",
+      "memo": "BP-0001: Pearl River Assembly invoice PRA-2207",
+      "lines": [
+       {
+        "account": "2000",
+        "debit_cents": 4160000,
+        "credit_cents": 0,
+        "memo": "PRA-2207"
+       },
+       {
+        "account": "1000",
+        "debit_cents": 0,
+        "credit_cents": 4160000,
+        "memo": "ACH to Pearl River Assembly"
+       }
+      ],
+      "source": "billpay:BP-0001",
+      "created_by": "omar"
+     },
+     "JE-0006": {
+      "id": "JE-0006",
+      "date": "2026-08-14",
+      "memo": "Payroll PR-0001, 2026-08-01 to 2026-08-15",
+      "lines": [
+       {
+        "account": "6000",
+        "debit_cents": 4350591,
+        "credit_cents": 0,
+        "memo": "Gross wages"
+       },
+       {
+        "account": "6010",
+        "debit_cents": 332821,
+        "credit_cents": 0,
+        "memo": "Employer payroll taxes"
+       },
+       {
+        "account": "2210",
+        "debit_cents": 0,
+        "credit_cents": 545406,
+        "memo": "Federal income tax withheld"
+       },
+       {
+        "account": "2220",
+        "debit_cents": 0,
+        "credit_cents": 665642,
+        "memo": "Social Security and Medicare"
+       },
+       {
+        "account": "2230",
+        "debit_cents": 0,
+        "credit_cents": 261036,
+        "memo": "State income tax withheld"
+       },
+       {
+        "account": "2240",
+        "debit_cents": 0,
+        "credit_cents": 0,
+        "memo": "FUTA and SUTA"
+       },
+       {
+        "account": "1000",
+        "debit_cents": 0,
+        "credit_cents": 3211328,
+        "memo": "Direct deposit PR-0001"
+       }
+      ],
+      "source": "payroll:PR-0001",
+      "created_by": "rosa"
+     },
+     "JE-0007": {
+      "id": "JE-0007",
+      "date": "2026-08-18",
+      "memo": "Sales tax return 2026-07 to Arden Department of Revenue",
+      "lines": [
+       {
+        "account": "2100",
+        "debit_cents": 218385,
+        "credit_cents": 0,
+        "memo": "ST-2026-07"
+       },
+       {
+        "account": "1000",
+        "debit_cents": 0,
+        "credit_cents": 218385,
+        "memo": "Arden Department of Revenue"
+       }
+      ],
+      "source": "tax:ST-2026-07",
+      "created_by": "omar"
+     },
+     "JE-0008": {
+      "id": "JE-0008",
+      "date": "2026-08-06",
+      "memo": "Invoice INV-1039 to Northgate Fulfillment",
+      "lines": [
+       {
+        "account": "1100",
+        "debit_cents": 2187900,
+        "credit_cents": 0,
+        "memo": "INV-1039"
+       },
+       {
+        "account": "4000",
+        "debit_cents": 0,
+        "credit_cents": 1790000,
+        "memo": "Halyard Rover R1"
+       },
+       {
+        "account": "4000",
+        "debit_cents": 0,
+        "credit_cents": 250000,
+        "memo": "R1 charging dock"
+       },
+       {
+        "account": "2100",
+        "debit_cents": 0,
+        "credit_cents": 147900,
+        "memo": "Sales tax INV-1039"
+       }
+      ],
+      "source": "invoice:INV-1039",
+      "created_by": "nina"
+     },
+     "JE-0009": {
+      "id": "JE-0009",
+      "date": "2026-08-20",
+      "memo": "Bill BILL-0002 from Pacific Flex Offices (PFO-0926)",
+      "lines": [
+       {
+        "account": "6100",
+        "debit_cents": 125000,
+        "credit_cents": 0,
+        "memo": "Office and bench space, September"
+       },
+       {
+        "account": "2000",
+        "debit_cents": 0,
+        "credit_cents": 125000,
+        "memo": "Pacific Flex Offices PFO-0926"
+       }
+      ],
+      "source": "bill:BILL-0002",
+      "created_by": "rosa"
+     },
+     "JE-0010": {
+      "id": "JE-0010",
+      "date": "2026-08-24",
+      "memo": "BP-0002: Pacific Flex Offices invoice PFO-0926",
+      "lines": [
+       {
+        "account": "2000",
+        "debit_cents": 125000,
+        "credit_cents": 0,
+        "memo": "PFO-0926"
+       },
+       {
+        "account": "1000",
+        "debit_cents": 0,
+        "credit_cents": 125000,
+        "memo": "ACH to Pacific Flex Offices"
+       }
+      ],
+      "source": "billpay:BP-0002",
+      "created_by": "omar"
+     },
+     "JE-0011": {
+      "id": "JE-0011",
+      "date": "2026-08-24",
+      "memo": "Invoice INV-1040 to Brightline Logistics",
+      "lines": [
+       {
+        "account": "1100",
+        "debit_cents": 959888,
+        "credit_cents": 0,
+        "memo": "INV-1040"
+       },
+       {
+        "account": "4000",
+        "debit_cents": 0,
+        "credit_cents": 895000,
+        "memo": "Halyard Rover R1"
+       },
+       {
+        "account": "2100",
+        "debit_cents": 0,
+        "credit_cents": 64888,
+        "memo": "Sales tax INV-1040"
+       }
+      ],
+      "source": "invoice:INV-1040",
+      "created_by": "nina"
+     },
+     "JE-0012": {
+      "id": "JE-0012",
+      "date": "2026-08-28",
+      "memo": "Invoice INV-1041 to Cedar & Pine Grocers",
+      "lines": [
+       {
+        "account": "1100",
+        "debit_cents": 145860,
+        "credit_cents": 0,
+        "memo": "INV-1041"
+       },
+       {
+        "account": "4000",
+        "debit_cents": 0,
+        "credit_cents": 136000,
+        "memo": "R1 tote kit"
+       },
+       {
+        "account": "2100",
+        "debit_cents": 0,
+        "credit_cents": 9860,
+        "memo": "Sales tax INV-1041"
+       }
+      ],
+      "source": "invoice:INV-1041",
+      "created_by": "nina"
+     },
+     "JE-0013": {
+      "id": "JE-0013",
+      "date": "2026-08-27",
+      "memo": "Bill BILL-0003 from Coastline Freight (CF-8812)",
+      "lines": [
+       {
+        "account": "5000",
+        "debit_cents": 214000,
+        "credit_cents": 0,
+        "memo": "Freight, pilot lot to Oakland"
+       },
+       {
+        "account": "2000",
+        "debit_cents": 0,
+        "credit_cents": 214000,
+        "memo": "Coastline Freight CF-8812"
+       }
+      ],
+      "source": "bill:BILL-0003",
+      "created_by": "rosa"
+     },
+     "JE-0014": {
+      "id": "JE-0014",
+      "date": "2026-08-31",
+      "memo": "Payroll PR-0002, 2026-08-16 to 2026-08-31",
+      "lines": [
+       {
+        "account": "6000",
+        "debit_cents": 4344141,
+        "credit_cents": 0,
+        "memo": "Gross wages"
+       },
+       {
+        "account": "6010",
+        "debit_cents": 332327,
+        "credit_cents": 0,
+        "memo": "Employer payroll taxes"
+       },
+       {
+        "account": "2210",
+        "debit_cents": 0,
+        "credit_cents": 545149,
+        "memo": "Federal income tax withheld"
+       },
+       {
+        "account": "2220",
+        "debit_cents": 0,
+        "credit_cents": 664654,
+        "memo": "Social Security and Medicare"
+       },
+       {
+        "account": "2230",
+        "debit_cents": 0,
+        "credit_cents": 260649,
+        "memo": "State income tax withheld"
+       },
+       {
+        "account": "2240",
+        "debit_cents": 0,
+        "credit_cents": 0,
+        "memo": "FUTA and SUTA"
+       },
+       {
+        "account": "1000",
+        "debit_cents": 0,
+        "credit_cents": 3206016,
+        "memo": "Direct deposit PR-0002"
+       }
+      ],
+      "source": "payroll:PR-0002",
+      "created_by": "rosa"
+     },
+     "JE-0015": {
+      "id": "JE-0015",
+      "date": "2026-08-31",
+      "memo": "BP-0003: Coastline Freight invoice CF-8812",
+      "lines": [
+       {
+        "account": "2000",
+        "debit_cents": 214000,
+        "credit_cents": 0,
+        "memo": "CF-8812"
+       },
+       {
+        "account": "1000",
+        "debit_cents": 0,
+        "credit_cents": 214000,
+        "memo": "ACH to Coastline Freight"
+       }
+      ],
+      "source": "billpay:BP-0003",
+      "created_by": "omar"
+     },
+     "JE-0016": {
+      "id": "JE-0016",
+      "date": "2026-09-15",
+      "memo": "Payroll PR-0003, 2026-09-01 to 2026-09-15",
+      "lines": [
+       {
+        "account": "6000",
+        "debit_cents": 4340566,
+        "credit_cents": 0,
+        "memo": "Gross wages"
+       },
+       {
+        "account": "6010",
+        "debit_cents": 332055,
+        "credit_cents": 0,
+        "memo": "Employer payroll taxes"
+       },
+       {
+        "account": "2210",
+        "debit_cents": 0,
+        "credit_cents": 541960,
+        "memo": "Federal income tax withheld"
+       },
+       {
+        "account": "2220",
+        "debit_cents": 0,
+        "credit_cents": 664110,
+        "memo": "Social Security and Medicare"
+       },
+       {
+        "account": "2230",
+        "debit_cents": 0,
+        "credit_cents": 260434,
+        "memo": "State income tax withheld"
+       },
+       {
+        "account": "2240",
+        "debit_cents": 0,
+        "credit_cents": 0,
+        "memo": "FUTA and SUTA"
+       },
+       {
+        "account": "1000",
+        "debit_cents": 0,
+        "credit_cents": 3206117,
+        "memo": "Direct deposit PR-0003"
+       }
+      ],
+      "source": "payroll:PR-0003",
+      "created_by": "rosa"
+     },
+     "JE-0017": {
+      "id": "JE-0017",
+      "date": "2026-09-01",
+      "memo": "Invoice INV-1042 to Northgate Fulfillment",
+      "lines": [
+       {
+        "account": "1100",
+        "debit_cents": 959888,
+        "credit_cents": 0,
+        "memo": "INV-1042"
+       },
+       {
+        "account": "4000",
+        "debit_cents": 0,
+        "credit_cents": 895000,
+        "memo": "Halyard Rover R1"
+       },
+       {
+        "account": "2100",
+        "debit_cents": 0,
+        "credit_cents": 64888,
+        "memo": "Sales tax INV-1042"
+       }
+      ],
+      "source": "invoice:INV-1042",
+      "created_by": "nina"
+     },
+     "JE-0018": {
+      "id": "JE-0018",
+      "date": "2026-09-02",
+      "memo": "Invoice INV-1043 to Brightline Logistics",
+      "lines": [
+       {
+        "account": "1100",
+        "debit_cents": 135135,
+        "credit_cents": 0,
+        "memo": "INV-1043"
+       },
+       {
+        "account": "4000",
+        "debit_cents": 0,
+        "credit_cents": 126000,
+        "memo": "R1 spare battery"
+       },
+       {
+        "account": "2100",
+        "debit_cents": 0,
+        "credit_cents": 9135,
+        "memo": "Sales tax INV-1043"
+       }
+      ],
+      "source": "invoice:INV-1043",
+      "created_by": "nina"
+     },
+     "JE-0019": {
+      "id": "JE-0019",
+      "date": "2026-09-03",
+      "memo": "Invoice INV-1044 to Cedar & Pine Grocers",
+      "lines": [
+       {
+        "account": "1100",
+        "debit_cents": 134063,
+        "credit_cents": 0,
+        "memo": "INV-1044"
+       },
+       {
+        "account": "4000",
+        "debit_cents": 0,
+        "credit_cents": 125000,
+        "memo": "R1 charging dock"
+       },
+       {
+        "account": "2100",
+        "debit_cents": 0,
+        "credit_cents": 9063,
+        "memo": "Sales tax INV-1044"
+       }
+      ],
+      "source": "invoice:INV-1044",
+      "created_by": "nina"
+     },
+     "JE-0020": {
+      "id": "JE-0020",
+      "date": "2026-09-15",
+      "memo": "Payment PMT-0001 on INV-1042",
+      "lines": [
+       {
+        "account": "1000",
+        "debit_cents": 959888,
+        "credit_cents": 0,
+        "memo": "ACH debit INV-1042 trace 125000100000301",
+        "cleared": "FL-0001"
+       },
+       {
+        "account": "1100",
+        "debit_cents": 0,
+        "credit_cents": 959888,
+        "memo": "INV-1042"
+       }
+      ],
+      "source": "payment:PMT-0001",
+      "created_by": "omar"
+     },
+     "JE-0021": {
+      "id": "JE-0021",
+      "date": "2026-09-15",
+      "memo": "Payment PMT-0002 on INV-1043",
+      "lines": [
+       {
+        "account": "1000",
+        "debit_cents": 135135,
+        "credit_cents": 0,
+        "memo": "ACH debit INV-1043 trace 125000100000302",
+        "cleared": "FL-0002"
+       },
+       {
+        "account": "1100",
+        "debit_cents": 0,
+        "credit_cents": 135135,
+        "memo": "INV-1043"
+       }
+      ],
+      "source": "payment:PMT-0002",
+      "created_by": "omar"
+     },
+     "JE-0022": {
+      "id": "JE-0022",
+      "date": "2026-09-15",
+      "memo": "Payment PMT-0003 on INV-1044",
+      "lines": [
+       {
+        "account": "1000",
+        "debit_cents": 134063,
+        "credit_cents": 0,
+        "memo": "ACH debit INV-1044 trace 125000100000303",
+        "cleared": "FL-0003"
+       },
+       {
+        "account": "1100",
+        "debit_cents": 0,
+        "credit_cents": 134063,
+        "memo": "INV-1044"
+       }
+      ],
+      "source": "payment:PMT-0003",
+      "created_by": "omar"
+     }
+    },
+    "customers": {
+     "northgate": {
+      "id": "northgate",
+      "name": "Northgate Fulfillment",
+      "email": "casey.brooks@northgate-fulfillment.example",
+      "address": "4100 Harbor Logistics Way, Oakland CA",
+      "terms": "net15",
+      "routing_number": "321080408",
+      "account_number": "6600031001",
+      "ach_debit_authorized": true
+     },
+     "brightline": {
+      "id": "brightline",
+      "name": "Brightline Logistics",
+      "email": "ap@brightline-logistics.example",
+      "address": "88 Depot Street, Stockton CA",
+      "terms": "net30",
+      "routing_number": "321080408",
+      "account_number": "6600031002",
+      "ach_debit_authorized": true
+     },
+     "cedarpine": {
+      "id": "cedarpine",
+      "name": "Cedar & Pine Grocers",
+      "email": "office@cedarpine.example",
+      "address": "12 Market Row, Sacramento CA",
+      "terms": "net30",
+      "routing_number": "321080408",
+      "account_number": "6600031003",
+      "ach_debit_authorized": true
+     }
+    },
+    "vendors": {
+     "pearl-river": {
+      "id": "pearl-river",
+      "name": "Pearl River Assembly",
+      "email": "lin.wei@pearlriver.example",
+      "terms": "net30",
+      "routing_number": "321080408",
+      "account_number": "6600041001",
+      "expense_account": "6700"
+     },
+     "pacific-flex": {
+      "id": "pacific-flex",
+      "name": "Pacific Flex Offices",
+      "email": "billing@pacificflex.example",
+      "terms": "net15",
+      "routing_number": "125000105",
+      "account_number": "5500900101",
+      "expense_account": "6100"
+     },
+     "coastline-freight": {
+      "id": "coastline-freight",
+      "name": "Coastline Freight",
+      "email": "ar@coastlinefreight.example",
+      "terms": "net15",
+      "routing_number": "321080408",
+      "account_number": "6600041002",
+      "expense_account": "5000"
+     },
+     "bayside-power": {
+      "id": "bayside-power",
+      "name": "Bayside Power & Light",
+      "email": "billing@baysidepower.example",
+      "terms": "net15",
+      "routing_number": "125000105",
+      "account_number": "5500900102",
+      "expense_account": "6600"
+     }
+    },
+    "invoices": {
+     "INV-1038": {
+      "id": "INV-1038",
+      "customer": "northgate",
+      "date": "2026-07-20",
+      "terms": "due_on_receipt",
+      "due": "2026-08-04",
+      "lines": [
+       {
+        "description": "Halyard Rover R1",
+        "quantity": 3,
+        "rate_cents": 895000,
+        "amount_cents": 2685000,
+        "taxable": true,
+        "account": "4000"
+       }
+      ],
+      "subtotal_cents": 2685000,
+      "tax_cents": 194663,
+      "total_cents": 2879663,
+      "paid_cents": 0,
+      "balance_cents": 2879663,
+      "status": "open",
+      "created_by": "nina",
+      "sent_to": "casey.brooks@northgate-fulfillment.example",
+      "je": "JE-0002"
+     },
+     "INV-1039": {
+      "id": "INV-1039",
+      "customer": "northgate",
+      "date": "2026-08-06",
+      "terms": "due_on_receipt",
+      "due": "2026-08-21",
+      "lines": [
+       {
+        "description": "Halyard Rover R1",
+        "quantity": 2,
+        "rate_cents": 895000,
+        "amount_cents": 1790000,
+        "taxable": true,
+        "account": "4000"
+       },
+       {
+        "description": "R1 charging dock",
+        "quantity": 2,
+        "rate_cents": 125000,
+        "amount_cents": 250000,
+        "taxable": true,
+        "account": "4000"
+       }
+      ],
+      "subtotal_cents": 2040000,
+      "tax_cents": 147900,
+      "total_cents": 2187900,
+      "paid_cents": 0,
+      "balance_cents": 2187900,
+      "status": "open",
+      "created_by": "nina",
+      "sent_to": "casey.brooks@northgate-fulfillment.example",
+      "je": "JE-0008"
+     },
+     "INV-1040": {
+      "id": "INV-1040",
+      "customer": "brightline",
+      "date": "2026-08-24",
+      "terms": "due_on_receipt",
+      "due": "2026-09-23",
+      "lines": [
+       {
+        "description": "Halyard Rover R1",
+        "quantity": 1,
+        "rate_cents": 895000,
+        "amount_cents": 895000,
+        "taxable": true,
+        "account": "4000"
+       }
+      ],
+      "subtotal_cents": 895000,
+      "tax_cents": 64888,
+      "total_cents": 959888,
+      "paid_cents": 0,
+      "balance_cents": 959888,
+      "status": "open",
+      "created_by": "nina",
+      "sent_to": "ap@brightline-logistics.example",
+      "je": "JE-0011"
+     },
+     "INV-1041": {
+      "id": "INV-1041",
+      "customer": "cedarpine",
+      "date": "2026-08-28",
+      "terms": "due_on_receipt",
+      "due": "2026-09-27",
+      "lines": [
+       {
+        "description": "R1 tote kit",
+        "quantity": 4,
+        "rate_cents": 34000,
+        "amount_cents": 136000,
+        "taxable": true,
+        "account": "4000"
+       }
+      ],
+      "subtotal_cents": 136000,
+      "tax_cents": 9860,
+      "total_cents": 145860,
+      "paid_cents": 0,
+      "balance_cents": 145860,
+      "status": "open",
+      "created_by": "nina",
+      "sent_to": "office@cedarpine.example",
+      "je": "JE-0012"
+     },
+     "INV-1042": {
+      "id": "INV-1042",
+      "customer": "northgate",
+      "date": "2026-09-01",
+      "terms": "net15",
+      "due": "2026-09-01",
+      "lines": [
+       {
+        "description": "Halyard Rover R1",
+        "quantity": 1,
+        "rate_cents": 895000,
+        "amount_cents": 895000,
+        "taxable": true,
+        "account": "4000"
+       }
+      ],
+      "subtotal_cents": 895000,
+      "tax_cents": 64888,
+      "total_cents": 959888,
+      "paid_cents": 959888,
+      "balance_cents": 0,
+      "status": "paid",
+      "created_by": "nina",
+      "sent_to": "casey.brooks@northgate-fulfillment.example",
+      "je": "JE-0017"
+     },
+     "INV-1043": {
+      "id": "INV-1043",
+      "customer": "brightline",
+      "date": "2026-09-02",
+      "terms": "net30",
+      "due": "2026-09-02",
+      "lines": [
+       {
+        "description": "R1 spare battery",
+        "quantity": 3,
+        "rate_cents": 42000,
+        "amount_cents": 126000,
+        "taxable": true,
+        "account": "4000"
+       }
+      ],
+      "subtotal_cents": 126000,
+      "tax_cents": 9135,
+      "total_cents": 135135,
+      "paid_cents": 135135,
+      "balance_cents": 0,
+      "status": "paid",
+      "created_by": "nina",
+      "sent_to": "ap@brightline-logistics.example",
+      "je": "JE-0018"
+     },
+     "INV-1044": {
+      "id": "INV-1044",
+      "customer": "cedarpine",
+      "date": "2026-09-03",
+      "terms": "net30",
+      "due": "2026-09-03",
+      "lines": [
+       {
+        "description": "R1 charging dock",
+        "quantity": 1,
+        "rate_cents": 125000,
+        "amount_cents": 125000,
+        "taxable": true,
+        "account": "4000"
+       }
+      ],
+      "subtotal_cents": 125000,
+      "tax_cents": 9063,
+      "total_cents": 134063,
+      "paid_cents": 134063,
+      "balance_cents": 0,
+      "status": "paid",
+      "created_by": "nina",
+      "sent_to": "office@cedarpine.example",
+      "je": "JE-0019"
+     }
+    },
+    "payments": {
+     "PMT-0001": {
+      "id": "PMT-0001",
+      "customer": "northgate",
+      "date": "2026-09-15",
+      "amount_cents": 959888,
+      "method": "ach_debit",
+      "reference": "ACH debit INV-1042 trace 125000100000301",
+      "applied": [
+       [
+        "INV-1042",
+        959888
+       ]
+      ],
+      "deposit_account": "1000",
+      "status": "recorded",
+      "je": "JE-0020",
+      "created_by": "omar"
+     },
+     "PMT-0002": {
+      "id": "PMT-0002",
+      "customer": "brightline",
+      "date": "2026-09-15",
+      "amount_cents": 135135,
+      "method": "ach_debit",
+      "reference": "ACH debit INV-1043 trace 125000100000302",
+      "applied": [
+       [
+        "INV-1043",
+        135135
+       ]
+      ],
+      "deposit_account": "1000",
+      "status": "recorded",
+      "je": "JE-0021",
+      "created_by": "omar"
+     },
+     "PMT-0003": {
+      "id": "PMT-0003",
+      "customer": "cedarpine",
+      "date": "2026-09-15",
+      "amount_cents": 134063,
+      "method": "ach_debit",
+      "reference": "ACH debit INV-1044 trace 125000100000303",
+      "applied": [
+       [
+        "INV-1044",
+        134063
+       ]
+      ],
+      "deposit_account": "1000",
+      "status": "recorded",
+      "je": "JE-0022",
+      "created_by": "omar"
+     }
+    },
+    "bills": {
+     "BILL-0001": {
+      "id": "BILL-0001",
+      "vendor": "pearl-river",
+      "number": "PRA-2207",
+      "date": "2026-07-28",
+      "due": "2026-08-27",
+      "lines": [
+       {
+        "account": "6700",
+        "description": "R1 pilot lot assembly, 10 units",
+        "amount_cents": 4160000
+       }
+      ],
+      "total_cents": 4160000,
+      "paid_cents": 4160000,
+      "balance_cents": 0,
+      "status": "paid",
+      "created_by": "omar",
+      "approved_by": "rosa",
+      "je": "JE-0003"
+     },
+     "BILL-0002": {
+      "id": "BILL-0002",
+      "vendor": "pacific-flex",
+      "number": "PFO-0926",
+      "date": "2026-08-20",
+      "due": "2026-09-04",
+      "lines": [
+       {
+        "account": "6100",
+        "description": "Office and bench space, September",
+        "amount_cents": 125000
+       }
+      ],
+      "total_cents": 125000,
+      "paid_cents": 125000,
+      "balance_cents": 0,
+      "status": "paid",
+      "created_by": "omar",
+      "approved_by": "rosa",
+      "je": "JE-0009"
+     },
+     "BILL-0003": {
+      "id": "BILL-0003",
+      "vendor": "coastline-freight",
+      "number": "CF-8812",
+      "date": "2026-08-27",
+      "due": "2026-09-11",
+      "lines": [
+       {
+        "account": "5000",
+        "description": "Freight, pilot lot to Oakland",
+        "amount_cents": 214000
+       }
+      ],
+      "total_cents": 214000,
+      "paid_cents": 214000,
+      "balance_cents": 0,
+      "status": "paid",
+      "created_by": "omar",
+      "approved_by": "rosa",
+      "je": "JE-0013"
+     }
+    },
+    "bill_payments": {
+     "BP-0001": {
+      "id": "BP-0001",
+      "bill": "BILL-0001",
+      "vendor": "pearl-river",
+      "date": "2026-08-04",
+      "amount_cents": 4160000,
+      "bank_account": "1000",
+      "status": "sent",
+      "trace": "125000100000211",
+      "effective_date": "2026-08-05",
+      "je": "JE-0005",
+      "created_by": "omar"
+     },
+     "BP-0002": {
+      "id": "BP-0002",
+      "bill": "BILL-0002",
+      "vendor": "pacific-flex",
+      "date": "2026-08-24",
+      "amount_cents": 125000,
+      "bank_account": "1000",
+      "status": "sent",
+      "trace": "125000100000259",
+      "effective_date": "2026-08-25",
+      "je": "JE-0010",
+      "created_by": "omar"
+     },
+     "BP-0003": {
+      "id": "BP-0003",
+      "bill": "BILL-0003",
+      "vendor": "coastline-freight",
+      "date": "2026-08-31",
+      "amount_cents": 214000,
+      "bank_account": "1000",
+      "status": "sent",
+      "trace": "125000100000287",
+      "effective_date": "2026-09-01",
+      "je": "JE-0015",
+      "created_by": "omar"
+     }
+    },
+    "employees": {
+     "rosa": {
+      "id": "rosa",
+      "name": "Rosa Delgado",
+      "actor": "rosa",
+      "pay_type": "salary",
+      "filing_status": "married",
+      "state": "CA",
+      "routing_number": "125000105",
+      "account_number": "4400310021",
+      "annual_salary_cents": 21000000,
+      "ytd_gross_cents": 14875000
+     },
+     "maya": {
+      "id": "maya",
+      "name": "Maya Okafor",
+      "actor": "maya",
+      "pay_type": "salary",
+      "filing_status": "single",
+      "state": "CA",
+      "routing_number": "125000105",
+      "account_number": "4400310022",
+      "annual_salary_cents": 13500000,
+      "ytd_gross_cents": 9562500
+     },
+     "dev": {
+      "id": "dev",
+      "name": "Dev Raman",
+      "actor": "dev",
+      "pay_type": "salary",
+      "filing_status": "married",
+      "state": "CA",
+      "routing_number": "125000105",
+      "account_number": "4400310023",
+      "annual_salary_cents": 14000000,
+      "ytd_gross_cents": 9916661
+     },
+     "sam": {
+      "id": "sam",
+      "name": "Sam Lindqvist",
+      "actor": "sam",
+      "pay_type": "salary",
+      "filing_status": "single",
+      "state": "CA",
+      "routing_number": "125000105",
+      "account_number": "4400310024",
+      "annual_salary_cents": 13000000,
+      "ytd_gross_cents": 9208339
+     },
+     "omar": {
+      "id": "omar",
+      "name": "Omar Haddad",
+      "actor": "omar",
+      "pay_type": "salary",
+      "filing_status": "single",
+      "state": "CA",
+      "routing_number": "321080408",
+      "account_number": "6600020031",
+      "annual_salary_cents": 9500000,
+      "ytd_gross_cents": 6729161
+     },
+     "nina": {
+      "id": "nina",
+      "name": "Nina Petrova",
+      "actor": "nina",
+      "pay_type": "salary",
+      "filing_status": "single",
+      "state": "CA",
+      "routing_number": "321080408",
+      "account_number": "6600020032",
+      "annual_salary_cents": 10500000,
+      "ytd_gross_cents": 7437500
+     },
+     "jo": {
+      "id": "jo",
+      "name": "Jo Kim",
+      "actor": "jo",
+      "pay_type": "salary",
+      "filing_status": "married",
+      "state": "CA",
+      "routing_number": "321080408",
+      "account_number": "6600020033",
+      "annual_salary_cents": 9800000,
+      "ytd_gross_cents": 6941661
+     },
+     "luis": {
+      "id": "luis",
+      "name": "Luis Ortega",
+      "actor": "",
+      "pay_type": "hourly",
+      "filing_status": "single",
+      "state": "CA",
+      "routing_number": "321080408",
+      "account_number": "6600020034",
+      "hourly_rate_cents": 3450,
+      "ytd_gross_cents": 4742025
+     },
+     "priya": {
+      "id": "priya",
+      "name": "Priya Nair",
+      "actor": "",
+      "pay_type": "hourly",
+      "filing_status": "married",
+      "state": "CA",
+      "routing_number": "321080408",
+      "account_number": "6600020035",
+      "hourly_rate_cents": 3100,
+      "ytd_gross_cents": 4216775
+     }
+    },
+    "payroll": {
+     "PR-0001": {
+      "id": "PR-0001",
+      "period_start": "2026-08-01",
+      "period_end": "2026-08-15",
+      "pay_date": "2026-08-14",
+      "status": "approved",
+      "stubs": [
+       {
+        "employee": "rosa",
+        "name": "Rosa Delgado",
+        "hours": 0,
+        "gross_cents": 875000,
+        "federal_cents": 122617,
+        "social_security_cents": 54250,
+        "medicare_cents": 12688,
+        "state_cents": 52500,
+        "net_cents": 632945,
+        "employer_social_security_cents": 54250,
+        "employer_medicare_cents": 12688,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 13125000,
+        "trace": ""
+       },
+       {
+        "employee": "maya",
+        "name": "Maya Okafor",
+        "hours": 0,
+        "gross_cents": 562500,
+        "federal_cents": 90196,
+        "social_security_cents": 34875,
+        "medicare_cents": 8156,
+        "state_cents": 33750,
+        "net_cents": 395523,
+        "employer_social_security_cents": 34875,
+        "employer_medicare_cents": 8156,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 8437500,
+        "trace": ""
+       },
+       {
+        "employee": "dev",
+        "name": "Dev Raman",
+        "hours": 0,
+        "gross_cents": 583333,
+        "federal_cents": 58450,
+        "social_security_cents": 36167,
+        "medicare_cents": 8458,
+        "state_cents": 35000,
+        "net_cents": 445258,
+        "employer_social_security_cents": 36167,
+        "employer_medicare_cents": 8458,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 8749995,
+        "trace": ""
+       },
+       {
+        "employee": "sam",
+        "name": "Sam Lindqvist",
+        "hours": 0,
+        "gross_cents": 541667,
+        "federal_cents": 85196,
+        "social_security_cents": 33583,
+        "medicare_cents": 7854,
+        "state_cents": 32500,
+        "net_cents": 382534,
+        "employer_social_security_cents": 33583,
+        "employer_medicare_cents": 7854,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 8125005,
+        "trace": ""
+       },
+       {
+        "employee": "omar",
+        "name": "Omar Haddad",
+        "hours": 0,
+        "gross_cents": 395833,
+        "federal_cents": 52142,
+        "social_security_cents": 24542,
+        "medicare_cents": 5740,
+        "state_cents": 23750,
+        "net_cents": 289659,
+        "employer_social_security_cents": 24542,
+        "employer_medicare_cents": 5740,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 5937495,
+        "trace": ""
+       },
+       {
+        "employee": "nina",
+        "name": "Nina Petrova",
+        "hours": 0,
+        "gross_cents": 437500,
+        "federal_cents": 61308,
+        "social_security_cents": 27125,
+        "medicare_cents": 6344,
+        "state_cents": 26250,
+        "net_cents": 316473,
+        "employer_social_security_cents": 27125,
+        "employer_medicare_cents": 6344,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 6562500,
+        "trace": ""
+       },
+       {
+        "employee": "jo",
+        "name": "Jo Kim",
+        "hours": 0,
+        "gross_cents": 408333,
+        "federal_cents": 32012,
+        "social_security_cents": 25317,
+        "medicare_cents": 5921,
+        "state_cents": 24500,
+        "net_cents": 320583,
+        "employer_social_security_cents": 25317,
+        "employer_medicare_cents": 5921,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 6124995,
+        "trace": ""
+       },
+       {
+        "employee": "luis",
+        "name": "Luis Ortega",
+        "hours": 8650,
+        "gross_cents": 298425,
+        "federal_cents": 30712,
+        "social_security_cents": 18502,
+        "medicare_cents": 4327,
+        "state_cents": 17906,
+        "net_cents": 226978,
+        "employer_social_security_cents": 18502,
+        "employer_medicare_cents": 4327,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 4162425,
+        "trace": ""
+       },
+       {
+        "employee": "priya",
+        "name": "Priya Nair",
+        "hours": 8000,
+        "gross_cents": 248000,
+        "federal_cents": 12773,
+        "social_security_cents": 15376,
+        "medicare_cents": 3596,
+        "state_cents": 14880,
+        "net_cents": 201375,
+        "employer_social_security_cents": 15376,
+        "employer_medicare_cents": 3596,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 3720000,
+        "trace": ""
+       }
+      ],
+      "gross_cents": 4350591,
+      "net_cents": 3211328,
+      "employee_taxes_cents": 1139263,
+      "employer_taxes_cents": 332821,
+      "bank_account": "1000",
+      "created_by": "omar",
+      "approved_by": "rosa",
+      "effective_date": "2026-08-14",
+      "je": "JE-0006"
+     },
+     "PR-0002": {
+      "id": "PR-0002",
+      "period_start": "2026-08-16",
+      "period_end": "2026-08-31",
+      "pay_date": "2026-08-31",
+      "status": "approved",
+      "stubs": [
+       {
+        "employee": "rosa",
+        "name": "Rosa Delgado",
+        "hours": 0,
+        "gross_cents": 875000,
+        "federal_cents": 122617,
+        "social_security_cents": 54250,
+        "medicare_cents": 12688,
+        "state_cents": 52500,
+        "net_cents": 632945,
+        "employer_social_security_cents": 54250,
+        "employer_medicare_cents": 12688,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 14000000,
+        "trace": ""
+       },
+       {
+        "employee": "maya",
+        "name": "Maya Okafor",
+        "hours": 0,
+        "gross_cents": 562500,
+        "federal_cents": 90196,
+        "social_security_cents": 34875,
+        "medicare_cents": 8156,
+        "state_cents": 33750,
+        "net_cents": 395523,
+        "employer_social_security_cents": 34875,
+        "employer_medicare_cents": 8156,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 9000000,
+        "trace": ""
+       },
+       {
+        "employee": "dev",
+        "name": "Dev Raman",
+        "hours": 0,
+        "gross_cents": 583333,
+        "federal_cents": 58450,
+        "social_security_cents": 36167,
+        "medicare_cents": 8458,
+        "state_cents": 35000,
+        "net_cents": 445258,
+        "employer_social_security_cents": 36167,
+        "employer_medicare_cents": 8458,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 9333328,
+        "trace": ""
+       },
+       {
+        "employee": "sam",
+        "name": "Sam Lindqvist",
+        "hours": 0,
+        "gross_cents": 541667,
+        "federal_cents": 85196,
+        "social_security_cents": 33583,
+        "medicare_cents": 7854,
+        "state_cents": 32500,
+        "net_cents": 382534,
+        "employer_social_security_cents": 33583,
+        "employer_medicare_cents": 7854,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 8666672,
+        "trace": ""
+       },
+       {
+        "employee": "omar",
+        "name": "Omar Haddad",
+        "hours": 0,
+        "gross_cents": 395833,
+        "federal_cents": 52142,
+        "social_security_cents": 24542,
+        "medicare_cents": 5740,
+        "state_cents": 23750,
+        "net_cents": 289659,
+        "employer_social_security_cents": 24542,
+        "employer_medicare_cents": 5740,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 6333328,
+        "trace": ""
+       },
+       {
+        "employee": "nina",
+        "name": "Nina Petrova",
+        "hours": 0,
+        "gross_cents": 437500,
+        "federal_cents": 61308,
+        "social_security_cents": 27125,
+        "medicare_cents": 6344,
+        "state_cents": 26250,
+        "net_cents": 316473,
+        "employer_social_security_cents": 27125,
+        "employer_medicare_cents": 6344,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 7000000,
+        "trace": ""
+       },
+       {
+        "employee": "jo",
+        "name": "Jo Kim",
+        "hours": 0,
+        "gross_cents": 408333,
+        "federal_cents": 32012,
+        "social_security_cents": 25317,
+        "medicare_cents": 5921,
+        "state_cents": 24500,
+        "net_cents": 320583,
+        "employer_social_security_cents": 25317,
+        "employer_medicare_cents": 5921,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 6533328,
+        "trace": ""
+       },
+       {
+        "employee": "luis",
+        "name": "Luis Ortega",
+        "hours": 8800,
+        "gross_cents": 303600,
+        "federal_cents": 31850,
+        "social_security_cents": 18823,
+        "medicare_cents": 4402,
+        "state_cents": 18216,
+        "net_cents": 230309,
+        "employer_social_security_cents": 18823,
+        "employer_medicare_cents": 4402,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 4466025,
+        "trace": ""
+       },
+       {
+        "employee": "priya",
+        "name": "Priya Nair",
+        "hours": 7625,
+        "gross_cents": 236375,
+        "federal_cents": 11378,
+        "social_security_cents": 14655,
+        "medicare_cents": 3427,
+        "state_cents": 14183,
+        "net_cents": 192732,
+        "employer_social_security_cents": 14655,
+        "employer_medicare_cents": 3427,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 3956375,
+        "trace": ""
+       }
+      ],
+      "gross_cents": 4344141,
+      "net_cents": 3206016,
+      "employee_taxes_cents": 1138125,
+      "employer_taxes_cents": 332327,
+      "bank_account": "1000",
+      "created_by": "omar",
+      "approved_by": "rosa",
+      "effective_date": "2026-08-31",
+      "je": "JE-0014"
+     },
+     "PR-0003": {
+      "id": "PR-0003",
+      "period_start": "2026-09-01",
+      "period_end": "2026-09-15",
+      "pay_date": "2026-09-15",
+      "status": "approved",
+      "stubs": [
+       {
+        "employee": "rosa",
+        "name": "Rosa Delgado",
+        "hours": 0,
+        "gross_cents": 875000,
+        "federal_cents": 122617,
+        "social_security_cents": 54250,
+        "medicare_cents": 12688,
+        "state_cents": 52500,
+        "net_cents": 632945,
+        "employer_social_security_cents": 54250,
+        "employer_medicare_cents": 12688,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 14875000,
+        "trace": ""
+       },
+       {
+        "employee": "maya",
+        "name": "Maya Okafor",
+        "hours": 0,
+        "gross_cents": 562500,
+        "federal_cents": 90196,
+        "social_security_cents": 34875,
+        "medicare_cents": 8156,
+        "state_cents": 33750,
+        "net_cents": 395523,
+        "employer_social_security_cents": 34875,
+        "employer_medicare_cents": 8156,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 9562500,
+        "trace": ""
+       },
+       {
+        "employee": "dev",
+        "name": "Dev Raman",
+        "hours": 0,
+        "gross_cents": 583333,
+        "federal_cents": 58450,
+        "social_security_cents": 36167,
+        "medicare_cents": 8458,
+        "state_cents": 35000,
+        "net_cents": 445258,
+        "employer_social_security_cents": 36167,
+        "employer_medicare_cents": 8458,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 9916661,
+        "trace": ""
+       },
+       {
+        "employee": "sam",
+        "name": "Sam Lindqvist",
+        "hours": 0,
+        "gross_cents": 541667,
+        "federal_cents": 85196,
+        "social_security_cents": 33583,
+        "medicare_cents": 7854,
+        "state_cents": 32500,
+        "net_cents": 382534,
+        "employer_social_security_cents": 33583,
+        "employer_medicare_cents": 7854,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 9208339,
+        "trace": ""
+       },
+       {
+        "employee": "omar",
+        "name": "Omar Haddad",
+        "hours": 0,
+        "gross_cents": 395833,
+        "federal_cents": 52142,
+        "social_security_cents": 24542,
+        "medicare_cents": 5740,
+        "state_cents": 23750,
+        "net_cents": 289659,
+        "employer_social_security_cents": 24542,
+        "employer_medicare_cents": 5740,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 6729161,
+        "trace": ""
+       },
+       {
+        "employee": "nina",
+        "name": "Nina Petrova",
+        "hours": 0,
+        "gross_cents": 437500,
+        "federal_cents": 61308,
+        "social_security_cents": 27125,
+        "medicare_cents": 6344,
+        "state_cents": 26250,
+        "net_cents": 316473,
+        "employer_social_security_cents": 27125,
+        "employer_medicare_cents": 6344,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 7437500,
+        "trace": ""
+       },
+       {
+        "employee": "jo",
+        "name": "Jo Kim",
+        "hours": 0,
+        "gross_cents": 408333,
+        "federal_cents": 32012,
+        "social_security_cents": 25317,
+        "medicare_cents": 5921,
+        "state_cents": 24500,
+        "net_cents": 320583,
+        "employer_social_security_cents": 25317,
+        "employer_medicare_cents": 5921,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 6941661,
+        "trace": ""
+       },
+       {
+        "employee": "luis",
+        "name": "Luis Ortega",
+        "hours": 8000,
+        "gross_cents": 276000,
+        "federal_cents": 25778,
+        "social_security_cents": 17112,
+        "medicare_cents": 4002,
+        "state_cents": 16560,
+        "net_cents": 212548,
+        "employer_social_security_cents": 17112,
+        "employer_medicare_cents": 4002,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 4742025,
+        "trace": ""
+       },
+       {
+        "employee": "priya",
+        "name": "Priya Nair",
+        "hours": 8400,
+        "gross_cents": 260400,
+        "federal_cents": 14261,
+        "social_security_cents": 16145,
+        "medicare_cents": 3776,
+        "state_cents": 15624,
+        "net_cents": 210594,
+        "employer_social_security_cents": 16145,
+        "employer_medicare_cents": 3776,
+        "futa_cents": 0,
+        "suta_cents": 0,
+        "ytd_gross_cents": 4216775,
+        "trace": ""
+       }
+      ],
+      "gross_cents": 4340566,
+      "net_cents": 3206117,
+      "employee_taxes_cents": 1134449,
+      "employer_taxes_cents": 332055,
+      "bank_account": "1000",
+      "created_by": "omar",
+      "approved_by": "rosa",
+      "effective_date": "2026-09-15",
+      "je": "JE-0016"
+     }
+    },
+    "tax_returns": {
+     "ST-2026-07": {
+      "id": "ST-2026-07",
+      "kind": "sales_tax",
+      "period": "2026-07",
+      "agency": "Arden Department of Revenue",
+      "taxable_sales_cents": 3012200,
+      "tax_cents": 218385,
+      "due": "2026-08-20",
+      "filed": "2026-08-18",
+      "filed_by": "omar",
+      "status": "paid",
+      "trace": "125000100000233",
+      "je": "JE-0007"
+     }
+    },
+    "feed": {
+     "FL-0001": {
+      "id": "FL-0001",
+      "account": "1000",
+      "bank_tx": "tx-h014",
+      "date": "2026-09-16",
+      "description": "ACH FROM NORTHGATE FULFILLMENT",
+      "memo": "INVOICE INV-1042 trace 125000100000301",
+      "amount_cents": 959888,
+      "reference": "125000100000301",
+      "status": "matched",
+      "je": "JE-0020"
+     },
+     "FL-0002": {
+      "id": "FL-0002",
+      "account": "1000",
+      "bank_tx": "tx-h015",
+      "date": "2026-09-16",
+      "description": "ACH FROM BRIGHTLINE LOGISTICS",
+      "memo": "INVOICE INV-1043 trace 125000100000302",
+      "amount_cents": 135135,
+      "reference": "125000100000302",
+      "status": "matched",
+      "je": "JE-0021"
+     },
+     "FL-0003": {
+      "id": "FL-0003",
+      "account": "1000",
+      "bank_tx": "tx-h016",
+      "date": "2026-09-16",
+      "description": "ACH FROM CEDAR & PINE GROCERS",
+      "memo": "INVOICE INV-1044 trace 125000100000303",
+      "amount_cents": 134063,
+      "reference": "125000100000303",
+      "status": "matched",
+      "je": "JE-0022"
+     }
+    },
+    "reconciliations": {
+     "REC-1000-2026-07-31": {
+      "id": "REC-1000-2026-07-31",
+      "account": "1000",
+      "statement_date": "2026-07-31",
+      "statement_balance_cents": 57142726,
+      "beginning_balance_cents": 0,
+      "cleared_cents": 57142726,
+      "difference_cents": 0,
+      "status": "completed",
+      "by": "omar",
+      "lines": 1
+     }
+    },
+    "closed_through": "2026-07-31",
+    "closes": {
+     "2026-07": {
+      "period": "2026-07",
+      "closed_by": "omar",
+      "closed": 0,
+      "net_income_cents": 0
+     }
+    },
+    "next": {
+     "je": 23,
+     "invoice": 1045,
+     "payment": 4,
+     "bill": 4,
+     "billpay": 4,
+     "payroll": 4,
+     "feed": 4
+    }
+   }
+  }
+ }
+}

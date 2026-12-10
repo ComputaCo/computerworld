@@ -1,0 +1,114 @@
+{
+ "entity": "org-jones-lang-lasalle-incorporated-md",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "Jones Lang LaSalle Incorporated",
+  "legal_names": [
+   "JONES LANG LASALLE INC",
+   "LASALLE PARTNERS INC"
+  ],
+  "category": "f500",
+  "kind": "operating",
+  "jurisdiction": "US-MD",
+  "website": "http://www.jll.de",
+  "founded": "1783-01-01",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Chicago",
+   "region": "IL"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "6531",
+   "label": "Real Estate Agents & Managers (For Others)"
+  },
+  "ids": {
+   "sec_cik": "0001037976",
+   "ein": "364150422",
+   "lei": null,
+   "wikidata": "Q1703389"
+  },
+  "listings": [
+   {
+    "venue": "XNYS",
+    "symbol": "JLL"
+   }
+  ],
+  "about": "Jones Lang LaSalle Incorporated is an operating company that trades as JLL (NYSE). Its SEC industry code is 6531 (Real Estate Agents & Managers (For Others)). It is based in Chicago, IL and is incorporated in Maryland. Its fiscal year ends on 31 December. It was founded on 1783-01-01. Category: f500 (rank 155 by revenue). Revenue for the year ended 2025-12-31: USD 26.1 billion. Net income: USD 792 million. Total assets: USD 17.8 billion. Source: 10-K filed 2026-02-19, accession 0001037976-26-000037.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 46007703,
+    "sharesAsOf": "2026-06-30",
+    "publicFloat": 12017132438,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-jones-lang-lasalle-incorporated-md/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @JonesLangLaSa",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-jones-lang-lasalle-incorporated-md/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report for the year ended 2025-12-31",
+   "status": "accepted",
+   "reference": "0001037976-26-000037"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "JonesLangLaSa",
+   "bio": "Real Estate Agents & Managers (For Others)"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-jones-lang-lasalle-incorporated-md",
+    "text": "Jones Lang LaSalle Incorporated reported revenue of USD 26.1 billion for the year to 2025-12-31 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

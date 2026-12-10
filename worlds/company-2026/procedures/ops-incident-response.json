@@ -1,0 +1,808 @@
+{
+  "id": "ops-incident-response",
+  "domain": "operations",
+  "instruction": "Run a SEV{{sev}} incident end to end. Bob, on call, declares it in Slack #incidents ({{symptom}} since {{start}} UTC, impact {{impact}}). Carol takes command in the incident's thread, opens the incident ticket in the Operations tracker assigned to Bob. Bob reports the mitigation ({{fix}}) in the thread; Carol resolves the incident there with the postmortem due {{due}} October, and closes the ticket recording the fix and that date.",
+  "roles": {
+    "oncall": {
+      "machine": "bob-windows",
+      "user": "bob",
+      "title": "On-call engineer"
+    },
+    "commander": {
+      "machine": "carol-ubuntu",
+      "user": "carol",
+      "title": "Incident commander"
+    }
+  },
+  "params": [
+    {
+      "name": "sev",
+      "kind": "choice",
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "symptom",
+      "kind": "choice",
+      "choices": [
+        "checkout API returning 502s",
+        "login latency above 4 seconds",
+        "webhook deliveries delayed",
+        "search returning empty results in EU",
+        "CSV exports failing for every account",
+        "mobile push notifications not sent"
+      ]
+    },
+    {
+      "name": "start",
+      "kind": "choice",
+      "choices": [
+        "08:12",
+        "08:27",
+        "08:41",
+        "08:46",
+        "08:53",
+        "08:58"
+      ]
+    },
+    {
+      "name": "impact",
+      "kind": "choice",
+      "choices": [
+        "about 30% of customers",
+        "all EU customers",
+        "enterprise accounts only",
+        "every new signup",
+        "roughly 1 in 10 requests"
+      ]
+    },
+    {
+      "name": "fix",
+      "kind": "choice",
+      "choices": [
+        "rolled back release 2026.09.3",
+        "failed over to the replica database",
+        "drained the bad node from the pool",
+        "raised the connection pool limit",
+        "purged the stale CDN cache",
+        "disabled the new rate limiter flag"
+      ]
+    },
+    {
+      "name": "due",
+      "kind": "integer",
+      "min": 1,
+      "max": 9
+    }
+  ],
+  "phases": [
+    {
+      "label": "Declare the incident in #incidents",
+      "role": "oncall",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:maximize",
+            "app": "browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "northstar.slack.com/channels/incidents\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:send-text"
+          }
+        },
+        {
+          "do": "type",
+          "text": "SEV{{sev}} declared: {{symptom}} since {{start}} UTC. Impact: {{impact}}. I am on call and investigating; need an incident commander."
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:send-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "northstar.slack.com/channels/incidents"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "send-text",
+            "value": "SEV{{sev}} declared: {{symptom}} since {{start}} UTC. Impact: {{impact}}. I am on call and investigating; need an incident commander."
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "send"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "root",
+          "from": {
+            "state": {
+              "pointer": "/state/services/slack/state/channels/incidents/messages",
+              "where": {
+                "/author": "bob",
+                "/text": "SEV{{sev}} declared: {{symptom}} since {{start}} UTC. Impact: {{impact}}. I am on call and investigating; need an incident commander."
+              },
+              "field": "/id"
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Open the incident ticket",
+      "role": "commander",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:maximize",
+            "app": "browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "issues.internal/projects/OPS\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:new-issue-title"
+          }
+        },
+        {
+          "do": "type",
+          "text": "INC SEV{{sev}}: {{symptom}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:new-issue-body"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Declared by bob in #incidents at {{start}} UTC. Impact: {{impact}}. Incident commander: carol. Fix owner: bob."
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:new-issue-submit"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:update-status"
+          }
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "type",
+          "text": "in_progress"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:update-assignee"
+          }
+        },
+        {
+          "do": "type",
+          "text": "bob"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:update-assignee"
+          },
+          "delta_y": 300
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:update-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "issues.internal/projects/OPS"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "new-issue-title",
+            "value": "INC SEV{{sev}}: {{symptom}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "new-issue-body",
+            "value": "Declared by bob in #incidents at {{start}} UTC. Impact: {{impact}}. Incident commander: carol. Fix owner: bob."
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "new-issue"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "update-status",
+            "value": "in_progress"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "update-assignee",
+            "value": "bob"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "update"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "issue",
+          "from": {
+            "state": {
+              "pointer": "/state/services/issues/state/projects/OPS/issues",
+              "where": {
+                "/author": "carol",
+                "/title": "INC SEV{{sev}}: {{symptom}}"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Open the incident thread",
+      "role": "commander",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "northstar.slack.com/channels/incidents\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:{{@root}}-open-thread"
+          }
+        }
+      ],
+      "tool": []
+    },
+    {
+      "label": "Take command in the thread",
+      "role": "commander",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:{{@root}}-reply-body"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Incident commander: Carol. Bob owns the fix, tracking in OPS-{{@issue}}. Next update in 30 minutes."
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:{{@root}}-reply-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "northstar.slack.com/channels/incidents?thread={{@root}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "{{@root}}-reply-body",
+            "value": "Incident commander: Carol. Bob owns the fix, tracking in OPS-{{@issue}}. Next update in 30 minutes."
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "{{@root}}-reply"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Report the mitigation in the thread",
+      "role": "oncall",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "northstar.slack.com/channels/incidents\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:{{@root}}-open-thread"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:{{@root}}-reply-body"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Mitigated: {{fix}}. Error rates back to baseline, monitoring for 30 minutes."
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:{{@root}}-reply-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "northstar.slack.com/channels/incidents?thread={{@root}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "{{@root}}-reply-body",
+            "value": "Mitigated: {{fix}}. Error rates back to baseline, monitoring for 30 minutes."
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "{{@root}}-reply"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Resolve the incident in the thread",
+      "role": "commander",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "northstar.slack.com/channels/incidents\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:{{@root}}-open-thread"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:{{@root}}-reply-body"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Resolved. No recurrence in 30 minutes. Postmortem due {{due}} October, tracked in OPS-{{@issue}}."
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:{{@root}}-reply-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "northstar.slack.com/channels/incidents?thread={{@root}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "{{@root}}-reply-body",
+            "value": "Resolved. No recurrence in 30 minutes. Postmortem due {{due}} October, tracked in OPS-{{@issue}}."
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "{{@root}}-reply"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Close the ticket with the fix and the postmortem date",
+      "role": "commander",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "issues.internal/projects/OPS/issues/{{@issue}}\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:comment-body"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Mitigated by: {{fix}}. Postmortem due {{due}} October."
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:comment-submit"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:update-status"
+          }
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "type",
+          "text": "closed"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:update-status"
+          },
+          "delta_y": 300
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:update-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "issues.internal/projects/OPS/issues/{{@issue}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "comment-body",
+            "value": "Mitigated by: {{fix}}. Postmortem due {{due}} October."
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "comment"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "update-status",
+            "value": "closed"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "update"
+          }
+        }
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "find": {
+        "pointer": "/state/services/slack/state/channels/incidents/messages",
+        "where": {
+          "/id": "{{@root}}",
+          "/author": "bob",
+          "/text": "SEV{{sev}} declared: {{symptom}} since {{start}} UTC. Impact: {{impact}}. I am on call and investigating; need an incident commander."
+        },
+        "count": 1
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/slack/state/channels/incidents/messages",
+        "where": {
+          "/parent": "{{@root}}"
+        },
+        "count": 3
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/slack/state/channels/incidents/messages",
+        "where": {
+          "/id": "{{@root}}",
+          "/parent": "{{*}}"
+        },
+        "count": 0
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/slack/state/channels/incidents/messages",
+        "where": {
+          "/author": "carol",
+          "/parent": "{{@root}}",
+          "/text": "Incident commander: Carol. Bob owns the fix, tracking in OPS-{{@issue}}. Next update in 30 minutes."
+        },
+        "count": 1
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/slack/state/channels/incidents/messages",
+        "where": {
+          "/author": "bob",
+          "/parent": "{{@root}}",
+          "/text": "Mitigated: {{fix}}. Error rates back to baseline, monitoring for 30 minutes."
+        },
+        "count": 1
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/slack/state/channels/incidents/messages",
+        "where": {
+          "/author": "carol",
+          "/parent": "{{@root}}",
+          "/text": "Resolved. No recurrence in 30 minutes. Postmortem due {{due}} October, tracked in OPS-{{@issue}}."
+        },
+        "count": 1
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/issues/state/projects/OPS/issues/{{@issue}}/author",
+          "value": "carol"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/issues/state/projects/OPS/issues/{{@issue}}/title",
+          "value": "INC SEV{{sev}}: {{symptom}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/issues/state/projects/OPS/issues/{{@issue}}/body",
+          "value": "Declared by bob in #incidents at {{start}} UTC. Impact: {{impact}}. Incident commander: carol. Fix owner: bob."
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/issues/state/projects/OPS/issues/{{@issue}}/assignee",
+          "value": "bob"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/issues/state/projects/OPS/issues/{{@issue}}/comments/0/author",
+          "value": "carol"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/issues/state/projects/OPS/issues/{{@issue}}/comments/0/body",
+          "value": "Mitigated by: {{fix}}. Postmortem due {{due}} October."
+        }
+      }
+    },
+    {
+      "state": {
+        "Not": {
+          "Exists": {
+            "pointer": "/state/services/issues/state/projects/OPS/issues/{{@issue}}/comments/1"
+          }
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/issues/state/projects/OPS/issues/{{@issue}}/status",
+          "value": "closed"
+        }
+      }
+    }
+  ],
+  "desktops": {
+    "alice-mac": "macos",
+    "bob-windows": "windows",
+    "carol-ubuntu": "ubuntu"
+  }
+}

@@ -1,0 +1,6 @@
+person,name,title,relationship,shares,shares as of,last filed,source,via,read_by,observed_at
+user-henry-sicignano-iii,Henry Sicignano III,President,Officer,9850001,2026-02-13,2026-02-13,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-matthew-montesano,Matthew P. Montesano,Chief Financial Officer,Officer,2825409,2026-02-13,2026-02-13,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-ryan-stump,Ryan Stump,Chief Operating Officer,Officer,2351968,2026-02-13,2026-02-13,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-edward-carmines,Edward Carmines,Director,Director,2156481,2026-02-13,2026-02-13,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-michael-king-1982664,Michael D. King,Director,Director,6750001,2026-02-13,2026-02-13,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07

@@ -1,0 +1,132 @@
+{
+  "id": "shop",
+  "kind": "shop",
+  "node": "halyard-shop",
+  "domains": [
+    "shop.halyardrobotics.example"
+  ],
+  "port": 80,
+  "initial_state": {
+    "mode": "retail",
+    "brand": "Halyard Robotics",
+    "tagline": "Tote rovers for the aisles you already have. A simulated store: nothing ships and nothing is charged.",
+    "currency": "USD",
+    "theme": {
+      "accent": "#0b7a75",
+      "background": "#ffffff",
+      "surface": "#f2f5f4",
+      "ink": "#14201f",
+      "muted": "#5b6b69",
+      "content_width": 1080
+    },
+    "categories": [
+      {
+        "id": "robots",
+        "title": "Rovers"
+      },
+      {
+        "id": "accessories",
+        "title": "Docks & accessories"
+      }
+    ],
+    "products": {
+      "r1-rover": {
+        "id": "r1-rover",
+        "category": "robots",
+        "title": "Halyard Rover R1",
+        "seller": "Halyard Robotics",
+        "price_cents": 895000,
+        "rating_sum": 9,
+        "rating_count": 2,
+        "stock": 25,
+        "fast_shipping": false,
+        "bullets": [
+          "Carries one 600 x 400 mm tote, up to 30 kg",
+          "1.5 m/s top speed with a 400 ms ramp",
+          "Eight hours a shift on the 7S2P pack",
+          "Status light bar: green, amber low, red critical"
+        ],
+        "description": "R1 is a tote-carrying warehouse rover that fits standard 1 m aisles. It follows your replenishment routes, docks itself to charge, and needs no new racking.",
+        "reviews": [
+          {
+            "id": "rv-1",
+            "author": "casey",
+            "stars": 5,
+            "title": "Gus earned his keep",
+            "body": "Six-week pilot, 31% fewer walking minutes per picker shift.",
+            "tick": 5
+          },
+          {
+            "id": "rv-2",
+            "author": "anaruiz",
+            "stars": 4,
+            "title": "Quiet and steady",
+            "body": "Demo unit handled our narrow aisles. Wants a faster dock.",
+            "tick": 6
+          }
+        ]
+      },
+      "r1-dock": {
+        "id": "r1-dock",
+        "category": "accessories",
+        "title": "R1 Charging Dock",
+        "seller": "Halyard Robotics",
+        "price_cents": 125000,
+        "rating_sum": 0,
+        "rating_count": 0,
+        "stock": 40,
+        "fast_shipping": true,
+        "bullets": [
+          "Self-docking, 10 A charge",
+          "One dock serves two rovers on a shift rota"
+        ],
+        "description": "Wall-mounted charging dock the rover finds on its own.",
+        "reviews": []
+      },
+      "r1-tote-kit": {
+        "id": "r1-tote-kit",
+        "category": "accessories",
+        "title": "R1 Tote Adapter Kit",
+        "seller": "Halyard Robotics",
+        "price_cents": 34000,
+        "rating_sum": 0,
+        "rating_count": 0,
+        "stock": 60,
+        "fast_shipping": true,
+        "bullets": [
+          "Fits 600 x 400 and 600 x 500 totes"
+        ],
+        "description": "Rails and stops for a second tote size.",
+        "reviews": []
+      },
+      "r1-battery": {
+        "id": "r1-battery",
+        "category": "accessories",
+        "title": "R1 Spare Battery Pack",
+        "seller": "Halyard Robotics",
+        "price_cents": 42000,
+        "rating_sum": 0,
+        "rating_count": 0,
+        "stock": 30,
+        "fast_shipping": true,
+        "bullets": [
+          "7S2P Li-ion, 7 Ah",
+          "Hot swap in under a minute"
+        ],
+        "description": "A second pack for two-shift operation.",
+        "reviews": []
+      }
+    },
+    "carts": {},
+    "orders": {},
+    "favorites": {},
+    "messages": [],
+    "next_order": 5001
+  },
+  "place": {
+    "address": "198.51.100.240",
+    "link": {
+      "from": "pop-west"
+    }
+  }
+}

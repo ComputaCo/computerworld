@@ -1,0 +1,18 @@
+[package]
+name = "cw-service-geo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+cw-protocol = { version = "0.4.0", path = "../../core/protocol" }
+cw-sdk = { version = "0.4.0", path = "../../core/sdk" }
+serde.workspace = true
+serde_json.workspace = true
+cw-service-common = { version = "0.4.0", path = "../common" }
+cw-map = { version = "0.4.0", path = "../../graphics/map" }
+[dev-dependencies]
+url.workspace = true
+cw-service-common = { version = "0.4.0", path = "../common", features = ["validate"] }
+cw-web = { version = "0.4.0", path = "../../web/engine" }
+cw-render = { version = "0.4.0", path = "../../graphics/render", default-features = false }
+png = "0.17"

@@ -1,0 +1,99 @@
+{
+ "entity": "org-globus-maritime-ltd-mh",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "Globus Maritime Ltd.",
+  "legal_names": [
+   "GLOBUS MARITIME LTD"
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "MARSHALL ISLANDS",
+  "headquarters": {
+   "city": "Athens Greece",
+   "region": "J3"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "4412",
+   "label": "Deep Sea Foreign Transportation of  Freight"
+  },
+  "ids": {
+   "sec_cik": "0001499780",
+   "ein": null,
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "GLBS"
+   }
+  ],
+  "about": "Globus Maritime Ltd. is an operating company that trades as GLBS (Nasdaq). Its SEC industry code is 4412 (Deep Sea Foreign Transportation of  Freight). It is based in Athens Greece, J3 and is incorporated in Marshall Islands. Category: public-company. Revenue for the year ended 2025-12-31: USD 44 million. Total assets: USD 289 million. Source: 20-F filed 2026-03-16, accession 0001104659-26-028476.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 21582301,
+    "sharesAsOf": "2025-12-31",
+    "publicFloat": null,
+    "publicFloatAsOf": null
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-globus-maritime-ltd-mh/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @GlobusMaritim",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-globus-maritime-ltd-mh/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "accounts": {
+  "x-social": {
+   "handle": "GlobusMaritim",
+   "bio": "Deep Sea Foreign Transportation of  Freight"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-globus-maritime-ltd-mh",
+    "text": "Globus Maritime Ltd. reported revenue of USD 44 million for the year to 2025-12-31 (20-F).",
+    "at": 0
+   }
+  ]
+ }
+}

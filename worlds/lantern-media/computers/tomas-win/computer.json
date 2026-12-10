@@ -1,0 +1,17 @@
+{
+  "id": "tomas-win",
+  "profile": "windows",
+  "address": "10.0.0.33",
+  "user": "tomas",
+  "installed_apps": [
+    "terminal",
+    "browser",
+    "files",
+    "editor"
+  ],
+  "packages": [
+    "coreutils",
+    "git",
+    "curl"
+  ]
+}

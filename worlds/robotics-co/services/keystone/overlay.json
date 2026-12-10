@@ -1,0 +1,96 @@
+{
+ "initial_state": {
+  "authorizations": {
+   "nw0000000102": {
+    "network_ref": "nw0000000102",
+    "bin": "451907",
+    "last4": "2104",
+    "amount_cents": 42000,
+    "merchant": "Halyard Robotics",
+    "acquirer": "dashboard.stripe.com",
+    "acquirer_ref": "pay-2",
+    "status": "approved",
+    "code": "00",
+    "created": 0,
+    "captured_cents": 42000
+   },
+   "nw0000000103": {
+    "network_ref": "nw0000000103",
+    "bin": "451907",
+    "last4": "3300",
+    "amount_cents": 68000,
+    "merchant": "Halyard Robotics",
+    "acquirer": "dashboard.stripe.com",
+    "acquirer_ref": "pay-3",
+    "status": "approved",
+    "code": "00",
+    "created": 0,
+    "captured_cents": 68000
+   },
+   "nw0000000105": {
+    "network_ref": "nw0000000105",
+    "bin": "451907",
+    "last4": "4506",
+    "amount_cents": 125000,
+    "merchant": "Halyard Robotics",
+    "acquirer": "dashboard.stripe.com",
+    "acquirer_ref": "pay-5",
+    "status": "approved",
+    "code": "00",
+    "created": 0,
+    "captured_cents": 125000
+   }
+  },
+  "disputes": {
+   "cbk-1": {
+    "dispute": {
+     "id": "cbk-1",
+     "network_ref": "nw0000000102",
+     "acquirer_ref": "pay-2",
+     "issuer_ref": "cb-1",
+     "reason_code": "13.1",
+     "amount_cents": 42000,
+     "evidence_due": 345600000000
+    },
+    "bin": "451907",
+    "acquirer": "dashboard.stripe.com",
+    "status": "needs_response",
+    "opened": 0
+   },
+   "cbk-2": {
+    "dispute": {
+     "id": "cbk-2",
+     "network_ref": "nw0000000103",
+     "acquirer_ref": "pay-3",
+     "issuer_ref": "cb-2",
+     "reason_code": "13.3",
+     "amount_cents": 68000,
+     "evidence_due": 345600000000
+    },
+    "bin": "451907",
+    "acquirer": "dashboard.stripe.com",
+    "status": "needs_response",
+    "opened": 0
+   },
+   "cbk-3": {
+    "dispute": {
+     "id": "cbk-3",
+     "network_ref": "nw0000000105",
+     "acquirer_ref": "pay-5",
+     "issuer_ref": "cb-3",
+     "reason_code": "12.6",
+     "amount_cents": 125000,
+     "evidence_due": 345600000000
+    },
+    "bin": "451907",
+    "acquirer": "dashboard.stripe.com",
+    "status": "needs_response",
+    "opened": 0
+   }
+  },
+  "next": {
+   "auth": 200,
+   "dispute": 4
+  }
+ }
+}

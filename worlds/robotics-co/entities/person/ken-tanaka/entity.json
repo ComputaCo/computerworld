@@ -1,0 +1,71 @@
+{
+ "entity": "ken-tanaka",
+ "kind": "person",
+ "modules": [
+  "identity",
+  "relations",
+  "devices",
+  "accounts",
+  "behavior"
+ ],
+ "terms": [
+  "hand-written"
+ ],
+ "identity": {
+  "name": "Ken Tanaka",
+  "kind": "human",
+  "title": "Supply-chain analyst",
+  "location": "Emeryville, CA",
+  "timezone": "America/Los_Angeles"
+ },
+ "relations": [
+  {
+   "rel": "follows",
+   "target": "halyard-robotics"
+  },
+  {
+   "rel": "follows",
+   "target": "org-tensaco"
+  },
+  {
+   "rel": "follows",
+   "target": "org-penske-automotive-group-inc-de"
+  }
+ ],
+ "devices": [
+  {
+   "id": "phone",
+   "profile": "ios",
+   "apps": [
+    "x-social"
+   ]
+  }
+ ],
+ "accounts": {
+  "x-social": "ken_tanaka"
+ },
+ "behavior": {
+  "persona": {
+   "backstory": "Tracks public companies' earnings for a living."
+  },
+  "policy": {
+   "kind": "scripted",
+   "repost": 0.15,
+   "like": 0.55,
+   "reply": 0.05,
+   "reply_text": "Where can I see one running?"
+  },
+  "activation": {
+   "propensity": "hours(7-21:0.7, else:0.1)"
+  }
+ },
+ "sources": [
+  {
+   "fact": "written by hand for the robotics-co demo",
+   "url": null,
+   "via": "hand",
+   "read_by": "author",
+   "observed_at": "2026-10-28"
+  }
+ ]
+}

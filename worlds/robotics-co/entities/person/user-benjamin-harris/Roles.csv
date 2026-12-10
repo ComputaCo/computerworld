@@ -1,0 +1,2 @@
+org,ticker,title,relationship,shares,shares as of,last filed,source,via,read_by,observed_at
+org-sonida-senior-living-inc-de,SNDA,Director,Director,16306,2026-06-11,2026-06-15,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07

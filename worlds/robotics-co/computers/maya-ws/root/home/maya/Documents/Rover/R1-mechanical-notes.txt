@@ -1,0 +1,12 @@
+Halyard Rover R1 - mechanical notes (Maya)
+
+Chassis: 6061-T6 plate, 4 mm, laser cut at Pearl River. Drive: two hub motors,
+125 mm wheels, two rear casters. Payload: one 600 x 400 mm tote, 30 kg.
+
+Open items before the pilot build (PO HR-PB2):
+  - motor bracket: L-bracket from 6 mm plate, cable hole through the upright
+  - battery bay lid: vented, cavity for the BMS ribbon
+  - caster plate: no change from EVT
+
+Parts live in ~/Documents/Parts as FreeCAD Part Design files. Drawings get a
+revision letter; the BOM in docs references the part number, not the revision.

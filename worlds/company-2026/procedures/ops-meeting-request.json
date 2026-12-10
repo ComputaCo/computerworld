@@ -1,0 +1,794 @@
+{
+  "id": "ops-meeting-request",
+  "domain": "operations",
+  "instruction": "Carol (VP Operations) asks her executive assistant Alice by Gmail to set up a {{minutes}}-minute meeting, {{topic}}, with {{guest}} on {{date}} September at {{hour}}:00. Alice reads the request, creates the event in Google Calendar at that time with Carol and the guest invited, and replies to Carol confirming it.",
+  "roles": {
+    "executive": {
+      "machine": "carol-ubuntu",
+      "user": "carol",
+      "title": "VP Operations"
+    },
+    "assistant": {
+      "machine": "alice-mac",
+      "user": "alice",
+      "title": "Executive assistant"
+    }
+  },
+  "params": [
+    {
+      "name": "topic",
+      "kind": "choice",
+      "choices": [
+        "Q4 budget review",
+        "Vendor contract renewal",
+        "Hiring plan for Q1",
+        "Board deck dry run",
+        "Office move planning",
+        "Quarterly business review",
+        "Pricing committee",
+        "Security audit readout"
+      ]
+    },
+    {
+      "name": "guest",
+      "kind": "choice",
+      "choices": [
+        "bob@northstar.example",
+        "dana@northstar.example",
+        "nadia.fischer@meridianlabs.example",
+        "priya@raman.example"
+      ]
+    },
+    {
+      "name": "weekday",
+      "kind": "integer",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "slot",
+      "kind": "integer",
+      "min": 1,
+      "max": 7
+    },
+    {
+      "name": "length",
+      "kind": "integer",
+      "min": 1,
+      "max": 3
+    },
+    {
+      "name": "date",
+      "kind": "expr",
+      "expr": "weekday + 21",
+      "decimals": 0
+    },
+    {
+      "name": "hour",
+      "kind": "expr",
+      "expr": "slot + 9",
+      "decimals": 0
+    },
+    {
+      "name": "day",
+      "kind": "expr",
+      "expr": "weekday + 4",
+      "decimals": 0
+    },
+    {
+      "name": "minutes",
+      "kind": "expr",
+      "expr": "length * 30",
+      "decimals": 0
+    },
+    {
+      "name": "start",
+      "kind": "expr",
+      "expr": "day * 86400000000 + slot * 3600000000",
+      "decimals": 0
+    },
+    {
+      "name": "end",
+      "kind": "expr",
+      "expr": "start + length * 1800000000",
+      "decimals": 0
+    },
+    {
+      "name": "subject",
+      "kind": "format",
+      "template": "Meeting request: {{topic}}"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Write the request to the assistant",
+      "role": "executive",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:maximize",
+            "app": "browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "mail.google.com\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:compose"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:new-to"
+          }
+        },
+        {
+          "do": "type",
+          "text": "alice@northstar.example"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:new-subject"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{subject}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:new-body"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Hi Alice, could you set up {{minutes}} minutes for {{topic}} with {{guest}} on {{date}} September at {{hour}}:00? Send the invitation from your calendar and include me. Thanks, Carol"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:new-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "mail.google.com/?folder=inbox&compose=1"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "new-to",
+            "value": "alice@northstar.example"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "new-subject",
+            "value": "{{subject}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "new-body",
+            "value": "Hi Alice, could you set up {{minutes}} minutes for {{topic}} with {{guest}} on {{date}} September at {{hour}}:00? Send the invitation from your calendar and include me. Thanks, Carol"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "new"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "request",
+          "from": {
+            "state": {
+              "pointer": "/state/services/google-mail/state/messages",
+              "where": {
+                "/sender": "carol",
+                "/subject": "{{subject}}"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Read the request in Gmail",
+      "role": "assistant",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:maximize",
+            "app": "browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "mail.google.com\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "text": "{{subject}}",
+            "app": "browser"
+          }
+        }
+      ],
+      "tool": []
+    },
+    {
+      "label": "Open the requested day in Google Calendar",
+      "role": "assistant",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "calendar.google.com\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:mini-{{date}}"
+          }
+        }
+      ],
+      "tool": []
+    },
+    {
+      "label": "Create the event and invite the guests",
+      "role": "assistant",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:event-title"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{topic}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:event-start"
+          }
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "type",
+          "text": "{{start}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:event-end"
+          }
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "type",
+          "text": "{{end}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:event-attendees"
+          }
+        },
+        {
+          "do": "type",
+          "text": "carol@northstar.example, {{guest}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:event-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "calendar.google.com/?day={{day}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "event-title",
+            "value": "{{topic}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "event-start",
+            "value": "{{start}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "event-end",
+            "value": "{{end}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "event-attendees",
+            "value": "carol@northstar.example, {{guest}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "event"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "event",
+          "from": {
+            "state": {
+              "pointer": "/state/services/google-calendar/state/events",
+              "where": {
+                "/owner": "alice",
+                "/title": "{{topic}}",
+                "/start": "{{#start}}"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Reply to confirm",
+      "role": "assistant",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "mail.google.com\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "text": "{{subject}}",
+            "app": "browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:reply-body"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Hi Carol, done: {{topic}} is on the calendar for {{date}} September at {{hour}}:00 for {{minutes}} minutes, and the invitation has gone to you and {{guest}}. Alice"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:reply-body"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:reply-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "mail.google.com/?folder=inbox&thread={{@request}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "reply-body",
+            "value": "Hi Carol, done: {{topic}} is on the calendar for {{date}} September at {{hour}}:00 for {{minutes}} minutes, and the invitation has gone to you and {{guest}}. Alice"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "reply"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "reply",
+          "from": {
+            "state": {
+              "pointer": "/state/services/google-mail/state/messages",
+              "where": {
+                "/sender": "alice",
+                "/thread_id": "{{@request}}"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@request}}/sender",
+          "value": "carol"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@request}}/to",
+          "value": [
+            "alice@northstar.example"
+          ]
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@request}}/subject",
+          "value": "{{subject}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@request}}/body",
+          "value": "Hi Alice, could you set up {{minutes}} minutes for {{topic}} with {{guest}} on {{date}} September at {{hour}}:00? Send the invitation from your calendar and include me. Thanks, Carol"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-calendar/state/events/{{@event}}/owner",
+          "value": "alice"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-calendar/state/events/{{@event}}/title",
+          "value": "{{topic}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-calendar/state/events/{{@event}}/start",
+          "value": "{{#start}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-calendar/state/events/{{@event}}/end",
+          "value": "{{#end}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Any": [
+          {
+            "All": [
+              {
+                "Equals": {
+                  "pointer": "/state/services/google-calendar/state/events/{{@event}}/attendees",
+                  "value": {
+                    "carol@northstar.example": "pending",
+                    "bob@northstar.example": "pending"
+                  }
+                }
+              },
+              {
+                "Equals": {
+                  "pointer": "/state/services/google-mail/state/messages/{{@request}}/body",
+                  "value": "Hi Alice, could you set up {{minutes}} minutes for {{topic}} with bob@northstar.example on {{date}} September at {{hour}}:00? Send the invitation from your calendar and include me. Thanks, Carol"
+                }
+              }
+            ]
+          },
+          {
+            "All": [
+              {
+                "Equals": {
+                  "pointer": "/state/services/google-calendar/state/events/{{@event}}/attendees",
+                  "value": {
+                    "carol@northstar.example": "pending",
+                    "dana@northstar.example": "pending"
+                  }
+                }
+              },
+              {
+                "Equals": {
+                  "pointer": "/state/services/google-mail/state/messages/{{@request}}/body",
+                  "value": "Hi Alice, could you set up {{minutes}} minutes for {{topic}} with dana@northstar.example on {{date}} September at {{hour}}:00? Send the invitation from your calendar and include me. Thanks, Carol"
+                }
+              }
+            ]
+          },
+          {
+            "All": [
+              {
+                "Equals": {
+                  "pointer": "/state/services/google-calendar/state/events/{{@event}}/attendees",
+                  "value": {
+                    "carol@northstar.example": "pending",
+                    "nadia.fischer@meridianlabs.example": "pending"
+                  }
+                }
+              },
+              {
+                "Equals": {
+                  "pointer": "/state/services/google-mail/state/messages/{{@request}}/body",
+                  "value": "Hi Alice, could you set up {{minutes}} minutes for {{topic}} with nadia.fischer@meridianlabs.example on {{date}} September at {{hour}}:00? Send the invitation from your calendar and include me. Thanks, Carol"
+                }
+              }
+            ]
+          },
+          {
+            "All": [
+              {
+                "Equals": {
+                  "pointer": "/state/services/google-calendar/state/events/{{@event}}/attendees",
+                  "value": {
+                    "carol@northstar.example": "pending",
+                    "priya@raman.example": "pending"
+                  }
+                }
+              },
+              {
+                "Equals": {
+                  "pointer": "/state/services/google-mail/state/messages/{{@request}}/body",
+                  "value": "Hi Alice, could you set up {{minutes}} minutes for {{topic}} with priya@raman.example on {{date}} September at {{hour}}:00? Send the invitation from your calendar and include me. Thanks, Carol"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/google-calendar/state/events",
+        "where": {
+          "/title": "{{topic}}",
+          "/start": "{{#start}}"
+        },
+        "count": 1
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@reply}}/sender",
+          "value": "alice"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@reply}}/to",
+          "value": [
+            "carol@northstar.example"
+          ]
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@reply}}/subject",
+          "value": "Re: {{subject}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@reply}}/thread_id",
+          "value": "{{@request}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@reply}}/body",
+          "value": "Hi Carol, done: {{topic}} is on the calendar for {{date}} September at {{hour}}:00 for {{minutes}} minutes, and the invitation has gone to you and {{guest}}. Alice"
+        }
+      }
+    }
+  ],
+  "desktops": {
+    "alice-mac": "macos",
+    "bob-windows": "windows",
+    "carol-ubuntu": "ubuntu"
+  }
+}

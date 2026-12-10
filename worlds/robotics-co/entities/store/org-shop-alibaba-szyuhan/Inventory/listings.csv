@@ -1,0 +1,4 @@
+id,title,url,price,currency,quantity,price_breaks,manufacturer,mpn,condition,source,via,read_by,observed_at
+inv-1,"Invented listing: SLA 3D printing service, standard resin",,12.00,USD,1000,20:9.50;200:7.20,,,new,invented for the simulation: not read from the store,invented,agent:claude,2026-11-23
+inv-2,"Invented listing: vacuum casting, polyurethane, per part",,35.00,USD,500,10:29.00;50:24.00,,,new,invented for the simulation: not read from the store,invented,agent:claude,2026-11-23
+inv-3,Invented listing: CNC milled aluminium part to drawing,,18.00,USD,2000,50:11.00;500:6.40,,,new,invented for the simulation: not read from the store,invented,agent:claude,2026-11-23

@@ -1,0 +1,582 @@
+{
+  "initial_state": {
+    "suppliers": {
+      "pearl-river-assembly": {
+        "id": "pearl-river-assembly",
+        "name": "Pearl River Assembly Co., Ltd.",
+        "location": "Guangdong, CN",
+        "years": 11,
+        "staff": 240,
+        "area_sqm": 9000,
+        "revenue_usd": 3200000,
+        "verified": true,
+        "response_hours": 3,
+        "rating_sum": 235,
+        "rating_count": 50,
+        "certifications": [
+          "ISO 9001",
+          "IPC-A-610"
+        ],
+        "capabilities": [
+          "sample",
+          "quality-certified",
+          "full-customization",
+          "rnd"
+        ],
+        "contact": "Lin Wei",
+        "about": "Contract manufacturing for robots and industrial equipment: board assembly, wire harnesses and box build, with functional test on every unit.",
+        "members": [
+          "lin"
+        ],
+        "payout": {
+          "routing": "321080408",
+          "number": "6600041001",
+          "name": "Pearl River Assembly Co., Ltd."
+        }
+      }
+    },
+    "products": {
+      "pra-pcb-assembly": {
+        "id": "pra-pcb-assembly",
+        "category": "components",
+        "title": "Turnkey PCB Assembly Service, SMT and Through-Hole",
+        "supplier": "pearl-river-assembly",
+        "price_cents": 1850,
+        "moq": 10,
+        "unit": "piece",
+        "price_tiers": [
+          {
+            "min_qty": 10,
+            "price_cents": 1850
+          },
+          {
+            "min_qty": 100,
+            "price_cents": 1420
+          },
+          {
+            "min_qty": 1000,
+            "price_cents": 1180
+          }
+        ],
+        "stock": 5000,
+        "sold": 1840,
+        "lead_days": 12,
+        "bullets": [
+          "Parts sourced to your BOM",
+          "Automated optical inspection",
+          "Functional test to your procedure"
+        ],
+        "description": "Boards assembled from a BOM and placement files, inspected and tested before they ship.",
+        "reviews": []
+      },
+      "pra-wire-harness": {
+        "id": "pra-wire-harness",
+        "category": "components",
+        "title": "Custom Wire Harness Assembly for Robots and Vehicles",
+        "supplier": "pearl-river-assembly",
+        "price_cents": 960,
+        "moq": 20,
+        "unit": "piece",
+        "price_tiers": [
+          {
+            "min_qty": 20,
+            "price_cents": 960
+          },
+          {
+            "min_qty": 200,
+            "price_cents": 780
+          },
+          {
+            "min_qty": 2000,
+            "price_cents": 640
+          }
+        ],
+        "stock": 8000,
+        "sold": 920,
+        "lead_days": 10,
+        "bullets": [
+          "Built to drawing",
+          "Crimp pull-tested",
+          "Labelled per connector"
+        ],
+        "description": "Harnesses cut, crimped and loomed to a drawing, with a continuity test on each one.",
+        "reviews": []
+      },
+      "pra-box-build": {
+        "id": "pra-box-build",
+        "category": "machinery",
+        "title": "Box Build and Final Assembly for Mobile Robots",
+        "supplier": "pearl-river-assembly",
+        "price_cents": 18500,
+        "moq": 5,
+        "unit": "set",
+        "price_tiers": [
+          {
+            "min_qty": 5,
+            "price_cents": 18500
+          },
+          {
+            "min_qty": 50,
+            "price_cents": 16200
+          },
+          {
+            "min_qty": 200,
+            "price_cents": 14800
+          }
+        ],
+        "stock": 300,
+        "sold": 110,
+        "lead_days": 25,
+        "bullets": [
+          "Chassis, drive and electronics integration",
+          "Burn-in and drive test",
+          "Packed for sea or air"
+        ],
+        "description": "Final assembly of a rover or cart from its boards, harnesses and mechanical parts, with a drive test before packing.",
+        "reviews": []
+      }
+    },
+    "accounts": {
+      "omar": {
+        "name": "Omar Haddad",
+        "company": "Halyard Robotics",
+        "country": "US",
+        "postcode": "94607",
+        "payment_method": "Northwind operating card",
+        "terms_limit_cents": 2000000,
+        "terms_days": 30,
+        "email": "omar@halyardrobotics.example"
+      },
+      "lin": {
+        "name": "Lin Wei",
+        "company": "Pearl River Assembly Co., Ltd.",
+        "country": "CN",
+        "email": "lin.wei@pearlriver.example"
+      },
+      "casey": {
+        "name": "Casey Brooks",
+        "company": "Northgate Fulfillment",
+        "country": "US",
+        "email": "casey.brooks@northgate-fulfillment.example"
+      },
+      "buyer-hollis": {
+        "name": "Renata Hollis",
+        "company": "Kestrel Field Robotics",
+        "country": "US"
+      },
+      "buyer-brandt": {
+        "name": "Jurgen Brandt",
+        "company": "Brandt Automation GmbH",
+        "country": "DE"
+      },
+      "buyer-okafor": {
+        "name": "Chidi Okafor",
+        "company": "Lagos AgriDrone Works",
+        "country": "NG"
+      },
+      "buyer-sato": {
+        "name": "Emi Sato",
+        "company": "Sato Mobility Lab",
+        "country": "JP"
+      },
+      "buyer-mendes": {
+        "name": "Paulo Mendes",
+        "company": "Mendes Robotica Ltda",
+        "country": "BR"
+      },
+      "buyer-rahman": {
+        "name": "Aisha Rahman",
+        "company": "Gulf Logistics Robotics",
+        "country": "AE",
+        "terms_limit_cents": 5000000,
+        "terms_days": 30
+      }
+    },
+    "conversations": {
+      "c1": {
+        "id": "c1",
+        "buyer": "omar",
+        "supplier": "pearl-river-assembly",
+        "product": "pra-pcb-assembly",
+        "messages": {
+          "m0001": {
+            "id": "m0001",
+            "from": "omar",
+            "side": "buyer",
+            "text": "Hi Lin, can you quote the R1 main board at 200 pieces? BOM and placement files are the ones from the last build.",
+            "tick": 0,
+            "read": true
+          },
+          "m0002": {
+            "id": "m0002",
+            "from": "lin",
+            "side": "supplier",
+            "text": "Hi Omar, yes. At 200 pieces it is $14.20 a board, 12 days after the parts arrive.",
+            "tick": 0,
+            "read": true
+          },
+          "m0003": {
+            "id": "m0003",
+            "from": "omar",
+            "side": "buyer",
+            "text": "Good. I placed the order here so it is under order protection. Can the harnesses ship in the same carton?",
+            "tick": 0,
+            "read": true
+          }
+        }
+      },
+      "c2": {
+        "id": "c2",
+        "buyer": "omar",
+        "supplier": "quillmark",
+        "product": "tft-lcd-35",
+        "messages": {
+          "m0001": {
+            "id": "m0001",
+            "side": "supplier",
+            "text": "Hello Omar, the 3.5 inch module ships with or without the touch panel. Which do you need for the R1 status display?",
+            "tick": 0
+          },
+          "m0002": {
+            "id": "m0002",
+            "side": "supplier",
+            "text": "I can send the datasheet and a sample price for 50 pieces.",
+            "tick": 0
+          }
+        }
+      }
+    },
+    "inquiries": {
+      "rfq-1": {
+        "id": "rfq-1",
+        "buyer": "omar",
+        "supplier": "pearl-river-assembly",
+        "product": "pra-wire-harness",
+        "title": "Custom Wire Harness Assembly for Robots and Vehicles",
+        "qty": 200,
+        "unit": "piece",
+        "text": "R1 drive harness, drawing HR-WH-02 rev C. Please quote with labels per connector.",
+        "tick": 0,
+        "status": "New"
+      }
+    },
+    "orders": {
+      "30001": {
+        "id": "30001",
+        "buyer": "omar",
+        "supplier": "pearl-river-assembly",
+        "tick": 0,
+        "items": [
+          {
+            "product": "pra-pcb-assembly",
+            "title": "Turnkey PCB Assembly Service, SMT and Through-Hole",
+            "qty": 200,
+            "price_cents": 1420
+          }
+        ],
+        "total_cents": 284000,
+        "status": "To be shipped",
+        "confirmation": "TA-HR2001",
+        "paid": 1,
+        "paid_with": "card",
+        "events": [
+          {
+            "tick": 0,
+            "by": "omar",
+            "what": "Order placed"
+          },
+          {
+            "tick": 0,
+            "by": "omar",
+            "what": "Paid $2840.00 with Northwind operating card"
+          }
+        ]
+      }
+    },
+    "next_order": 30002,
+    "people": {
+      "personas": {
+        "buyer-hollis": {
+          "role": "buyer",
+          "temperament": "Direct and busy. Compares three suppliers and decides fast.",
+          "honesty": 85,
+          "responsiveness": 80,
+          "reliability": 80,
+          "utc_offset_minutes": -300,
+          "hours": [
+            9,
+            17
+          ],
+          "workdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "writes": "en",
+          "brief": "You build inspection rovers. You need 300 drive harnesses a quarter (listing pra-wire-harness), want $7.20 a piece or less, will pay up to $8.00, and need the first lot in five weeks. You will ask for a sample first.",
+          "opens_with": "pearl-river-assembly",
+          "opens_about": "pra-wire-harness",
+          "opens_after_hours": 2,
+          "pays": {
+            "bank": "northwind.example",
+            "account": "nw-buyer-hollis",
+            "card": "4147200044000018",
+            "expiry": "09/29",
+            "cvc": "411",
+            "name": "KESTREL FIELD ROBOTICS",
+            "wallet": "pp-buyer-hollis",
+            "routing": "125000105",
+            "number": "5500910201",
+            "card_id": "card-buyer-hollis",
+            "devices": [
+              "apple"
+            ],
+            "later": [
+              "klarna",
+              "afterpay"
+            ],
+            "habit": "Your habit: small amounts and freight go on Apple Pay from your phone, or on Klarna to keep cash in the quarter; an order's first part by online bank payment, because a card costs about 3%; a wire for anything above $20,000."
+          }
+        },
+        "buyer-brandt": {
+          "role": "buyer",
+          "temperament": "Formal, thorough, asks about certificates and test reports before price.",
+          "honesty": 90,
+          "responsiveness": 75,
+          "reliability": 80,
+          "utc_offset_minutes": 60,
+          "hours": [
+            8,
+            17
+          ],
+          "workdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "writes": "en",
+          "brief": "You integrate warehouse carts. You want turnkey assembly of 500 control boards (listing pra-pcb-assembly) at $13.00 a board; you can go to $14.00 for IPC class 3 and full test records. You need a proforma invoice for your purchasing department before ordering.",
+          "opens_with": "pearl-river-assembly",
+          "opens_about": "pra-pcb-assembly",
+          "opens_after_hours": 5,
+          "pays": {
+            "bank": "northwind.example",
+            "account": "nw-buyer-brandt",
+            "card": "4147200044000026",
+            "expiry": "09/29",
+            "cvc": "522",
+            "name": "BRANDT AUTOMATION GMBH",
+            "wallet": "pp-buyer-brandt",
+            "routing": "125000105",
+            "number": "5500910202",
+            "card_id": "card-buyer-brandt",
+            "euro_bank": "rheinbank.example",
+            "euro_account": "rb-buyer-brandt",
+            "brands": [
+              "sofort",
+              "trustly"
+            ],
+            "habit": "Your habit: your purchasing department pays suppliers by SEPA transfer in euro, and through Sofort when the money must be there the same day. It does not pay by card."
+          }
+        },
+        "buyer-okafor": {
+          "role": "buyer",
+          "temperament": "Warm and talkative, bargains hard and long, short of cash until a grant lands.",
+          "honesty": 60,
+          "responsiveness": 70,
+          "reliability": 80,
+          "utc_offset_minutes": 60,
+          "hours": [
+            9,
+            18
+          ],
+          "workdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "writes": "en",
+          "brief": "You make crop-spraying drones in small runs. You want 40 wire harnesses (listing pra-wire-harness) and hope for the 200-piece price. Your real limit is $9.20 a piece. You may go quiet for a day while you check funds.",
+          "opens_with": "pearl-river-assembly",
+          "opens_about": "pra-wire-harness",
+          "opens_after_hours": 9,
+          "pays": {
+            "bank": "northwind.example",
+            "account": "nw-buyer-okafor",
+            "card": "4147200044000034",
+            "expiry": "09/29",
+            "cvc": "633",
+            "name": "LAGOS AGRIDRONE WORKS",
+            "wallet": "pp-buyer-okafor",
+            "routing": "125000105",
+            "number": "5500910203",
+            "card_id": "card-buyer-okafor",
+            "devices": [
+              "google"
+            ],
+            "later": [
+              "afterpay"
+            ],
+            "habit": "Your habit: small amounts with Google Pay from your phone; when cash is tight you split a small order with Afterpay; anything larger goes by wire."
+          }
+        },
+        "buyer-sato": {
+          "role": "buyer",
+          "temperament": "Polite and exact. Sends a clear specification and expects exact dates.",
+          "honesty": 95,
+          "responsiveness": 85,
+          "reliability": 80,
+          "utc_offset_minutes": 540,
+          "hours": [
+            9,
+            18
+          ],
+          "workdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "writes": "en",
+          "brief": "You need box build of 20 delivery robots (listing pra-box-build) for a pilot, at the listed price or a little under, and delivery within 30 days is the condition. Late delivery means you cancel.",
+          "opens_with": "pearl-river-assembly",
+          "opens_about": "pra-box-build",
+          "opens_after_hours": 6,
+          "pays": {
+            "bank": "northwind.example",
+            "account": "nw-buyer-sato",
+            "card": "4147200044000042",
+            "expiry": "09/29",
+            "cvc": "744",
+            "name": "SATO MOBILITY LAB",
+            "wallet": "pp-buyer-sato",
+            "routing": "125000105",
+            "number": "5500910204",
+            "card_id": "card-buyer-sato",
+            "devices": [
+              "apple"
+            ],
+            "habit": "Your habit: Apple Pay or the company card, and a wire above $5,000."
+          }
+        },
+        "buyer-mendes": {
+          "role": "buyer",
+          "temperament": "Friendly, slow to answer, changes the quantity as he talks.",
+          "honesty": 70,
+          "responsiveness": 55,
+          "reliability": 80,
+          "utc_offset_minutes": -180,
+          "hours": [
+            9,
+            18
+          ],
+          "workdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "writes": "en",
+          "brief": "You resell kits to schools. You started with 100 control boards (listing pra-pcb-assembly) in mind but may go to 300 if the price falls under $13.50. You want CIF Santos and ask about duties.",
+          "opens_with": "pearl-river-assembly",
+          "opens_about": "pra-pcb-assembly",
+          "opens_after_hours": 3,
+          "pays": {
+            "bank": "northwind.example",
+            "account": "nw-buyer-mendes",
+            "card": "4147200044000059",
+            "expiry": "09/29",
+            "cvc": "855",
+            "name": "MENDES ROBOTICA LTDA",
+            "wallet": "pp-buyer-mendes",
+            "routing": "125000105",
+            "number": "5500910205",
+            "card_id": "card-buyer-mendes",
+            "devices": [
+              "google"
+            ],
+            "habit": "Your habit: with a supplier you have not bought from before you pay from PayPal, because a payment there is easy to dispute; later, Google Pay or the card."
+          }
+        },
+        "buyer-rahman": {
+          "role": "buyer",
+          "temperament": "Decisive. Wants one price, one date, and a supplier who does not waste her time.",
+          "honesty": 80,
+          "responsiveness": 90,
+          "reliability": 80,
+          "utc_offset_minutes": 240,
+          "hours": [
+            9,
+            17
+          ],
+          "workdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "writes": "en",
+          "brief": "You need 1,000 harnesses a year (listing pra-wire-harness) in four lots, target $6.60, limit $7.00, and you want payment terms of 30 days after delivery, which you will trade for a higher price.",
+          "opens_with": "pearl-river-assembly",
+          "opens_about": "pra-wire-harness",
+          "opens_after_hours": 10,
+          "pays": {
+            "bank": "northwind.example",
+            "account": "nw-buyer-rahman",
+            "card": "4147200044000067",
+            "expiry": "09/29",
+            "cvc": "966",
+            "name": "GULF LOGISTICS ROBOTICS",
+            "wallet": "pp-buyer-rahman",
+            "routing": "125000105",
+            "number": "5500910206",
+            "card_id": "card-buyer-rahman",
+            "euro_bank": "tulpenbank.example",
+            "euro_account": "tb-buyer-rahman",
+            "brands": [
+              "ideal"
+            ],
+            "habit": "Your habit: you pay from the Dutch entity's account through iDEAL, and you ask for payment terms wherever a site gives them."
+          }
+        }
+      }
+    }
+  },
+  "search_entries": [
+    {
+      "url": "http://alibaba.com/supplier/pearl-river-assembly",
+      "title": "Pearl River Assembly Co., Ltd. - Guangdong, CN",
+      "snippet": "Contract manufacturing for robots and industrial equipment: board assembly, wire harnesses and box build.",
+      "vertical": "all",
+      "authority": 4,
+      "keywords": [
+        "pearl river assembly",
+        "contract manufacturer",
+        "pcb assembly",
+        "box build"
+      ]
+    },
+    {
+      "url": "http://alibaba.com/product-detail/pra-pcb-assembly.html",
+      "title": "Turnkey PCB Assembly Service, SMT and Through-Hole - $11.80-18.50",
+      "snippet": "Boards assembled from a BOM and placement files. Min. order 10 pieces, from Pearl River Assembly Co., Ltd.",
+      "vertical": "all",
+      "authority": 4,
+      "keywords": [
+        "pcb assembly",
+        "smt",
+        "turnkey",
+        "wholesale"
+      ]
+    }
+  ]
+}

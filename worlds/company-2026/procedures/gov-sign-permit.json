@@ -1,0 +1,1087 @@
+{
+  "id": "gov-sign-permit",
+  "domain": "government",
+  "instruction": "Carol (carol-ubuntu), a sign contractor at Nakamura Signworks, gets a Port Linden sign permit (permits.portlinden.gov.example) for a {{sign_type}} sign for {{site.business}} at {{site.address}}, zone {{zone.zone}}. She opens an account as herself (Carol Nakamura, born 10/05/1993, SSN 561-33-8820, 9 Ferry Road, Port Linden, AN 97303, carol@northstar.example) and applies: illuminated {{illuminated}}, contractor license {{license}}, value of the work ${{valuation}}, with the plan sheet\n{{sheet_over}}\nShe signs, pays with the card {{card}}, expiry {{expiry}}, CVC {{cvc}}, reads what the plan check says, revises the sheet so the sign face is {{zone.ok}} sq ft, resubmits, and requests the final sign inspection on {{date}}.",
+  "machine": "carol-ubuntu",
+  "roles": {
+    "contractor": {
+      "machine": "carol-ubuntu",
+      "user": "carol",
+      "title": "Sign contractor"
+    }
+  },
+  "desktops": {
+    "carol-ubuntu": "ubuntu"
+  },
+  "params": [
+    {
+      "name": "site",
+      "kind": "record",
+      "choices": [
+        {
+          "id": "harbor",
+          "address": "220 Harbor Street, Port Linden, AN 97301",
+          "business": "Northstar Press LLC"
+        },
+        {
+          "id": "foundry",
+          "address": "18 Foundry Road, Port Linden, AN 97303",
+          "business": "Foundry Coffee Roasters"
+        },
+        {
+          "id": "quay",
+          "address": "502 Quay Street, Port Linden, AN 97301",
+          "business": "Quay Street Books"
+        }
+      ]
+    },
+    {
+      "name": "zone",
+      "kind": "record",
+      "choices": [
+        {
+          "id": "c1",
+          "zone": "C-1",
+          "limit": "32",
+          "over": "40",
+          "ok": "30"
+        },
+        {
+          "id": "c2",
+          "zone": "C-2",
+          "limit": "64",
+          "over": "72",
+          "ok": "60"
+        },
+        {
+          "id": "mu",
+          "zone": "MU",
+          "limit": "48",
+          "over": "54",
+          "ok": "44"
+        }
+      ]
+    },
+    {
+      "name": "sign_type",
+      "kind": "choice",
+      "choices": [
+        "Wall",
+        "Projecting",
+        "Monument"
+      ]
+    },
+    {
+      "name": "illuminated",
+      "kind": "choice",
+      "choices": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "name": "height",
+      "kind": "integer",
+      "min": 8,
+      "max": 18
+    },
+    {
+      "name": "valuation",
+      "kind": "integer",
+      "min": 1500,
+      "max": 9000
+    },
+    {
+      "name": "fee",
+      "kind": "expr",
+      "expr": "7500 + floor((valuation * 100 * 150 + 5000) / 10000)",
+      "decimals": 0
+    },
+    {
+      "name": "license",
+      "kind": "choice",
+      "choices": [
+        "PL-SC-1187",
+        "PL-SC-2231",
+        "PL-SC-3090"
+      ]
+    },
+    {
+      "name": "date",
+      "kind": "choice",
+      "choices": [
+        "09/18/2026",
+        "09/21/2026",
+        "09/22/2026"
+      ]
+    },
+    {
+      "name": "card",
+      "kind": "choice",
+      "choices": [
+        "4242 4242 4242 4242",
+        "5555 5555 5555 4444"
+      ]
+    },
+    {
+      "name": "expiry",
+      "kind": "choice",
+      "choices": [
+        "03/28",
+        "11/29"
+      ]
+    },
+    {
+      "name": "cvc",
+      "kind": "integer",
+      "min": 100,
+      "max": 999
+    },
+    {
+      "name": "sheet_over",
+      "kind": "format",
+      "template": "Site address: {{site.address}}\nSign area (sq ft): {{zone.over}}\nHeight above grade (ft): {{height}}\nMounting: {{sign_type}}, through-bolted"
+    },
+    {
+      "name": "sheet_ok",
+      "kind": "format",
+      "template": "Site address: {{site.address}}\nSign area (sq ft): {{zone.ok}}\nHeight above grade (ft): {{height}}\nMounting: {{sign_type}}, through-bolted"
+    }
+  ],
+  "setup": [],
+  "phases": [
+    {
+      "label": "Open an account at permits.portlinden.gov.example",
+      "role": "contractor",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:maximize",
+            "app": "browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "permits.portlinden.gov.example/account\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Carol Nakamura"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-dob"
+          }
+        },
+        {
+          "do": "type",
+          "text": "10/05/1993"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-ssn"
+          }
+        },
+        {
+          "do": "type",
+          "text": "561-33-8820"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:acct-ssn"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "9 Ferry Road, Port Linden, AN 97303"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-zip"
+          }
+        },
+        {
+          "do": "type",
+          "text": "97303"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-email"
+          }
+        },
+        {
+          "do": "type",
+          "text": "carol@northstar.example"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:account-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "permits.portlinden.gov.example/account"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-name",
+            "value": "Carol Nakamura"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-dob",
+            "value": "10/05/1993"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-ssn",
+            "value": "561-33-8820"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-address",
+            "value": "9 Ferry Road, Port Linden, AN 97303"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-zip",
+            "value": "97303"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-email",
+            "value": "carol@northstar.example"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "account"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Start the sign permit",
+      "role": "contractor",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "permits.portlinden.gov.example/services/sign-permit\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:start-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "permits.portlinden.gov.example/services/sign-permit"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "start"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "case",
+          "from": {
+            "state": {
+              "pointer": "/state/services/gov-portlinden/state/cases",
+              "where": {
+                "/program": "sign-permit",
+                "/actor": "carol"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Describe the site",
+      "role": "contractor",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-site_address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{site.address}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-zone"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{zone.zone}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-business_name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{site.business}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-business_name"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "permits.portlinden.gov.example/cases/{{@case}}/page/1"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-site_address",
+            "value": "{{site.address}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-zone",
+            "value": "{{zone.zone}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-business_name",
+            "value": "{{site.business}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Describe the sign and the contractor",
+      "role": "contractor",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-sign_type"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{sign_type}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-illuminated"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{illuminated}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-contractor"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Nakamura Signworks"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-illuminated"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-contractor_license"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{license}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-valuation"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{valuation}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-valuation"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "permits.portlinden.gov.example/cases/{{@case}}/page/2"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-sign_type",
+            "value": "{{sign_type}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-illuminated",
+            "value": "{{illuminated}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-contractor",
+            "value": "Nakamura Signworks"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-contractor_license",
+            "value": "{{license}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-valuation",
+            "value": "{{valuation}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Upload the plan sheet",
+      "role": "contractor",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:a-plan"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{sheet_over}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:a-plan"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:attachments-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "permits.portlinden.gov.example/cases/{{@case}}/attachments"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "a-plan",
+            "value": "{{sheet_over}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "attachments"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Review and sign",
+      "role": "contractor",
+      "gui": [
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:summary"
+          },
+          "delta_y": 1200
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:signature"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Carol Nakamura"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:sign-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "permits.portlinden.gov.example/cases/{{@case}}/review"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "signature",
+            "value": "Carol Nakamura"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "sign"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Pay by card",
+      "role": "contractor",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Carol Nakamura"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-number"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{card}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:card-number"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-expiry"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{expiry}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-cvc"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{cvc}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:card-cvc"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "permits.portlinden.gov.example/cases/{{@case}}/pay"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "card-name",
+            "value": "Carol Nakamura"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "card-number",
+            "value": "{{card}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "card-expiry",
+            "value": "{{expiry}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "card-cvc",
+            "value": "{{cvc}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "pay-card"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Read the plan check's comment and upload a revised sheet",
+      "role": "contractor",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:view-corrections"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:edit-attachments"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:a-plan"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{sheet_ok}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:a-plan"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:attachments-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "permits.portlinden.gov.example/cases/{{@case}}/attachments"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "a-plan",
+            "value": "{{sheet_ok}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "attachments"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Resubmit for review",
+      "role": "contractor",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:resubmit-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "permits.portlinden.gov.example/cases/{{@case}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "resubmit"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "permit",
+          "from": {
+            "state": {
+              "pointer": "/state/services/gov-portlinden/state/cases/{{@case}}/issued"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "Request the final inspection",
+      "role": "contractor",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:issued-number"
+          }
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:record"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:inspect-date-1"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{date}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:inspect-submit-1"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "permits.portlinden.gov.example/records/{{@permit}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "inspect-date-1",
+            "value": "{{date}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "inspect-1"
+          }
+        }
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-portlinden/state/cases/{{@case}}/status",
+          "value": "approved"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-portlinden/state/cases/{{@case}}/revision",
+          "value": 1
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-portlinden/state/cases/{{@case}}/paid_cents",
+          "value": "{{#fee}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-portlinden/state/cases/{{@case}}/attachments/plan",
+          "value": "{{sheet_ok}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-portlinden/state/cases/{{@case}}/comments/0/note",
+          "value": "Sheet A1: the sign face is {{zone.over}} sq ft; zone {{zone.zone}} allows at most {{zone.limit}} sq ft per sign (PLMC 17.64.040). Reduce the sign and upload a revised sheet."
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-portlinden/state/cases/{{@case}}/issued",
+          "value": "{{@permit}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-portlinden/state/records/{{@permit}}/name",
+          "value": "{{site.business}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-portlinden/state/records/{{@permit}}/fields/contractor_license",
+          "value": "{{license}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-portlinden/state/records/{{@permit}}/fields/sign_type",
+          "value": "{{sign_type}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-portlinden/state/records/{{@permit}}/status",
+          "value": "issued"
+        }
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/gov-portlinden/state/inspections",
+        "where": {
+          "/record": "{{@permit}}",
+          "/status": "scheduled",
+          "/by": "carol"
+        },
+        "count": 1
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/gov-post/state/letters",
+        "where": {
+          "/subject": "Plan review comments: sign permit, case {{@case}}"
+        },
+        "count": 1
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/gov-post/state/letters",
+        "where": {
+          "/subject": "Sign permit issued: {{@permit}}"
+        },
+        "count": 1
+      }
+    }
+  ]
+}

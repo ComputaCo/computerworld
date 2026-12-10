@@ -1,0 +1,26 @@
+{
+ "entity": "user-roger-penske",
+ "kind": "person",
+ "modules": [
+  "identity"
+ ],
+ "terms": [
+  "sec-edgar",
+  "wikidata"
+ ],
+ "identity": {
+  "name": "Roger S. Penske",
+  "kind": "human",
+  "title": "Chair & CEO"
+ },
+ "sources": [
+  {
+   "fact": "name and roles",
+   "url": "seed/drive/public-record/people/user-roger-penske",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "Roles come from SEC Forms 3, 4 and 5 and Wikidata, as the seed's README says"
+  }
+ ]
+}

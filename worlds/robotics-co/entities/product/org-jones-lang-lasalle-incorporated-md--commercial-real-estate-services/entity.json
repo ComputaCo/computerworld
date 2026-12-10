@@ -1,0 +1,30 @@
+{
+ "entity": "org-jones-lang-lasalle-incorporated-md--commercial-real-estate-services",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "Commercial Real Estate Services"
+ },
+ "product": {
+  "maker": "org-jones-lang-lasalle-incorporated-md",
+  "summary": "Leasing, sales, valuation, and management services for commercial properties.",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-jones-lang-lasalle-incorporated-md/Products/commercial-real-estate-services/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

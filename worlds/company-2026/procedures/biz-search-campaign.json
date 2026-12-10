@@ -1,0 +1,1599 @@
+{
+ "id": "biz-search-campaign",
+ "domain": "business",
+ "instruction": "Sell {{venture.product}} (${{venture.price}}) from its own domain on Google search. Alice (alice-mac) activates Stripe (dashboard.stripe.com) as {{venture.business}} with the website https://{{venture.site}}.{{tld}}/ and bob on the team, adds \"{{venture.product}}\" ({{venture.description}}) at ${{venture.price}} and creates its payment link, which the page's Buy button points at. Bob, the engineer (bob-windows), creates the Netlify site {{venture.site}} with alice on the team, uploads index.html, deploys it as \"First version\", registers {{venture.site}}.{{tld}} on Netlify's Domains page pointed at the site, and opens the site there. The page, with the payment link's id where it says so:\n<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>{{venture.product}}</title></head>\n<body>\n<h1 id=\"hero\">{{venture.product}}</h1>\n<p id=\"pitch\">{{venture.pitch}}</p>\n<p id=\"price\">${{venture.price}}</p>\n<a id=\"buy\" href=\"https://buy.stripe.com/<payment link id>\">Buy now</a>\n<script>\nvar buy = document.getElementById('buy');\nif (location.search) { buy.setAttribute('href', buy.getAttribute('href') + location.search); }\n</script>\n</body>\n</html>\nAlice opens a Google Ads account (ads.google.com) for {{venture.business}} with the same website, adds http://ads.google.com/conversions/{{venture.account}} as a Stripe webhook endpoint, and launches \"Search: {{venture.keyword}}\" on the search results placement google-search-top: headline \"{{venture.headline}}\", text \"{{venture.text}}\", regions US, CA, keyword {{venture.keyword}}, ${{budget}} a day at most ${{bid}} a click. Carol (carol-ubuntu) searches Google for \"{{venture.query}}\", follows the ad and buys {{qty}} with the card 5555 5555 5555 4444, expiry {{expiry}}, CVC {{cvc}}, as Carol Nakamura <carol@northstar.example>. Alice reads the report.",
+ "roles": {
+  "founder": {
+   "machine": "alice-mac",
+   "user": "alice",
+   "title": "Founder"
+  },
+  "engineer": {
+   "machine": "bob-windows",
+   "user": "bob",
+   "title": "Engineer"
+  },
+  "customer": {
+   "machine": "carol-ubuntu",
+   "user": "carol",
+   "title": "Customer"
+  }
+ },
+ "params": [
+  {
+   "name": "venture",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "coldbrew",
+     "site": "northstar-cold-brew",
+     "business": "Northstar Roasters",
+     "account": "northstar-roasters",
+     "product": "Cold brew concentrate, 1 litre",
+     "description": "Makes eight large glasses",
+     "price": "24",
+     "headline": "Cold brew concentrate, shipped cold",
+     "text": "Steeped eighteen hours in Seattle. One litre makes eight glasses.",
+     "pitch": "Steeped for eighteen hours, bottled the same day.",
+     "keyword": "cold brew",
+     "query": "best cold brew concentrate",
+     "q": "best+cold+brew+concentrate"
+    },
+    {
+     "id": "espresso",
+     "site": "tamp-and-pull",
+     "business": "Tamp and Pull",
+     "account": "tamp-and-pull",
+     "product": "Calibrated espresso tamper",
+     "description": "58 mm, 30 lb click",
+     "price": "45",
+     "headline": "The same 30 pounds, every shot",
+     "text": "A 58 mm tamper that clicks at 30 pounds so every espresso shot is even.",
+     "pitch": "A tamper that clicks at 30 pounds, so every shot is even.",
+     "keyword": "espresso",
+     "query": "espresso tamper that clicks",
+     "q": "espresso+tamper+that+clicks"
+    },
+    {
+     "id": "beans",
+     "site": "seed-roast",
+     "business": "Seed Roast",
+     "account": "seed-roast",
+     "product": "Single-origin sampler",
+     "description": "Three 250 g bags, roasted to order",
+     "price": "36",
+     "headline": "Three origins, roasted the day we ship",
+     "text": "A sampler of three single-origin coffee beans, roasted to order.",
+     "pitch": "Three single-origin bags, roasted the day they ship.",
+     "keyword": "coffee beans",
+     "query": "fresh coffee beans online",
+     "q": "fresh+coffee+beans+online"
+    },
+    {
+     "id": "sub",
+     "site": "beans-on-repeat",
+     "business": "Beans on Repeat",
+     "account": "beans-on-repeat",
+     "product": "Monthly coffee subscription",
+     "description": "Two bags a month, skip any time",
+     "price": "28",
+     "headline": "Coffee that arrives before you run out",
+     "text": "A coffee subscription: two bags a month, skip or cancel any time.",
+     "pitch": "Two bags a month. Skip or cancel any time.",
+     "keyword": "coffee subscription",
+     "query": "coffee subscription for two",
+     "q": "coffee+subscription+for+two"
+    }
+   ]
+  },
+  {
+   "name": "price",
+   "kind": "format",
+   "template": "{{venture.price}}"
+  },
+  {
+   "name": "cents",
+   "kind": "expr",
+   "expr": "price * 100",
+   "decimals": 0
+  },
+  {
+   "name": "qty",
+   "kind": "integer",
+   "min": 1,
+   "max": 4
+  },
+  {
+   "name": "amount",
+   "kind": "expr",
+   "expr": "cents * qty",
+   "decimals": 0
+  },
+  {
+   "name": "fee",
+   "kind": "expr",
+   "expr": "floor((amount * 290 + 5000) / 10000) + 30",
+   "decimals": 0
+  },
+  {
+   "name": "net",
+   "kind": "expr",
+   "expr": "amount - fee",
+   "decimals": 0
+  },
+  {
+   "name": "tld",
+   "kind": "choice",
+   "choices": [
+    "store",
+    "shop"
+   ]
+  },
+  {
+   "name": "budget",
+   "kind": "choice",
+   "choices": [
+    "30",
+    "45",
+    "60"
+   ]
+  },
+  {
+   "name": "budget_cents",
+   "kind": "expr",
+   "expr": "budget * 100",
+   "decimals": 0
+  },
+  {
+   "name": "bid",
+   "kind": "choice",
+   "choices": [
+    "1.50",
+    "1.75",
+    "2.00",
+    "2.40"
+   ]
+  },
+  {
+   "name": "bid_cents",
+   "kind": "expr",
+   "expr": "round(bid * 100)",
+   "decimals": 0
+  },
+  {
+   "name": "expiry",
+   "kind": "choice",
+   "choices": [
+    "03 / 29",
+    "11 / 29",
+    "07 / 30"
+   ]
+  },
+  {
+   "name": "cvc",
+   "kind": "integer",
+   "min": 100,
+   "max": 999
+  }
+ ],
+ "desktops": {
+  "alice-mac": "macos",
+  "bob-windows": "windows",
+  "carol-ubuntu": "ubuntu"
+ },
+ "phases": [
+  {
+   "label": "Activate payments on Stripe",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "dashboard.stripe.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-name"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.business}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-website"
+     }
+    },
+    {
+     "do": "type",
+     "text": "https://{{venture.site}}.{{tld}}/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-team"
+     }
+    },
+    {
+     "do": "type",
+     "text": "bob"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "dashboard.stripe.com"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "account-name",
+      "value": "{{venture.business}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "account-website",
+      "value": "https://{{venture.site}}.{{tld}}/"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "account-team",
+      "value": "bob"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "account"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Add the product to the catalog",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "dashboard.stripe.com/products\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:product-name"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.product}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:product-description"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.description}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:product-price"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.price}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:product-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "dashboard.stripe.com/products"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "product-name",
+      "value": "{{venture.product}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "product-description",
+      "value": "{{venture.description}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "product-price",
+      "value": "{{venture.price}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "product"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "product",
+     "from": {
+      "state": {
+       "pointer": "/state/services/stripe-dashboard/state/products",
+       "where": {
+        "/name": "{{venture.product}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Create the payment link",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:create-link-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "dashboard.stripe.com/products/{{@product}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "create-link"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "link",
+     "from": {
+      "state": {
+       "pointer": "/state/services/stripe-dashboard/state/links",
+       "where": {
+        "/product": "{{@product}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Create the site on Netlify",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "app.netlify.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-site-name"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.site}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-site-team"
+     }
+    },
+    {
+     "do": "type",
+     "text": "alice"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-site-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "app.netlify.com"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-site-name",
+      "value": "{{venture.site}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-site-team",
+      "value": "alice"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "new-site"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Upload the landing page",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:upload-content"
+     }
+    },
+    {
+     "do": "type",
+     "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>{{venture.product}}</title></head>\n<body>\n<h1 id=\"hero\">{{venture.product}}</h1>\n<p id=\"pitch\">{{venture.pitch}}</p>\n<p id=\"price\">${{venture.price}}</p>\n<a id=\"buy\" href=\"https://buy.stripe.com/{{@link}}\">Buy now</a>\n<script>\nvar buy = document.getElementById('buy');\nif (location.search) { buy.setAttribute('href', buy.getAttribute('href') + location.search); }\n</script>\n</body>\n</html>",
+     "verbatim": true
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:files-empty"
+     },
+     "delta_y": 400
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:upload-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "app.netlify.com/sites/{{venture.site}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "upload-content",
+      "value": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>{{venture.product}}</title></head>\n<body>\n<h1 id=\"hero\">{{venture.product}}</h1>\n<p id=\"pitch\">{{venture.pitch}}</p>\n<p id=\"price\">${{venture.price}}</p>\n<a id=\"buy\" href=\"https://buy.stripe.com/{{@link}}\">Buy now</a>\n<script>\nvar buy = document.getElementById('buy');\nif (location.search) { buy.setAttribute('href', buy.getAttribute('href') + location.search); }\n</script>\n</body>\n</html>"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "upload"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Deploy it",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:deploy-message"
+     }
+    },
+    {
+     "do": "type",
+     "text": "First version"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:deploy-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "app.netlify.com/sites/{{venture.site}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "deploy-message",
+      "value": "First version"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "deploy"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "deploy",
+     "from": {
+      "state": {
+       "pointer": "/state/services/netlify/state/sites/{{venture.site}}/published"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "Register the domain and point it at the site",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "app.netlify.com/domains\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:register-domain"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.site}}.{{tld}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:register-site"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.site}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:register-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "app.netlify.com/domains"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "register-domain",
+      "value": "{{venture.site}}.{{tld}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "register-site",
+      "value": "{{venture.site}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "register"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the site at its domain",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "https://{{venture.site}}.{{tld}}/\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "{{venture.pitch}}",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": []
+  },
+  {
+   "label": "Open a Google Ads account",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "ads.google.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-name"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.business}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-website"
+     }
+    },
+    {
+     "do": "type",
+     "text": "https://{{venture.site}}.{{tld}}/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "ads.google.com"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "account-name",
+      "value": "{{venture.business}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "account-website",
+      "value": "https://{{venture.site}}.{{tld}}/"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "account"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Send Stripe's sales to Google Ads",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "dashboard.stripe.com/webhooks\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:webhook-url"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://ads.google.com/conversions/{{venture.account}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:webhook-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "dashboard.stripe.com/webhooks"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "webhook-url",
+      "value": "http://ads.google.com/conversions/{{venture.account}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "webhook"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Launch the search campaign",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "ads.google.com/campaigns/new\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-name"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Search: {{venture.keyword}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-headline"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.headline}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-text"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.text}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:campaign-headline"
+     },
+     "delta_y": 400
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-regions"
+     }
+    },
+    {
+     "do": "type",
+     "text": "US, CA"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-keywords"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.keyword}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-placements"
+     }
+    },
+    {
+     "do": "type",
+     "text": "google-search-top"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:campaign-placements"
+     },
+     "delta_y": 400
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-budget"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{budget}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-bid"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{bid}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "ads.google.com/campaigns/new"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-name",
+      "value": "Search: {{venture.keyword}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-headline",
+      "value": "{{venture.headline}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-text",
+      "value": "{{venture.text}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-regions",
+      "value": "US, CA"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-keywords",
+      "value": "{{venture.keyword}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-placements",
+      "value": "google-search-top"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-budget",
+      "value": "{{budget}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-bid",
+      "value": "{{bid}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "campaign"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Search Google and follow the ad",
+   "role": "customer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "google.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:q"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.query}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "{{venture.headline}}",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "google.com/search?q={{venture.q}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "ad-google-search-top-link"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "campaign",
+     "from": {
+      "state": {
+       "pointer": "/state/services/google-ads/state/campaigns",
+       "where": {
+        "/advertiser": "{{venture.account}}"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "click",
+     "from": {
+      "state": {
+       "pointer": "/state/services/google-ads/state/impressions",
+       "where": {
+        "/actor": "carol",
+        "/campaign": "{{@campaign}}"
+       },
+       "field": "/click"
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Buy from the landing page",
+   "role": "customer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:buy"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-email"
+     }
+    },
+    {
+     "do": "type",
+     "text": "carol@northstar.example"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-card"
+     }
+    },
+    {
+     "do": "type",
+     "text": "5555 5555 5555 4444"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-exp"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{expiry}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-cvc"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{cvc}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-name"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Carol Nakamura"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-qty"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "type",
+     "text": "{{qty}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "buy"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "pay-email",
+      "value": "carol@northstar.example"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "pay-card",
+      "value": "5555 5555 5555 4444"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "pay-exp",
+      "value": "{{expiry}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "pay-cvc",
+      "value": "{{cvc}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "pay-name",
+      "value": "Carol Nakamura"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "pay-qty",
+      "value": "{{qty}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "pay"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "payment",
+     "from": {
+      "state": {
+       "pointer": "/state/services/stripe-dashboard/state/payments",
+       "where": {
+        "/customer": "carol",
+        "/metadata/gclid": "{{@click}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Read the search report",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "ads.google.com/reports\n"
+    }
+   ],
+   "tool": []
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/netlify/state/domains/{{venture.site}}.{{tld}}/owner",
+     "value": "bob"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/netlify/state/domains/{{venture.site}}.{{tld}}/site",
+     "value": "{{venture.site}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/netlify/state/domains/{{venture.site}}.{{tld}}/price_cents",
+     "value": 1499
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/netlify/state/sites/{{venture.site}}/domains",
+     "value": [
+      "{{venture.site}}.{{tld}}"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/netlify/state/sites/{{venture.site}}/team",
+     "value": [
+      "bob",
+      "alice"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/netlify/state/sites/{{venture.site}}/deploys/{{@deploy}}/files",
+     "value": {
+      "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>{{venture.product}}</title></head>\n<body>\n<h1 id=\"hero\">{{venture.product}}</h1>\n<p id=\"pitch\">{{venture.pitch}}</p>\n<p id=\"price\">${{venture.price}}</p>\n<a id=\"buy\" href=\"https://buy.stripe.com/{{@link}}\">Buy now</a>\n<script>\nvar buy = document.getElementById('buy');\nif (location.search) { buy.setAttribute('href', buy.getAttribute('href') + location.search); }\n</script>\n</body>\n</html>"
+     }
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/accounts/{{venture.account}}/team",
+     "value": [
+      "alice",
+      "bob"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/products/{{@product}}/price_cents",
+     "value": "{{#cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/links/{{@link}}/product",
+     "value": "{{@product}}"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/stripe-dashboard/state/webhooks",
+    "where": {
+     "/url": "http://ads.google.com/conversions/{{venture.account}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-ads/state/advertisers/{{venture.account}}/owner",
+     "value": "alice"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-ads/state/campaigns/{{@campaign}}/keywords",
+     "value": [
+      "{{venture.keyword}}"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-ads/state/campaigns/{{@campaign}}/regions",
+     "value": [
+      "US",
+      "CA"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-ads/state/campaigns/{{@campaign}}/placements",
+     "value": [
+      "google-search-top"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-ads/state/campaigns/{{@campaign}}/url",
+     "value": "https://{{venture.site}}.{{tld}}/"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-ads/state/campaigns/{{@campaign}}/daily_budget_cents",
+     "value": "{{#budget_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-ads/state/campaigns/{{@campaign}}/bid_cents",
+     "value": "{{#bid_cents}}"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/google-ads/state/impressions",
+    "where": {
+     "/actor": "carol",
+     "/query": "{{venture.query}}",
+     "/campaign": "{{@campaign}}",
+     "/price_cents": 121
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-ads/state/clicks/{{@click}}/actor",
+     "value": "carol"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-ads/state/clicks/{{@click}}/cost_cents",
+     "value": 121
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-ads/state/campaigns/{{@campaign}}/spend_cents",
+     "value": 121
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/payments/{{@payment}}/customer",
+     "value": "carol"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/payments/{{@payment}}/card_last4",
+     "value": "4444"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/payments/{{@payment}}/quantity",
+     "value": "{{#qty}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/payments/{{@payment}}/amount_cents",
+     "value": "{{#amount}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/payments/{{@payment}}/fee_cents",
+     "value": "{{#fee}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/payments/{{@payment}}/metadata",
+     "value": {
+      "utm_source": "google",
+      "utm_medium": "cpc",
+      "utm_campaign": "{{@campaign}}",
+      "gclid": "{{@click}}"
+     }
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/accounts/{{venture.account}}/balance_cents",
+     "value": "{{#net}}"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/google-ads/state/conversions",
+    "where": {
+     "/click": "{{@click}}",
+     "/value_cents": "{{#amount}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/google-ads/state/campaigns/{{@campaign}}/revenue_cents",
+     "value": "{{#amount}}"
+    }
+   }
+  }
+ ]
+}

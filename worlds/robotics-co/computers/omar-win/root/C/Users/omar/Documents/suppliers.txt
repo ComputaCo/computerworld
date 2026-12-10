@@ -1,0 +1,4 @@
+Pearl River Assembly Co. (contract manufacturer)
+  Lin Wei, account manager - lin.wei@pearlriver.example
+  Purchase orders: raise in the SUP project at http://tracker.halyardrobotics.example/projects/SUP
+  and email Lin the ticket. Lin confirms the ship date on the ticket.

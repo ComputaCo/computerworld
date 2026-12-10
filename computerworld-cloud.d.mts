@@ -151,7 +151,7 @@ export interface AgentGrant {
   token?: string;
 }
 
-/** One of a society's people: acts in the simulation, run by it, with no token. */
+/** One of a run's people: acts in the simulation, run by it, with no token. */
 export interface SimulatedAgent {
   id: string;
   kind: 'simulated';
@@ -171,14 +171,14 @@ export interface TemplateInfo {
   internet?: any;
   products?: any;
   procedures?: any;
-  societies?: any;
+  runs?: any;
   boots?: boolean;
   updated_at?: number;
   [k: string]: any;
 }
 
-/** How a simulation's society is booted: a template's society by `id`, or a whole `spec`. */
-export interface SocietyChoice {
+/** How a simulation's run is booted: a template's run by `id`, or a whole `spec`. */
+export interface RunChoice {
   id?: string;
   spec?: Json;
   rule?: any;
@@ -405,18 +405,18 @@ export declare class Client {
   templateProcedures(id: string): Promise<Json[]>;
   templateProcedure(id: string, procedureId: string): Promise<Json>;
   instantiate(template: string, procedureId: string, options?: { seed?: number; overrides?: Json }): Promise<Json>;
-  templateSocieties(id: string): Promise<Json[]>;
-  templateSociety(id: string, societyId: string): Promise<Json>;
+  templateRuns(id: string): Promise<Json[]>;
+  templateRun(id: string, runId: string): Promise<Json>;
   vocabulary(): Promise<Json>;
-  validate(definition: Json, options?: { society?: SocietyChoice }): Promise<{ ok: boolean; errors?: string[]; machines?: number; services?: number; people?: number; [k: string]: any }>;
+  validate(definition: Json, options?: { run?: RunChoice }): Promise<{ ok: boolean; errors?: string[]; machines?: number; services?: number; people?: number; [k: string]: any }>;
 
   listSimulations(): Promise<SimulationInfo[]>;
-  createSimulation(
+  createEnvironment(
     template: string | null,
-    options?: { definition?: Json; seed?: number; name?: string; platform?: string; society?: string | SocietyChoice; idleTtl?: number; place?: PlaceChoice },
-  ): Promise<Simulation>;
-  getSimulation(id: string): Promise<Simulation>;
-  importSimulation(bundle: ExportBundle, name?: string, options?: { place?: PlaceChoice; idleTtl?: number }): Promise<Simulation>;
+    options?: { definition?: Json; seed?: number; name?: string; platform?: string; run?: string | RunChoice; idleTtl?: number; place?: PlaceChoice },
+  ): Promise<Environment>;
+  getEnvironment(id: string): Promise<Environment>;
+  importEnvironment(bundle: ExportBundle, name?: string, options?: { place?: PlaceChoice; idleTtl?: number }): Promise<Environment>;
 
   models(): Promise<Json[]>;
   chat(body: Json): Promise<Json>;
@@ -532,10 +532,15 @@ export interface SshGrant extends IngressGrant {
   ssh_command?: string;
 }
 
-export declare class Simulation {
+export declare class Environment {
   readonly id: string;
   info: SimulationInfo;
-  readonly society: Society;
+  runInfo(): Promise<Json>;
+  runRounds(count?: number, options?: { askModel?: boolean }): Promise<Json>;
+  journal(): Promise<Json[]>;
+  addJournal(entries: Json[]): Promise<Json>;
+  trace(options?: { since?: number }): Promise<Json[]>;
+  summary(): Promise<Json>;
   refresh(): Promise<SimulationInfo>;
   rename(name: string): Promise<SimulationInfo>;
   delete(): Promise<void>;
@@ -573,7 +578,7 @@ export declare class Simulation {
   history(): Promise<History>;
   exportSnapshot(): Promise<ExportBundle>;
 
-  fork(options?: { name?: string; snapshot?: string | Snapshot; societyOps?: Json[]; place?: PlaceChoice; idleTtl?: number }): Promise<Simulation>;
+  fork(options?: { name?: string; snapshot?: string | Snapshot; runOps?: Json[]; place?: PlaceChoice; idleTtl?: number }): Promise<Environment>;
   forks(): Promise<string[]>;
 
   /** Publish one declared service to real HTTP clients (docs § Publications). */
@@ -652,11 +657,3 @@ export declare class Agent {
   perform(gesture: Gesture): Promise<Json>;
 }
 
-export declare class Society {
-  info(): Promise<{ spec_id: string; people: number; round: number; rounds: number; metrics?: Json; [k: string]: any }>;
-  runRounds(count?: number, options?: { askModel?: boolean }): Promise<Json>;
-  journal(): Promise<JournalEntry[]>;
-  addJournal(entries: JournalEntry[]): Promise<{ entries: number }>;
-  trace(options?: { since?: number }): Promise<Json[]>;
-  summary(): Promise<Json>;
-}

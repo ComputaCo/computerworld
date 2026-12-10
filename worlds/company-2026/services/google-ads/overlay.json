@@ -1,0 +1,36 @@
+{
+  "initial_state": {
+    "audience": {
+      "alice": {
+        "interests": [
+          "software",
+          "running",
+          "coffee"
+        ],
+        "region": "US"
+      },
+      "bob": {
+        "interests": [
+          "software",
+          "cycling",
+          "gaming"
+        ],
+        "region": "US"
+      },
+      "carol": {
+        "interests": [
+          "software",
+          "design",
+          "hiking"
+        ],
+        "region": "CA"
+      },
+      "admin": {
+        "interests": [
+          "software"
+        ],
+        "region": "US"
+      }
+    }
+  }
+}

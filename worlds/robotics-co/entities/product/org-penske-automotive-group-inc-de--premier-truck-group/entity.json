@@ -1,0 +1,30 @@
+{
+ "entity": "org-penske-automotive-group-inc-de--premier-truck-group",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "Premier Truck Group"
+ },
+ "product": {
+  "maker": "org-penske-automotive-group-inc-de",
+  "summary": "Heavy and medium-duty commercial truck retail and sales.",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-penske-automotive-group-inc-de/Products/premier-truck-group/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "id": "rover-launch",
+  "world": "worlds/robotics-co",
+  "seed": 7,
+  "clock": {"start": "2026-11-09T08:00:00-08:00", "quantum": "1h", "rounds": 10, "slot": "2m"},
+  "structure": {
+    "description": "Halyard Robotics takes the R1 tote rover from pilot build to launch in one working day. Engineers finish the parts and circuits, firmware 1.2 is reviewed and merged, purchasing places the pilot PO with the contract manufacturer, marketing posts the launch, sales quotes a fleet, and customers decide whether to buy. The scripted people do their verified procedures; the customers and the buyers who see the launch on X are language models."
+  },
+  "network": {"hub": "office-core"},
+  "operation": {
+    "observation": "semantic",
+    "viewport": [1280, 800],
+    "max_actions_per_activation": 6,
+    "max_actions_per_session": 160
+  },
+
+  "orgs": [
+    {
+      "id": "halyard",
+      "name": "Halyard Robotics",
+      "units": [
+        {"id": "leadership", "name": "Leadership", "lead": "rosa"},
+        {"id": "hardware", "name": "Hardware", "lead": "maya"},
+        {"id": "firmware", "name": "Firmware", "lead": "sam"},
+        {"id": "operations", "name": "Operations and purchasing", "lead": "omar"},
+        {"id": "sales", "name": "Sales", "lead": "nina"},
+        {"id": "marketing", "name": "Marketing", "lead": "jo"}
+      ],
+      "reports_to": {"maya": "rosa", "dev": "rosa", "sam": "rosa", "omar": "rosa", "nina": "rosa", "jo": "rosa"},
+      "channels": [
+        {"service": "slack", "name": "#general", "members": ["unit:leadership", "unit:hardware", "unit:firmware", "unit:operations", "unit:sales", "unit:marketing"]},
+        {"service": "slack", "name": "#hardware", "members": ["unit:hardware", "people.rosa", "people.omar"]},
+        {"service": "slack", "name": "#firmware", "members": ["unit:firmware", "unit:hardware", "people.rosa", "people.nina"]},
+        {"service": "slack", "name": "#launch", "members": ["unit:leadership", "unit:hardware", "unit:firmware", "unit:operations", "unit:sales", "unit:marketing"]},
+        {"service": "slack", "name": "#sales", "members": ["unit:sales", "unit:marketing", "people.rosa", "people.omar"]},
+        {"service": "slack", "name": "#pearl-river", "members": ["unit:operations", "unit:hardware", "people.lin"], "shared_with": "pearl-river"},
+        {"service": "google-mail", "domain": "halyardrobotics.example", "members": ["unit:leadership", "unit:hardware", "unit:firmware", "unit:operations", "unit:sales", "unit:marketing"]},
+        {"service": "tracker", "project": "SUP", "members": ["unit:operations", "people.lin"]},
+        {"service": "tracker", "project": "HW", "members": ["unit:hardware", "people.rosa"]},
+        {"service": "docs", "members": ["unit:leadership", "unit:hardware", "unit:firmware", "unit:operations", "unit:sales", "unit:marketing"]},
+        {"service": "x-social", "account": "HalyardRobotics", "members": ["people.jo"]},
+        {"service": "shop", "storefront": "shop.halyardrobotics.example", "members": ["unit:sales"]}
+      ],
+      "repos": [
+        {"service": "github", "name": "halyard/rover-firmware", "members": ["unit:firmware", "people.dev", "people.rosa", "people.maya"]}
+      ]
+    },
+    {
+      "id": "pearl-river",
+      "name": "Pearl River Assembly (contract manufacturer)",
+      "units": [{"id": "accounts", "name": "Account management", "lead": "lin"}],
+      "reports_to": {},
+      "channels": [
+        {"service": "google-mail", "address": "lin.wei@pearlriver.example", "members": ["people.lin"]}
+      ]
+    },
+    {
+      "id": "northgate",
+      "name": "Northgate Fulfillment (customer)",
+      "units": [{"id": "dc2", "name": "DC2 operations", "lead": "casey"}],
+      "reports_to": {},
+      "channels": [
+        {"service": "google-mail", "address": "casey.brooks@northgate-fulfillment.example", "members": ["people.casey"]}
+      ]
+    }
+  ],
+
+  "people": [
+    {
+      "id": "rosa", "unit": "leadership",
+      "devices": [{"machine": "rosa-mac", "existing": true, "apps": ["browser", "code"]}],
+      "accounts": {"google-mail": "rosa@halyardrobotics.example", "slack": "rosa", "github": "rosa", "x-social": "rosadelgado", "tracker": "rosa", "docs": "rosa"},
+      "persona": {"name": "Rosa Delgado", "title": "CTO",
+                  "goal": "Ship firmware 1.2 and the pilot PO before launch.",
+                  "backstory": "Founded Halyard after a decade building AGVs for automotive plants."},
+      "policy": {"kind": "procedure"},
+      "work": [
+        {"procedure": "worlds/robotics-co/procedures/swe-rover-speed-clamp.json", "as": "lead",
+         "with": {"engineer": "sam", "reviewer": "dev"}, "overrides": {"team": "sam-dev", "team.engineer": "sam", "team.engineer_machine": "sam-mac", "team.reviewer": "dev", "team.reviewer_machine": "dev-ws"}, "at": {"round": 2}},
+        {"procedure": "worlds/robotics-co/procedures/swe-rover-low-battery.json", "as": "lead",
+         "with": {"engineer": "dev", "reviewer": "sam"}, "overrides": {"team": "dev-sam", "team.engineer": "dev", "team.engineer_machine": "dev-ws", "team.reviewer": "sam", "team.reviewer_machine": "sam-mac"}, "at": {"round": 3}}
+      ],
+      "activation": {"propensity": "hours(8-18:0.7, else:0.02)", "response_delay": {"dist": "lognormal", "median": "20m"}}
+    },
+    {
+      "id": "maya", "unit": "hardware",
+      "devices": [{"machine": "maya-ws", "existing": true, "apps": ["freecad", "browser"]}],
+      "accounts": {"google-mail": "maya@halyardrobotics.example", "slack": "maya", "github": "maya", "tracker": "maya", "docs": "maya"},
+      "persona": {"name": "Maya Okafor", "title": "Mechanical engineer",
+                  "goal": "Release the motor bracket and the battery bay lid drawings for the pilot build.",
+                  "backstory": "Six years at a contract manufacturer before Halyard; draws for the brake and the laser.",
+                  "knows": {"pilot_po": "HR-PB2", "bracket_part": "HR-110", "lid_part": "HR-120"}},
+      "policy": {"kind": "procedure"},
+      "work": [
+        {"procedure": "worlds/robotics-co/procedures/cad-rover-motor-bracket.json", "at": {"round": 0}},
+        {"procedure": "worlds/robotics-co/procedures/cad-rover-battery-lid.json", "at": {"round": 1}}
+      ],
+      "activation": {"propensity": "hours(8-17:0.8, else:0.0)"}
+    },
+    {
+      "id": "dev", "unit": "hardware",
+      "devices": [{"machine": "dev-ws", "existing": true, "apps": ["kicad", "code", "browser"]}],
+      "accounts": {"google-mail": "dev@halyardrobotics.example", "slack": "dev", "github": "dev", "tracker": "dev", "docs": "dev"},
+      "persona": {"name": "Dev Raman", "title": "Electrical engineer",
+                  "goal": "Capture the battery sense divider and the light-bar LED for main board rev C; review firmware.",
+                  "backstory": "Power electronics; owns the pack, the board and the cold-dock numbers."},
+      "policy": {"kind": "procedure"},
+      "work": [
+        {"procedure": "worlds/robotics-co/procedures/eda-rover-battery-sense.json", "at": {"round": 0}},
+        {"procedure": "worlds/robotics-co/procedures/eda-rover-status-led.json", "at": {"round": 1}},
+        {"procedure": "worlds/robotics-co/procedures/swe-rover-speed-clamp.json", "as": "reviewer", "joins": "rosa"},
+        {"procedure": "worlds/robotics-co/procedures/swe-rover-low-battery.json", "as": "engineer", "joins": "rosa"}
+      ],
+      "activation": {"propensity": "hours(8-18:0.8, else:0.0)"}
+    },
+    {
+      "id": "sam", "unit": "firmware",
+      "devices": [{"machine": "sam-mac", "existing": true, "apps": ["code", "browser"]}],
+      "accounts": {"google-mail": "sam@halyardrobotics.example", "slack": "sam", "github": "sam", "tracker": "sam"},
+      "persona": {"name": "Sam Lindqvist", "title": "Firmware engineer",
+                  "goal": "Land the speed clamp (#3) before the pilot lot ships.",
+                  "backstory": "Embedded C for motor controllers; reads every field report twice."},
+      "policy": {"kind": "procedure"},
+      "work": [
+        {"procedure": "worlds/robotics-co/procedures/swe-rover-speed-clamp.json", "as": "engineer", "joins": "rosa",
+         "on": {"service": "slack", "event": "message", "channel": "#firmware", "mentions": "sam"}},
+        {"procedure": "worlds/robotics-co/procedures/swe-rover-low-battery.json", "as": "reviewer", "joins": "rosa"}
+      ],
+      "activation": {"propensity": "hours(9-19:0.8, else:0.05)"}
+    },
+    {
+      "id": "omar", "unit": "operations",
+      "devices": [{"machine": "omar-win", "existing": true, "apps": ["browser", "spreadsheet"]}],
+      "accounts": {"google-mail": "omar@halyardrobotics.example", "slack": "omar", "tracker": "omar", "docs": "omar"},
+      "persona": {"name": "Omar Haddad", "title": "Operations and purchasing",
+                  "goal": "Get the pilot build parts on Pearl River's line by the need date.",
+                  "knows": {"supplier_process": "PO as a SUP ticket, then mail Lin the link"}},
+      "policy": {"kind": "procedure"},
+      "work": [
+        {"procedure": "worlds/robotics-co/procedures/ops-rover-supplier-po.json", "as": "buyer",
+         "with": {"supplier": "lin"},
+         "on": {"procedure": "cad-rover-motor-bracket", "event": "verified"}}
+      ],
+      "activation": {"propensity": "hours(8-17:0.7, else:0.0)"}
+    },
+    {
+      "id": "nina", "unit": "sales",
+      "devices": [{"machine": "nina-win", "existing": true, "apps": ["browser"]}],
+      "accounts": {"google-mail": "nina@halyardrobotics.example", "slack": "nina", "x-social": "ninasells", "shop": "nina"},
+      "persona": {"name": "Nina Petrova", "title": "Sales lead",
+                  "goal": "Turn the Northgate pilot into a fleet order this week.",
+                  "knows": {"list_prices": "R1 $8,950, dock $1,250", "fleet_rule": "one dock per two rovers"}},
+      "policy": {"kind": "procedure"},
+      "work": [
+        {"procedure": "worlds/robotics-co/procedures/sales-rover-fleet-order.json", "as": "sales",
+         "with": {"customer": "casey"},
+         "on": {"service": "google-mail", "event": "message", "to": "nina", "from": "casey"}}
+      ],
+      "activation": {"propensity": "hours(8-18:0.7, else:0.05)"}
+    },
+    {
+      "id": "jo", "unit": "marketing",
+      "devices": [{"machine": "jo-mac", "existing": true, "apps": ["x-social", "browser"]}],
+      "accounts": {"google-mail": "jo@halyardrobotics.example", "slack": "jo", "x-social": "HalyardRobotics", "docs": "jo"},
+      "persona": {"name": "Jo Kim", "title": "Marketing lead",
+                  "goal": "Launch the R1 once firmware 1.2 is merged, then answer the replies.",
+                  "strategy": "Friendly, concrete, no hype; point buyers at the shop and at Nina for fleets."},
+      "policy": {"kind": "llm", "model": "deepseek-chat", "families": ["pointer.v1", "keyboard.v1", "application.v1", "browser.v1"], "journal": "required",
+                 "intent": "You are on the @HalyardRobotics account on X. Answer replies and questions about the R1 launch post: specs, price, where to buy, and that fleet quotes come from nina@halyardrobotics.example. Reply done when there is nothing left to answer."},
+      "work": [
+        {"procedure": "worlds/robotics-co/procedures/mkt-rover-launch.json", "as": "marketing",
+         "on": {"procedure": "swe-rover-speed-clamp", "event": "verified"}}
+      ],
+      "activation": {"propensity": "hours(9-18:0.6, else:0.1)", "response_delay": {"dist": "lognormal", "median": "30m"}}
+    },
+    {
+      "id": "lin", "unit": "accounts",
+      "devices": [{"machine": "lin-pc", "existing": true, "apps": ["browser"]}],
+      "accounts": {"google-mail": "lin.wei@pearlriver.example", "slack": "lin", "tracker": "lin"},
+      "persona": {"name": "Lin Wei", "title": "Account manager, Pearl River Assembly",
+                  "goal": "Keep line 3 full; confirm every Halyard PO on its ticket within the day.",
+                  "knows": {"lead_time_days": "3 to 6"}},
+      "policy": {"kind": "procedure"},
+      "work": [
+        {"procedure": "worlds/robotics-co/procedures/ops-rover-supplier-po.json", "as": "supplier", "joins": "omar",
+         "on": {"service": "google-mail", "event": "message", "to": "lin", "from": "omar"}}
+      ],
+      "activation": {"propensity": "hours(0-24:0.5)"}
+    },
+    {
+      "id": "casey", "unit": "dc2",
+      "devices": [{"machine": "casey-pc", "existing": true, "apps": ["browser", "x-social", "shop"]}],
+      "accounts": {"google-mail": "casey.brooks@northgate-fulfillment.example", "x-social": "casey_dc_ops", "shop": "casey"},
+      "persona": {"name": "Casey Brooks", "title": "Operations manager, Northgate Fulfillment DC2",
+                  "goal": "Buy a small R1 fleet for the east mezzanine if the quote fits the budget.",
+                  "backstory": "Ran the six-week R1 pilot in aisles 4-11: 31% fewer walking minutes per picker shift.",
+                  "knows": {"budget": "$55,000 for the mezzanine this quarter"}},
+      "policy": {"kind": "llm", "model": "deepseek-chat", "families": ["pointer.v1", "keyboard.v1", "application.v1", "browser.v1"], "journal": "required",
+                 "intent": "Check your mail and X. If Nina's quote fits your budget, buy the fleet in the Halyard shop and reply to her with the order; otherwise reply with what would make it work."},
+      "work": [
+        {"procedure": "worlds/robotics-co/procedures/sales-rover-fleet-order.json", "as": "customer", "joins": "nina",
+         "fidelity": "golden"}
+      ],
+      "activation": {"propensity": "hours(7-17:0.5, else:0.05)", "response_delay": {"dist": "lognormal", "median": "2h"}}
+    }
+  ],
+
+  "populations": [
+    {
+      "id": "buyers",
+      "count": 12,
+      "sample": {
+        "name": {"choice": ["Ana Ruiz", "Femi Adeyemi", "Grace Liu", "Tom Becker", "Hannah Kim", "Kofi Mensah", "Leila Farah", "Ravi Patel", "Emma Walsh", "Diego Santos", "Yuki Tanaka", "Ben Carter", "Marta Nowak", "Joel Park"]},
+        "role": {"choice": ["DC operations manager", "3PL site lead", "warehouse automation engineer", "grocery DC director", "parts depot supervisor", "e-commerce fulfillment manager"]},
+        "aisles": {"choice": ["standard 1 m aisles", "narrow 0.8 m aisles", "wide 2 m aisles"], "weights": [3, 1, 2]},
+        "budget": {"dist": "integer", "min": 5, "max": 60},
+        "temperament": {"choice": ["skeptical of robot vendors", "early adopter", "cost-driven", "cautious, needs references", "impatient, buys what works"]},
+        "os": {"choice": ["ios", "android"], "weights": [3, 2]}
+      },
+      "persona": {
+        "title": "{role}",
+        "temperament": "{temperament}",
+        "backstory": "You run a warehouse with {aisles}. Your capital budget for automation this quarter is ${budget},000. You follow intralogistics news on X on your phone."
+      },
+      "device": {"profile": "{os}", "apps": ["x-social", "shop"]},
+      "accounts": {"x-social": "{handle}", "shop": "{handle}"},
+      "policy": {
+        "kind": "llm", "model": "deepseek-chat", "journal": "required",
+        "intent": "You just picked up your phone with X open. Read your feed. If a product fits your warehouse and budget you may open the shop and buy it; you may reply with a question. Do only what you would really do, then reply done."
+      },
+      "activation": {"propensity": "hours(7-10:0.3, 12-13:0.4, 17-21:0.5, else:0.05)", "response_delay": {"dist": "lognormal", "median": "1h"}}
+    }
+  ],
+
+  "accounts": [
+    {"site": "x-social", "handle": "HalyardRobotics", "existing": true},
+    {"site": "x-social", "handle": "warehousewire", "existing": true},
+    {"site": "x-social", "handle": "casey_dc_ops", "existing": true}
+  ],
+
+  "graphs": [
+    {"id": "peers", "service": "x-social", "over": "populations.buyers", "generator": "watts_strogatz", "k": 4, "p": 0.2},
+    {"id": "follow-halyard", "service": "x-social", "generator": "bernoulli", "p": 0.5, "from": "populations.buyers", "to": "accounts.HalyardRobotics"},
+    {"id": "follow-news", "service": "x-social", "generator": "bernoulli", "p": 0.8, "from": "populations.buyers", "to": "accounts.warehousewire"},
+    {"id": "follow-casey", "service": "x-social", "generator": "bernoulli", "p": 0.3, "from": "populations.buyers", "to": "accounts.casey_dc_ops"}
+  ],
+
+  "exogenous": [
+    {"at": 5, "as": "warehousewire", "do": {"service": "x-social", "post": {"id": "wire-r1", "text": "Halyard Robotics opens orders for its R1 tote rover: 30 kg totes, 1.5 m/s, standard aisles. Pilot customer Northgate reports 31% fewer walking minutes per picker."}}}
+  ],
+
+  "checks": [
+    {"id": "parts-released", "metric": "count(/services/tracker/state/projects/HW/issues where status = \"in_progress\")", "min": 0},
+    {"id": "buyers-act", "metric": "count(x-social.posts where author in populations.buyers)", "min": 1}
+  ],
+
+  "outcomes": {
+    "preregistered": [
+      {"id": "orders", "metric": "count(shop.orders where status = \"Placed\")", "direction": "increase", "at": "horizon"},
+      {"id": "buyer-orders", "metric": "count(shop.orders where buyer in populations.buyers)", "direction": "increase", "at": "horizon"},
+      {"id": "firmware-merged", "metric": "count(github.repositories.rover-firmware.pull_requests where state = \"merged\")", "direction": "increase", "at": "horizon"},
+      {"id": "po-confirmed", "metric": "count(tracker.projects.SUP.issues where assignee = \"lin\" and status = \"in_progress\")", "direction": "increase", "at": "horizon"},
+      {"id": "launch-replies", "metric": "count(x-social.posts where reply_to = \"p-1201\")", "direction": "increase", "at": "horizon"}
+    ]
+  },
+
+  "interventions": {
+    "design": "matched_fork",
+    "fork_at": 4,
+    "arms": [
+      {"id": "control"},
+      {"id": "reference-customer",
+       "ops": [{"op": "append_rule", "select": {"population": "buyers"},
+                "text": "You trust a product more when an operations manager you follow says it worked in their warehouse."}]}
+    ]
+  },
+
+  "sweep": {"replicates": [7, 8, 9]},
+  "traces": {"actions": "all", "llm": "all", "scene_digests": "all", "frames": "none", "divergence": "per_person"}
+}

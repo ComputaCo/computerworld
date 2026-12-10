@@ -1,0 +1,15 @@
+person,name,title,relationship,shares,shares as of,last filed,source,via,read_by,observed_at
+user-carlos-moreira,Carlos Moreira,Chief Executive Officer,"Director,Officer",696215,2026-06-05,2026-06-05,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-franck-buonanno,Franck Jean Buonanno,"Vice-President, Global Sales",Officer,10000,2026-05-14,2026-05-15,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-jean-pierre-enguent,Jean-Pierre Enguent,"Vice President, R&DSS",Officer,0,2026-06-03,2026-06-03,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-john-ohara,John Charles O'Hara,Chief Financial Officer,"Director,Officer",250431,2026-06-05,2026-06-05,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-loic-hamon,Loic Jean-Claude Hamon,COO SEALSQ USA,Officer,,,2026-03-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-moreira-feuardent,Moreira Andreas Feuardent,Chief Innovation Officer,Officer,17466,2026-03-18,2026-04-08,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-nathalie-verjus,Nathalie Claude Odile Verjus,Company Secretary,Officer,190000,2026-03-18,2026-03-19,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-bernard-vian,Bernard Vian,"General Manager, SEALSQ France",Officer,,,2026-03-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-cristina-dolan,Cristina Dolan,Director,Director,85081,2026-03-18,2026-03-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-david-fergusson,David Alexander Fergusson,Director,Director,1000,2026-03-18,2026-03-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-eric-pellaton,Eric Adrien Pellaton,Director,Director,100,2026-03-18,2026-03-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-jean-luc-triouleyre,Jean-Luc Pierre-Marie Triouleyre,"General Manager, IC'Alps",Officer,,,2026-03-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-peter-ward,Peter Ward,Director,Director,270531,2026-06-16,2026-06-18,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-ruma-bose,Ruma Bose,Director,Director,,,2026-03-19,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07

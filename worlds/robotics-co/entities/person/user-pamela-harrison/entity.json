@@ -1,0 +1,25 @@
+{
+ "entity": "user-pamela-harrison",
+ "kind": "person",
+ "modules": [
+  "identity"
+ ],
+ "terms": [
+  "sec-edgar"
+ ],
+ "identity": {
+  "name": "Pamela M. Harrison",
+  "kind": "human",
+  "title": "CHIEF HUMAN RESOURCES OFFICER"
+ },
+ "sources": [
+  {
+   "fact": "name and roles",
+   "url": "seed/drive/public-record/people/user-pamela-harrison",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "Roles come from SEC Forms 3, 4 and 5 and Wikidata, as the seed's README says"
+  }
+ ]
+}

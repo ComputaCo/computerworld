@@ -1,0 +1,78 @@
+/* The pay-later providers: klarna.com and afterpay.com. One sheet; the brand's colour comes
+   in as custom properties on <html> and a skin is a class on <body>. */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html {
+  --accent: #0b051d; --ink: #0b051d; --muted: #5f5b6b; --surface: #faf7f5; --paper: #ffffff;
+  --rule: #e6e1e8; --good: #0b7a3e; --warn: #b45309; --bad: #b91c1c; --tint: #ffa8cd;
+}
+body {
+  font-family: Inter, Arial, sans-serif; font-size: 15px; line-height: 22px; color: var(--ink);
+  background: var(--surface);
+}
+a { color: var(--ink); text-decoration: underline; }
+h1, h2, h3, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style-type: none; }
+
+header.top { background: var(--tint); }
+.top-in { max-width: 880px; margin: 0 auto; padding: 0 24px; height: 60px; display: flex; align-items: center; gap: 24px; }
+.brand { font-weight: 800; font-size: 22px; flex: none; }
+nav.nav { display: flex; gap: 4px; flex: 1; align-self: stretch; }
+nav.nav a { color: var(--ink); padding: 0 12px; display: flex; align-items: center; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; }
+nav.nav a:hover { border-bottom-color: var(--ink); }
+nav.nav a.on { border-bottom-color: var(--ink); }
+.who { font-size: 13px; flex: none; }
+
+main.main { max-width: 880px; margin: 0 auto; padding: 28px 24px 8px 24px; }
+.head { margin-bottom: 20px; }
+.head h1 { font-size: 30px; line-height: 36px; font-weight: 800; }
+.head .sub { color: var(--muted); margin-top: 6px; }
+.card { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+.card h2 { font-size: 18px; line-height: 24px; font-weight: 700; margin-bottom: 10px; }
+.card p { margin-bottom: 8px; }
+.card.error { border-color: var(--bad); }
+.card.done { border-color: var(--good); }
+.muted { color: var(--muted); }
+.big { font-size: 34px; line-height: 42px; font-weight: 800; }
+.verdict { font-size: 22px; line-height: 28px; font-weight: 800; }
+.verdict.good { color: var(--good); }
+.verdict.bad { color: var(--bad); }
+
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.field input {
+  width: 100%; border: 1px solid #cbc6d0; border-radius: 8px; padding: 9px 12px; font-size: 15px;
+  line-height: 22px; color: var(--ink); background: #fff; font-family: inherit;
+}
+.hint { color: var(--muted); font-size: 13px; margin-top: 4px; }
+button {
+  background: var(--accent); color: #fff; border: 0; border-radius: 24px; padding: 11px 22px;
+  font-weight: 700; font-size: 15px; line-height: 22px; cursor: pointer;
+}
+button:hover { background: #3a3550; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; padding: 8px; border-bottom: 1px solid var(--rule); }
+td { padding: 10px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td.num, th.num { text-align: right; }
+
+.badge { display: inline-block; border-radius: 10px; padding: 0 8px; font-size: 12px; font-weight: 600; background: #ece8ee; color: var(--ink); }
+.badge.good { background: #d1fae5; color: var(--good); }
+.badge.warn { background: #fef3c7; color: var(--warn); }
+.badge.bad { background: #fee2e2; color: var(--bad); }
+
+.stats { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.stat { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; flex: 1; min-width: 140px; }
+.stat .cap { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; font-weight: 600; }
+.stat .num { display: block; font-size: 22px; line-height: 30px; font-weight: 800; }
+.steps li { padding: 8px 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; }
+.steps li:last-child { border-bottom: 0; }
+
+footer.foot { max-width: 880px; margin: 0 auto; padding: 8px 24px 32px 24px; color: var(--muted); font-size: 13px; }
+
+/* Skins: the colour comes from the seed; these only move what a brand moves. */
+body.skin-afterpay { --tint: #b2fce4; }
+body.skin-afterpay button { border-radius: 6px; background: #000; }
+body.skin-afterpay button:hover { background: #333; }
+body.skin-afterpay .card, body.skin-afterpay .stat { border-radius: 6px; }
+body.skin-afterpay .brand { font-weight: 700; }

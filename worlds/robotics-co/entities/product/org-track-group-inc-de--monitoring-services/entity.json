@@ -1,0 +1,30 @@
+{
+ "entity": "org-track-group-inc-de--monitoring-services",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "Monitoring services"
+ },
+ "product": {
+  "maker": "org-track-group-inc-de",
+  "summary": "Specialized services for location-based monitoring and analytics",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-track-group-inc-de/Products/monitoring-services/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

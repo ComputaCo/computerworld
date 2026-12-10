@@ -1,0 +1,504 @@
+{
+ "id": "fin-bill-approval",
+ "domain": "accounting",
+ "instruction": "Pearl River Assembly's invoice {{number}} for {{lot.desc}}, ${{lot.typed}}, dated 2026-09-16, has come in. Omar (omar-win) enters it in QuickBooks (qbo.intuit.com) as a bill against 6700 Contract manufacturing; Rosa (rosa-mac) approves it, since the person who enters a bill cannot; and Omar pays it in full by ACH from checking and checks the payment went to the bank.",
+ "roles": {
+  "payables": {
+   "machine": "omar-win",
+   "user": "omar",
+   "title": "Operations and purchasing"
+  },
+  "approver": {
+   "machine": "rosa-mac",
+   "user": "rosa",
+   "title": "CTO, approver"
+  }
+ },
+ "params": [
+  {
+   "name": "po",
+   "kind": "integer",
+   "min": 2240,
+   "max": 2299
+  },
+  {
+   "name": "number",
+   "kind": "format",
+   "template": "PRA-{{po}}"
+  },
+  {
+   "name": "lot",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "pilot-4",
+     "desc": "R1 pilot lot assembly, 4 units",
+     "typed": "16,640.00",
+     "cents": "1664000"
+    },
+    {
+     "id": "pilot-6",
+     "desc": "R1 pilot lot assembly, 6 units",
+     "typed": "24,960.00",
+     "cents": "2496000"
+    },
+    {
+     "id": "harness",
+     "desc": "Motor harness rework, 40 sets",
+     "typed": "3,180.00",
+     "cents": "318000"
+    },
+    {
+     "id": "brackets",
+     "desc": "HR-110 brackets, 200 units",
+     "typed": "5,400.00",
+     "cents": "540000"
+    }
+   ]
+  }
+ ],
+ "desktops": {
+  "omar-win": "windows",
+  "rosa-mac": "macos"
+ },
+ "phases": [
+  {
+   "label": "Enter Pearl River's bill",
+   "role": "payables",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/bills\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:bill-vendor"
+     }
+    },
+    {
+     "do": "type",
+     "text": "pearl-river"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:bill-number"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{number}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:bill-date"
+     }
+    },
+    {
+     "do": "type",
+     "text": "2026-09-16"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:bill-l1-account"
+     }
+    },
+    {
+     "do": "type",
+     "text": "6700"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:bill-l1-desc"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{lot.desc}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:bill-l1-amount"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{lot.typed}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:bill-l1-amount"
+     },
+     "delta_y": 400
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:bill-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/bills"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "bill-vendor",
+      "value": "pearl-river"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "bill-number",
+      "value": "{{number}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "bill-date",
+      "value": "2026-09-16"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "bill-l1-account",
+      "value": "6700"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "bill-l1-desc",
+      "value": "{{lot.desc}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "bill-l1-amount",
+      "value": "{{lot.typed}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "bill"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "bill",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/bills",
+       "where": {
+        "/vendor": "pearl-river",
+        "/number": "{{number}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Approve it",
+   "role": "approver",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/bills/{{@bill}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:approve-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/bills/{{@bill}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "approve"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Pay it by ACH",
+   "role": "payables",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/bills/{{@bill}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-submit"
+     }
+    },
+    {
+     "do": "wait",
+     "seconds": 1
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/bills/{{@bill}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "pay"
+     }
+    },
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "seconds": 1
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "bp",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/bill_payments",
+       "where": {
+        "/bill": "{{@bill}}"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "ach",
+     "from": {
+      "state": {
+       "pointer": "/state/services/northwind/state/ach",
+       "where": {
+        "/entry/addenda": "{{number}} {{@bp}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Check the payment",
+   "role": "payables",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/bills/{{@bill}}\n"
+    }
+   ],
+   "tool": []
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/bills/{{@bill}}/vendor",
+     "value": "pearl-river"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/bills/{{@bill}}/number",
+     "value": "{{number}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/bills/{{@bill}}/total_cents",
+     "value": "{{#lot.cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/bills/{{@bill}}/created_by",
+     "value": "omar"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/bills/{{@bill}}/approved_by",
+     "value": "rosa"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/bills/{{@bill}}/status",
+     "value": "paid"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/bill_payments/{{@bp}}/status",
+     "value": "sent"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/bill_payments/{{@bp}}/amount_cents",
+     "value": "{{#lot.cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/bill_payments/{{@bp}}/effective_date",
+     "value": "2026-09-18"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/northwind/state/ach/{{@ach}}/entry/amount_cents",
+     "value": "{{#lot.cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/northwind/state/ach/{{@ach}}/entry/receiver_account",
+     "value": "6600041001"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/northwind/state/ach/{{@ach}}/entry/receiver_name",
+     "value": "Pearl River Assembly"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/northwind/state/ach/{{@ach}}/entry/addenda",
+     "value": "{{number}} {{@bp}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/northwind/state/ach/{{@ach}}/status",
+     "value": "scheduled"
+    }
+   }
+  }
+ ]
+}

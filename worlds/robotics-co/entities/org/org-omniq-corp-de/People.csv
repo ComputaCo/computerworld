@@ -1,0 +1,3 @@
+person,name,title,relationship,shares,shares as of,last filed,source,via,read_by,observed_at
+user-shai-lustgarten,Shai Shalom Lustgarten,Chief Executive Officer,"Director,Officer,TenPercentOwner",2924822,2025-12-08,2026-04-16,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-guy-elhanani,Guy Elhanani,Director,Director,,,2025-07-17,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07

@@ -1,0 +1,19 @@
+{
+  "id": "kenji-ws",
+  "profile": "ubuntu",
+  "address": "10.0.0.31",
+  "user": "kenji",
+  "installed_apps": [
+    "terminal",
+    "browser",
+    "files",
+    "editor",
+    "kdenlive",
+    "music"
+  ],
+  "packages": [
+    "coreutils",
+    "git",
+    "curl"
+  ]
+}

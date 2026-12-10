@@ -1,7 +1,7 @@
 {
-  "name": "computerworld-cloud",
-  "version": "0.3.0",
-  "description": "A small client for the hosted ComputerWorld API: templates, simulations, agents, societies and forks over HTTP.",
+  "name": "computerworld",
+  "version": "0.4.0",
+  "description": "ComputerWorld: deterministic synthetic computer worlds, Browser Computers (unkernel Wasm VMs), local multi-agent runs, and the hosted API client.",
   "type": "module",
   "main": "./computerworld-cloud.mjs",
   "types": "./computerworld-cloud.d.mts",
@@ -10,12 +10,20 @@
       "types": "./computerworld-cloud.d.mts",
       "default": "./computerworld-cloud.mjs"
     },
+    "./cloud": {
+      "types": "./computerworld-cloud.d.mts",
+      "default": "./computerworld-cloud.mjs"
+    },
+    "./browser-computer": "./browser-computer/browser-computer.mjs",
+    "./run": "./js/run/index.ts",
     "./cw-ssh-transport.mjs": "./cw-ssh-transport.mjs"
   },
   "files": [
     "computerworld-cloud.mjs",
     "computerworld-cloud.d.mts",
     "cw-ssh-transport.mjs",
+    "browser-computer/",
+    "js/run/",
     "bin/cw-ssh-proxy.mjs",
     "README.md",
     "LICENSE"
@@ -26,6 +34,7 @@
   "scripts": {
     "test": "node --test test/client.test.mjs test/transport.test.mjs",
     "test:live": "node --test test/live.test.mjs",
+    "test:browser-computer": "node browser-computer/test-browser-computer.mjs",
     "typecheck": "tsc -p ."
   },
   "license": "MIT",

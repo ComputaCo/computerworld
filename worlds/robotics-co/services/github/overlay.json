@@ -1,0 +1,233 @@
+{
+  "initial_state": {
+    "repositories": {
+      "rover-firmware": {
+        "owner": "halyard",
+        "description": "Firmware for the Halyard Rover R1 tote rover: drive ramp, battery sense, status light bar.",
+        "topics": [
+          "robotics",
+          "firmware",
+          "embedded",
+          "c"
+        ],
+        "stars": [
+          "rosa",
+          "sam",
+          "dev"
+        ],
+        "forks": 0,
+        "next_number": 8,
+        "readers": [],
+        "writers": [
+          "rosa",
+          "sam",
+          "dev",
+          "maya"
+        ],
+        "objects": {
+          "b739ea7edc48d7c9339905548d281ae3dc51666fade6e346e2fd02be56afd43d": {
+            "parents": [],
+            "files": {
+              "CMakeLists.txt": "cmake_minimum_required(VERSION 3.20)\nproject(rover_firmware C)\n\nadd_library(rover src/motor.c)\ntarget_include_directories(rover PUBLIC include src)\n",
+              "README.md": "# rover-firmware\n\nFirmware for the Halyard Rover R1, a tote-carrying warehouse rover.\n\n- `src/motor.c` - wheel speed ramp, 50 Hz\n- `src/battery.c` - pack voltage from the ADC divider, low and critical thresholds\n- `src/led.c` - status light bar\n- `include/config.h` - every tunable in one place\n\nBuild and test: `cmake -B build && cmake --build build && ctest --test-dir build`.\n",
+              "include/config.h": "#ifndef HALYARD_CONFIG_H\n#define HALYARD_CONFIG_H\n\n/* Drive: two hub motors on 125 mm wheels. */\n#define WHEEL_DIAMETER_MM 125\n#define MAX_SPEED_MM_S 1500\n#define RAMP_MS 400\n\n#endif\n",
+              "src/motor.c": "#include \"motor.h\"\n#include \"../include/config.h\"\n\n/* Commanded wheel speed in mm/s, ramped toward the target every tick. */\nstatic int current_mm_s;\n\nint motor_step(int target_mm_s, int dt_ms)\n{\n    int max_delta = MAX_SPEED_MM_S * dt_ms / RAMP_MS;\n    int delta = target_mm_s - current_mm_s;\n    if (delta > max_delta)\n        delta = max_delta;\n    if (delta < -max_delta)\n        delta = -max_delta;\n    current_mm_s += delta;\n    return current_mm_s;\n}\n",
+              "src/motor.h": "#ifndef HALYARD_MOTOR_H\n#define HALYARD_MOTOR_H\n\n/* Advance the wheel speed toward target_mm_s by one tick of dt_ms; returns the new speed. */\nint motor_step(int target_mm_s, int dt_ms);\n\n#endif\n"
+            },
+            "message": "Wheel speed ramp for the EVT build",
+            "author": "rosa",
+            "tick": 120
+          },
+          "e49ebb66fda731b6b8cca5e2f4634c1467345d23c331fb2c6d5bd2c22ae2b0ba": {
+            "parents": [
+              "b739ea7edc48d7c9339905548d281ae3dc51666fade6e346e2fd02be56afd43d"
+            ],
+            "files": {
+              "CMakeLists.txt": "cmake_minimum_required(VERSION 3.20)\nproject(rover_firmware C)\n\nadd_library(rover src/motor.c src/battery.c)\ntarget_include_directories(rover PUBLIC include src)\n\nenable_testing()\nadd_executable(test_battery tests/test_battery.c src/battery.c)\nadd_test(NAME battery COMMAND test_battery)\n",
+              "README.md": "# rover-firmware\n\nFirmware for the Halyard Rover R1, a tote-carrying warehouse rover.\n\n- `src/motor.c` - wheel speed ramp, 50 Hz\n- `src/battery.c` - pack voltage from the ADC divider, low and critical thresholds\n- `src/led.c` - status light bar\n- `include/config.h` - every tunable in one place\n\nBuild and test: `cmake -B build && cmake --build build && ctest --test-dir build`.\n",
+              "include/config.h": "#ifndef HALYARD_CONFIG_H\n#define HALYARD_CONFIG_H\n\n/* Drive: two hub motors on 125 mm wheels. */\n#define WHEEL_DIAMETER_MM 125\n#define MAX_SPEED_MM_S 1500\n#define RAMP_MS 400\n\n/* Battery: 7S2P pack through a 47k / 4.7k divider into the 3.3 V ADC. */\n#define BATT_DIVIDER_RATIO 11\n#define LOW_BATT_MV 22000\n#define CRITICAL_BATT_MV 21000\n\n#endif\n",
+              "src/battery.c": "#include \"battery.h\"\n#include \"../include/config.h\"\n\nint battery_mv(int adc_mv)\n{\n    return adc_mv * BATT_DIVIDER_RATIO;\n}\n\nenum battery_state battery_state(int pack_mv)\n{\n    if (pack_mv <= CRITICAL_BATT_MV)\n        return BATTERY_CRITICAL;\n    if (pack_mv <= LOW_BATT_MV)\n        return BATTERY_LOW;\n    return BATTERY_OK;\n}\n",
+              "src/battery.h": "#ifndef HALYARD_BATTERY_H\n#define HALYARD_BATTERY_H\n\nenum battery_state { BATTERY_OK, BATTERY_LOW, BATTERY_CRITICAL };\n\nint battery_mv(int adc_mv);\nenum battery_state battery_state(int pack_mv);\n\n#endif\n",
+              "src/motor.c": "#include \"motor.h\"\n#include \"../include/config.h\"\n\n/* Commanded wheel speed in mm/s, ramped toward the target every tick. */\nstatic int current_mm_s;\n\nint motor_step(int target_mm_s, int dt_ms)\n{\n    int max_delta = MAX_SPEED_MM_S * dt_ms / RAMP_MS;\n    int delta = target_mm_s - current_mm_s;\n    if (delta > max_delta)\n        delta = max_delta;\n    if (delta < -max_delta)\n        delta = -max_delta;\n    current_mm_s += delta;\n    return current_mm_s;\n}\n",
+              "src/motor.h": "#ifndef HALYARD_MOTOR_H\n#define HALYARD_MOTOR_H\n\n/* Advance the wheel speed toward target_mm_s by one tick of dt_ms; returns the new speed. */\nint motor_step(int target_mm_s, int dt_ms);\n\n#endif\n",
+              "tests/test_battery.c": "#include <assert.h>\n#include \"../src/battery.h\"\n#include \"../include/config.h\"\n\nint main(void)\n{\n    assert(battery_mv(2100) == 23100);\n    assert(battery_state(LOW_BATT_MV + 1) == BATTERY_OK);\n    assert(battery_state(LOW_BATT_MV) == BATTERY_LOW);\n    assert(battery_state(CRITICAL_BATT_MV) == BATTERY_CRITICAL);\n    return 0;\n}\n"
+            },
+            "message": "Read the pack voltage through the battery divider (#4)",
+            "author": "dev",
+            "tick": 410
+          },
+          "53cd849d05b138754fea1f769fb3ddd5b07ef563757adbe809e1cc48e2016ffe": {
+            "parents": [
+              "e49ebb66fda731b6b8cca5e2f4634c1467345d23c331fb2c6d5bd2c22ae2b0ba"
+            ],
+            "files": {
+              "CHANGELOG.md": "# Changelog\n\n## 1.1.0\n- Status light bar shows the battery state.\n- Battery sense through the 47k / 4.7k divider.\n\n## 1.0.0\n- First firmware for the EVT build.\n",
+              "CMakeLists.txt": "cmake_minimum_required(VERSION 3.20)\nproject(rover_firmware C)\n\nadd_library(rover src/main.c src/motor.c src/battery.c src/led.c)\ntarget_include_directories(rover PUBLIC include src)\n\nenable_testing()\nadd_executable(test_battery tests/test_battery.c src/battery.c)\nadd_test(NAME battery COMMAND test_battery)\n",
+              "CONTRIBUTING.md": "# Contributing\n\n1. Branch off main as `fw-<ticket>-<topic>`; never push to main.\n2. One reviewer from the hardware or firmware team approves before merge.\n3. A tunable lives in include/config.h, with its unit in the name.\n",
+              "README.md": "# rover-firmware\n\nFirmware for the Halyard Rover R1, a tote-carrying warehouse rover.\n\n- `src/motor.c` - wheel speed ramp, 50 Hz\n- `src/battery.c` - pack voltage from the ADC divider, low and critical thresholds\n- `src/led.c` - status light bar\n- `include/config.h` - every tunable in one place\n\nBuild and test: `cmake -B build && cmake --build build && ctest --test-dir build`.\n",
+              "include/config.h": "#ifndef HALYARD_CONFIG_H\n#define HALYARD_CONFIG_H\n\n/* Drive: two hub motors on 125 mm wheels. */\n#define WHEEL_DIAMETER_MM 125\n#define MAX_SPEED_MM_S 1500\n#define RAMP_MS 400\n\n/* Battery: 7S2P pack through a 47k / 4.7k divider into the 3.3 V ADC. */\n#define BATT_DIVIDER_RATIO 11\n#define LOW_BATT_MV 22000\n#define CRITICAL_BATT_MV 21000\n\n/* Status light bar. */\n#define LED_BLINK_MS 500\n\n#endif\n",
+              "src/battery.c": "#include \"battery.h\"\n#include \"../include/config.h\"\n\nint battery_mv(int adc_mv)\n{\n    return adc_mv * BATT_DIVIDER_RATIO;\n}\n\nenum battery_state battery_state(int pack_mv)\n{\n    if (pack_mv <= CRITICAL_BATT_MV)\n        return BATTERY_CRITICAL;\n    if (pack_mv <= LOW_BATT_MV)\n        return BATTERY_LOW;\n    return BATTERY_OK;\n}\n",
+              "src/battery.h": "#ifndef HALYARD_BATTERY_H\n#define HALYARD_BATTERY_H\n\nenum battery_state { BATTERY_OK, BATTERY_LOW, BATTERY_CRITICAL };\n\nint battery_mv(int adc_mv);\nenum battery_state battery_state(int pack_mv);\n\n#endif\n",
+              "src/led.c": "#include \"led.h\"\n\n/* Green steady when the pack is fine, amber blink when low, red when critical. */\nvoid led_show(enum battery_state state)\n{\n    (void)state;\n}\n",
+              "src/led.h": "#ifndef HALYARD_LED_H\n#define HALYARD_LED_H\n\n#include \"battery.h\"\n\nvoid led_show(enum battery_state state);\n\n#endif\n",
+              "src/main.c": "#include \"motor.h\"\n#include \"battery.h\"\n#include \"led.h\"\n\n/* 50 Hz control loop: read the pack, set the light bar, drive. */\nint control_tick(int target_mm_s, int adc_mv)\n{\n    int pack = battery_mv(adc_mv);\n    led_show(battery_state(pack));\n    if (battery_state(pack) == BATTERY_CRITICAL)\n        target_mm_s = 0;\n    return motor_step(target_mm_s, 20);\n}\n",
+              "src/motor.c": "#include \"motor.h\"\n#include \"../include/config.h\"\n\n/* Commanded wheel speed in mm/s, ramped toward the target every tick. */\nstatic int current_mm_s;\n\nint motor_step(int target_mm_s, int dt_ms)\n{\n    int max_delta = MAX_SPEED_MM_S * dt_ms / RAMP_MS;\n    int delta = target_mm_s - current_mm_s;\n    if (delta > max_delta)\n        delta = max_delta;\n    if (delta < -max_delta)\n        delta = -max_delta;\n    current_mm_s += delta;\n    return current_mm_s;\n}\n",
+              "src/motor.h": "#ifndef HALYARD_MOTOR_H\n#define HALYARD_MOTOR_H\n\n/* Advance the wheel speed toward target_mm_s by one tick of dt_ms; returns the new speed. */\nint motor_step(int target_mm_s, int dt_ms);\n\n#endif\n",
+              "tests/test_battery.c": "#include <assert.h>\n#include \"../src/battery.h\"\n#include \"../include/config.h\"\n\nint main(void)\n{\n    assert(battery_mv(2100) == 23100);\n    assert(battery_state(LOW_BATT_MV + 1) == BATTERY_OK);\n    assert(battery_state(LOW_BATT_MV) == BATTERY_LOW);\n    assert(battery_state(CRITICAL_BATT_MV) == BATTERY_CRITICAL);\n    return 0;\n}\n"
+            },
+            "message": "Show the battery state on the status light bar (#6)",
+            "author": "sam",
+            "tick": 720
+          },
+          "55c1d2b57def37a143e2d99d193452809f07b4693e1fea9b6c79540652504315": {
+            "parents": [
+              "53cd849d05b138754fea1f769fb3ddd5b07ef563757adbe809e1cc48e2016ffe"
+            ],
+            "files": {
+              "CHANGELOG.md": "# Changelog\n\n## 1.1.0\n- Status light bar shows the battery state.\n- Battery sense through the 47k / 4.7k divider.\n\n## 1.0.0\n- First firmware for the EVT build.\n",
+              "CMakeLists.txt": "cmake_minimum_required(VERSION 3.20)\nproject(rover_firmware C)\n\nadd_library(rover src/main.c src/motor.c src/battery.c src/led.c)\ntarget_include_directories(rover PUBLIC include src)\n\nenable_testing()\nadd_executable(test_battery tests/test_battery.c src/battery.c)\nadd_test(NAME battery COMMAND test_battery)\n",
+              "CONTRIBUTING.md": "# Contributing\n\n1. Branch off main as `fw-<ticket>-<topic>`; never push to main.\n2. One reviewer from the hardware or firmware team approves before merge.\n3. A tunable lives in include/config.h, with its unit in the name.\n",
+              "README.md": "# rover-firmware\n\nFirmware for the Halyard Rover R1, a tote-carrying warehouse rover.\n\n- `src/motor.c` - wheel speed ramp, 50 Hz\n- `src/battery.c` - pack voltage from the ADC divider, low and critical thresholds\n- `src/led.c` - status light bar\n- `include/config.h` - every tunable in one place\n\nBuild and test: `cmake -B build && cmake --build build && ctest --test-dir build`.\n",
+              "include/config.h": "#ifndef HALYARD_CONFIG_H\n#define HALYARD_CONFIG_H\n\n/* Drive: two hub motors on 125 mm wheels. */\n#define WHEEL_DIAMETER_MM 125\n#define MAX_SPEED_MM_S 1500\n#define RAMP_MS 400\n\n/* Battery: 7S2P pack through a 47k / 4.7k divider into the 3.3 V ADC. */\n#define BATT_DIVIDER_RATIO 11\n#define LOW_BATT_MV 22000\n#define CRITICAL_BATT_MV 21000\n\n/* Status light bar. */\n#define LED_BLINK_MS 500\n\n#endif\n",
+              "src/battery.c": "#include \"battery.h\"\n#include \"../include/config.h\"\n\nint battery_mv(int adc_mv)\n{\n    return adc_mv * BATT_DIVIDER_RATIO;\n}\n\nenum battery_state battery_state(int pack_mv)\n{\n    if (pack_mv <= CRITICAL_BATT_MV)\n        return BATTERY_CRITICAL;\n    if (pack_mv <= LOW_BATT_MV)\n        return BATTERY_LOW;\n    return BATTERY_OK;\n}\n",
+              "src/battery.h": "#ifndef HALYARD_BATTERY_H\n#define HALYARD_BATTERY_H\n\nenum battery_state { BATTERY_OK, BATTERY_LOW, BATTERY_CRITICAL };\n\nint battery_mv(int adc_mv);\nenum battery_state battery_state(int pack_mv);\n\n#endif\n",
+              "src/led.c": "#include \"led.h\"\n\n/* Green steady when the pack is fine, amber blink when low, red when critical. */\nvoid led_show(enum battery_state state)\n{\n    led_set(state == BATTERY_OK ? GREEN : state == BATTERY_LOW ? AMBER : RED);\n}\n",
+              "src/led.h": "#ifndef HALYARD_LED_H\n#define HALYARD_LED_H\n\n#include \"battery.h\"\n\nvoid led_show(enum battery_state state);\n\n#endif\n",
+              "src/main.c": "#include \"motor.h\"\n#include \"battery.h\"\n#include \"led.h\"\n\n/* 50 Hz control loop: read the pack, set the light bar, drive. */\nint control_tick(int target_mm_s, int adc_mv)\n{\n    int pack = battery_mv(adc_mv);\n    led_show(battery_state(pack));\n    if (battery_state(pack) == BATTERY_CRITICAL)\n        target_mm_s = 0;\n    return motor_step(target_mm_s, 20);\n}\n",
+              "src/motor.c": "#include \"motor.h\"\n#include \"../include/config.h\"\n\n/* Commanded wheel speed in mm/s, ramped toward the target every tick. */\nstatic int current_mm_s;\n\nint motor_step(int target_mm_s, int dt_ms)\n{\n    int max_delta = MAX_SPEED_MM_S * dt_ms / RAMP_MS;\n    int delta = target_mm_s - current_mm_s;\n    if (delta > max_delta)\n        delta = max_delta;\n    if (delta < -max_delta)\n        delta = -max_delta;\n    current_mm_s += delta;\n    return current_mm_s;\n}\n",
+              "src/motor.h": "#ifndef HALYARD_MOTOR_H\n#define HALYARD_MOTOR_H\n\n/* Advance the wheel speed toward target_mm_s by one tick of dt_ms; returns the new speed. */\nint motor_step(int target_mm_s, int dt_ms);\n\n#endif\n",
+              "tests/test_battery.c": "#include <assert.h>\n#include \"../src/battery.h\"\n#include \"../include/config.h\"\n\nint main(void)\n{\n    assert(battery_mv(2100) == 23100);\n    assert(battery_state(LOW_BATT_MV + 1) == BATTERY_OK);\n    assert(battery_state(LOW_BATT_MV) == BATTERY_LOW);\n    assert(battery_state(CRITICAL_BATT_MV) == BATTERY_CRITICAL);\n    return 0;\n}\n"
+            },
+            "message": "Drive the light bar colours",
+            "author": "sam",
+            "tick": 760
+          }
+        },
+        "refs": {
+          "refs/heads/main": "53cd849d05b138754fea1f769fb3ddd5b07ef563757adbe809e1cc48e2016ffe",
+          "refs/heads/led-colours": "55c1d2b57def37a143e2d99d193452809f07b4693e1fea9b6c79540652504315"
+        },
+        "issues": {
+          "1": {
+            "number": 1,
+            "title": "Set up CI for the firmware tests",
+            "body": "Run ctest on every pull request.",
+            "state": "closed",
+            "author": "rosa",
+            "tick": 130,
+            "labels": [
+              "infra"
+            ],
+            "comments": [
+              {
+                "author": "sam",
+                "body": "Done in the org workflow.",
+                "tick": 200
+              }
+            ]
+          },
+          "2": {
+            "number": 2,
+            "title": "Battery sense for the 7S pack",
+            "body": "ADC through the 47k/4.7k divider; low and critical thresholds in config.h.",
+            "state": "closed",
+            "author": "dev",
+            "tick": 300,
+            "assignee": "dev",
+            "labels": [
+              "feature"
+            ]
+          },
+          "3": {
+            "number": 3,
+            "title": "Rover overshoots the commanded speed",
+            "body": "Field report from the Northgate pilot: a teleop command of 3000 mm/s drives the wheels past MAX_SPEED_MM_S. motor_step() ramps toward the target but never clamps it.",
+            "state": "open",
+            "author": "nina",
+            "tick": 800,
+            "assignee": "sam",
+            "labels": [
+              "bug",
+              "pilot"
+            ],
+            "comments": [
+              {
+                "author": "sam",
+                "body": "Confirmed on the bench. Clamp the target in motor_step() and add a test.",
+                "tick": 820
+              }
+            ]
+          },
+          "5": {
+            "number": 5,
+            "title": "Low-battery warning comes too late on the cold dock",
+            "body": "At 4 C the pack sags 600 mV under load; LOW_BATT_MV at 22000 leaves under ten minutes of drive.",
+            "state": "open",
+            "author": "dev",
+            "tick": 830,
+            "labels": [
+              "tuning"
+            ]
+          },
+          "7": {
+            "number": 7,
+            "title": "Light bar colours for low and critical",
+            "body": "Amber blink for low, red steady for critical.",
+            "state": "open",
+            "author": "jo",
+            "tick": 840,
+            "labels": [
+              "ux"
+            ]
+          }
+        },
+        "pull_requests": {
+          "4": {
+            "number": 4,
+            "title": "Read the pack voltage through the battery divider",
+            "body": "Closes #2.",
+            "state": "merged",
+            "author": "dev",
+            "tick": 400,
+            "head": "refs/heads/battery-sense",
+            "base": "refs/heads/main",
+            "merged_by": "sam",
+            "labels": [
+              "feature"
+            ],
+            "reviews": [
+              {
+                "author": "sam",
+                "decision": "approve",
+                "body": "Thresholds read well.",
+                "tick": 405
+              }
+            ]
+          },
+          "6": {
+            "number": 6,
+            "title": "Show the battery state on the status light bar",
+            "body": "First half of #7.",
+            "state": "merged",
+            "author": "sam",
+            "tick": 700,
+            "head": "refs/heads/led-state",
+            "base": "refs/heads/main",
+            "merged_by": "rosa",
+            "labels": [
+              "ux"
+            ],
+            "reviews": [
+              {
+                "author": "rosa",
+                "decision": "approve",
+                "body": "Ship it.",
+                "tick": 710
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

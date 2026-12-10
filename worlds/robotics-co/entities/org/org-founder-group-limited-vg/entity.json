@@ -1,0 +1,100 @@
+{
+ "entity": "org-founder-group-limited-vg",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "Founder Group Limited",
+  "legal_names": [
+   "Founder Group Ltd"
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "VIRGIN ISLANDS, BRITISH",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Selangor Darul Ehsan",
+   "region": null
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "1700",
+   "label": "Construction - Special Trade Contractors"
+  },
+  "ids": {
+   "sec_cik": "0001989930",
+   "ein": null,
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "FGL"
+   }
+  ],
+  "about": "Founder Group Limited is an operating company that trades as FGL (Nasdaq). Its SEC industry code is 1700 (Construction - Special Trade Contractors). It is based in Selangor Darul Ehsan and is incorporated in Virgin Islands, British. Its fiscal year ends on 31 December. Category: public-company. Revenue for the year ended 2024-12-31: USD 20 million. Net income: USD -1122592. Total assets: USD 26 million. Source: 20-F filed 2025-04-25, accession 0001213900-25-035542.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 17665289,
+    "sharesAsOf": "2024-12-31",
+    "publicFloat": null,
+    "publicFloatAsOf": null
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-founder-group-limited-vg/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @FounderLimite",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-founder-group-limited-vg/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "accounts": {
+  "x-social": {
+   "handle": "FounderLimite",
+   "bio": "Construction - Special Trade Contractors"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-founder-group-limited-vg",
+    "text": "Founder Group Limited reported revenue of USD 20 million for the year to 2024-12-31 (20-F).",
+    "at": 0
+   }
+  ]
+ }
+}

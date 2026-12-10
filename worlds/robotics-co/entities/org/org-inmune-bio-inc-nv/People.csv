@@ -1,0 +1,8 @@
+person,name,title,relationship,shares,shares as of,last filed,source,via,read_by,observed_at
+user-david-moss,David J. Moss,Chief Executive Officer,"Director,Officer",1285869,2024-09-30,2025-12-02,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-cory-ellspermann,Cory Randall Ellspermann,CFO,Officer,,,2025-12-02,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-mark-lowdell,Mark William Lowdell,Chief Scientific Officer,Officer,1510806,2024-04-19,2025-12-02,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-james-ganjei,James Kelly Ganjei,Director,Director,,,2025-12-02,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-marcia-allen,Marcia Allen,Director,Director,,,2025-12-02,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-scott-juda,Scott Juda,Director,Director,66603,2024-04-19,2025-12-02,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-timothy-schroeder,Timothy J Schroeder,Director,Director,,,2025-12-02,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07

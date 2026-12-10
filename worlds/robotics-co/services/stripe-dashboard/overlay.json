@@ -1,0 +1,212 @@
+{
+ "initial_state": {
+  "accounts": {
+   "halyard-robotics": {
+    "id": "halyard-robotics",
+    "name": "Halyard Robotics",
+    "website": "https://shop.halyardrobotics.example/",
+    "owner": "nina",
+    "team": [
+     "nina",
+     "omar",
+     "rosa"
+    ],
+    "created": 0,
+    "balance_cents": 103113,
+    "gross_cents": 353000,
+    "fees_cents": 10387,
+    "available_cents": 103113,
+    "payout_bank": {
+     "routing_number": "125000105",
+     "account_number": "5500402210",
+     "holder": "HALYARD ROBOTICS INC"
+    }
+   }
+  },
+  "products": {
+   "prod-1": {
+    "id": "prod-1",
+    "account": "halyard-robotics",
+    "name": "R1 spare battery",
+    "description": "48 V, 20 Ah, hot-swappable",
+    "price_cents": 42000,
+    "created": 0
+   },
+   "prod-2": {
+    "id": "prod-2",
+    "account": "halyard-robotics",
+    "name": "R1 tote kit",
+    "description": "Two 600 x 400 mm totes and the lid",
+    "price_cents": 34000,
+    "created": 0
+   },
+   "prod-3": {
+    "id": "prod-3",
+    "account": "halyard-robotics",
+    "name": "R1 charging dock",
+    "description": "Wall dock with the 600 W charger",
+    "price_cents": 125000,
+    "created": 0
+   }
+  },
+  "links": {},
+  "payments": {
+   "pay-1": {
+    "id": "pay-1",
+    "number": 1,
+    "account": "halyard-robotics",
+    "product": "prod-2",
+    "description": "R1 tote kit",
+    "quantity": 1,
+    "amount_cents": 34000,
+    "fee_cents": 1016,
+    "net_cents": 32984,
+    "customer": "avery",
+    "name": "Avery Stone",
+    "email": "avery.stone@example.com",
+    "card_last4": "4242",
+    "tick": 0,
+    "status": "succeeded",
+    "metadata": {},
+    "settled": "2026-09-10"
+   },
+   "pay-4": {
+    "id": "pay-4",
+    "number": 4,
+    "account": "halyard-robotics",
+    "product": "prod-1",
+    "description": "R1 spare battery",
+    "quantity": 2,
+    "amount_cents": 84000,
+    "fee_cents": 2466,
+    "net_cents": 81534,
+    "customer": "sasha",
+    "name": "Sasha Reid",
+    "email": "sasha.reid@example.com",
+    "card_last4": "4444",
+    "tick": 0,
+    "status": "succeeded",
+    "metadata": {},
+    "settled": "2026-09-10"
+   },
+   "pay-2": {
+    "id": "pay-2",
+    "number": 2,
+    "account": "halyard-robotics",
+    "product": "prod-1",
+    "description": "R1 spare battery",
+    "quantity": 1,
+    "amount_cents": 42000,
+    "fee_cents": 1248,
+    "net_cents": 40752,
+    "customer": "jpark",
+    "name": "Jordan Park",
+    "email": "jpark@example.com",
+    "card_last4": "2104",
+    "tick": 0,
+    "status": "disputed",
+    "metadata": {},
+    "network_ref": "nw0000000102",
+    "auth_code": "240046",
+    "outcome": "Approved",
+    "settled": "2026-09-09",
+    "interchange_cents": 821,
+    "dispute": "dp-1"
+   },
+   "pay-3": {
+    "id": "pay-3",
+    "number": 3,
+    "account": "halyard-robotics",
+    "product": "prod-2",
+    "description": "R1 tote kit",
+    "quantity": 2,
+    "amount_cents": 68000,
+    "fee_cents": 2002,
+    "net_cents": 65998,
+    "customer": "rchen",
+    "name": "Riley Chen",
+    "email": "rchen@example.com",
+    "card_last4": "3300",
+    "tick": 0,
+    "status": "disputed",
+    "metadata": {},
+    "network_ref": "nw0000000103",
+    "auth_code": "241419",
+    "outcome": "Approved",
+    "settled": "2026-09-09",
+    "interchange_cents": 1322,
+    "dispute": "dp-2"
+   },
+   "pay-5": {
+    "id": "pay-5",
+    "number": 5,
+    "account": "halyard-robotics",
+    "product": "prod-3",
+    "description": "R1 charging dock",
+    "quantity": 1,
+    "amount_cents": 125000,
+    "fee_cents": 3655,
+    "net_cents": 121345,
+    "customer": "mdiaz",
+    "name": "Morgan Diaz",
+    "email": "mdiaz@example.com",
+    "card_last4": "4506",
+    "tick": 0,
+    "status": "disputed",
+    "metadata": {},
+    "network_ref": "nw0000000105",
+    "auth_code": "244165",
+    "outcome": "Approved",
+    "settled": "2026-09-09",
+    "interchange_cents": 2423,
+    "dispute": "dp-3"
+   }
+  },
+  "disputes": {
+   "dp-1": {
+    "id": "dp-1",
+    "network_id": "cbk-1",
+    "payment": "pay-2",
+    "account": "halyard-robotics",
+    "reason_code": "13.1",
+    "reason": "Merchandise or services not received",
+    "amount_cents": 42000,
+    "fee_cents": 1500,
+    "status": "needs_response",
+    "created": 0,
+    "evidence_due": 345600000000
+   },
+   "dp-2": {
+    "id": "dp-2",
+    "network_id": "cbk-2",
+    "payment": "pay-3",
+    "account": "halyard-robotics",
+    "reason_code": "13.3",
+    "reason": "Not as described or defective",
+    "amount_cents": 68000,
+    "fee_cents": 1500,
+    "status": "needs_response",
+    "created": 0,
+    "evidence_due": 345600000000
+   },
+   "dp-3": {
+    "id": "dp-3",
+    "network_id": "cbk-3",
+    "payment": "pay-5",
+    "account": "halyard-robotics",
+    "reason_code": "12.6",
+    "reason": "Duplicate processing",
+    "amount_cents": 125000,
+    "fee_cents": 1500,
+    "status": "needs_response",
+    "created": 0,
+    "evidence_due": 345600000000
+   }
+  },
+  "next_product": 4,
+  "next_payment": 6,
+  "next": {
+   "dispute": 4
+  }
+ }
+}

@@ -1,0 +1,1639 @@
+{
+ "id": "cad-rover-motor-bracket",
+ "domain": "cad",
+ "instruction": "Model the R1 hub-motor bracket HR-110-{{pn}} in FreeCAD Part Design from its spec sheet, ~/Documents/Parts/motor-bracket-HR110-{{pn}}-spec.txt: 6 mm plate, a {{radius}} mm fillet in the inside corner, a bolt hole in the base and a cable hole through the upright. Save it as ~/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json.",
+ "machine": "maya-ws",
+ "params": [
+  {
+   "name": "pn",
+   "kind": "integer",
+   "min": 100,
+   "max": 999
+  },
+  {
+   "name": "length",
+   "kind": "integer",
+   "min": 50,
+   "max": 90
+  },
+  {
+   "name": "width",
+   "kind": "integer",
+   "min": 30,
+   "max": 60
+  },
+  {
+   "name": "height",
+   "kind": "integer",
+   "min": 40,
+   "max": 80
+  },
+  {
+   "name": "radius",
+   "kind": "integer",
+   "min": 3,
+   "max": 6
+  },
+  {
+   "name": "hole_x",
+   "kind": "integer",
+   "min": 25,
+   "max": 40
+  },
+  {
+   "name": "bolt",
+   "kind": "choice",
+   "choices": [
+    "6.6",
+    "9.0",
+    "11.0"
+   ]
+  },
+  {
+   "name": "slot_drop",
+   "kind": "integer",
+   "min": 14,
+   "max": 20
+  },
+  {
+   "name": "slot",
+   "kind": "choice",
+   "choices": [
+    "8.0",
+    "10.0",
+    "12.0"
+   ]
+  },
+  {
+   "name": "x1",
+   "kind": "expr",
+   "expr": "0.5 * width",
+   "decimals": 1
+  },
+  {
+   "name": "x2",
+   "kind": "expr",
+   "expr": "0.5 * width"
+  },
+  {
+   "name": "x3",
+   "kind": "expr",
+   "expr": "hole_x + 6"
+  },
+  {
+   "name": "x4",
+   "kind": "expr",
+   "expr": "hole_x + 6",
+   "decimals": 1
+  },
+  {
+   "name": "x5",
+   "kind": "expr",
+   "expr": "height - slot_drop"
+  },
+  {
+   "name": "x6",
+   "kind": "expr",
+   "expr": "height - slot_drop",
+   "decimals": 1
+  },
+  {
+   "name": "x7",
+   "kind": "expr",
+   "expr": "0.5 * bolt",
+   "decimals": 1
+  },
+  {
+   "name": "x8",
+   "kind": "expr",
+   "expr": "0.5 * slot",
+   "decimals": 1
+  }
+ ],
+ "setup": [
+  {
+   "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}-spec.txt",
+   "content": "Motor bracket HR-110-{{pn}}\n========================================\n\nModel in FreeCAD Part Design, one body, features in this order (mm):\n\n1. Sketch: sketch on the XY plane: a {{length}} x {{width}} mm rectangle with its lower-left corner at (0, 0)\n2. Pad: pad Sketch 6 mm\n3. Sketch001: sketch on the YZ plane: a {{width}} x {{height}} mm rectangle with its lower-left corner at (0, 0)\n4. Pad001: pad Sketch001 6 mm\n5. Fillet: fillet {{radius}} mm on 1 edge, the edge through (6, {{x2}}, 6)\n6. DatumPlane: datum plane on the XY plane, offset 6 mm\n7. Sketch002: sketch on datum plane DatumPlane: a {{bolt}} mm circle centred at ({{x3}}, {{x2}})\n8. Hole: hole {{bolt}} mm through all at the circles of Sketch002\n9. Sketch003: sketch on the YZ plane: a {{slot}} mm circle centred at ({{x2}}, {{x5}})\n10. Pocket: pocket Sketch003 through all, reversed\n\nSave as ~/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json\n"
+  }
+ ],
+ "phases": [
+  {
+   "label": "Open FreeCAD and maximize it",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "label": "Show applications"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "FreeCAD"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "freecad"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Sketch Sketch on the XY plane",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_NewSketch"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:plane:XY_Plane"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:view:*"
+     },
+     "delta_y": 240
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:Sketcher_CreateRectangle"
+     }
+    },
+    {
+     "do": "click_model",
+     "point": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      70.0,
+      45.0,
+      0.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "Escape"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:fold:constraints"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:element:0"
+     }
+    },
+    {
+     "do": "key",
+     "key": "l"
+    },
+    {
+     "do": "type",
+     "text": "{{length}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:element:1"
+     }
+    },
+    {
+     "do": "key",
+     "key": "i"
+    },
+    {
+     "do": "type",
+     "text": "{{width}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:close"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Pad Sketch 6 mm",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_Pad"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:Length"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "6"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Sketch Sketch001 on the YZ plane",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_NewSketch"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:plane:YZ_Plane"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:view:*"
+     },
+     "delta_y": 360
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:Sketcher_CreateRectangle"
+     }
+    },
+    {
+     "do": "click_model",
+     "point": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      0.0,
+      45.0,
+      60.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "Escape"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:element:0"
+     }
+    },
+    {
+     "do": "key",
+     "key": "l"
+    },
+    {
+     "do": "type",
+     "text": "{{width}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:element:1"
+     }
+    },
+    {
+     "do": "key",
+     "key": "i"
+    },
+    {
+     "do": "type",
+     "text": "{{height}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:close"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Pad Sketch001 6 mm",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_Pad"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:Length"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "6"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Fillet 1 edge {{radius}} mm",
+   "gui": [
+    {
+     "do": "key",
+     "key": "0"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:Std_ViewFitAll"
+     }
+    },
+    {
+     "do": "click_model",
+     "point": [
+      6.0,
+      22.5,
+      6.0
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_Fillet"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:Radius"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "{{radius}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Datum plane 6 mm above XY",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:tree-toggle:Body:Origin"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:tree:origin:XY_Plane"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_Plane"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:task-scrollbar"
+     },
+     "delta_y": 360
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:AttachmentOffset"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "6"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:task-scrollbar"
+     },
+     "delta_y": -360
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:tree:Body:Origin"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Sketch Sketch002 on datum plane DatumPlane",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:tree:DatumPlane"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_NewSketch"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:Sketcher_CreateCircle"
+     }
+    },
+    {
+     "do": "click_model",
+     "point": [
+      38.0,
+      22.5,
+      6.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      42.5,
+      22.5,
+      6.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "Escape"
+    },
+    {
+     "do": "click_model",
+     "point": [
+      38.0,
+      22.5,
+      6.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "l"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:fold:constraints"
+     }
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:0"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{x3}}\n"
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:1"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{x2}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:fold:constraints"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:element:0"
+     }
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "o"
+    },
+    {
+     "do": "type",
+     "text": "{{bolt}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:close"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Hole {{bolt}} mm at Sketch002",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_Hole"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:field:task:Diameter"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "{{bolt}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:task-scrollbar"
+     },
+     "delta_y": 480
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:choice:task/DrillPoint:Flat"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:task-scrollbar"
+     },
+     "delta_y": -480
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:choice:open:task/DepthType"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:choice:task/DepthType:Through all"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Sketch Sketch003 on the YZ plane",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_NewSketch"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:plane:YZ_Plane"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:freecad:view:*"
+     },
+     "delta_y": 240
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:Sketcher_CreateCircle"
+     }
+    },
+    {
+     "do": "click_model",
+     "point": [
+      0.0,
+      22.5,
+      43.0
+     ]
+    },
+    {
+     "do": "click_model",
+     "point": [
+      0.0,
+      27.5,
+      43.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "Escape"
+    },
+    {
+     "do": "click_model",
+     "point": [
+      0.0,
+      22.5,
+      43.0
+     ]
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "l"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:fold:constraints"
+     }
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:0"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{x2}}\n"
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:dim:1"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{x5}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:fold:constraints"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:element:0"
+     }
+    },
+    {
+     "do": "key",
+     "key": "k"
+    },
+    {
+     "do": "key",
+     "key": "o"
+    },
+    {
+     "do": "type",
+     "text": "{{slot}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:sk:close"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Pocket Sketch003 through all",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:cmd:PartDesign_Pocket"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:choice:open:task/Type"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:choice:task/Type:Through all"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:toggle:Reversed"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:freecad:task:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Save the part as motor-bracket-HR110-{{pn}}",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+s"
+    },
+    {
+     "do": "type",
+     "text": "motor-bracket-HR110-{{pn}}\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+      "content": "{\n  \"SchemaVersion\": 1,\n  \"ProgramName\": \"FreeCAD\",\n  \"ProgramVersion\": \"1.0.2\",\n  \"Document\": {\n    \"Label\": \"motor-bracket-HR110-{{pn}}\",\n    \"Objects\": [\n      {\n        \"Name\": \"Body\",\n        \"Label\": \"Body\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::Body\",\n        \"Group\": [\n          \"Sketch\",\n          \"Pad\",\n          \"Sketch001\",\n          \"Pad001\",\n          \"Fillet\",\n          \"DatumPlane\",\n          \"Sketch002\",\n          \"Hole\",\n          \"Sketch003\",\n          \"Pocket\"\n        ],\n        \"Tip\": \"Pocket\"\n      },\n      {\n        \"Name\": \"Sketch\",\n        \"Label\": \"Sketch\",\n        \"Visibility\": false,\n        \"TypeId\": \"Sketcher::SketchObject\",\n        \"Sketch\": {\n          \"Geometry\": [\n            {\n              \"type\": \"line\",\n              \"a\": {\n                \"x\": 0.0,\n                \"y\": 0.0\n              },\n              \"b\": {\n                \"x\": {{length}}.0,\n                \"y\": 0.0\n              },\n              \"construction\": false\n            },\n            {\n              \"type\": \"line\",\n              \"a\": {\n                \"x\": {{length}}.0,\n                \"y\": 0.0\n              },\n              \"b\": {\n                \"x\": {{length}}.0,\n                \"y\": {{width}}.0\n              },\n              \"construction\": false\n            },\n            {\n              \"type\": \"line\",\n              \"a\": {\n                \"x\": {{length}}.0,\n                \"y\": {{width}}.0\n              },\n              \"b\": {\n                \"x\": 0.0,\n                \"y\": {{width}}.0\n              },\n              \"construction\": false\n            },\n            {\n              \"type\": \"line\",\n              \"a\": {\n                \"x\": 0.0,\n                \"y\": {{width}}.0\n              },\n              \"b\": {\n                \"x\": 0.0,\n                \"y\": 0.0\n              },\n              \"construction\": false\n            }\n          ],\n          \"Constraints\": [\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 0,\n              \"FirstPos\": \"end\",\n              \"Second\": 1,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 1,\n              \"FirstPos\": \"end\",\n              \"Second\": 2,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 2,\n              \"FirstPos\": \"end\",\n              \"Second\": 3,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 3,\n              \"FirstPos\": \"end\",\n              \"Second\": 0,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Horizontal\",\n              \"First\": 0,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Horizontal\",\n              \"First\": 2,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Vertical\",\n              \"First\": 1,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Vertical\",\n              \"First\": 3,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 0,\n              \"FirstPos\": \"start\",\n              \"Second\": -1,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceX\",\n              \"First\": 0,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{length}}.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceY\",\n              \"First\": 1,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{width}}.0,\n              \"Driving\": true\n            }\n          ]\n        },\n        \"Support\": {\n          \"Type\": \"Plane\",\n          \"plane\": \"XY_Plane\"\n        },\n        \"AttachmentOffset\": 0.0\n      },\n      {\n        \"Name\": \"Pad\",\n        \"Label\": \"Pad\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::Pad\",\n        \"Profile\": \"Sketch\",\n        \"Type\": \"Length\",\n        \"Length\": 6.0,\n        \"Length2\": 0.0,\n        \"Midplane\": false,\n        \"Reversed\": false\n      },\n      {\n        \"Name\": \"Sketch001\",\n        \"Label\": \"Sketch001\",\n        \"Visibility\": false,\n        \"TypeId\": \"Sketcher::SketchObject\",\n        \"Sketch\": {\n          \"Geometry\": [\n            {\n              \"type\": \"line\",\n              \"a\": {\n                \"x\": 0.0,\n                \"y\": 0.0\n              },\n              \"b\": {\n                \"x\": {{width}}.0,\n                \"y\": 0.0\n              },\n              \"construction\": false\n            },\n            {\n              \"type\": \"line\",\n              \"a\": {\n                \"x\": {{width}}.0,\n                \"y\": 0.0\n              },\n              \"b\": {\n                \"x\": {{width}}.0,\n                \"y\": {{height}}.0\n              },\n              \"construction\": false\n            },\n            {\n              \"type\": \"line\",\n              \"a\": {\n                \"x\": {{width}}.0,\n                \"y\": {{height}}.0\n              },\n              \"b\": {\n                \"x\": 0.0,\n                \"y\": {{height}}.0\n              },\n              \"construction\": false\n            },\n            {\n              \"type\": \"line\",\n              \"a\": {\n                \"x\": 0.0,\n                \"y\": {{height}}.0\n              },\n              \"b\": {\n                \"x\": 0.0,\n                \"y\": 0.0\n              },\n              \"construction\": false\n            }\n          ],\n          \"Constraints\": [\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 0,\n              \"FirstPos\": \"end\",\n              \"Second\": 1,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 1,\n              \"FirstPos\": \"end\",\n              \"Second\": 2,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 2,\n              \"FirstPos\": \"end\",\n              \"Second\": 3,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 3,\n              \"FirstPos\": \"end\",\n              \"Second\": 0,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Horizontal\",\n              \"First\": 0,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Horizontal\",\n              \"First\": 2,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Vertical\",\n              \"First\": 1,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Vertical\",\n              \"First\": 3,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Coincident\",\n              \"First\": 0,\n              \"FirstPos\": \"start\",\n              \"Second\": -1,\n              \"SecondPos\": \"start\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": 0.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceX\",\n              \"First\": 0,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{width}}.0,\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceY\",\n              \"First\": 1,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{height}}.0,\n              \"Driving\": true\n            }\n          ]\n        },\n        \"Support\": {\n          \"Type\": \"Plane\",\n          \"plane\": \"YZ_Plane\"\n        },\n        \"AttachmentOffset\": 0.0\n      },\n      {\n        \"Name\": \"Pad001\",\n        \"Label\": \"Pad001\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::Pad\",\n        \"Profile\": \"Sketch001\",\n        \"Type\": \"Length\",\n        \"Length\": 6.0,\n        \"Length2\": 0.0,\n        \"Midplane\": false,\n        \"Reversed\": false\n      },\n      {\n        \"Name\": \"Fillet\",\n        \"Label\": \"Fillet\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::Fillet\",\n        \"Base\": [\n          {\n            \"name\": \"Edge17\",\n            \"center\": {\n              \"x\": 6.0,\n              \"y\": {{x1}},\n              \"z\": 6.0\n            },\n            \"dir\": {\n              \"x\": 0.0,\n              \"y\": 1.0,\n              \"z\": 0.0\n            }\n          }\n        ],\n        \"Radius\": {{radius}}.0,\n        \"UseAllEdges\": false\n      },\n      {\n        \"Name\": \"DatumPlane\",\n        \"Label\": \"DatumPlane\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::Plane\",\n        \"Support\": {\n          \"Type\": \"Plane\",\n          \"plane\": \"XY_Plane\"\n        },\n        \"AttachmentOffset\": 6.0,\n        \"Angle\": 0.0\n      },\n      {\n        \"Name\": \"Sketch002\",\n        \"Label\": \"Sketch002\",\n        \"Visibility\": false,\n        \"TypeId\": \"Sketcher::SketchObject\",\n        \"Sketch\": {\n          \"Geometry\": [\n            {\n              \"type\": \"circle\",\n              \"c\": {\n                \"x\": {{x4}},\n                \"y\": {{x1}}\n              },\n              \"r\": {{x7}},\n              \"construction\": false\n            }\n          ],\n          \"Constraints\": [\n            {\n              \"Type\": \"DistanceX\",\n              \"First\": 0,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{x4}},\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceY\",\n              \"First\": 0,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{x1}},\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Diameter\",\n              \"First\": 0,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{bolt}},\n              \"Driving\": true\n            }\n          ]\n        },\n        \"Support\": {\n          \"Type\": \"Datum\",\n          \"datum\": \"DatumPlane\"\n        },\n        \"AttachmentOffset\": 0.0\n      },\n      {\n        \"Name\": \"Hole\",\n        \"Label\": \"Hole\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::Hole\",\n        \"Profile\": \"Sketch002\",\n        \"Diameter\": {{bolt}},\n        \"Depth\": 10.0,\n        \"ThroughAll\": true,\n        \"HoleCutType\": {\n          \"Type\": \"None\"\n        },\n        \"DrillPointAngle\": null\n      },\n      {\n        \"Name\": \"Sketch003\",\n        \"Label\": \"Sketch003\",\n        \"Visibility\": false,\n        \"TypeId\": \"Sketcher::SketchObject\",\n        \"Sketch\": {\n          \"Geometry\": [\n            {\n              \"type\": \"circle\",\n              \"c\": {\n                \"x\": {{x1}},\n                \"y\": {{x6}}\n              },\n              \"r\": {{x8}},\n              \"construction\": false\n            }\n          ],\n          \"Constraints\": [\n            {\n              \"Type\": \"DistanceX\",\n              \"First\": 0,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{x1}},\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"DistanceY\",\n              \"First\": 0,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{x6}},\n              \"Driving\": true\n            },\n            {\n              \"Type\": \"Diameter\",\n              \"First\": 0,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{slot}},\n              \"Driving\": true\n            }\n          ]\n        },\n        \"Support\": {\n          \"Type\": \"Plane\",\n          \"plane\": \"YZ_Plane\"\n        },\n        \"AttachmentOffset\": 0.0\n      },\n      {\n        \"Name\": \"Pocket\",\n        \"Label\": \"Pocket\",\n        \"Visibility\": true,\n        \"TypeId\": \"PartDesign::Pocket\",\n        \"Profile\": \"Sketch003\",\n        \"Type\": \"ThroughAll\",\n        \"Length\": 5.0,\n        \"Length2\": 0.0,\n        \"Midplane\": false,\n        \"Reversed\": true\n      }\n    ]\n  }\n}"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "cad_matches": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "reference": {
+     "SchemaVersion": 1,
+     "ProgramName": "FreeCAD",
+     "ProgramVersion": "1.0.2",
+     "Document": {
+      "Label": "motor-bracket-HR110-{{pn}}",
+      "Objects": [
+       {
+        "Name": "Body",
+        "Label": "Body",
+        "Visibility": true,
+        "TypeId": "PartDesign::Body",
+        "Group": [
+         "Sketch",
+         "Pad",
+         "Sketch001",
+         "Pad001",
+         "Fillet",
+         "DatumPlane",
+         "Sketch002",
+         "Hole",
+         "Sketch003",
+         "Pocket"
+        ],
+        "Tip": "Pocket"
+       },
+       {
+        "Name": "Sketch",
+        "Label": "Sketch",
+        "Visibility": false,
+        "ExpressionEngine": {
+         "Constraints.k9": "{{length}}",
+         "Constraints.k10": "{{width}}"
+        },
+        "TypeId": "Sketcher::SketchObject",
+        "Sketch": {
+         "Geometry": [
+          {
+           "type": "line",
+           "a": {
+            "x": 0.0,
+            "y": 0.0
+           },
+           "b": {
+            "x": 70.0,
+            "y": 0.0
+           },
+           "construction": false
+          },
+          {
+           "type": "line",
+           "a": {
+            "x": 70.0,
+            "y": 0.0
+           },
+           "b": {
+            "x": 70.0,
+            "y": 45.0
+           },
+           "construction": false
+          },
+          {
+           "type": "line",
+           "a": {
+            "x": 70.0,
+            "y": 45.0
+           },
+           "b": {
+            "x": 0.0,
+            "y": 45.0
+           },
+           "construction": false
+          },
+          {
+           "type": "line",
+           "a": {
+            "x": 0.0,
+            "y": 45.0
+           },
+           "b": {
+            "x": 0.0,
+            "y": 0.0
+           },
+           "construction": false
+          }
+         ],
+         "Constraints": [
+          {
+           "Type": "Coincident",
+           "First": 0,
+           "FirstPos": "end",
+           "Second": 1,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Coincident",
+           "First": 1,
+           "FirstPos": "end",
+           "Second": 2,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Coincident",
+           "First": 2,
+           "FirstPos": "end",
+           "Second": 3,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Coincident",
+           "First": 3,
+           "FirstPos": "end",
+           "Second": 0,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Horizontal",
+           "First": 0,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Horizontal",
+           "First": 2,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Vertical",
+           "First": 1,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Vertical",
+           "First": 3,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Coincident",
+           "First": 0,
+           "FirstPos": "start",
+           "Second": -1,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceX",
+           "First": 0,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 70.0,
+           "Driving": true,
+           "Name": "k9"
+          },
+          {
+           "Type": "DistanceY",
+           "First": 1,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 45.0,
+           "Driving": true,
+           "Name": "k10"
+          }
+         ]
+        },
+        "Support": {
+         "Type": "Plane",
+         "plane": "XY_Plane"
+        },
+        "AttachmentOffset": 0.0
+       },
+       {
+        "Name": "Pad",
+        "Label": "Pad",
+        "Visibility": true,
+        "TypeId": "PartDesign::Pad",
+        "Profile": "Sketch",
+        "Type": "Length",
+        "Length": 6.0,
+        "Length2": 0.0,
+        "Midplane": false,
+        "Reversed": false
+       },
+       {
+        "Name": "Sketch001",
+        "Label": "Sketch001",
+        "Visibility": false,
+        "ExpressionEngine": {
+         "Constraints.k9": "{{width}}",
+         "Constraints.k10": "{{height}}"
+        },
+        "TypeId": "Sketcher::SketchObject",
+        "Sketch": {
+         "Geometry": [
+          {
+           "type": "line",
+           "a": {
+            "x": 0.0,
+            "y": 0.0
+           },
+           "b": {
+            "x": 45.0,
+            "y": 0.0
+           },
+           "construction": false
+          },
+          {
+           "type": "line",
+           "a": {
+            "x": 45.0,
+            "y": 0.0
+           },
+           "b": {
+            "x": 45.0,
+            "y": 60.0
+           },
+           "construction": false
+          },
+          {
+           "type": "line",
+           "a": {
+            "x": 45.0,
+            "y": 60.0
+           },
+           "b": {
+            "x": 0.0,
+            "y": 60.0
+           },
+           "construction": false
+          },
+          {
+           "type": "line",
+           "a": {
+            "x": 0.0,
+            "y": 60.0
+           },
+           "b": {
+            "x": 0.0,
+            "y": 0.0
+           },
+           "construction": false
+          }
+         ],
+         "Constraints": [
+          {
+           "Type": "Coincident",
+           "First": 0,
+           "FirstPos": "end",
+           "Second": 1,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Coincident",
+           "First": 1,
+           "FirstPos": "end",
+           "Second": 2,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Coincident",
+           "First": 2,
+           "FirstPos": "end",
+           "Second": 3,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Coincident",
+           "First": 3,
+           "FirstPos": "end",
+           "Second": 0,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Horizontal",
+           "First": 0,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Horizontal",
+           "First": 2,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Vertical",
+           "First": 1,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Vertical",
+           "First": 3,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "Coincident",
+           "First": 0,
+           "FirstPos": "start",
+           "Second": -1,
+           "SecondPos": "start",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 0.0,
+           "Driving": true
+          },
+          {
+           "Type": "DistanceX",
+           "First": 0,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 45.0,
+           "Driving": true,
+           "Name": "k9"
+          },
+          {
+           "Type": "DistanceY",
+           "First": 1,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 60.0,
+           "Driving": true,
+           "Name": "k10"
+          }
+         ]
+        },
+        "Support": {
+         "Type": "Plane",
+         "plane": "YZ_Plane"
+        },
+        "AttachmentOffset": 0.0
+       },
+       {
+        "Name": "Pad001",
+        "Label": "Pad001",
+        "Visibility": true,
+        "TypeId": "PartDesign::Pad",
+        "Profile": "Sketch001",
+        "Type": "Length",
+        "Length": 6.0,
+        "Length2": 0.0,
+        "Midplane": false,
+        "Reversed": false
+       },
+       {
+        "Name": "Fillet",
+        "Label": "Fillet",
+        "Visibility": true,
+        "ExpressionEngine": {
+         "Radius": "{{radius}}"
+        },
+        "TypeId": "PartDesign::Fillet",
+        "Base": [
+         {
+          "name": "Edge17",
+          "center": {
+           "x": 6.0,
+           "y": 22.5,
+           "z": 6.0
+          },
+          "dir": {
+           "x": 0.0,
+           "y": 1.0,
+           "z": 0.0
+          }
+         }
+        ],
+        "Radius": 4.0,
+        "UseAllEdges": false
+       },
+       {
+        "Name": "DatumPlane",
+        "Label": "DatumPlane",
+        "Visibility": true,
+        "TypeId": "PartDesign::Plane",
+        "Support": {
+         "Type": "Plane",
+         "plane": "XY_Plane"
+        },
+        "AttachmentOffset": 6.0,
+        "Angle": 0.0
+       },
+       {
+        "Name": "Sketch002",
+        "Label": "Sketch002",
+        "Visibility": false,
+        "ExpressionEngine": {
+         "Constraints.k0": "{{hole_x}} + 6",
+         "Constraints.k1": "0.5 * {{width}}",
+         "Constraints.k2": "{{bolt}}"
+        },
+        "TypeId": "Sketcher::SketchObject",
+        "Sketch": {
+         "Geometry": [
+          {
+           "type": "circle",
+           "c": {
+            "x": 38.0,
+            "y": 22.5
+           },
+           "r": 4.5,
+           "construction": false
+          }
+         ],
+         "Constraints": [
+          {
+           "Type": "DistanceX",
+           "First": 0,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 38.0,
+           "Driving": true,
+           "Name": "k0"
+          },
+          {
+           "Type": "DistanceY",
+           "First": 0,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 22.5,
+           "Driving": true,
+           "Name": "k1"
+          },
+          {
+           "Type": "Diameter",
+           "First": 0,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 9.0,
+           "Driving": true,
+           "Name": "k2"
+          }
+         ]
+        },
+        "Support": {
+         "Type": "Datum",
+         "datum": "DatumPlane"
+        },
+        "AttachmentOffset": 0.0
+       },
+       {
+        "Name": "Hole",
+        "Label": "Hole",
+        "Visibility": true,
+        "ExpressionEngine": {
+         "Diameter": "{{bolt}}"
+        },
+        "TypeId": "PartDesign::Hole",
+        "Profile": "Sketch002",
+        "Diameter": 9.0,
+        "Depth": 10.0,
+        "ThroughAll": true,
+        "HoleCutType": {
+         "Type": "None"
+        },
+        "DrillPointAngle": null
+       },
+       {
+        "Name": "Sketch003",
+        "Label": "Sketch003",
+        "Visibility": false,
+        "ExpressionEngine": {
+         "Constraints.k0": "0.5 * {{width}}",
+         "Constraints.k1": "{{height}} - {{slot_drop}}",
+         "Constraints.k2": "{{slot}}"
+        },
+        "TypeId": "Sketcher::SketchObject",
+        "Sketch": {
+         "Geometry": [
+          {
+           "type": "circle",
+           "c": {
+            "x": 22.5,
+            "y": 43.0
+           },
+           "r": 5.0,
+           "construction": false
+          }
+         ],
+         "Constraints": [
+          {
+           "Type": "DistanceX",
+           "First": 0,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 22.5,
+           "Driving": true,
+           "Name": "k0"
+          },
+          {
+           "Type": "DistanceY",
+           "First": 0,
+           "FirstPos": "center",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 43.0,
+           "Driving": true,
+           "Name": "k1"
+          },
+          {
+           "Type": "Diameter",
+           "First": 0,
+           "FirstPos": "none",
+           "Second": -2000,
+           "SecondPos": "none",
+           "Third": -2000,
+           "ThirdPos": "none",
+           "Value": 10.0,
+           "Driving": true,
+           "Name": "k2"
+          }
+         ]
+        },
+        "Support": {
+         "Type": "Plane",
+         "plane": "YZ_Plane"
+        },
+        "AttachmentOffset": 0.0
+       },
+       {
+        "Name": "Pocket",
+        "Label": "Pocket",
+        "Visibility": true,
+        "TypeId": "PartDesign::Pocket",
+        "Profile": "Sketch003",
+        "Type": "ThroughAll",
+        "Length": 5.0,
+        "Length2": 0.0,
+        "Midplane": false,
+        "Reversed": true
+       }
+      ]
+     }
+    },
+    "tolerance": 1e-06
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "text": "              \"Type\": \"DistanceX\",\n              \"First\": 0,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{length}}.0,\n              \"Driving\": true"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "text": "              \"Type\": \"DistanceY\",\n              \"First\": 1,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{width}}.0,\n              \"Driving\": true"
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "pointer": "/Document/Objects/2/Length",
+    "value": 6.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "pointer": "/Document/Objects/2/Type",
+    "value": "Length"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "text": "              \"Type\": \"DistanceX\",\n              \"First\": 0,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{width}}.0,\n              \"Driving\": true"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "text": "              \"Type\": \"DistanceY\",\n              \"First\": 1,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{height}}.0,\n              \"Driving\": true"
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "pointer": "/Document/Objects/4/Length",
+    "value": 6.0
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "pointer": "/Document/Objects/4/Type",
+    "value": "Length"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "text": "        ],\n        \"Radius\": {{radius}}.0,\n        \"UseAllEdges\": false"
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "pointer": "/Document/Objects/6/AttachmentOffset",
+    "value": 6.0
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "text": "              \"Type\": \"DistanceX\",\n              \"First\": 0,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{x4}},\n              \"Driving\": true"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "text": "              \"Type\": \"DistanceY\",\n              \"First\": 0,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{x1}},\n              \"Driving\": true"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "text": "              \"Type\": \"Diameter\",\n              \"First\": 0,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{bolt}},\n              \"Driving\": true"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "text": "        \"TypeId\": \"PartDesign::Hole\",\n        \"Profile\": \"Sketch002\",\n        \"Diameter\": {{bolt}}"
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "pointer": "/Document/Objects/8/ThroughAll",
+    "value": true
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "text": "              \"Type\": \"DistanceX\",\n              \"First\": 0,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{x1}},\n              \"Driving\": true"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "text": "              \"Type\": \"DistanceY\",\n              \"First\": 0,\n              \"FirstPos\": \"center\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{x6}},\n              \"Driving\": true"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "text": "              \"Type\": \"Diameter\",\n              \"First\": 0,\n              \"FirstPos\": \"none\",\n              \"Second\": -2000,\n              \"SecondPos\": \"none\",\n              \"Third\": -2000,\n              \"ThirdPos\": \"none\",\n              \"Value\": {{slot}},\n              \"Driving\": true"
+   }
+  },
+  {
+   "file_json": {
+    "path": "/home/maya/Documents/Parts/motor-bracket-HR110-{{pn}}.FCStd.json",
+    "pointer": "/Document/Objects/10/Type",
+    "value": "ThroughAll"
+   }
+  }
+ ],
+ "desktops": {
+  "maya-ws": "ubuntu"
+ }
+}

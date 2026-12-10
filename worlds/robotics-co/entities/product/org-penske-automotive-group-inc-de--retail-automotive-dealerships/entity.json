@@ -1,0 +1,30 @@
+{
+ "entity": "org-penske-automotive-group-inc-de--retail-automotive-dealerships",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "Retail automotive dealerships"
+ },
+ "product": {
+  "maker": "org-penske-automotive-group-inc-de",
+  "summary": "New and used vehicle sales for premium and volume brand manufacturers.",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-penske-automotive-group-inc-de/Products/retail-automotive-dealerships/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

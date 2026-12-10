@@ -1,0 +1,30 @@
+{
+ "entity": "org-lensar-inc-de--lensar-laser-eye-surgery-system",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "LENSAR Laser Eye Surgery System"
+ },
+ "product": {
+  "maker": "org-lensar-inc-de",
+  "summary": "Femtosecond laser device for precision corneal reshaping in refractive eye surgery.",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-lensar-inc-de/Products/lensar-laser-eye-surgery-system/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

@@ -1,0 +1,728 @@
+{
+ "id": "med-newsroom-correction",
+ "domain": "media",
+ "instruction": "On Lantern Daily's CMS (lanterndaily.example/cms), Tomas the reporter (tomas-win) files \"{{story.title}}\" in {{story.section}} with the dek \"{{story.dek}}\" and two paragraphs, \"{{story.p1}}\" and \"{{story.wrong}}\", and submits it to the desk. Helen, the managing editor (helen-mac), approves it, which sends it to legal; Ruth, outside counsel (ruth-pc), clears it with the note \"{{note.text}}\"; Helen publishes it and Tomas reads it on the site. The figure is wrong: Helen corrects the second paragraph to \"{{story.right}}\" with the notice \"{{story.fix}}\", then purges /2026/{{story.slug}} from the CDN, as ~/corrections-policy.md says.",
+ "roles": {
+  "reporter": {
+   "machine": "tomas-win",
+   "user": "tomas",
+   "title": "Reporter"
+  },
+  "editor": {
+   "machine": "helen-mac",
+   "user": "helen",
+   "title": "Managing editor"
+  },
+  "legal": {
+   "machine": "ruth-pc",
+   "user": "ruth",
+   "title": "Outside counsel"
+  }
+ },
+ "params": [
+  {
+   "name": "story",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "pallet",
+     "slug": "pallet-co-sued-over-2025-accounts",
+     "section": "business",
+     "title": "Pallet Co. sued over 2025 accounts",
+     "dek": "Investors say the forklift lessor overstated its fleet.",
+     "p1": "Investors filed a lawsuit against Pallet Co. on Tuesday, alleging fraud in the forklift lessor's 2025 accounts.",
+     "wrong": "The company reported 4,100 forklifts on lease at the end of the year.",
+     "right": "The company reported 1,400 forklifts on lease at the end of the year.",
+     "fix": "An earlier version of this story misstated the number of forklifts on lease; it was 1,400, not 4,100."
+    },
+    {
+     "id": "harbor",
+     "slug": "harbor-board-member-accused-of-taking-a-bribe",
+     "section": "local",
+     "title": "Harbor board member accused of taking a bribe",
+     "dek": "A towing contractor's complaint names commissioner Dale Ames.",
+     "p1": "A towing contractor's complaint alleges that harbor commissioner Dale Ames took a bribe to steer a contract.",
+     "wrong": "The contract was worth $2.8 million over five years.",
+     "right": "The contract was worth $8.2 million over five years.",
+     "fix": "An earlier version of this story misstated the value of the contract; it was $8.2 million, not $2.8 million."
+    },
+    {
+     "id": "freight",
+     "slug": "freight-broker-faces-criminal-probe",
+     "section": "business",
+     "title": "Freight broker faces criminal probe",
+     "dek": "Prosecutors are examining double-brokered loads.",
+     "p1": "Prosecutors have opened a criminal investigation into Coastline Freight over loads allegedly double-brokered last spring.",
+     "wrong": "Coastline handled 640 loads a week at its peak.",
+     "right": "Coastline handled 460 loads a week at its peak.",
+     "fix": "An earlier version of this story misstated Coastline's peak weekly volume; it was 460 loads, not 640."
+    }
+   ]
+  },
+  {
+   "name": "note",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "n0",
+     "text": "Claims are attributed to the complaint and the company was asked to comment."
+    },
+    {
+     "id": "n1",
+     "text": "Allegations are attributed throughout; cleared for publication."
+    }
+   ]
+  }
+ ],
+ "setup": [],
+ "phases": [
+  {
+   "label": "File the story",
+   "role": "reporter",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "lanterndaily.example/cms\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:story-title"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{story.title}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:story-title"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:story-section"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{story.section}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:story-section"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:story-dek"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{story.dek}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:story-dek"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:story-body"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{story.p1}}\n\n{{story.wrong}}",
+     "verbatim": true
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:story-body"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:story-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "lanterndaily.example/cms"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "story-title",
+      "value": "{{story.title}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "story-section",
+      "value": "{{story.section}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "story-dek",
+      "value": "{{story.dek}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "story-body",
+      "value": "{{story.p1}}\n\n{{story.wrong}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "new-story"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Submit it to the desk",
+   "role": "reporter",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:submit-for-edit-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "lanterndaily.example/cms/stories/{{story.slug}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "submit-for-edit"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Approve it; the standards flags send it to legal",
+   "role": "editor",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "lanterndaily.example/cms/stories/{{story.slug}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:approve-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "lanterndaily.example/cms/stories/{{story.slug}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "approve"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Clear it for publication",
+   "role": "legal",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "lanterndaily.example/cms/stories/{{story.slug}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:legal-clear-note"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{note.text}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:legal-clear-note"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:legal-clear-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "lanterndaily.example/cms/stories/{{story.slug}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "legal-clear-note",
+      "value": "{{note.text}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "legal-clear"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Publish",
+   "role": "editor",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "lanterndaily.example/cms/stories/{{story.slug}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:publish-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "lanterndaily.example/cms/stories/{{story.slug}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "publish"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Read it on the site",
+   "role": "reporter",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "lanterndaily.example/2026/{{story.slug}}\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "lanterndaily.example/2026/{{story.slug}}"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Correct the figure and say so under the story",
+   "role": "editor",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "lanterndaily.example/cms/stories/{{story.slug}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:correct-text"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{story.fix}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:correct-text"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:correct-find"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{story.wrong}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:correct-find"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:correct-replace"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{story.right}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:correct-replace"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:correct-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "lanterndaily.example/cms/stories/{{story.slug}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "correct-text",
+      "value": "{{story.fix}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "correct-find",
+      "value": "{{story.wrong}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "correct-replace",
+      "value": "{{story.right}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "correct"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Purge the story's page from the CDN",
+   "role": "editor",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "lanterndaily.example/cms/cdn\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:purge-path"
+     }
+    },
+    {
+     "do": "type",
+     "text": "/2026/{{story.slug}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:purge-path"
+     },
+     "delta_y": 160
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:purge-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "lanterndaily.example/cms/cdn"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "purge-path",
+      "value": "/2026/{{story.slug}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "purge"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/news/state/newsroom/stories/{{story.slug}}/author",
+     "value": "tomas"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/news/state/newsroom/stories/{{story.slug}}/status",
+     "value": "published"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/news/state/newsroom/stories/{{story.slug}}/legal_required",
+     "value": true
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/news/state/newsroom/stories/{{story.slug}}/legal_cleared_by",
+     "value": "ruth"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/news/state/newsroom/stories/{{story.slug}}/corrections/0/text",
+     "value": "{{story.fix}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/news/state/newsroom/stories/{{story.slug}}/corrections/0/by",
+     "value": "helen"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/news/state/articles/{{story.slug}}/body",
+     "value": [
+      "{{story.p1}}",
+      "{{story.right}}"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/news/state/articles/{{story.slug}}/corrections/0/text",
+     "value": "{{story.fix}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/news/state/newsroom/cdn/purges/0/path",
+     "value": "/2026/{{story.slug}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/news/state/newsroom/cdn/purges/0/removed",
+     "value": 1
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/news/state/newsroom/cdn/purges/0/by",
+     "value": "helen"
+    }
+   }
+  },
+  {
+   "state": {
+    "Not": {
+     "Exists": {
+      "pointer": "/state/services/news/state/newsroom/cdn/entries/~12026~1{{story.slug}}"
+     }
+    }
+   }
+  }
+ ]
+}

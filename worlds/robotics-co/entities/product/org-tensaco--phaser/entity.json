@@ -1,0 +1,29 @@
+{
+ "entity": "org-tensaco--phaser",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "commandagi-seed"
+ ],
+ "identity": {
+  "name": "PHASER"
+ },
+ "product": {
+  "maker": "org-tensaco",
+  "summary": "PHASER is TensaCo's optical neural accelerator: an optical approach to AI acceleration. Its energy and throughput",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/customers/org-tensaco/companies/tensaco/products/phaser/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

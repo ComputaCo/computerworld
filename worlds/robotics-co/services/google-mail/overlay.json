@@ -1,0 +1,176 @@
+{
+  "initial_state": {
+    "domain": "halyardrobotics.example",
+    "users": [
+      "maya",
+      "dev",
+      "sam",
+      "rosa",
+      "omar",
+      "nina",
+      "jo",
+      "lin",
+      "casey"
+    ],
+    "accounts": {
+      "maya": "maya@halyardrobotics.example",
+      "dev": "dev@halyardrobotics.example",
+      "sam": "sam@halyardrobotics.example",
+      "rosa": "rosa@halyardrobotics.example",
+      "omar": "omar@halyardrobotics.example",
+      "nina": "nina@halyardrobotics.example",
+      "jo": "jo@halyardrobotics.example",
+      "lin": "lin.wei@pearlriver.example",
+      "casey": "casey.brooks@northgate-fulfillment.example"
+    },
+    "names": {
+      "maya": "Maya Okafor",
+      "dev": "Dev Raman",
+      "sam": "Sam Lindqvist",
+      "rosa": "Rosa Delgado",
+      "omar": "Omar Haddad",
+      "nina": "Nina Petrova",
+      "jo": "Jo Kim",
+      "lin": "Lin Wei",
+      "casey": "Casey Brooks"
+    },
+    "external_contacts": [
+      "ap@brightline-logistics.example",
+      "ar@coastlinefreight.example",
+      "billing@baysidepower.example",
+      "billing@pacificflex.example",
+      "drive-shares-noreply@google.com",
+      "messages-noreply@linkedin.com",
+      "nadia.fischer@meridianlabs.example",
+      "no-reply@dropbox.com",
+      "office@cedarpine.example",
+      "orders@amazon.com",
+      "tickets@ticketmaster.com",
+      "tom.weber@theverge.com"
+    ],
+    "messages": {
+      "mail-1": {
+        "id": "mail-1",
+        "sender": "rosa",
+        "to": [
+          "maya@halyardrobotics.example",
+          "dev@halyardrobotics.example",
+          "sam@halyardrobotics.example",
+          "omar@halyardrobotics.example",
+          "nina@halyardrobotics.example",
+          "jo@halyardrobotics.example"
+        ],
+        "cc": [],
+        "subject": "R1 pilot build and launch plan",
+        "body": "Team - the pilot build PO goes to Pearl River once Maya's motor bracket and Dev's two circuits are in. Firmware 1.2 (speed clamp and the low-battery threshold) has to merge before the pilot lot ships. Launch plan: http://docs.halyardrobotics.example/documents/launch-plan\n\nRosa",
+        "time": 343600000000,
+        "mailboxes": {
+          "rosa": {
+            "folders": [
+              "sent"
+            ],
+            "labels": [],
+            "read": true
+          },
+          "maya": {
+            "folders": [
+              "inbox"
+            ],
+            "labels": [],
+            "read": false
+          },
+          "dev": {
+            "folders": [
+              "inbox"
+            ],
+            "labels": [],
+            "read": false
+          },
+          "sam": {
+            "folders": [
+              "inbox"
+            ],
+            "labels": [],
+            "read": false
+          },
+          "omar": {
+            "folders": [
+              "inbox"
+            ],
+            "labels": [],
+            "read": false
+          },
+          "nina": {
+            "folders": [
+              "inbox"
+            ],
+            "labels": [],
+            "read": false
+          },
+          "jo": {
+            "folders": [
+              "inbox"
+            ],
+            "labels": [],
+            "read": false
+          }
+        }
+      },
+      "mail-2": {
+        "id": "mail-2",
+        "sender": "lin",
+        "to": [
+          "omar@halyardrobotics.example"
+        ],
+        "cc": [],
+        "subject": "Pearl River capacity for October",
+        "body": "Hi Omar, line 3 is available from the 10th. Send the pilot PO through your SUP tracker as usual and I will confirm the ship date there. Best, Lin",
+        "time": 347200000000,
+        "mailboxes": {
+          "lin": {
+            "folders": [
+              "sent"
+            ],
+            "labels": [],
+            "read": true
+          },
+          "omar": {
+            "folders": [
+              "inbox"
+            ],
+            "labels": [],
+            "read": false
+          }
+        }
+      },
+      "mail-3": {
+        "id": "mail-3",
+        "sender": "casey",
+        "to": [
+          "nina@halyardrobotics.example"
+        ],
+        "cc": [],
+        "subject": "R1 pilot wrap-up",
+        "body": "Nina, the pilot is done: 31% fewer walking minutes per picker shift in aisles 4-11. We want a small fleet for the east mezzanine. Can you send fleet pricing? Casey",
+        "time": 350800000000,
+        "mailboxes": {
+          "casey": {
+            "folders": [
+              "sent"
+            ],
+            "labels": [],
+            "read": true
+          },
+          "nina": {
+            "folders": [
+              "inbox"
+            ],
+            "labels": [],
+            "read": false
+          }
+        }
+      }
+    },
+    "next_id": 3
+  }
+}

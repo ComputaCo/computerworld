@@ -1,0 +1,30 @@
+{
+ "entity": "org-c4-therapeutics-inc-de--protein-degradation-therapies",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "Protein degradation therapies"
+ },
+ "product": {
+  "maker": "org-c4-therapeutics-inc-de",
+  "summary": "Clinical-stage small-molecule medicines that degrade disease-causing proteins.",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-c4-therapeutics-inc-de/Products/protein-degradation-therapies/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

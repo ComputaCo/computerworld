@@ -1,0 +1,996 @@
+{
+ "id": "swe-rover-speed-clamp",
+ "domain": "software",
+ "instruction": "Software team on halyard/rover-firmware (github.com), bug fix: motor_step() ramps toward any target, so a command past MAX_SPEED_MM_S overshoots it (#3). rosa (cto, rosa-mac) posts this task in Slack #firmware (http://halyard.slack.com/channels/firmware): \"FW-{{ticket}}: {{engineer}}, can you take #3? motor_step() in src/motor.c ramps toward whatever target it is given, so a teleop command of {{overshoot}} mm/s drives past MAX_SPEED_MM_S. Clamp the target to +/- MAX_SPEED_MM_S before the ramp, and add tests/test_motor.c that commands +/-{{overshoot}} and checks it settles at the limit. Branch {{branch}} off main; {{reviewer}} reviews.\" {{engineer}} replies \"On it, branching {{branch}} off main now.\", clones http://github.com/halyard/rover-firmware in VS Code's terminal, creates {{branch}} before editing, applies the change below in VS Code, commits it as \"Clamp the commanded speed to MAX_SPEED_MM_S (FW-{{ticket}})\", pushes, opens a pull request titled \"Clamp the commanded speed to MAX_SPEED_MM_S (FW-{{ticket}})\" from {{branch}} into main and posts \"{{reviewer}}, ready for review: <the pull request's link> - Clamp the commanded speed to MAX_SPEED_MM_S (FW-{{ticket}})\" in #firmware. {{reviewer}} opens it from Slack, reads Files changed, approves, merges and replies \"Approved and merged <the pull request's link>. Thanks, {{engineer}}!\". Everyone works only on their own machine. The change:\n--- a/src/motor.c\n+++ b/src/motor.c\n@@ -9,2 +9,6 @@\n     int max_delta = MAX_SPEED_MM_S * dt_ms / RAMP_MS;\n+    if (target_mm_s > MAX_SPEED_MM_S)\n+        target_mm_s = MAX_SPEED_MM_S;\n+    if (target_mm_s < -MAX_SPEED_MM_S)\n+        target_mm_s = -MAX_SPEED_MM_S;\n     int delta = target_mm_s - current_mm_s;\n--- /dev/null\n+++ b/tests/test_motor.c\n@@ -0,0 +1,15 @@\n+#include <assert.h>\n+#include \"../src/motor.h\"\n+#include \"../include/config.h\"\n+\n+int main(void)\n+{\n+    /* A command past the limit settles at the limit, never above it. */\n+    for (int i = 0; i < 100; i++)\n+        motor_step({{overshoot}}, 20);\n+    assert(motor_step({{overshoot}}, 20) == MAX_SPEED_MM_S);\n+    for (int i = 0; i < 200; i++)\n+        motor_step(-{{overshoot}}, 20);\n+    assert(motor_step(-{{overshoot}}, 20) == -MAX_SPEED_MM_S);\n+    return 0;\n+}\n",
+ "desktops": {
+  "rosa-mac": "macos",
+  "sam-mac": "macos",
+  "dev-ws": "ubuntu"
+ },
+ "roles": {
+  "lead": {
+   "machine": "rosa-mac",
+   "user": "rosa",
+   "title": "CTO"
+  },
+  "engineer": {
+   "machine": "{{team.engineer_machine}}",
+   "user": "{{engineer}}",
+   "title": "Software engineer"
+  },
+  "reviewer": {
+   "machine": "{{team.reviewer_machine}}",
+   "user": "{{reviewer}}",
+   "title": "Reviewer"
+  }
+ },
+ "params": [
+  {
+   "name": "team",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "sam-dev",
+     "engineer": "sam",
+     "engineer_machine": "sam-mac",
+     "reviewer": "dev",
+     "reviewer_machine": "dev-ws"
+    },
+    {
+     "id": "sam-rosa",
+     "engineer": "sam",
+     "engineer_machine": "sam-mac",
+     "reviewer": "rosa",
+     "reviewer_machine": "rosa-mac"
+    },
+    {
+     "id": "dev-sam",
+     "engineer": "dev",
+     "engineer_machine": "dev-ws",
+     "reviewer": "sam",
+     "reviewer_machine": "sam-mac"
+    },
+    {
+     "id": "dev-rosa",
+     "engineer": "dev",
+     "engineer_machine": "dev-ws",
+     "reviewer": "rosa",
+     "reviewer_machine": "rosa-mac"
+    }
+   ]
+  },
+  {
+   "name": "engineer",
+   "kind": "format",
+   "template": "{{team.engineer}}"
+  },
+  {
+   "name": "reviewer",
+   "kind": "format",
+   "template": "{{team.reviewer}}"
+  },
+  {
+   "name": "ticket",
+   "kind": "integer",
+   "min": 1000,
+   "max": 9999
+  },
+  {
+   "name": "overshoot",
+   "kind": "choice",
+   "choices": [
+    "1800",
+    "2400",
+    "3000",
+    "3600",
+    "4200"
+   ]
+  },
+  {
+   "name": "branch",
+   "kind": "format",
+   "template": "fw-{{ticket}}-speed-clamp"
+  }
+ ],
+ "phases": [
+  {
+   "label": "Post the task in #firmware",
+   "role": "lead",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://halyard.slack.com/channels/firmware\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Message # firmware",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "FW-{{ticket}}: {{engineer}}, can you take #3? motor_step() in src/motor.c ramps toward whatever target it is given, so a teleop command of {{overshoot}} mm/s drives past MAX_SPEED_MM_S. Clamp the target to +/- MAX_SPEED_MM_S before the ramp, and add tests/test_motor.c that commands +/-{{overshoot}} and checks it settles at the limit. Branch {{branch}} off main; {{reviewer}} reviews.\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:close",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://halyard.slack.com/channels/firmware"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "send-text",
+      "value": "FW-{{ticket}}: {{engineer}}, can you take #3? motor_step() in src/motor.c ramps toward whatever target it is given, so a teleop command of {{overshoot}} mm/s drives past MAX_SPEED_MM_S. Clamp the target to +/- MAX_SPEED_MM_S before the ramp, and add tests/test_motor.c that commands +/-{{overshoot}} and checks it settles at the limit. Branch {{branch}} off main; {{reviewer}} reviews."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Read the task in #firmware and take it",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://halyard.slack.com/channels/firmware\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Message # firmware",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "On it, branching {{branch}} off main now.\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:close",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://halyard.slack.com/channels/firmware"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "send-text",
+      "value": "On it, branching {{branch}} off main now."
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Clone rover-firmware in VS Code's terminal",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:code"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+`"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:terminal-line"
+     }
+    },
+    {
+     "do": "type",
+     "text": "cd ~\n"
+    },
+    {
+     "do": "type",
+     "text": "git clone http://github.com/halyard/rover-firmware\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git clone http://github.com/halyard/rover-firmware"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Create the branch",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "type",
+     "text": "cd rover-firmware\n"
+    },
+    {
+     "do": "type",
+     "text": "git switch main\n"
+    },
+    {
+     "do": "type",
+     "text": "git pull\n"
+    },
+    {
+     "do": "type",
+     "text": "git switch -c {{branch}}\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C rover-firmware switch main"
+     }
+    },
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C rover-firmware pull"
+     }
+    },
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C rover-firmware switch -c {{branch}}"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the clone as the workspace",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+k"
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+o"
+    },
+    {
+     "do": "type",
+     "text": "rover-firmware/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "OK",
+      "app": "code"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Write tests/test_motor.c",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:cmd:explorer.newFile"
+     }
+    },
+    {
+     "do": "type",
+     "text": "tests/test_motor.c\n"
+    },
+    {
+     "do": "type",
+     "text": "#include <assert.h>\n#include \"../src/motor.h\"\n#include \"../include/config.h\"\n\nint main(void)\n{\n    /* A command past the limit settles at the limit, never above it. */\n    for (int i = 0; i < 100; i++)\n        motor_step({{overshoot}}, 20);\n    assert(motor_step({{overshoot}}, 20) == MAX_SPEED_MM_S);\n    for (int i = 0; i < 200; i++)\n        motor_step(-{{overshoot}}, 20);\n    assert(motor_step(-{{overshoot}}, 20) == -MAX_SPEED_MM_S);\n    return 0;\n}\n",
+     "verbatim": true
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+s"
+    }
+   ],
+   "tool": [
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "rover-firmware/tests/test_motor.c",
+      "content": "#include <assert.h>\n#include \"../src/motor.h\"\n#include \"../include/config.h\"\n\nint main(void)\n{\n    /* A command past the limit settles at the limit, never above it. */\n    for (int i = 0; i < 100; i++)\n        motor_step({{overshoot}}, 20);\n    assert(motor_step({{overshoot}}, 20) == MAX_SPEED_MM_S);\n    for (int i = 0; i < 200; i++)\n        motor_step(-{{overshoot}}, 20);\n    assert(motor_step(-{{overshoot}}, 20) == -MAX_SPEED_MM_S);\n    return 0;\n}\n"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Apply the change to src/motor.c",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+p"
+    },
+    {
+     "do": "type",
+     "text": "src/motor.c\n"
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+g"
+    },
+    {
+     "do": "type",
+     "text": "10\n"
+    },
+    {
+     "do": "type",
+     "text": "    if (target_mm_s > MAX_SPEED_MM_S)\n        target_mm_s = MAX_SPEED_MM_S;\n    if (target_mm_s < -MAX_SPEED_MM_S)\n        target_mm_s = -MAX_SPEED_MM_S;\n",
+     "verbatim": true
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+s"
+    }
+   ],
+   "tool": [
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "rover-firmware/src/motor.c",
+      "content": "#include \"motor.h\"\n#include \"../include/config.h\"\n\n/* Commanded wheel speed in mm/s, ramped toward the target every tick. */\nstatic int current_mm_s;\n\nint motor_step(int target_mm_s, int dt_ms)\n{\n    int max_delta = MAX_SPEED_MM_S * dt_ms / RAMP_MS;\n    if (target_mm_s > MAX_SPEED_MM_S)\n        target_mm_s = MAX_SPEED_MM_S;\n    if (target_mm_s < -MAX_SPEED_MM_S)\n        target_mm_s = -MAX_SPEED_MM_S;\n    int delta = target_mm_s - current_mm_s;\n    if (delta > max_delta)\n        delta = max_delta;\n    if (delta < -max_delta)\n        delta = -max_delta;\n    current_mm_s += delta;\n    return current_mm_s;\n}\n"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Look over the working tree before committing",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+`"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:terminal-line"
+     }
+    },
+    {
+     "do": "type",
+     "text": "git status\n"
+    },
+    {
+     "do": "type",
+     "text": "git diff\n"
+    }
+   ]
+  },
+  {
+   "label": "Commit from Source Control",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:activity:scm"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:scm-message"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Clamp the commanded speed to MAX_SPEED_MM_S (FW-{{ticket}})"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:cmd:git.commit"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:dialog:*",
+      "label": "Yes"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C rover-firmware add -A"
+     }
+    },
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C rover-firmware commit -m \"Clamp the commanded speed to MAX_SPEED_MM_S (FW-{{ticket}})\""
+     }
+    }
+   ]
+  },
+  {
+   "label": "Push the branch",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*:content:code:terminal-line"
+     }
+    },
+    {
+     "do": "type",
+     "text": "git push\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "terminal.v1",
+     "op": "execute",
+     "payload": {
+      "command": "git -C rover-firmware push"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the pull request on GitHub",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "github.com/halyard/rover-firmware/pulls\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "New pull request"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Title",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Clamp the commanded speed to MAX_SPEED_MM_S (FW-{{ticket}})"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Compare branch (refs/heads/...)",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "key",
+     "key": "End"
+    },
+    {
+     "do": "type",
+     "text": "{{branch}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Create pull request",
+      "role": "button"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://github.com/halyard/rover-firmware/compare"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-pull-title",
+      "value": "Clamp the commanded speed to MAX_SPEED_MM_S (FW-{{ticket}})"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-pull-head",
+      "value": "refs/heads/{{branch}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "new-pull"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "pr",
+     "last": true,
+     "from": {
+      "state": {
+       "pointer": "/state/services/github/state/repositories/rover-firmware/pull_requests",
+       "where": {
+        "/head": "refs/heads/{{branch}}"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "Post the pull request in #firmware",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://halyard.slack.com/channels/firmware\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Message # firmware",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{reviewer}}, ready for review: http://github.com/halyard/rover-firmware/pull/{{@pr}} - Clamp the commanded speed to MAX_SPEED_MM_S (FW-{{ticket}})\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:close",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://halyard.slack.com/channels/firmware"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "send-text",
+      "value": "{{reviewer}}, ready for review: http://github.com/halyard/rover-firmware/pull/{{@pr}} - Clamp the commanded speed to MAX_SPEED_MM_S (FW-{{ticket}})"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Follow the link from #firmware to the pull request",
+   "role": "reviewer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://halyard.slack.com/channels/firmware\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Field note from the Northgate pilot",
+      "app": "browser"
+     },
+     "delta_y": 4000
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "github.com/halyard/rover-firmware/pull/{{@pr}}"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Read Files changed and approve",
+   "role": "reviewer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ptab-files-link"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Approve changes",
+      "role": "button"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://github.com/halyard/rover-firmware/pull/{{@pr}}/files"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "approve"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Merge the pull request",
+   "role": "reviewer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ptab-conversation-link"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "text": "wants to merge",
+      "app": "browser"
+     },
+     "delta_y": 2000
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Merge pull request",
+      "role": "button"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://github.com/halyard/rover-firmware/pull/{{@pr}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "merge"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Reply in #firmware",
+   "role": "reviewer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://halyard.slack.com/channels/firmware\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Message # firmware",
+      "role": "textbox"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Approved and merged http://github.com/halyard/rover-firmware/pull/{{@pr}}. Thanks, {{engineer}}!\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:close",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "http://halyard.slack.com/channels/firmware"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "send-text",
+      "value": "Approved and merged http://github.com/halyard/rover-firmware/pull/{{@pr}}. Thanks, {{engineer}}!"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "send"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "git_file": {
+    "service": "github",
+    "repo": "rover-firmware",
+    "ref": "refs/heads/main",
+    "path": "src/motor.c",
+    "content": "#include \"motor.h\"\n#include \"../include/config.h\"\n\n/* Commanded wheel speed in mm/s, ramped toward the target every tick. */\nstatic int current_mm_s;\n\nint motor_step(int target_mm_s, int dt_ms)\n{\n    int max_delta = MAX_SPEED_MM_S * dt_ms / RAMP_MS;\n    if (target_mm_s > MAX_SPEED_MM_S)\n        target_mm_s = MAX_SPEED_MM_S;\n    if (target_mm_s < -MAX_SPEED_MM_S)\n        target_mm_s = -MAX_SPEED_MM_S;\n    int delta = target_mm_s - current_mm_s;\n    if (delta > max_delta)\n        delta = max_delta;\n    if (delta < -max_delta)\n        delta = -max_delta;\n    current_mm_s += delta;\n    return current_mm_s;\n}\n"
+   }
+  },
+  {
+   "git_file": {
+    "service": "github",
+    "repo": "rover-firmware",
+    "ref": "refs/heads/main",
+    "path": "tests/test_motor.c",
+    "content": "#include <assert.h>\n#include \"../src/motor.h\"\n#include \"../include/config.h\"\n\nint main(void)\n{\n    /* A command past the limit settles at the limit, never above it. */\n    for (int i = 0; i < 100; i++)\n        motor_step({{overshoot}}, 20);\n    assert(motor_step({{overshoot}}, 20) == MAX_SPEED_MM_S);\n    for (int i = 0; i < 200; i++)\n        motor_step(-{{overshoot}}, 20);\n    assert(motor_step(-{{overshoot}}, 20) == -MAX_SPEED_MM_S);\n    return 0;\n}\n"
+   }
+  },
+  {
+   "state": {
+    "All": [
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/rover-firmware/pull_requests/{{@pr}}/title",
+       "value": "Clamp the commanded speed to MAX_SPEED_MM_S (FW-{{ticket}})"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/rover-firmware/pull_requests/{{@pr}}/author",
+       "value": "{{engineer}}"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/rover-firmware/pull_requests/{{@pr}}/head",
+       "value": "refs/heads/{{branch}}"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/rover-firmware/pull_requests/{{@pr}}/base",
+       "value": "refs/heads/main"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/rover-firmware/pull_requests/{{@pr}}/state",
+       "value": "merged"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/rover-firmware/pull_requests/{{@pr}}/merged_by",
+       "value": "{{reviewer}}"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/rover-firmware/pull_requests/{{@pr}}/reviews/0/author",
+       "value": "{{reviewer}}"
+      }
+     },
+     {
+      "Equals": {
+       "pointer": "/state/services/github/state/repositories/rover-firmware/pull_requests/{{@pr}}/reviews/0/decision",
+       "value": "approve"
+      }
+     },
+     {
+      "Not": {
+       "Exists": {
+        "pointer": "/state/services/github/state/repositories/rover-firmware/pull_requests/{{@pr}}/reviews/1"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/slack/state/channels/firmware/messages",
+    "where": {
+     "/author": "rosa",
+     "/text": "FW-{{ticket}}: {{engineer}}, can you take #3? motor_step() in src/motor.c ramps toward whatever target it is given, so a teleop command of {{overshoot}} mm/s drives past MAX_SPEED_MM_S. Clamp the target to +/- MAX_SPEED_MM_S before the ramp, and add tests/test_motor.c that commands +/-{{overshoot}} and checks it settles at the limit. Branch {{branch}} off main; {{reviewer}} reviews."
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/slack/state/channels/firmware/messages",
+    "where": {
+     "/author": "{{engineer}}",
+     "/text": "On it, branching {{branch}} off main now."
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/slack/state/channels/firmware/messages",
+    "where": {
+     "/author": "{{engineer}}",
+     "/text": "{{reviewer}}, ready for review: http://github.com/halyard/rover-firmware/pull/{{@pr}} - Clamp the commanded speed to MAX_SPEED_MM_S (FW-{{ticket}})"
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/slack/state/channels/firmware/messages",
+    "where": {
+     "/author": "{{reviewer}}",
+     "/text": "Approved and merged http://github.com/halyard/rover-firmware/pull/{{@pr}}. Thanks, {{engineer}}!"
+    },
+    "count": 1
+   }
+  }
+ ]
+}

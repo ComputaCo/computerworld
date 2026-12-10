@@ -1,0 +1,114 @@
+{
+ "entity": "org-marker-therapeutics-inc-de",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "Marker Therapeutics, Inc.",
+  "legal_names": [
+   "EDUVERSE COM",
+   "GENEMAX CORP",
+   "TAPIMMUNE INC",
+   "TAPIMMUNE INC."
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-DE",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Houston",
+   "region": "TX"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "2834",
+   "label": "Pharmaceutical Preparations"
+  },
+  "ids": {
+   "sec_cik": "0001094038",
+   "ein": "880277072",
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "MRKR"
+   }
+  ],
+  "about": "Marker Therapeutics, Inc. is an operating company that trades as MRKR (Nasdaq). Its SEC industry code is 2834 (Pharmaceutical Preparations). It is based in Houston, TX and is incorporated in Delaware. Its fiscal year ends on 31 December. Category: public-company. Net income: USD -12163620. Total assets: USD 19 million. Source: 10-K filed 2026-03-18, accession 0001104659-26-031274.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 16673127,
+    "sharesAsOf": "2026-08-07",
+    "publicFloat": 17312000,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-marker-therapeutics-inc-de/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @MarkerTherape",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-marker-therapeutics-inc-de/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report",
+   "status": "accepted",
+   "reference": "0001104659-26-031274"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "MarkerTherape",
+   "bio": "Pharmaceutical Preparations"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-marker-therapeutics-inc-de",
+    "text": "Marker Therapeutics, Inc. reported revenue of USD 0 for the year to 2021-12-31 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

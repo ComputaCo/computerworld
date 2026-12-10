@@ -1,0 +1,90 @@
+{
+ "entity": "org-tensaco",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "contacts",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "commandagi-seed"
+ ],
+ "identity": {
+  "name": "TensaCo Inc.",
+  "legal_names": [
+   "TENSACO INC"
+  ],
+  "category": "private-company",
+  "kind": "operating",
+  "jurisdiction": "US-DE",
+  "headquarters": {
+   "city": "San Francisco",
+   "region": "CA"
+  },
+  "website": "https://tensaco.ai",
+  "about": "Written 2026-10-22 from TensaCo/tensaco.ai (`team/README.md`, the company page). This file grants no authority; the grants and the org's members say who may act."
+ },
+ "contacts": {
+  "emails": [
+   {
+    "address": "hello@tensaco.example",
+    "kind": "work"
+   }
+  ]
+ },
+ "accounts": {
+  "x-social": {
+   "handle": "TensaCo",
+   "verified": true,
+   "followers": 1200
+  }
+ },
+ "media": {
+  "website": {
+   "domain": "tensaco.example",
+   "title": "TensaCo Inc.",
+   "real_url": "https://tensaco.ai",
+   "tagline": "TensaCo Inc., as the seed describes it. A simulated site."
+  },
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "tensaco-phaser",
+    "text": "PHASER is TensaCo's optical neural accelerator: an optical approach to AI acceleration. Its energy and throughput",
+    "at": 0
+   },
+   {
+    "site": "x-social",
+    "id": "tensaco-tensorcode",
+    "text": "TensorCode builds trainable programs from callable operations and small tools that own their models. Teams collect",
+    "at": 0
+   }
+  ]
+ },
+ "sources": [
+  {
+   "fact": "identity and contact",
+   "url": "seed/drive/customers/org-tensaco/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-25"
+  },
+  {
+   "fact": "the x.com handle @TensaCo and the domain tensaco.example",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-25",
+   "note": "mapped from https://tensaco.ai; the real site and account are not used"
+  },
+  {
+   "fact": "the posts",
+   "url": "seed/drive/customers/org-tensaco/companies",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-25",
+   "note": "each post is the first line of a product README, quoted"
+  }
+ ]
+}

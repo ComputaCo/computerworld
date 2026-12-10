@@ -1,0 +1,97 @@
+{
+ "entity": "org-sealsq-corp-vg",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "SEALSQ Corp",
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "VIRGIN ISLANDS, BRITISH",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Cointrin",
+   "region": "V8"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "3674",
+   "label": "Semiconductors & Related Devices"
+  },
+  "ids": {
+   "sec_cik": "0001951222",
+   "ein": null,
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "LAES"
+   }
+  ],
+  "about": "SEALSQ Corp is an operating company that trades as LAES (Nasdaq). Its SEC industry code is 3674 (Semiconductors & Related Devices). It is based in Cointrin, V8 and is incorporated in Virgin Islands, British. Its fiscal year ends on 31 December. Category: public-company. Revenue for the year ended 2025-12-31: USD 18 million. Net income: USD -34194000. Total assets: USD 504 million. Source: 20-F filed 2026-03-31, accession 0001104659-26-037706.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 191525129,
+    "sharesAsOf": "2025-12-31",
+    "publicFloat": null,
+    "publicFloatAsOf": null
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-sealsq-corp-vg/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @Sealsq",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-sealsq-corp-vg/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "accounts": {
+  "x-social": {
+   "handle": "Sealsq",
+   "bio": "Semiconductors & Related Devices"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-sealsq-corp-vg",
+    "text": "SEALSQ Corp reported revenue of USD 18 million for the year to 2025-12-31 (20-F).",
+    "at": 0
+   }
+  ]
+ }
+}

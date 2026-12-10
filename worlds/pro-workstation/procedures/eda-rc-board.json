@@ -1,0 +1,1120 @@
+{
+ "id": "eda-rc-board",
+ "domain": "eda",
+ "instruction": "The RC filter schematic for {{project}} is captured in ~/Documents/KiCad/{{project}}. Lay out its board in the PCB Editor as ~/Documents/KiCad/{{project}}/board-spec.txt specifies: bring the footprints in from the schematic, place them, draw the outline, route the signal nets, pour the ground plane, pass the design rules check, plot the Gerbers and the drill file into the project's gerbers folder, and save the board.",
+ "machine": "workstation",
+ "params": [
+  {
+   "name": "project",
+   "kind": "choice",
+   "choices": [
+    "adc-antialias",
+    "pwm-dac-filter",
+    "sensor-lowpass",
+    "audio-rc-filter",
+    "thermistor-smoothing",
+    "mic-preamp-rolloff",
+    "tach-input-filter",
+    "servo-feedback-rc"
+   ]
+  },
+  {
+   "name": "r",
+   "kind": "choice",
+   "choices": [
+    "1000",
+    "1200",
+    "1500",
+    "1800",
+    "2200",
+    "2700",
+    "3300",
+    "3900",
+    "4700",
+    "5600",
+    "6800",
+    "8200",
+    "10000",
+    "12000",
+    "15000",
+    "22000"
+   ]
+  },
+  {
+   "name": "fc",
+   "kind": "choice",
+   "choices": [
+    "100",
+    "150",
+    "200",
+    "300",
+    "500",
+    "800",
+    "1000",
+    "1600",
+    "2000",
+    "3400"
+   ]
+  },
+  {
+   "name": "c_nf",
+   "kind": "expr",
+   "expr": "round(1000000000 / (2 * 3.14159265 * r * fc), 1)",
+   "decimals": 1
+  },
+  {
+   "name": "c",
+   "kind": "format",
+   "template": "{{c_nf}}n"
+  }
+ ],
+ "setup": [
+  {
+   "path": "/home/ada/Documents/KiCad/{{project}}/design-spec.txt",
+   "content": "DESIGN SPEC: {{project}}\nFirst-order RC low-pass between two 2-pin headers, cutoff fc = {{fc}} Hz.\nR1 is {{r}} ohms. Size C1 = 1 / (2 pi R1 fc) with pi = 3.14159265, in nF rounded to\none decimal, and write its value as that number followed by n (e.g. 4.7n).\n\nParts\n  J1  Connector:Conn_01x02  input header (pin 1 signal, pin 2 ground)\n  R1  Device:R              value {{r}}\n  C1  Device:C              value from the cutoff (see above)\n  J2  Connector:Conn_01x02  output header (pin 1 signal, pin 2 ground)\n\nNets\n  VIN   J1 pin 1, R1 pin 1\n  VOUT  R1 pin 2, C1 pin 1, J2 pin 1\n  GND   J1 pin 2, C1 pin 2, J2 pin 2 (ground symbols; flag the ground net with PWR_FLAG)\n"
+  },
+  {
+   "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pro",
+   "content": "{\n  \"board\": {\n    \"design_settings\": {\n      \"defaults\": {\n        \"board_outline_line_width\": 0.05,\n        \"copper_line_width\": 0.2\n      },\n      \"rules\": {\n        \"min_clearance\": 0.2,\n        \"min_copper_edge_clearance\": 0.5,\n        \"min_hole_to_hole\": 0.25,\n        \"min_through_hole_diameter\": 0.3,\n        \"min_track_width\": 0.2,\n        \"min_via_annular_width\": 0.1,\n        \"min_via_diameter\": 0.5\n      },\n      \"track_widths\": [],\n      \"via_dimensions\": []\n    }\n  },\n  \"boards\": [],\n  \"libraries\": {\n    \"pinned_footprint_libs\": [],\n    \"pinned_symbol_libs\": []\n  },\n  \"meta\": {\n    \"filename\": \"{{project}}.kicad_pro\",\n    \"version\": 1\n  },\n  \"net_settings\": {\n    \"classes\": [\n      {\n        \"bus_width\": 12,\n        \"clearance\": 0.2,\n        \"diff_pair_gap\": 0.25,\n        \"diff_pair_width\": 0.2,\n        \"line_style\": 0,\n        \"microvia_diameter\": 0.3,\n        \"microvia_drill\": 0.1,\n        \"name\": \"Default\",\n        \"pcb_color\": \"rgba(0, 0, 0, 0.000)\",\n        \"schematic_color\": \"rgba(0, 0, 0, 0.000)\",\n        \"track_width\": 0.25,\n        \"via_diameter\": 0.6,\n        \"via_drill\": 0.3,\n        \"wire_width\": 6\n      }\n    ],\n    \"meta\": {\n      \"version\": 3\n    }\n  },\n  \"pcbnew\": {\n    \"last_paths\": {\n      \"gencad\": \"\",\n      \"idf\": \"\",\n      \"netlist\": \"\",\n      \"plot\": \"gerbers/\",\n      \"specctra_dsn\": \"\",\n      \"step\": \"\",\n      \"svg\": \"\",\n      \"vrml\": \"\"\n    }\n  },\n  \"schematic\": {\n    \"legacy_lib_dir\": \"\",\n    \"legacy_lib_list\": []\n  },\n  \"sheets\": [\n    [\n      \"\",\n      \"Root\"\n    ]\n  ],\n  \"text_variables\": {}\n}\n"
+  },
+  {
+   "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_sch",
+   "content": "(kicad_sch\n\t(version 20231120)\n\t(generator \"eeschema\")\n\t(generator_version \"8.0\")\n\t(uuid \"eb3f5322-6efa-476a-8000-000000000000\")\n\t(paper \"A4\")\n\t(title_block\n\t\t(title \"\")\n\t\t(date \"\")\n\t\t(rev \"\")\n\t\t(company \"\")\n\t)\n\t(lib_symbols\n\t\t(symbol \"Connector:Conn_01x02\"\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim yes)\n\t\t\t(in_bom yes)\n\t\t\t(on_board yes)\n\t\t\t(property \"Reference\" \"J\"\n\t\t\t\t(at 0 3.81 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"Conn_01x02\"\n\t\t\t\t(at 0 -6.35 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"~\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Generic connector, single row, 01x02\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"connector\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"Conn_01x02_0_1\"\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.27 1.27)\n\t\t\t\t\t(end 1.27 -3.81)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type background))\n\t\t\t\t)\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.27 0.254)\n\t\t\t\t\t(end 0 -0.254)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type outline))\n\t\t\t\t)\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.27 -2.286)\n\t\t\t\t\t(end 0 -2.794)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type outline))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"Conn_01x02_1_1\"\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at -5.08 0 0)\n\t\t\t\t\t(length 3.81)\n\t\t\t\t\t(name \"Pin_1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at -5.08 -2.54 0)\n\t\t\t\t\t(length 3.81)\n\t\t\t\t\t(name \"Pin_2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"Device:C\"\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom yes)\n\t\t\t(on_board yes)\n\t\t\t(property \"Reference\" \"C\"\n\t\t\t\t(at 2.54 1.27 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"100n\"\n\t\t\t\t(at 2.54 -1.27 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"~\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Unpolarized capacitor\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"cap capacitor\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_fp_filters\" \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm Capacitor_SMD:C_0805_2012Metric\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Sim.Device\" \"C\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"C_0_1\"\n\t\t\t\t(polyline\n\t\t\t\t\t(pts (xy -2.032 0.762) (xy 2.032 0.762))\n\t\t\t\t\t(stroke (width 0.508) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t\t(polyline\n\t\t\t\t\t(pts (xy -2.032 -0.762) (xy 2.032 -0.762))\n\t\t\t\t\t(stroke (width 0.508) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"C_1_1\"\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at 0 3.81 270)\n\t\t\t\t\t(length 3.048)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at 0 -3.81 90)\n\t\t\t\t\t(length 3.048)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"Device:R\"\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom yes)\n\t\t\t(on_board yes)\n\t\t\t(property \"Reference\" \"R\"\n\t\t\t\t(at 2.54 1.27 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"10k\"\n\t\t\t\t(at 2.54 -1.27 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"~\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Resistor\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"R res resistor\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_fp_filters\" \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal Resistor_SMD:R_0805_2012Metric\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Sim.Device\" \"R\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"R_0_1\"\n\t\t\t\t(rectangle\n\t\t\t\t\t(start -1.016 -2.54)\n\t\t\t\t\t(end 1.016 2.54)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"R_1_1\"\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at 0 3.81 270)\n\t\t\t\t\t(length 1.27)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t\t(pin passive line\n\t\t\t\t\t(at 0 -3.81 90)\n\t\t\t\t\t(length 1.27)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"2\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"power:GND\"\n\t\t\t(power)\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom no)\n\t\t\t(on_board no)\n\t\t\t(property \"Reference\" \"#PWR\"\n\t\t\t\t(at 0 -6.35 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"GND\"\n\t\t\t\t(at 0 -3.81 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Power symbol creates a global label with name \\\"GND\\\" , ground\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"global power\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"GND_0_1\"\n\t\t\t\t(polyline\n\t\t\t\t\t(pts\n\t\t\t\t\t\t(xy 0 0)\n\t\t\t\t\t\t(xy 0 -1.27)\n\t\t\t\t\t\t(xy 1.27 -1.27)\n\t\t\t\t\t\t(xy 0 -2.54)\n\t\t\t\t\t\t(xy -1.27 -1.27)\n\t\t\t\t\t\t(xy 0 -1.27)\n\t\t\t\t\t)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"GND_1_1\"\n\t\t\t\t(pin power_in line\n\t\t\t\t\t(at 0 0 90)\n\t\t\t\t\t(length 0)\n\t\t\t\t\t(hide yes)\n\t\t\t\t\t(name \"GND\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(symbol \"power:PWR_FLAG\"\n\t\t\t(power)\n\t\t\t(pin_numbers (hide yes))\n\t\t\t(pin_names (offset 0) (hide yes))\n\t\t\t(exclude_from_sim no)\n\t\t\t(in_bom no)\n\t\t\t(on_board no)\n\t\t\t(property \"Reference\" \"#FLG\"\n\t\t\t\t(at 0 4.826 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Value\" \"PWR_FLAG\"\n\t\t\t\t(at 0 4.318 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Footprint\" \"\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Datasheet\" \"~\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"Description\" \"Special symbol for telling ERC where power comes from\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(property \"ki_keywords\" \"flag power\"\n\t\t\t\t(at 0 0 0)\n\t\t\t\t(effects\n\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t(hide yes)\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"PWR_FLAG_0_1\"\n\t\t\t\t(polyline\n\t\t\t\t\t(pts\n\t\t\t\t\t\t(xy 0 0)\n\t\t\t\t\t\t(xy 0 1.27)\n\t\t\t\t\t\t(xy -1.016 1.905)\n\t\t\t\t\t\t(xy 0 2.54)\n\t\t\t\t\t\t(xy 1.016 1.905)\n\t\t\t\t\t\t(xy 0 1.27)\n\t\t\t\t\t)\n\t\t\t\t\t(stroke (width 0.254) (type default))\n\t\t\t\t\t(fill (type none))\n\t\t\t\t)\n\t\t\t)\n\t\t\t(symbol \"PWR_FLAG_1_1\"\n\t\t\t\t(pin power_out line\n\t\t\t\t\t(at 0 0 90)\n\t\t\t\t\t(length 0)\n\t\t\t\t\t(hide yes)\n\t\t\t\t\t(name \"~\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t\t(number \"1\"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)\n\t(junction\n\t\t(at 142.24 96.52)\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000000c\")\n\t)\n\t(junction\n\t\t(at 142.24 114.3)\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000000e\")\n\t)\n\t(wire\n\t\t(pts (xy 111.76 96.52) (xy 123.19 96.52))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000009\")\n\t)\n\t(wire\n\t\t(pts (xy 130.81 96.52) (xy 162.56 96.52))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000000a\")\n\t)\n\t(wire\n\t\t(pts (xy 142.24 100.33) (xy 142.24 96.52))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000000b\")\n\t)\n\t(wire\n\t\t(pts (xy 142.24 107.95) (xy 142.24 114.3))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000000d\")\n\t)\n\t(wire\n\t\t(pts (xy 111.76 99.06) (xy 114.3 99.06))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-00000000000f\")\n\t)\n\t(wire\n\t\t(pts (xy 114.3 99.06) (xy 114.3 104.14))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000010\")\n\t)\n\t(wire\n\t\t(pts (xy 162.56 99.06) (xy 160.02 99.06))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000011\")\n\t)\n\t(wire\n\t\t(pts (xy 160.02 99.06) (xy 160.02 104.14))\n\t\t(stroke (width 0) (type default))\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000012\")\n\t)\n\t(label \"VIN\"\n\t\t(at 118.11 96.52 0)\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font (size 1.27 1.27))\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000013\")\n\t)\n\t(label \"VOUT\"\n\t\t(at 152.4 96.52 0)\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font (size 1.27 1.27))\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000014\")\n\t)\n\t(symbol\n\t\t(lib_id \"Connector:Conn_01x02\")\n\t\t(at 106.68 96.52 0)\n\t\t(mirror y)\n\t\t(unit 1)\n\t\t(exclude_from_sim yes)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000001\")\n\t\t(property \"Reference\" \"J1\"\n\t\t\t(at 106.68 92.71 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"Conn_01x02\"\n\t\t\t(at 106.68 102.87 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical\"\n\t\t\t(at 106.68 96.52 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 106.68 96.52 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000001\"))\n\t\t(pin \"2\" (uuid \"accd6dbf-19f4-4d7f-8000-000000000001\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"J1\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"Device:R\")\n\t\t(at 127 96.52 90)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000002\")\n\t\t(property \"Reference\" \"R1\"\n\t\t\t(at 125.73 93.98 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"{{r}}\"\n\t\t\t(at 128.27 93.98 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t\t(at 127 96.52 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 127 96.52 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000002\"))\n\t\t(pin \"2\" (uuid \"accd6dbf-19f4-4d7f-8000-000000000002\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"R1\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"Device:C\")\n\t\t(at 142.24 104.14 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000003\")\n\t\t(property \"Reference\" \"C1\"\n\t\t\t(at 144.78 102.87 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"{{c}}\"\n\t\t\t(at 144.78 105.41 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\"\n\t\t\t(at 142.24 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 142.24 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000003\"))\n\t\t(pin \"2\" (uuid \"accd6dbf-19f4-4d7f-8000-000000000003\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"C1\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"Connector:Conn_01x02\")\n\t\t(at 167.64 96.52 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim yes)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000004\")\n\t\t(property \"Reference\" \"J2\"\n\t\t\t(at 167.64 92.71 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"Conn_01x02\"\n\t\t\t(at 167.64 102.87 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical\"\n\t\t\t(at 167.64 96.52 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 167.64 96.52 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000004\"))\n\t\t(pin \"2\" (uuid \"accd6dbf-19f4-4d7f-8000-000000000004\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"J2\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:GND\")\n\t\t(at 114.3 104.14 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000005\")\n\t\t(property \"Reference\" \"#PWR01\"\n\t\t\t(at 114.3 110.49 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"GND\"\n\t\t\t(at 114.3 107.95 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 114.3 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 114.3 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000005\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#PWR01\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:GND\")\n\t\t(at 142.24 114.3 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000006\")\n\t\t(property \"Reference\" \"#PWR02\"\n\t\t\t(at 142.24 120.65 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"GND\"\n\t\t\t(at 142.24 118.11 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 142.24 114.3 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 142.24 114.3 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000006\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#PWR02\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:GND\")\n\t\t(at 160.02 104.14 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000007\")\n\t\t(property \"Reference\" \"#PWR03\"\n\t\t\t(at 160.02 110.49 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"GND\"\n\t\t\t(at 160.02 107.95 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 160.02 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 160.02 104.14 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000007\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#PWR03\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(symbol\n\t\t(lib_id \"power:PWR_FLAG\")\n\t\t(at 142.24 114.3 0)\n\t\t(unit 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom no)\n\t\t(on_board no)\n\t\t(dnp no)\n\t\t(uuid \"eb3f5322-6efa-476a-8000-000000000008\")\n\t\t(property \"Reference\" \"#FLG01\"\n\t\t\t(at 142.24 109.474 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"PWR_FLAG\"\n\t\t\t(at 142.24 109.982 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t)\n\t\t)\n\t\t(property \"Footprint\" \"\"\n\t\t\t(at 142.24 114.3 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"~\"\n\t\t\t(at 142.24 114.3 0)\n\t\t\t(effects\n\t\t\t\t(font (size 1.27 1.27))\n\t\t\t\t(hide yes)\n\t\t\t)\n\t\t)\n\t\t(pin \"1\" (uuid \"accd6ebf-19f4-4f32-8000-000000000008\"))\n\t\t(instances\n\t\t\t(project \"{{project}}\"\n\t\t\t\t(path \"/eb3f5322-6efa-476a-8000-000000000000\" (reference \"#FLG01\") (unit 1))\n\t\t\t)\n\t\t)\n\t)\n\t(sheet_instances\n\t\t(path \"/\" (page \"1\"))\n\t)\n)\n"
+  },
+  {
+   "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+   "content": "(kicad_pcb\n\t(version 20240108)\n\t(generator \"pcbnew\")\n\t(generator_version \"8.0\")\n\t(general (thickness 1.6) (legacy_teardrops no))\n\t(paper \"A4\")\n\t(layers\n\t\t(0 \"F.Cu\" signal)\n\t\t(31 \"B.Cu\" signal)\n\t\t(34 \"F.Paste\" user)\n\t\t(35 \"B.Paste\" user)\n\t\t(36 \"B.SilkS\" user \"B.Silkscreen\")\n\t\t(37 \"F.SilkS\" user \"F.Silkscreen\")\n\t\t(38 \"B.Mask\" user)\n\t\t(39 \"F.Mask\" user)\n\t\t(44 \"Edge.Cuts\" user)\n\t\t(46 \"B.CrtYd\" user \"B.Courtyard\")\n\t\t(47 \"F.CrtYd\" user \"F.Courtyard\")\n\t\t(48 \"B.Fab\" user)\n\t\t(49 \"F.Fab\" user)\n\t)\n\t(setup\n\t\t(pad_to_mask_clearance 0)\n\t\t(allow_soldermask_bridges_in_footprints no)\n\t\t(pcbplotparams\n\t\t\t(layerselection 0x00010fc_ffffffff)\n\t\t\t(plot_on_all_layers_selection 0x0000000_00000000)\n\t\t\t(outputformat 1)\n\t\t\t(outputdirectory \"gerbers/\")\n\t\t)\n\t)\n\t(net 0 \"\")\n)\n"
+  },
+  {
+   "path": "/home/ada/Documents/KiCad/{{project}}/board-spec.txt",
+   "content": "BOARD SPEC: {{project}}\nTwo-layer, 30 x 13 mm, through-hole.\n\nOutline (Edge.Cuts rectangle): (21, 16) mm to (51, 29) mm\n\nPlacement (footprint origin = pad 1, 0 degrees)\n  J1  (24, 20)\n  C1  (40, 25)\n  J2  (48, 20)\n  R1  (28, 20)\n\nRouting: VIN and VOUT on F.Cu at the default 0.25 mm width.\nGround: GND zone on B.Cu, corners (21.5, 16.5) (50.5, 16.5) (50.5, 28.5) (21.5, 28.5).\nDRC clean before plotting. Gerbers and drill file to gerbers/.\n"
+  },
+  {
+   "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/fab-upload-checklist.txt",
+   "content": "Fab upload checklist\n  - Gerbers: F_Cu, B_Cu, F_Mask, B_Mask, F_SilkS, B_SilkS, F_Paste, Edge_Cuts\n  - Excellon drill file (.drl), plated holes\n  - Zip this folder and upload it with the order.\n"
+  }
+ ],
+ "phases": [
+  {
+   "label": "Open KiCad from the application grid",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "label": "Show applications"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "KiCad"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the project",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pm:open"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:project:0"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the PCB Editor",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pm:launch:pcb"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "label": "Maximize or restore window",
+      "app": "kicad"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Update the board from the schematic",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pcb:update"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:apply"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pcb:zoom:out:*"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Place the footprints where the board spec puts them",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      150,
+      500
+     ]
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+f"
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "J1"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:find"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:cancel"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "delta_y": 120,
+     "at": [
+      500,
+      500
+     ]
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "delta_y": -120,
+     "at": [
+      500,
+      500
+     ]
+    },
+    {
+     "do": "key",
+     "key": "e"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:field:Position X"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "24"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:field:Position Y"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "20"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+f"
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "C1"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:find"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:cancel"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "delta_y": 120,
+     "at": [
+      500,
+      500
+     ]
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "delta_y": -120,
+     "at": [
+      500,
+      500
+     ]
+    },
+    {
+     "do": "key",
+     "key": "e"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:field:Position X"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "40"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:field:Position Y"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "25"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+f"
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "J2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:find"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:cancel"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "delta_y": 120,
+     "at": [
+      500,
+      500
+     ]
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "delta_y": -120,
+     "at": [
+      500,
+      500
+     ]
+    },
+    {
+     "do": "key",
+     "key": "e"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:field:Position X"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "48"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:field:Position Y"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "20"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+f"
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "R1"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:find"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:cancel"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "delta_y": 120,
+     "at": [
+      500,
+      500
+     ]
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "delta_y": -120,
+     "at": [
+      500,
+      500
+     ]
+    },
+    {
+     "do": "key",
+     "key": "e"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:field:Position X"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "28"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:field:Position Y"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "20"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Frame the board",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pcb:grid:toolbar"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pcb:choice:grid:15",
+      "label": "Grid: 0.5000 mm (0.0197 in)"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+f"
+    },
+    {
+     "do": "key",
+     "key": "Ctrl+a"
+    },
+    {
+     "do": "type",
+     "text": "C1"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:find"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:cancel"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "delta_y": -120,
+     "at": [
+      500,
+      500
+     ]
+    },
+    {
+     "do": "key",
+     "key": "F1"
+    },
+    {
+     "do": "key",
+     "key": "F1"
+    },
+    {
+     "do": "key",
+     "key": "F1"
+    },
+    {
+     "do": "key",
+     "key": "F1"
+    },
+    {
+     "do": "key",
+     "key": "F1"
+    },
+    {
+     "do": "key",
+     "key": "Escape"
+    }
+   ]
+  },
+  {
+   "label": "Draw the board outline on Edge.Cuts",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pcb:layer:Edge.Cuts",
+      "label": "Edge.Cuts"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pcb:tool:rect"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      251,
+      308
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      645,
+      586
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Route the signal nets on F.Cu",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pcb:layer:F.Cu",
+      "label": "F.Cu"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pcb:tool:route"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      290,
+      393
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      343,
+      393
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      476,
+      393
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      606,
+      393
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      500,
+      500
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      476,
+      393
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Pour the ground plane on B.Cu",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pcb:layer:B.Cu",
+      "label": "B.Cu"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pcb:tool:zone"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      258,
+      318
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:net:*:GND",
+      "label": "GND"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      638,
+      318
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      638,
+      576
+     ]
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      258,
+      576
+     ]
+    },
+    {
+     "do": "double_click",
+     "target": {
+      "interaction": "*kicad:canvas:pcb:*"
+     },
+     "at": [
+      258,
+      576
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Run the design rules check",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pcb:tool:select"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pcb:drc"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:run"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:ok"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Plot the Gerbers and the drill file",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:pcb:plot"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:plot"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:drill"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:generate"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:cancel"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "*kicad:dlg:cancel"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-B_Cu.gbr",
+      "content": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Copper,L2,Bot*%\n%TF.FilePolarity,Positive*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\n%ADD10C,1.600000*%\n%ADD11R,1.700000X1.700000*%\n%ADD12C,1.700000*%\nG04 APERTURE END LIST*\nD10*\nX40000000Y-25000000D03*\nX45000000Y-25000000D03*\nD11*\nX24000000Y-20000000D03*\nD12*\nX24000000Y-22540000D03*\nD11*\nX48000000Y-20000000D03*\nD12*\nX48000000Y-22540000D03*\nD10*\nX28000000Y-20000000D03*\nX38160000Y-20000000D03*\nG36*\nX21600000Y-16600000D02*\nX50400000Y-16600000D01*\nX50400000Y-18600000D01*\nX21600000Y-18600000D01*\nX21600000Y-16600000D01*\nG37*\nG36*\nX21600000Y-18600000D02*\nX22900000Y-18600000D01*\nX22900000Y-18700000D01*\nX21600000Y-18700000D01*\nX21600000Y-18600000D01*\nG37*\nG36*\nX25100000Y-18600000D02*\nX27800000Y-18600000D01*\nX27800000Y-18700000D01*\nX25100000Y-18700000D01*\nX25100000Y-18600000D01*\nG37*\nG36*\nX28200000Y-18600000D02*\nX37900000Y-18600000D01*\nX37900000Y-18700000D01*\nX28200000Y-18700000D01*\nX28200000Y-18600000D01*\nG37*\nG36*\nX38400000Y-18600000D02*\nX46900000Y-18600000D01*\nX46900000Y-18700000D01*\nX38400000Y-18700000D01*\nX38400000Y-18600000D01*\nG37*\nG36*\nX49100000Y-18600000D02*\nX50400000Y-18600000D01*\nX50400000Y-18700000D01*\nX49100000Y-18700000D01*\nX49100000Y-18600000D01*\nG37*\nG36*\nX21600000Y-18700000D02*\nX22700000Y-18700000D01*\nX22700000Y-18900000D01*\nX21600000Y-18900000D01*\nX21600000Y-18700000D01*\nG37*\nG36*\nX25300000Y-18700000D02*\nX27400000Y-18700000D01*\nX27400000Y-18800000D01*\nX25300000Y-18800000D01*\nX25300000Y-18700000D01*\nG37*\nG36*\nX28600000Y-18700000D02*\nX37600000Y-18700000D01*\nX37600000Y-18800000D01*\nX28600000Y-18800000D01*\nX28600000Y-18700000D01*\nG37*\nG36*\nX38700000Y-18700000D02*\nX46700000Y-18700000D01*\nX46700000Y-18800000D01*\nX38700000Y-18800000D01*\nX38700000Y-18700000D01*\nG37*\nG36*\nX49300000Y-18700000D02*\nX50400000Y-18700000D01*\nX50400000Y-18900000D01*\nX49300000Y-18900000D01*\nX49300000Y-18700000D01*\nG37*\nG36*\nX25300000Y-18800000D02*\nX27300000Y-18800000D01*\nX27300000Y-18900000D01*\nX25300000Y-18900000D01*\nX25300000Y-18800000D01*\nG37*\nG36*\nX28700000Y-18800000D02*\nX37400000Y-18800000D01*\nX37400000Y-18900000D01*\nX28700000Y-18900000D01*\nX28700000Y-18800000D01*\nG37*\nG36*\nX38900000Y-18800000D02*\nX46700000Y-18800000D01*\nX46700000Y-18900000D01*\nX38900000Y-18900000D01*\nX38900000Y-18800000D01*\nG37*\nG36*\nX21600000Y-18900000D02*\nX22600000Y-18900000D01*\nX22600000Y-21100000D01*\nX21600000Y-21100000D01*\nX21600000Y-18900000D01*\nG37*\nG36*\nX25400000Y-18900000D02*\nX27100000Y-18900000D01*\nX27100000Y-19000000D01*\nX25400000Y-19000000D01*\nX25400000Y-18900000D01*\nG37*\nG36*\nX28900000Y-18900000D02*\nX37300000Y-18900000D01*\nX37300000Y-19000000D01*\nX28900000Y-19000000D01*\nX28900000Y-18900000D01*\nG37*\nG36*\nX39000000Y-18900000D02*\nX46600000Y-18900000D01*\nX46600000Y-19000000D01*\nX39000000Y-19000000D01*\nX39000000Y-18900000D01*\nG37*\nG36*\nX49400000Y-18900000D02*\nX50400000Y-18900000D01*\nX50400000Y-21100000D01*\nX49400000Y-21100000D01*\nX49400000Y-18900000D01*\nG37*\nG36*\nX25400000Y-19000000D02*\nX27000000Y-19000000D01*\nX27000000Y-19100000D01*\nX25400000Y-19100000D01*\nX25400000Y-19000000D01*\nG37*\nG36*\nX29000000Y-19000000D02*\nX37200000Y-19000000D01*\nX37200000Y-19100000D01*\nX29000000Y-19100000D01*\nX29000000Y-19000000D01*\nG37*\nG36*\nX39100000Y-19000000D02*\nX46600000Y-19000000D01*\nX46600000Y-19100000D01*\nX39100000Y-19100000D01*\nX39100000Y-19000000D01*\nG37*\nG36*\nX25400000Y-19100000D02*\nX26900000Y-19100000D01*\nX26900000Y-19300000D01*\nX25400000Y-19300000D01*\nX25400000Y-19100000D01*\nG37*\nG36*\nX29100000Y-19100000D02*\nX37100000Y-19100000D01*\nX37100000Y-19200000D01*\nX29100000Y-19200000D01*\nX29100000Y-19100000D01*\nG37*\nG36*\nX39200000Y-19100000D02*\nX46600000Y-19100000D01*\nX46600000Y-19200000D01*\nX39200000Y-19200000D01*\nX39200000Y-19100000D01*\nG37*\nG36*\nX29100000Y-19200000D02*\nX37000000Y-19200000D01*\nX37000000Y-19300000D01*\nX29100000Y-19300000D01*\nX29100000Y-19200000D01*\nG37*\nG36*\nX39300000Y-19200000D02*\nX46600000Y-19200000D01*\nX46600000Y-19300000D01*\nX39300000Y-19300000D01*\nX39300000Y-19200000D01*\nG37*\nG36*\nX25400000Y-19300000D02*\nX26800000Y-19300000D01*\nX26800000Y-19400000D01*\nX25400000Y-19400000D01*\nX25400000Y-19300000D01*\nG37*\nG36*\nX29200000Y-19300000D02*\nX37000000Y-19300000D01*\nX37000000Y-19400000D01*\nX29200000Y-19400000D01*\nX29200000Y-19300000D01*\nG37*\nG36*\nX39400000Y-19300000D02*\nX46600000Y-19300000D01*\nX46600000Y-19500000D01*\nX39400000Y-19500000D01*\nX39400000Y-19300000D01*\nG37*\nG36*\nX25400000Y-19400000D02*\nX26700000Y-19400000D01*\nX26700000Y-19800000D01*\nX25400000Y-19800000D01*\nX25400000Y-19400000D01*\nG37*\nG36*\nX29300000Y-19400000D02*\nX36900000Y-19400000D01*\nX36900000Y-19600000D01*\nX29300000Y-19600000D01*\nX29300000Y-19400000D01*\nG37*\nG36*\nX39500000Y-19500000D02*\nX46600000Y-19500000D01*\nX46600000Y-20500000D01*\nX39500000Y-20500000D01*\nX39500000Y-19500000D01*\nG37*\nG36*\nX29300000Y-19600000D02*\nX36800000Y-19600000D01*\nX36800000Y-19800000D01*\nX29300000Y-19800000D01*\nX29300000Y-19600000D01*\nG37*\nG36*\nX25400000Y-19800000D02*\nX26600000Y-19800000D01*\nX26600000Y-20200000D01*\nX25400000Y-20200000D01*\nX25400000Y-19800000D01*\nG37*\nG36*\nX29400000Y-19800000D02*\nX36800000Y-19800000D01*\nX36800000Y-20200000D01*\nX29400000Y-20200000D01*\nX29400000Y-19800000D01*\nG37*\nG36*\nX25400000Y-20200000D02*\nX26700000Y-20200000D01*\nX26700000Y-20600000D01*\nX25400000Y-20600000D01*\nX25400000Y-20200000D01*\nG37*\nG36*\nX29300000Y-20200000D02*\nX36800000Y-20200000D01*\nX36800000Y-20400000D01*\nX29300000Y-20400000D01*\nX29300000Y-20200000D01*\nG37*\nG36*\nX29300000Y-20400000D02*\nX36900000Y-20400000D01*\nX36900000Y-20600000D01*\nX29300000Y-20600000D01*\nX29300000Y-20400000D01*\nG37*\nG36*\nX39400000Y-20500000D02*\nX46600000Y-20500000D01*\nX46600000Y-20700000D01*\nX39400000Y-20700000D01*\nX39400000Y-20500000D01*\nG37*\nG36*\nX25400000Y-20600000D02*\nX26800000Y-20600000D01*\nX26800000Y-20700000D01*\nX25400000Y-20700000D01*\nX25400000Y-20600000D01*\nG37*\nG36*\nX29200000Y-20600000D02*\nX37000000Y-20600000D01*\nX37000000Y-20700000D01*\nX29200000Y-20700000D01*\nX29200000Y-20600000D01*\nG37*\nG36*\nX25400000Y-20700000D02*\nX26900000Y-20700000D01*\nX26900000Y-20900000D01*\nX25400000Y-20900000D01*\nX25400000Y-20700000D01*\nG37*\nG36*\nX29100000Y-20700000D02*\nX37000000Y-20700000D01*\nX37000000Y-20800000D01*\nX29100000Y-20800000D01*\nX29100000Y-20700000D01*\nG37*\nG36*\nX39300000Y-20700000D02*\nX46600000Y-20700000D01*\nX46600000Y-20800000D01*\nX39300000Y-20800000D01*\nX39300000Y-20700000D01*\nG37*\nG36*\nX29100000Y-20800000D02*\nX37100000Y-20800000D01*\nX37100000Y-20900000D01*\nX29100000Y-20900000D01*\nX29100000Y-20800000D01*\nG37*\nG36*\nX39200000Y-20800000D02*\nX46600000Y-20800000D01*\nX46600000Y-20900000D01*\nX39200000Y-20900000D01*\nX39200000Y-20800000D01*\nG37*\nG36*\nX25400000Y-20900000D02*\nX27000000Y-20900000D01*\nX27000000Y-21000000D01*\nX25400000Y-21000000D01*\nX25400000Y-20900000D01*\nG37*\nG36*\nX29000000Y-20900000D02*\nX37200000Y-20900000D01*\nX37200000Y-21000000D01*\nX29000000Y-21000000D01*\nX29000000Y-20900000D01*\nG37*\nG36*\nX39100000Y-20900000D02*\nX46600000Y-20900000D01*\nX46600000Y-21000000D01*\nX39100000Y-21000000D01*\nX39100000Y-20900000D01*\nG37*\nG36*\nX25400000Y-21000000D02*\nX27100000Y-21000000D01*\nX27100000Y-21100000D01*\nX25400000Y-21100000D01*\nX25400000Y-21000000D01*\nG37*\nG36*\nX28900000Y-21000000D02*\nX37300000Y-21000000D01*\nX37300000Y-21100000D01*\nX28900000Y-21100000D01*\nX28900000Y-21000000D01*\nG37*\nG36*\nX39000000Y-21000000D02*\nX46600000Y-21000000D01*\nX46600000Y-21100000D01*\nX39000000Y-21100000D01*\nX39000000Y-21000000D01*\nG37*\nG36*\nX21600000Y-21100000D02*\nX22700000Y-21100000D01*\nX22700000Y-21300000D01*\nX21600000Y-21300000D01*\nX21600000Y-21100000D01*\nG37*\nG36*\nX25300000Y-21100000D02*\nX27300000Y-21100000D01*\nX27300000Y-21200000D01*\nX25300000Y-21200000D01*\nX25300000Y-21100000D01*\nG37*\nG36*\nX28700000Y-21100000D02*\nX37400000Y-21100000D01*\nX37400000Y-21200000D01*\nX28700000Y-21200000D01*\nX28700000Y-21100000D01*\nG37*\nG36*\nX38900000Y-21100000D02*\nX46700000Y-21100000D01*\nX46700000Y-21200000D01*\nX38900000Y-21200000D01*\nX38900000Y-21100000D01*\nG37*\nG36*\nX49300000Y-21100000D02*\nX50400000Y-21100000D01*\nX50400000Y-21300000D01*\nX49300000Y-21300000D01*\nX49300000Y-21100000D01*\nG37*\nG36*\nX25300000Y-21200000D02*\nX27400000Y-21200000D01*\nX27400000Y-21300000D01*\nX25300000Y-21300000D01*\nX25300000Y-21200000D01*\nG37*\nG36*\nX28600000Y-21200000D02*\nX37600000Y-21200000D01*\nX37600000Y-21300000D01*\nX28600000Y-21300000D01*\nX28600000Y-21200000D01*\nG37*\nG36*\nX38700000Y-21200000D02*\nX46700000Y-21200000D01*\nX46700000Y-21300000D01*\nX38700000Y-21300000D01*\nX38700000Y-21200000D01*\nG37*\nG36*\nX21600000Y-21300000D02*\nX22900000Y-21300000D01*\nX22900000Y-21400000D01*\nX21600000Y-21400000D01*\nX21600000Y-21300000D01*\nG37*\nG36*\nX25100000Y-21300000D02*\nX27800000Y-21300000D01*\nX27800000Y-21400000D01*\nX25100000Y-21400000D01*\nX25100000Y-21300000D01*\nG37*\nG36*\nX28200000Y-21300000D02*\nX37900000Y-21300000D01*\nX37900000Y-21400000D01*\nX28200000Y-21400000D01*\nX28200000Y-21300000D01*\nG37*\nG36*\nX38400000Y-21300000D02*\nX46900000Y-21300000D01*\nX46900000Y-21400000D01*\nX38400000Y-21400000D01*\nX38400000Y-21300000D01*\nG37*\nG36*\nX49100000Y-21300000D02*\nX50400000Y-21300000D01*\nX50400000Y-21400000D01*\nX49100000Y-21400000D01*\nX49100000Y-21300000D01*\nG37*\nG36*\nX21600000Y-21400000D02*\nX23100000Y-21400000D01*\nX23100000Y-21500000D01*\nX21600000Y-21500000D01*\nX21600000Y-21400000D01*\nG37*\nG36*\nX23800000Y-21400000D02*\nX24200000Y-21400000D01*\nX24200000Y-22300000D01*\nX23800000Y-22300000D01*\nX23800000Y-21400000D01*\nG37*\nG36*\nX24900000Y-21400000D02*\nX47100000Y-21400000D01*\nX47100000Y-21500000D01*\nX24900000Y-21500000D01*\nX24900000Y-21400000D01*\nG37*\nG36*\nX47800000Y-21400000D02*\nX48200000Y-21400000D01*\nX48200000Y-22300000D01*\nX47800000Y-22300000D01*\nX47800000Y-21400000D01*\nG37*\nG36*\nX48900000Y-21400000D02*\nX50400000Y-21400000D01*\nX50400000Y-21500000D01*\nX48900000Y-21500000D01*\nX48900000Y-21400000D01*\nG37*\nG36*\nX21600000Y-21500000D02*\nX23000000Y-21500000D01*\nX23000000Y-21600000D01*\nX21600000Y-21600000D01*\nX21600000Y-21500000D01*\nG37*\nG36*\nX25000000Y-21500000D02*\nX47000000Y-21500000D01*\nX47000000Y-21600000D01*\nX25000000Y-21600000D01*\nX25000000Y-21500000D01*\nG37*\nG36*\nX49000000Y-21500000D02*\nX50400000Y-21500000D01*\nX50400000Y-21600000D01*\nX49000000Y-21600000D01*\nX49000000Y-21500000D01*\nG37*\nG36*\nX21600000Y-21600000D02*\nX22900000Y-21600000D01*\nX22900000Y-21700000D01*\nX21600000Y-21700000D01*\nX21600000Y-21600000D01*\nG37*\nG36*\nX25100000Y-21600000D02*\nX46900000Y-21600000D01*\nX46900000Y-21700000D01*\nX25100000Y-21700000D01*\nX25100000Y-21600000D01*\nG37*\nG36*\nX49100000Y-21600000D02*\nX50400000Y-21600000D01*\nX50400000Y-21700000D01*\nX49100000Y-21700000D01*\nX49100000Y-21600000D01*\nG37*\nG36*\nX21600000Y-21700000D02*\nX22800000Y-21700000D01*\nX22800000Y-21900000D01*\nX21600000Y-21900000D01*\nX21600000Y-21700000D01*\nG37*\nG36*\nX25200000Y-21700000D02*\nX46800000Y-21700000D01*\nX46800000Y-21900000D01*\nX25200000Y-21900000D01*\nX25200000Y-21700000D01*\nG37*\nG36*\nX49200000Y-21700000D02*\nX50400000Y-21700000D01*\nX50400000Y-21900000D01*\nX49200000Y-21900000D01*\nX49200000Y-21700000D01*\nG37*\nG36*\nX21600000Y-21900000D02*\nX22700000Y-21900000D01*\nX22700000Y-22100000D01*\nX21600000Y-22100000D01*\nX21600000Y-21900000D01*\nG37*\nG36*\nX25300000Y-21900000D02*\nX46700000Y-21900000D01*\nX46700000Y-22100000D01*\nX25300000Y-22100000D01*\nX25300000Y-21900000D01*\nG37*\nG36*\nX49300000Y-21900000D02*\nX50400000Y-21900000D01*\nX50400000Y-22100000D01*\nX49300000Y-22100000D01*\nX49300000Y-21900000D01*\nG37*\nG36*\nX21600000Y-22100000D02*\nX22600000Y-22100000D01*\nX22600000Y-22300000D01*\nX21600000Y-22300000D01*\nX21600000Y-22100000D01*\nG37*\nG36*\nX25400000Y-22100000D02*\nX46600000Y-22100000D01*\nX46600000Y-22300000D01*\nX25400000Y-22300000D01*\nX25400000Y-22100000D01*\nG37*\nG36*\nX49400000Y-22100000D02*\nX50400000Y-22100000D01*\nX50400000Y-22300000D01*\nX49400000Y-22300000D01*\nX49400000Y-22100000D01*\nG37*\nG36*\nX21600000Y-22300000D02*\nX50400000Y-22300000D01*\nX50400000Y-22700000D01*\nX21600000Y-22700000D01*\nX21600000Y-22300000D01*\nG37*\nG36*\nX21600000Y-22700000D02*\nX22600000Y-22700000D01*\nX22600000Y-23000000D01*\nX21600000Y-23000000D01*\nX21600000Y-22700000D01*\nG37*\nG36*\nX23800000Y-22700000D02*\nX24200000Y-22700000D01*\nX24200000Y-23900000D01*\nX23800000Y-23900000D01*\nX23800000Y-22700000D01*\nG37*\nG36*\nX25400000Y-22700000D02*\nX46600000Y-22700000D01*\nX46600000Y-23000000D01*\nX25400000Y-23000000D01*\nX25400000Y-22700000D01*\nG37*\nG36*\nX47800000Y-22700000D02*\nX48200000Y-22700000D01*\nX48200000Y-23900000D01*\nX47800000Y-23900000D01*\nX47800000Y-22700000D01*\nG37*\nG36*\nX49400000Y-22700000D02*\nX50400000Y-22700000D01*\nX50400000Y-23000000D01*\nX49400000Y-23000000D01*\nX49400000Y-22700000D01*\nG37*\nG36*\nX21600000Y-23000000D02*\nX22700000Y-23000000D01*\nX22700000Y-23200000D01*\nX21600000Y-23200000D01*\nX21600000Y-23000000D01*\nG37*\nG36*\nX25300000Y-23000000D02*\nX46700000Y-23000000D01*\nX46700000Y-23200000D01*\nX25300000Y-23200000D01*\nX25300000Y-23000000D01*\nG37*\nG36*\nX49300000Y-23000000D02*\nX50400000Y-23000000D01*\nX50400000Y-23200000D01*\nX49300000Y-23200000D01*\nX49300000Y-23000000D01*\nG37*\nG36*\nX21600000Y-23200000D02*\nX22800000Y-23200000D01*\nX22800000Y-23400000D01*\nX21600000Y-23400000D01*\nX21600000Y-23200000D01*\nG37*\nG36*\nX25200000Y-23200000D02*\nX46800000Y-23200000D01*\nX46800000Y-23400000D01*\nX25200000Y-23400000D01*\nX25200000Y-23200000D01*\nG37*\nG36*\nX49200000Y-23200000D02*\nX50400000Y-23200000D01*\nX50400000Y-23400000D01*\nX49200000Y-23400000D01*\nX49200000Y-23200000D01*\nG37*\nG36*\nX21600000Y-23400000D02*\nX22900000Y-23400000D01*\nX22900000Y-23500000D01*\nX21600000Y-23500000D01*\nX21600000Y-23400000D01*\nG37*\nG36*\nX25100000Y-23400000D02*\nX46900000Y-23400000D01*\nX46900000Y-23500000D01*\nX25100000Y-23500000D01*\nX25100000Y-23400000D01*\nG37*\nG36*\nX49100000Y-23400000D02*\nX50400000Y-23400000D01*\nX50400000Y-23500000D01*\nX49100000Y-23500000D01*\nX49100000Y-23400000D01*\nG37*\nG36*\nX21600000Y-23500000D02*\nX23000000Y-23500000D01*\nX23000000Y-23600000D01*\nX21600000Y-23600000D01*\nX21600000Y-23500000D01*\nG37*\nG36*\nX25000000Y-23500000D02*\nX47000000Y-23500000D01*\nX47000000Y-23600000D01*\nX25000000Y-23600000D01*\nX25000000Y-23500000D01*\nG37*\nG36*\nX49000000Y-23500000D02*\nX50400000Y-23500000D01*\nX50400000Y-23600000D01*\nX49000000Y-23600000D01*\nX49000000Y-23500000D01*\nG37*\nG36*\nX21600000Y-23600000D02*\nX23100000Y-23600000D01*\nX23100000Y-23700000D01*\nX21600000Y-23700000D01*\nX21600000Y-23600000D01*\nG37*\nG36*\nX24900000Y-23600000D02*\nX39800000Y-23600000D01*\nX39800000Y-23700000D01*\nX24900000Y-23700000D01*\nX24900000Y-23600000D01*\nG37*\nG36*\nX40200000Y-23600000D02*\nX47100000Y-23600000D01*\nX47100000Y-23700000D01*\nX40200000Y-23700000D01*\nX40200000Y-23600000D01*\nG37*\nG36*\nX48900000Y-23600000D02*\nX50400000Y-23600000D01*\nX50400000Y-23700000D01*\nX48900000Y-23700000D01*\nX48900000Y-23600000D01*\nG37*\nG36*\nX21600000Y-23700000D02*\nX23300000Y-23700000D01*\nX23300000Y-23800000D01*\nX21600000Y-23800000D01*\nX21600000Y-23700000D01*\nG37*\nG36*\nX24700000Y-23700000D02*\nX39400000Y-23700000D01*\nX39400000Y-23800000D01*\nX24700000Y-23800000D01*\nX24700000Y-23700000D01*\nG37*\nG36*\nX40600000Y-23700000D02*\nX44400000Y-23700000D01*\nX44400000Y-23800000D01*\nX40600000Y-23800000D01*\nX40600000Y-23700000D01*\nG37*\nG36*\nX44800000Y-23700000D02*\nX45200000Y-23700000D01*\nX45200000Y-24800000D01*\nX44800000Y-24800000D01*\nX44800000Y-23700000D01*\nG37*\nG36*\nX45600000Y-23700000D02*\nX47300000Y-23700000D01*\nX47300000Y-23800000D01*\nX45600000Y-23800000D01*\nX45600000Y-23700000D01*\nG37*\nG36*\nX48700000Y-23700000D02*\nX50400000Y-23700000D01*\nX50400000Y-23800000D01*\nX48700000Y-23800000D01*\nX48700000Y-23700000D01*\nG37*\nG36*\nX21600000Y-23800000D02*\nX23500000Y-23800000D01*\nX23500000Y-23900000D01*\nX21600000Y-23900000D01*\nX21600000Y-23800000D01*\nG37*\nG36*\nX24500000Y-23800000D02*\nX39300000Y-23800000D01*\nX39300000Y-23900000D01*\nX24500000Y-23900000D01*\nX24500000Y-23800000D01*\nG37*\nG36*\nX40700000Y-23800000D02*\nX44300000Y-23800000D01*\nX44300000Y-23900000D01*\nX40700000Y-23900000D01*\nX40700000Y-23800000D01*\nG37*\nG36*\nX45700000Y-23800000D02*\nX47500000Y-23800000D01*\nX47500000Y-23900000D01*\nX45700000Y-23900000D01*\nX45700000Y-23800000D01*\nG37*\nG36*\nX48500000Y-23800000D02*\nX50400000Y-23800000D01*\nX50400000Y-23900000D01*\nX48500000Y-23900000D01*\nX48500000Y-23800000D01*\nG37*\nG36*\nX21600000Y-23900000D02*\nX39100000Y-23900000D01*\nX39100000Y-24000000D01*\nX21600000Y-24000000D01*\nX21600000Y-23900000D01*\nG37*\nG36*\nX40900000Y-23900000D02*\nX44100000Y-23900000D01*\nX44100000Y-24000000D01*\nX40900000Y-24000000D01*\nX40900000Y-23900000D01*\nG37*\nG36*\nX45900000Y-23900000D02*\nX50400000Y-23900000D01*\nX50400000Y-24000000D01*\nX45900000Y-24000000D01*\nX45900000Y-23900000D01*\nG37*\nG36*\nX21600000Y-24000000D02*\nX39000000Y-24000000D01*\nX39000000Y-24100000D01*\nX21600000Y-24100000D01*\nX21600000Y-24000000D01*\nG37*\nG36*\nX41000000Y-24000000D02*\nX44000000Y-24000000D01*\nX44000000Y-24100000D01*\nX41000000Y-24100000D01*\nX41000000Y-24000000D01*\nG37*\nG36*\nX46000000Y-24000000D02*\nX50400000Y-24000000D01*\nX50400000Y-24100000D01*\nX46000000Y-24100000D01*\nX46000000Y-24000000D01*\nG37*\nG36*\nX21600000Y-24100000D02*\nX38900000Y-24100000D01*\nX38900000Y-24300000D01*\nX21600000Y-24300000D01*\nX21600000Y-24100000D01*\nG37*\nG36*\nX41100000Y-24100000D02*\nX43900000Y-24100000D01*\nX43900000Y-24300000D01*\nX41100000Y-24300000D01*\nX41100000Y-24100000D01*\nG37*\nG36*\nX46100000Y-24100000D02*\nX50400000Y-24100000D01*\nX50400000Y-24300000D01*\nX46100000Y-24300000D01*\nX46100000Y-24100000D01*\nG37*\nG36*\nX21600000Y-24300000D02*\nX38800000Y-24300000D01*\nX38800000Y-24400000D01*\nX21600000Y-24400000D01*\nX21600000Y-24300000D01*\nG37*\nG36*\nX41200000Y-24300000D02*\nX43800000Y-24300000D01*\nX43800000Y-24400000D01*\nX41200000Y-24400000D01*\nX41200000Y-24300000D01*\nG37*\nG36*\nX46200000Y-24300000D02*\nX50400000Y-24300000D01*\nX50400000Y-24400000D01*\nX46200000Y-24400000D01*\nX46200000Y-24300000D01*\nG37*\nG36*\nX21600000Y-24400000D02*\nX38700000Y-24400000D01*\nX38700000Y-24800000D01*\nX21600000Y-24800000D01*\nX21600000Y-24400000D01*\nG37*\nG36*\nX41300000Y-24400000D02*\nX43700000Y-24400000D01*\nX43700000Y-24800000D01*\nX41300000Y-24800000D01*\nX41300000Y-24400000D01*\nG37*\nG36*\nX46300000Y-24400000D02*\nX50400000Y-24400000D01*\nX50400000Y-24800000D01*\nX46300000Y-24800000D01*\nX46300000Y-24400000D01*\nG37*\nG36*\nX21600000Y-24800000D02*\nX38600000Y-24800000D01*\nX38600000Y-25200000D01*\nX21600000Y-25200000D01*\nX21600000Y-24800000D01*\nG37*\nG36*\nX41400000Y-24800000D02*\nX50400000Y-24800000D01*\nX50400000Y-25200000D01*\nX41400000Y-25200000D01*\nX41400000Y-24800000D01*\nG37*\nG36*\nX21600000Y-25200000D02*\nX38700000Y-25200000D01*\nX38700000Y-25600000D01*\nX21600000Y-25600000D01*\nX21600000Y-25200000D01*\nG37*\nG36*\nX41300000Y-25200000D02*\nX43700000Y-25200000D01*\nX43700000Y-25600000D01*\nX41300000Y-25600000D01*\nX41300000Y-25200000D01*\nG37*\nG36*\nX44800000Y-25200000D02*\nX45200000Y-25200000D01*\nX45200000Y-26300000D01*\nX44800000Y-26300000D01*\nX44800000Y-25200000D01*\nG37*\nG36*\nX46300000Y-25200000D02*\nX50400000Y-25200000D01*\nX50400000Y-25600000D01*\nX46300000Y-25600000D01*\nX46300000Y-25200000D01*\nG37*\nG36*\nX21600000Y-25600000D02*\nX38800000Y-25600000D01*\nX38800000Y-25700000D01*\nX21600000Y-25700000D01*\nX21600000Y-25600000D01*\nG37*\nG36*\nX41200000Y-25600000D02*\nX43800000Y-25600000D01*\nX43800000Y-25700000D01*\nX41200000Y-25700000D01*\nX41200000Y-25600000D01*\nG37*\nG36*\nX46200000Y-25600000D02*\nX50400000Y-25600000D01*\nX50400000Y-25700000D01*\nX46200000Y-25700000D01*\nX46200000Y-25600000D01*\nG37*\nG36*\nX21600000Y-25700000D02*\nX38900000Y-25700000D01*\nX38900000Y-25900000D01*\nX21600000Y-25900000D01*\nX21600000Y-25700000D01*\nG37*\nG36*\nX41100000Y-25700000D02*\nX43900000Y-25700000D01*\nX43900000Y-25900000D01*\nX41100000Y-25900000D01*\nX41100000Y-25700000D01*\nG37*\nG36*\nX46100000Y-25700000D02*\nX50400000Y-25700000D01*\nX50400000Y-25900000D01*\nX46100000Y-25900000D01*\nX46100000Y-25700000D01*\nG37*\nG36*\nX21600000Y-25900000D02*\nX39000000Y-25900000D01*\nX39000000Y-26000000D01*\nX21600000Y-26000000D01*\nX21600000Y-25900000D01*\nG37*\nG36*\nX41000000Y-25900000D02*\nX44000000Y-25900000D01*\nX44000000Y-26000000D01*\nX41000000Y-26000000D01*\nX41000000Y-25900000D01*\nG37*\nG36*\nX46000000Y-25900000D02*\nX50400000Y-25900000D01*\nX50400000Y-26000000D01*\nX46000000Y-26000000D01*\nX46000000Y-25900000D01*\nG37*\nG36*\nX21600000Y-26000000D02*\nX39100000Y-26000000D01*\nX39100000Y-26100000D01*\nX21600000Y-26100000D01*\nX21600000Y-26000000D01*\nG37*\nG36*\nX40900000Y-26000000D02*\nX44100000Y-26000000D01*\nX44100000Y-26100000D01*\nX40900000Y-26100000D01*\nX40900000Y-26000000D01*\nG37*\nG36*\nX45900000Y-26000000D02*\nX50400000Y-26000000D01*\nX50400000Y-26100000D01*\nX45900000Y-26100000D01*\nX45900000Y-26000000D01*\nG37*\nG36*\nX21600000Y-26100000D02*\nX39300000Y-26100000D01*\nX39300000Y-26200000D01*\nX21600000Y-26200000D01*\nX21600000Y-26100000D01*\nG37*\nG36*\nX40700000Y-26100000D02*\nX44300000Y-26100000D01*\nX44300000Y-26200000D01*\nX40700000Y-26200000D01*\nX40700000Y-26100000D01*\nG37*\nG36*\nX45700000Y-26100000D02*\nX50400000Y-26100000D01*\nX50400000Y-26200000D01*\nX45700000Y-26200000D01*\nX45700000Y-26100000D01*\nG37*\nG36*\nX21600000Y-26200000D02*\nX39400000Y-26200000D01*\nX39400000Y-26300000D01*\nX21600000Y-26300000D01*\nX21600000Y-26200000D01*\nG37*\nG36*\nX40600000Y-26200000D02*\nX44400000Y-26200000D01*\nX44400000Y-26300000D01*\nX40600000Y-26300000D01*\nX40600000Y-26200000D01*\nG37*\nG36*\nX45600000Y-26200000D02*\nX50400000Y-26200000D01*\nX50400000Y-26300000D01*\nX45600000Y-26300000D01*\nX45600000Y-26200000D01*\nG37*\nG36*\nX21600000Y-26300000D02*\nX39800000Y-26300000D01*\nX39800000Y-26400000D01*\nX21600000Y-26400000D01*\nX21600000Y-26300000D01*\nG37*\nG36*\nX40200000Y-26300000D02*\nX50400000Y-26300000D01*\nX50400000Y-26400000D01*\nX40200000Y-26400000D01*\nX40200000Y-26300000D01*\nG37*\nG36*\nX21600000Y-26400000D02*\nX50400000Y-26400000D01*\nX50400000Y-28400000D01*\nX21600000Y-28400000D01*\nX21600000Y-26400000D01*\nG37*\nM02*\n"
+     }
+    },
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-B_Mask.gbr",
+      "content": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Soldermask,Bot*%\n%TF.FilePolarity,Negative*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\n%ADD10C,1.600000*%\n%ADD11R,1.700000X1.700000*%\n%ADD12C,1.700000*%\nG04 APERTURE END LIST*\nD10*\nX40000000Y-25000000D03*\nX45000000Y-25000000D03*\nD11*\nX24000000Y-20000000D03*\nD12*\nX24000000Y-22540000D03*\nD11*\nX48000000Y-20000000D03*\nD12*\nX48000000Y-22540000D03*\nD10*\nX28000000Y-20000000D03*\nX38160000Y-20000000D03*\nM02*\n"
+     }
+    },
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-B_SilkS.gbr",
+      "content": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Legend,Bot*%\n%TF.FilePolarity,Positive*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\nG04 APERTURE END LIST*\nM02*\n"
+     }
+    },
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-Edge_Cuts.gbr",
+      "content": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Profile,NP*%\n%TF.FilePolarity,Positive*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\n%ADD10C,0.050000*%\nG04 APERTURE END LIST*\nD10*\nX21000000Y-16000000D02*\nX51000000Y-16000000D01*\nX51000000Y-16000000D02*\nX51000000Y-29000000D01*\nX51000000Y-29000000D02*\nX21000000Y-29000000D01*\nX21000000Y-29000000D02*\nX21000000Y-16000000D01*\nM02*\n"
+     }
+    },
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-F_Cu.gbr",
+      "content": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Copper,L1,Top*%\n%TF.FilePolarity,Positive*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\n%ADD10C,1.600000*%\n%ADD11R,1.700000X1.700000*%\n%ADD12C,1.700000*%\n%ADD13C,0.250000*%\nG04 APERTURE END LIST*\nD10*\nX40000000Y-25000000D03*\nX45000000Y-25000000D03*\nD11*\nX24000000Y-20000000D03*\nD12*\nX24000000Y-22540000D03*\nD11*\nX48000000Y-20000000D03*\nD12*\nX48000000Y-22540000D03*\nD10*\nX28000000Y-20000000D03*\nX38160000Y-20000000D03*\nD13*\nX24000000Y-20000000D02*\nX28000000Y-20000000D01*\nX38160000Y-20000000D02*\nX48000000Y-20000000D01*\nX40000000Y-25000000D02*\nX40000000Y-21840000D01*\nX40000000Y-21840000D02*\nX38160000Y-20000000D01*\nM02*\n"
+     }
+    },
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-F_Mask.gbr",
+      "content": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Soldermask,Top*%\n%TF.FilePolarity,Negative*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\n%ADD10C,1.600000*%\n%ADD11R,1.700000X1.700000*%\n%ADD12C,1.700000*%\nG04 APERTURE END LIST*\nD10*\nX40000000Y-25000000D03*\nX45000000Y-25000000D03*\nD11*\nX24000000Y-20000000D03*\nD12*\nX24000000Y-22540000D03*\nD11*\nX48000000Y-20000000D03*\nD12*\nX48000000Y-22540000D03*\nD10*\nX28000000Y-20000000D03*\nX38160000Y-20000000D03*\nM02*\n"
+     }
+    },
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-F_Paste.gbr",
+      "content": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Paste,Top*%\n%TF.FilePolarity,Positive*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\nG04 APERTURE END LIST*\nM02*\n"
+     }
+    },
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-F_SilkS.gbr",
+      "content": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Legend,Top*%\n%TF.FilePolarity,Positive*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\n%ADD10C,0.120000*%\n%ADD11C,0.150000*%\nG04 APERTURE END LIST*\nD10*\nX39880000Y-23630000D02*\nX45120000Y-23630000D01*\nX45120000Y-23630000D02*\nX45120000Y-26370000D01*\nX45120000Y-26370000D02*\nX39880000Y-26370000D01*\nX39880000Y-26370000D02*\nX39880000Y-23630000D01*\nD11*\nX42333334Y-22100000D02*\nX41666670Y-22100000D01*\nX41666670Y-22100000D02*\nX41666670Y-23099996D01*\nX41666670Y-23099996D02*\nX42333334Y-23099996D01*\nX42833332Y-22266666D02*\nX42999998Y-22100000D01*\nX42999998Y-22100000D02*\nX42999998Y-23099996D01*\nX42833332Y-23099996D02*\nX43166664Y-23099996D01*\nD10*\nX22670000Y-21270000D02*\nX25330000Y-21270000D01*\nX25330000Y-21270000D02*\nX25330000Y-23870000D01*\nX25330000Y-23870000D02*\nX22670000Y-23870000D01*\nX22670000Y-23870000D02*\nX22670000Y-21270000D01*\nD11*\nX23833334Y-16800000D02*\nX23833334Y-17799996D01*\nX23833334Y-17799996D02*\nX23166670Y-17799996D01*\nX23166670Y-17799996D02*\nX23166670Y-17466664D01*\nX24333332Y-16966666D02*\nX24499998Y-16800000D01*\nX24499998Y-16800000D02*\nX24499998Y-17799996D01*\nX24333332Y-17799996D02*\nX24666664Y-17799996D01*\nD10*\nX46670000Y-21270000D02*\nX49330000Y-21270000D01*\nX49330000Y-21270000D02*\nX49330000Y-23870000D01*\nX49330000Y-23870000D02*\nX46670000Y-23870000D01*\nX46670000Y-23870000D02*\nX46670000Y-21270000D01*\nD11*\nX47833334Y-16800000D02*\nX47833334Y-17799996D01*\nX47833334Y-17799996D02*\nX47166670Y-17799996D01*\nX47166670Y-17799996D02*\nX47166670Y-17466664D01*\nX48166666Y-16800000D02*\nX48833330Y-16800000D01*\nX48833330Y-16800000D02*\nX48833330Y-17299998D01*\nX48833330Y-17299998D02*\nX48166666Y-17299998D01*\nX48166666Y-17299998D02*\nX48166666Y-17799996D01*\nX48166666Y-17799996D02*\nX48833330Y-17799996D01*\nD10*\nX29810000Y-18630000D02*\nX36350000Y-18630000D01*\nX36350000Y-18630000D02*\nX36350000Y-21370000D01*\nX36350000Y-21370000D02*\nX29810000Y-21370000D01*\nX29810000Y-21370000D02*\nX29810000Y-18630000D01*\nX29040000Y-20000000D02*\nX29810000Y-20000000D01*\nX37120000Y-20000000D02*\nX36350000Y-20000000D01*\nD11*\nX32246670Y-17979996D02*\nX32246670Y-16980000D01*\nX32246670Y-16980000D02*\nX32913334Y-16980000D01*\nX32913334Y-16980000D02*\nX32913334Y-17479998D01*\nX32913334Y-17479998D02*\nX32246670Y-17479998D01*\nX32246670Y-17479998D02*\nX32913334Y-17979996D01*\nX33413332Y-17146666D02*\nX33579998Y-16980000D01*\nX33579998Y-16980000D02*\nX33579998Y-17979996D01*\nX33413332Y-17979996D02*\nX33746664Y-17979996D01*\nM02*\n"
+     }
+    },
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}.drl",
+      "content": "M48\n; DRILL file {KiCad 8.0.4} project {{project}}\n; FORMAT={-:-/ absolute / metric / decimal}\n; #@! TF.GenerationSoftware,Kicad,Pcbnew,8.0.4\n; #@! TF.FileFunction,Plated,1,2,PTH\nFMAT,2\nMETRIC\nT1C0.800\nT2C1.000\n%\nG90\nG05\nT1\nX28Y-20\nX38.16Y-20\nX40Y-25\nX45Y-25\nT2\nX24Y-20\nX24Y-22.54\nX48Y-20\nX48Y-22.54\nM30\n"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Save the board",
+   "gui": [
+    {
+     "do": "key",
+     "key": "Ctrl+s"
+    }
+   ],
+   "tool": [
+    {
+     "family": "filesystem.v1",
+     "op": "write",
+     "payload": {
+      "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+      "content": "(kicad_pcb\n\t(version 20240108)\n\t(generator \"pcbnew\")\n\t(generator_version \"8.0\")\n\t(general (thickness 1.6) (legacy_teardrops no))\n\t(paper \"A4\")\n\t(layers\n\t\t(0 \"F.Cu\" signal)\n\t\t(31 \"B.Cu\" signal)\n\t\t(34 \"F.Paste\" user)\n\t\t(35 \"B.Paste\" user)\n\t\t(36 \"B.SilkS\" user \"B.Silkscreen\")\n\t\t(37 \"F.SilkS\" user \"F.Silkscreen\")\n\t\t(38 \"B.Mask\" user)\n\t\t(39 \"F.Mask\" user)\n\t\t(44 \"Edge.Cuts\" user)\n\t\t(46 \"B.CrtYd\" user \"B.Courtyard\")\n\t\t(47 \"F.CrtYd\" user \"F.Courtyard\")\n\t\t(48 \"B.Fab\" user)\n\t\t(49 \"F.Fab\" user)\n\t)\n\t(setup\n\t\t(pad_to_mask_clearance 0)\n\t\t(allow_soldermask_bridges_in_footprints no)\n\t\t(pcbplotparams\n\t\t\t(layerselection 0x00010fc_ffffffff)\n\t\t\t(plot_on_all_layers_selection 0x0000000_00000000)\n\t\t\t(outputformat 1)\n\t\t\t(outputdirectory \"gerbers/\")\n\t\t)\n\t)\n\t(net 0 \"\")\n\t(net 1 \"GND\")\n\t(net 2 \"VIN\")\n\t(net 3 \"VOUT\")\n\t(footprint \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \"cbf29ce4-8422-4325-8000-000000000001\")\n\t\t(at 40 25 0)\n\t\t(property \"Reference\" \"C1\"\n\t\t\t(at 0 -2.5 0)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"{{c}}\"\n\t\t\t(at 0 2.5 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Height\" \"5\"\n\t\t\t(at 0 0 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t)\n\t\t(path \"/e81b0096-bc73-4511-8000-000000000003\")\n\t\t(attr through_hole)\n\t\t(fp_line\n\t\t\t(start -0.12 -1.37)\n\t\t\t(end 5.12 -1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 5.12 -1.37)\n\t\t\t(end 5.12 1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 5.12 1.37)\n\t\t\t(end -0.12 1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -0.12 1.37)\n\t\t\t(end -0.12 -1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 0 -1.25)\n\t\t\t(end 5 -1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 5 -1.25)\n\t\t\t(end 5 1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 5 1.25)\n\t\t\t(end 0 1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 0 1.25)\n\t\t\t(end 0 -1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.05 -1.5)\n\t\t\t(end 6.05 -1.5)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 6.05 -1.5)\n\t\t\t(end 6.05 1.5)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 6.05 1.5)\n\t\t\t(end -1.05 1.5)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.05 1.5)\n\t\t\t(end -1.05 -1.5)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(pad \"1\" thru_hole circle\n\t\t\t(at 0 0 0)\n\t\t\t(size 1.6 1.6)\n\t\t\t(drill 0.8)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 3 \"VOUT\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t\t(pad \"2\" thru_hole circle\n\t\t\t(at 5 0 0)\n\t\t\t(size 1.6 1.6)\n\t\t\t(drill 0.8)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 1 \"GND\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t)\n\t(footprint \"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \"cbf29ce4-8422-4325-8000-000000000002\")\n\t\t(at 24 20 0)\n\t\t(property \"Reference\" \"J1\"\n\t\t\t(at 0 -2.5 0)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"Conn_01x02\"\n\t\t\t(at 0 2.5 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Height\" \"2.5\"\n\t\t\t(at 0 0 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t)\n\t\t(path \"/e81b0096-bc73-4511-8000-000000000001\")\n\t\t(attr through_hole)\n\t\t(fp_line\n\t\t\t(start -1.33 1.27)\n\t\t\t(end 1.33 1.27)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.33 1.27)\n\t\t\t(end 1.33 3.87)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.33 3.87)\n\t\t\t(end -1.33 3.87)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.33 3.87)\n\t\t\t(end -1.33 1.27)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.27 -1.27)\n\t\t\t(end 1.27 -1.27)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.27 -1.27)\n\t\t\t(end 1.27 3.81)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.27 3.81)\n\t\t\t(end -1.27 3.81)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.27 3.81)\n\t\t\t(end -1.27 -1.27)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.8 -1.8)\n\t\t\t(end 1.8 -1.8)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.8 -1.8)\n\t\t\t(end 1.8 4.34)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.8 4.34)\n\t\t\t(end -1.8 4.34)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.8 4.34)\n\t\t\t(end -1.8 -1.8)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(pad \"1\" thru_hole rect\n\t\t\t(at 0 0 0)\n\t\t\t(size 1.7 1.7)\n\t\t\t(drill 1)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 2 \"VIN\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t\t(pad \"2\" thru_hole oval\n\t\t\t(at 0 2.54 0)\n\t\t\t(size 1.7 1.7)\n\t\t\t(drill 1)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 1 \"GND\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t)\n\t(footprint \"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \"cbf29ce4-8422-4325-8000-000000000003\")\n\t\t(at 48 20 0)\n\t\t(property \"Reference\" \"J2\"\n\t\t\t(at 0 -2.5 0)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"Conn_01x02\"\n\t\t\t(at 0 2.5 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Height\" \"2.5\"\n\t\t\t(at 0 0 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t)\n\t\t(path \"/e81b0096-bc73-4511-8000-000000000004\")\n\t\t(attr through_hole)\n\t\t(fp_line\n\t\t\t(start -1.33 1.27)\n\t\t\t(end 1.33 1.27)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.33 1.27)\n\t\t\t(end 1.33 3.87)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.33 3.87)\n\t\t\t(end -1.33 3.87)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.33 3.87)\n\t\t\t(end -1.33 1.27)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.27 -1.27)\n\t\t\t(end 1.27 -1.27)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.27 -1.27)\n\t\t\t(end 1.27 3.81)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.27 3.81)\n\t\t\t(end -1.27 3.81)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.27 3.81)\n\t\t\t(end -1.27 -1.27)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.8 -1.8)\n\t\t\t(end 1.8 -1.8)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.8 -1.8)\n\t\t\t(end 1.8 4.34)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.8 4.34)\n\t\t\t(end -1.8 4.34)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.8 4.34)\n\t\t\t(end -1.8 -1.8)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(pad \"1\" thru_hole rect\n\t\t\t(at 0 0 0)\n\t\t\t(size 1.7 1.7)\n\t\t\t(drill 1)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 3 \"VOUT\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t\t(pad \"2\" thru_hole oval\n\t\t\t(at 0 2.54 0)\n\t\t\t(size 1.7 1.7)\n\t\t\t(drill 1)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 1 \"GND\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t)\n\t(footprint \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \"cbf29ce4-8422-4325-8000-000000000004\")\n\t\t(at 28 20 0)\n\t\t(property \"Reference\" \"R1\"\n\t\t\t(at 0 -2.5 0)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"{{r}}\"\n\t\t\t(at 0 2.5 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Height\" \"2.5\"\n\t\t\t(at 0 0 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t)\n\t\t(path \"/e81b0096-bc73-4511-8000-000000000002\")\n\t\t(attr through_hole)\n\t\t(fp_line\n\t\t\t(start 1.81 -1.37)\n\t\t\t(end 8.35 -1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 8.35 -1.37)\n\t\t\t(end 8.35 1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 8.35 1.37)\n\t\t\t(end 1.81 1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.81 1.37)\n\t\t\t(end 1.81 -1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.04 0)\n\t\t\t(end 1.81 0)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 9.12 0)\n\t\t\t(end 8.35 0)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.93 -1.25)\n\t\t\t(end 8.23 -1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 8.23 -1.25)\n\t\t\t(end 8.23 1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 8.23 1.25)\n\t\t\t(end 1.93 1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.93 1.25)\n\t\t\t(end 1.93 -1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.05 -1.62)\n\t\t\t(end 11.21 -1.62)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 11.21 -1.62)\n\t\t\t(end 11.21 1.62)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 11.21 1.62)\n\t\t\t(end -1.05 1.62)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.05 1.62)\n\t\t\t(end -1.05 -1.62)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(pad \"1\" thru_hole circle\n\t\t\t(at 0 0 0)\n\t\t\t(size 1.6 1.6)\n\t\t\t(drill 0.8)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 2 \"VIN\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t\t(pad \"2\" thru_hole oval\n\t\t\t(at 10.16 0 0)\n\t\t\t(size 1.6 1.6)\n\t\t\t(drill 0.8)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 3 \"VOUT\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t)\n\t(gr_rect\n\t\t(start 21 16)\n\t\t(end 51 29)\n\t\t(stroke (width 0.05) (type default))\n\t\t(fill none)\n\t\t(layer \"Edge.Cuts\")\n\t\t(uuid \"cbf29ce4-8422-4325-8000-000000000005\")\n\t)\n\t(segment\n\t\t(start 24 20)\n\t\t(end 28 20)\n\t\t(width 0.25)\n\t\t(layer \"F.Cu\")\n\t\t(net 2)\n\t\t(uuid \"cbf29ce4-8422-4325-8000-000000000006\")\n\t)\n\t(segment\n\t\t(start 38.16 20)\n\t\t(end 48 20)\n\t\t(width 0.25)\n\t\t(layer \"F.Cu\")\n\t\t(net 3)\n\t\t(uuid \"cbf29ce4-8422-4325-8000-000000000007\")\n\t)\n\t(segment\n\t\t(start 40 25)\n\t\t(end 40 21.84)\n\t\t(width 0.25)\n\t\t(layer \"F.Cu\")\n\t\t(net 3)\n\t\t(uuid \"cbf29ce4-8422-4325-8000-000000000008\")\n\t)\n\t(segment\n\t\t(start 40 21.84)\n\t\t(end 38.16 20)\n\t\t(width 0.25)\n\t\t(layer \"F.Cu\")\n\t\t(net 3)\n\t\t(uuid \"cbf29ce4-8422-4325-8000-000000000009\")\n\t)\n\t(zone\n\t\t(net 1)\n\t\t(net_name \"GND\")\n\t\t(layer \"B.Cu\")\n\t\t(uuid \"cbf29ce4-8422-4325-8000-00000000000a\")\n\t\t(hatch edge 0.5)\n\t\t(connect_pads (clearance 0.5))\n\t\t(min_thickness 0.25)\n\t\t(filled_areas_thickness no)\n\t\t(fill yes (thermal_gap 0.5) (thermal_bridge_width 0.5))\n\t\t(polygon\n\t\t\t(pts\n\t\t\t\t(xy 21.5 16.5)\n\t\t\t\t(xy 50.5 16.5)\n\t\t\t\t(xy 50.5 28.5)\n\t\t\t\t(xy 21.5 28.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 16.6)\n\t\t\t\t(xy 50.4 16.6)\n\t\t\t\t(xy 50.4 18.6)\n\t\t\t\t(xy 21.6 18.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 18.6)\n\t\t\t\t(xy 22.9 18.6)\n\t\t\t\t(xy 22.9 18.7)\n\t\t\t\t(xy 21.6 18.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.1 18.6)\n\t\t\t\t(xy 27.8 18.6)\n\t\t\t\t(xy 27.8 18.7)\n\t\t\t\t(xy 25.1 18.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.2 18.6)\n\t\t\t\t(xy 37.9 18.6)\n\t\t\t\t(xy 37.9 18.7)\n\t\t\t\t(xy 28.2 18.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 38.4 18.6)\n\t\t\t\t(xy 46.9 18.6)\n\t\t\t\t(xy 46.9 18.7)\n\t\t\t\t(xy 38.4 18.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.1 18.6)\n\t\t\t\t(xy 50.4 18.6)\n\t\t\t\t(xy 50.4 18.7)\n\t\t\t\t(xy 49.1 18.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 18.7)\n\t\t\t\t(xy 22.7 18.7)\n\t\t\t\t(xy 22.7 18.9)\n\t\t\t\t(xy 21.6 18.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.3 18.7)\n\t\t\t\t(xy 27.4 18.7)\n\t\t\t\t(xy 27.4 18.8)\n\t\t\t\t(xy 25.3 18.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.6 18.7)\n\t\t\t\t(xy 37.6 18.7)\n\t\t\t\t(xy 37.6 18.8)\n\t\t\t\t(xy 28.6 18.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 38.7 18.7)\n\t\t\t\t(xy 46.7 18.7)\n\t\t\t\t(xy 46.7 18.8)\n\t\t\t\t(xy 38.7 18.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.3 18.7)\n\t\t\t\t(xy 50.4 18.7)\n\t\t\t\t(xy 50.4 18.9)\n\t\t\t\t(xy 49.3 18.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.3 18.8)\n\t\t\t\t(xy 27.3 18.8)\n\t\t\t\t(xy 27.3 18.9)\n\t\t\t\t(xy 25.3 18.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.7 18.8)\n\t\t\t\t(xy 37.4 18.8)\n\t\t\t\t(xy 37.4 18.9)\n\t\t\t\t(xy 28.7 18.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 38.9 18.8)\n\t\t\t\t(xy 46.7 18.8)\n\t\t\t\t(xy 46.7 18.9)\n\t\t\t\t(xy 38.9 18.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 18.9)\n\t\t\t\t(xy 22.6 18.9)\n\t\t\t\t(xy 22.6 21.1)\n\t\t\t\t(xy 21.6 21.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 18.9)\n\t\t\t\t(xy 27.1 18.9)\n\t\t\t\t(xy 27.1 19)\n\t\t\t\t(xy 25.4 19)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.9 18.9)\n\t\t\t\t(xy 37.3 18.9)\n\t\t\t\t(xy 37.3 19)\n\t\t\t\t(xy 28.9 19)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39 18.9)\n\t\t\t\t(xy 46.6 18.9)\n\t\t\t\t(xy 46.6 19)\n\t\t\t\t(xy 39 19)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.4 18.9)\n\t\t\t\t(xy 50.4 18.9)\n\t\t\t\t(xy 50.4 21.1)\n\t\t\t\t(xy 49.4 21.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 19)\n\t\t\t\t(xy 27 19)\n\t\t\t\t(xy 27 19.1)\n\t\t\t\t(xy 25.4 19.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29 19)\n\t\t\t\t(xy 37.2 19)\n\t\t\t\t(xy 37.2 19.1)\n\t\t\t\t(xy 29 19.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.1 19)\n\t\t\t\t(xy 46.6 19)\n\t\t\t\t(xy 46.6 19.1)\n\t\t\t\t(xy 39.1 19.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 19.1)\n\t\t\t\t(xy 26.9 19.1)\n\t\t\t\t(xy 26.9 19.3)\n\t\t\t\t(xy 25.4 19.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.1 19.1)\n\t\t\t\t(xy 37.1 19.1)\n\t\t\t\t(xy 37.1 19.2)\n\t\t\t\t(xy 29.1 19.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.2 19.1)\n\t\t\t\t(xy 46.6 19.1)\n\t\t\t\t(xy 46.6 19.2)\n\t\t\t\t(xy 39.2 19.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.1 19.2)\n\t\t\t\t(xy 37 19.2)\n\t\t\t\t(xy 37 19.3)\n\t\t\t\t(xy 29.1 19.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.3 19.2)\n\t\t\t\t(xy 46.6 19.2)\n\t\t\t\t(xy 46.6 19.3)\n\t\t\t\t(xy 39.3 19.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 19.3)\n\t\t\t\t(xy 26.8 19.3)\n\t\t\t\t(xy 26.8 19.4)\n\t\t\t\t(xy 25.4 19.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.2 19.3)\n\t\t\t\t(xy 37 19.3)\n\t\t\t\t(xy 37 19.4)\n\t\t\t\t(xy 29.2 19.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.4 19.3)\n\t\t\t\t(xy 46.6 19.3)\n\t\t\t\t(xy 46.6 19.5)\n\t\t\t\t(xy 39.4 19.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 19.4)\n\t\t\t\t(xy 26.7 19.4)\n\t\t\t\t(xy 26.7 19.8)\n\t\t\t\t(xy 25.4 19.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.3 19.4)\n\t\t\t\t(xy 36.9 19.4)\n\t\t\t\t(xy 36.9 19.6)\n\t\t\t\t(xy 29.3 19.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.5 19.5)\n\t\t\t\t(xy 46.6 19.5)\n\t\t\t\t(xy 46.6 20.5)\n\t\t\t\t(xy 39.5 20.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.3 19.6)\n\t\t\t\t(xy 36.8 19.6)\n\t\t\t\t(xy 36.8 19.8)\n\t\t\t\t(xy 29.3 19.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 19.8)\n\t\t\t\t(xy 26.6 19.8)\n\t\t\t\t(xy 26.6 20.2)\n\t\t\t\t(xy 25.4 20.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.4 19.8)\n\t\t\t\t(xy 36.8 19.8)\n\t\t\t\t(xy 36.8 20.2)\n\t\t\t\t(xy 29.4 20.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 20.2)\n\t\t\t\t(xy 26.7 20.2)\n\t\t\t\t(xy 26.7 20.6)\n\t\t\t\t(xy 25.4 20.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.3 20.2)\n\t\t\t\t(xy 36.8 20.2)\n\t\t\t\t(xy 36.8 20.4)\n\t\t\t\t(xy 29.3 20.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.3 20.4)\n\t\t\t\t(xy 36.9 20.4)\n\t\t\t\t(xy 36.9 20.6)\n\t\t\t\t(xy 29.3 20.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.4 20.5)\n\t\t\t\t(xy 46.6 20.5)\n\t\t\t\t(xy 46.6 20.7)\n\t\t\t\t(xy 39.4 20.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 20.6)\n\t\t\t\t(xy 26.8 20.6)\n\t\t\t\t(xy 26.8 20.7)\n\t\t\t\t(xy 25.4 20.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.2 20.6)\n\t\t\t\t(xy 37 20.6)\n\t\t\t\t(xy 37 20.7)\n\t\t\t\t(xy 29.2 20.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 20.7)\n\t\t\t\t(xy 26.9 20.7)\n\t\t\t\t(xy 26.9 20.9)\n\t\t\t\t(xy 25.4 20.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.1 20.7)\n\t\t\t\t(xy 37 20.7)\n\t\t\t\t(xy 37 20.8)\n\t\t\t\t(xy 29.1 20.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.3 20.7)\n\t\t\t\t(xy 46.6 20.7)\n\t\t\t\t(xy 46.6 20.8)\n\t\t\t\t(xy 39.3 20.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.1 20.8)\n\t\t\t\t(xy 37.1 20.8)\n\t\t\t\t(xy 37.1 20.9)\n\t\t\t\t(xy 29.1 20.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.2 20.8)\n\t\t\t\t(xy 46.6 20.8)\n\t\t\t\t(xy 46.6 20.9)\n\t\t\t\t(xy 39.2 20.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 20.9)\n\t\t\t\t(xy 27 20.9)\n\t\t\t\t(xy 27 21)\n\t\t\t\t(xy 25.4 21)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29 20.9)\n\t\t\t\t(xy 37.2 20.9)\n\t\t\t\t(xy 37.2 21)\n\t\t\t\t(xy 29 21)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.1 20.9)\n\t\t\t\t(xy 46.6 20.9)\n\t\t\t\t(xy 46.6 21)\n\t\t\t\t(xy 39.1 21)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 21)\n\t\t\t\t(xy 27.1 21)\n\t\t\t\t(xy 27.1 21.1)\n\t\t\t\t(xy 25.4 21.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.9 21)\n\t\t\t\t(xy 37.3 21)\n\t\t\t\t(xy 37.3 21.1)\n\t\t\t\t(xy 28.9 21.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39 21)\n\t\t\t\t(xy 46.6 21)\n\t\t\t\t(xy 46.6 21.1)\n\t\t\t\t(xy 39 21.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.1)\n\t\t\t\t(xy 22.7 21.1)\n\t\t\t\t(xy 22.7 21.3)\n\t\t\t\t(xy 21.6 21.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.3 21.1)\n\t\t\t\t(xy 27.3 21.1)\n\t\t\t\t(xy 27.3 21.2)\n\t\t\t\t(xy 25.3 21.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.7 21.1)\n\t\t\t\t(xy 37.4 21.1)\n\t\t\t\t(xy 37.4 21.2)\n\t\t\t\t(xy 28.7 21.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 38.9 21.1)\n\t\t\t\t(xy 46.7 21.1)\n\t\t\t\t(xy 46.7 21.2)\n\t\t\t\t(xy 38.9 21.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.3 21.1)\n\t\t\t\t(xy 50.4 21.1)\n\t\t\t\t(xy 50.4 21.3)\n\t\t\t\t(xy 49.3 21.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.3 21.2)\n\t\t\t\t(xy 27.4 21.2)\n\t\t\t\t(xy 27.4 21.3)\n\t\t\t\t(xy 25.3 21.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.6 21.2)\n\t\t\t\t(xy 37.6 21.2)\n\t\t\t\t(xy 37.6 21.3)\n\t\t\t\t(xy 28.6 21.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 38.7 21.2)\n\t\t\t\t(xy 46.7 21.2)\n\t\t\t\t(xy 46.7 21.3)\n\t\t\t\t(xy 38.7 21.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.3)\n\t\t\t\t(xy 22.9 21.3)\n\t\t\t\t(xy 22.9 21.4)\n\t\t\t\t(xy 21.6 21.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.1 21.3)\n\t\t\t\t(xy 27.8 21.3)\n\t\t\t\t(xy 27.8 21.4)\n\t\t\t\t(xy 25.1 21.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.2 21.3)\n\t\t\t\t(xy 37.9 21.3)\n\t\t\t\t(xy 37.9 21.4)\n\t\t\t\t(xy 28.2 21.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 38.4 21.3)\n\t\t\t\t(xy 46.9 21.3)\n\t\t\t\t(xy 46.9 21.4)\n\t\t\t\t(xy 38.4 21.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.1 21.3)\n\t\t\t\t(xy 50.4 21.3)\n\t\t\t\t(xy 50.4 21.4)\n\t\t\t\t(xy 49.1 21.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.4)\n\t\t\t\t(xy 23.1 21.4)\n\t\t\t\t(xy 23.1 21.5)\n\t\t\t\t(xy 21.6 21.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 23.8 21.4)\n\t\t\t\t(xy 24.2 21.4)\n\t\t\t\t(xy 24.2 22.3)\n\t\t\t\t(xy 23.8 22.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 24.9 21.4)\n\t\t\t\t(xy 47.1 21.4)\n\t\t\t\t(xy 47.1 21.5)\n\t\t\t\t(xy 24.9 21.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 47.8 21.4)\n\t\t\t\t(xy 48.2 21.4)\n\t\t\t\t(xy 48.2 22.3)\n\t\t\t\t(xy 47.8 22.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 48.9 21.4)\n\t\t\t\t(xy 50.4 21.4)\n\t\t\t\t(xy 50.4 21.5)\n\t\t\t\t(xy 48.9 21.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.5)\n\t\t\t\t(xy 23 21.5)\n\t\t\t\t(xy 23 21.6)\n\t\t\t\t(xy 21.6 21.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25 21.5)\n\t\t\t\t(xy 47 21.5)\n\t\t\t\t(xy 47 21.6)\n\t\t\t\t(xy 25 21.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49 21.5)\n\t\t\t\t(xy 50.4 21.5)\n\t\t\t\t(xy 50.4 21.6)\n\t\t\t\t(xy 49 21.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.6)\n\t\t\t\t(xy 22.9 21.6)\n\t\t\t\t(xy 22.9 21.7)\n\t\t\t\t(xy 21.6 21.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.1 21.6)\n\t\t\t\t(xy 46.9 21.6)\n\t\t\t\t(xy 46.9 21.7)\n\t\t\t\t(xy 25.1 21.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.1 21.6)\n\t\t\t\t(xy 50.4 21.6)\n\t\t\t\t(xy 50.4 21.7)\n\t\t\t\t(xy 49.1 21.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.7)\n\t\t\t\t(xy 22.8 21.7)\n\t\t\t\t(xy 22.8 21.9)\n\t\t\t\t(xy 21.6 21.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.2 21.7)\n\t\t\t\t(xy 46.8 21.7)\n\t\t\t\t(xy 46.8 21.9)\n\t\t\t\t(xy 25.2 21.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.2 21.7)\n\t\t\t\t(xy 50.4 21.7)\n\t\t\t\t(xy 50.4 21.9)\n\t\t\t\t(xy 49.2 21.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.9)\n\t\t\t\t(xy 22.7 21.9)\n\t\t\t\t(xy 22.7 22.1)\n\t\t\t\t(xy 21.6 22.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.3 21.9)\n\t\t\t\t(xy 46.7 21.9)\n\t\t\t\t(xy 46.7 22.1)\n\t\t\t\t(xy 25.3 22.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.3 21.9)\n\t\t\t\t(xy 50.4 21.9)\n\t\t\t\t(xy 50.4 22.1)\n\t\t\t\t(xy 49.3 22.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 22.1)\n\t\t\t\t(xy 22.6 22.1)\n\t\t\t\t(xy 22.6 22.3)\n\t\t\t\t(xy 21.6 22.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 22.1)\n\t\t\t\t(xy 46.6 22.1)\n\t\t\t\t(xy 46.6 22.3)\n\t\t\t\t(xy 25.4 22.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.4 22.1)\n\t\t\t\t(xy 50.4 22.1)\n\t\t\t\t(xy 50.4 22.3)\n\t\t\t\t(xy 49.4 22.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 22.3)\n\t\t\t\t(xy 50.4 22.3)\n\t\t\t\t(xy 50.4 22.7)\n\t\t\t\t(xy 21.6 22.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 22.7)\n\t\t\t\t(xy 22.6 22.7)\n\t\t\t\t(xy 22.6 23)\n\t\t\t\t(xy 21.6 23)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 23.8 22.7)\n\t\t\t\t(xy 24.2 22.7)\n\t\t\t\t(xy 24.2 23.9)\n\t\t\t\t(xy 23.8 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 22.7)\n\t\t\t\t(xy 46.6 22.7)\n\t\t\t\t(xy 46.6 23)\n\t\t\t\t(xy 25.4 23)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 47.8 22.7)\n\t\t\t\t(xy 48.2 22.7)\n\t\t\t\t(xy 48.2 23.9)\n\t\t\t\t(xy 47.8 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.4 22.7)\n\t\t\t\t(xy 50.4 22.7)\n\t\t\t\t(xy 50.4 23)\n\t\t\t\t(xy 49.4 23)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23)\n\t\t\t\t(xy 22.7 23)\n\t\t\t\t(xy 22.7 23.2)\n\t\t\t\t(xy 21.6 23.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.3 23)\n\t\t\t\t(xy 46.7 23)\n\t\t\t\t(xy 46.7 23.2)\n\t\t\t\t(xy 25.3 23.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.3 23)\n\t\t\t\t(xy 50.4 23)\n\t\t\t\t(xy 50.4 23.2)\n\t\t\t\t(xy 49.3 23.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.2)\n\t\t\t\t(xy 22.8 23.2)\n\t\t\t\t(xy 22.8 23.4)\n\t\t\t\t(xy 21.6 23.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.2 23.2)\n\t\t\t\t(xy 46.8 23.2)\n\t\t\t\t(xy 46.8 23.4)\n\t\t\t\t(xy 25.2 23.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.2 23.2)\n\t\t\t\t(xy 50.4 23.2)\n\t\t\t\t(xy 50.4 23.4)\n\t\t\t\t(xy 49.2 23.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.4)\n\t\t\t\t(xy 22.9 23.4)\n\t\t\t\t(xy 22.9 23.5)\n\t\t\t\t(xy 21.6 23.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.1 23.4)\n\t\t\t\t(xy 46.9 23.4)\n\t\t\t\t(xy 46.9 23.5)\n\t\t\t\t(xy 25.1 23.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.1 23.4)\n\t\t\t\t(xy 50.4 23.4)\n\t\t\t\t(xy 50.4 23.5)\n\t\t\t\t(xy 49.1 23.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.5)\n\t\t\t\t(xy 23 23.5)\n\t\t\t\t(xy 23 23.6)\n\t\t\t\t(xy 21.6 23.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25 23.5)\n\t\t\t\t(xy 47 23.5)\n\t\t\t\t(xy 47 23.6)\n\t\t\t\t(xy 25 23.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49 23.5)\n\t\t\t\t(xy 50.4 23.5)\n\t\t\t\t(xy 50.4 23.6)\n\t\t\t\t(xy 49 23.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.6)\n\t\t\t\t(xy 23.1 23.6)\n\t\t\t\t(xy 23.1 23.7)\n\t\t\t\t(xy 21.6 23.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 24.9 23.6)\n\t\t\t\t(xy 39.8 23.6)\n\t\t\t\t(xy 39.8 23.7)\n\t\t\t\t(xy 24.9 23.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.2 23.6)\n\t\t\t\t(xy 47.1 23.6)\n\t\t\t\t(xy 47.1 23.7)\n\t\t\t\t(xy 40.2 23.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 48.9 23.6)\n\t\t\t\t(xy 50.4 23.6)\n\t\t\t\t(xy 50.4 23.7)\n\t\t\t\t(xy 48.9 23.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.7)\n\t\t\t\t(xy 23.3 23.7)\n\t\t\t\t(xy 23.3 23.8)\n\t\t\t\t(xy 21.6 23.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 24.7 23.7)\n\t\t\t\t(xy 39.4 23.7)\n\t\t\t\t(xy 39.4 23.8)\n\t\t\t\t(xy 24.7 23.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.6 23.7)\n\t\t\t\t(xy 44.4 23.7)\n\t\t\t\t(xy 44.4 23.8)\n\t\t\t\t(xy 40.6 23.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 44.8 23.7)\n\t\t\t\t(xy 45.2 23.7)\n\t\t\t\t(xy 45.2 24.8)\n\t\t\t\t(xy 44.8 24.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 45.6 23.7)\n\t\t\t\t(xy 47.3 23.7)\n\t\t\t\t(xy 47.3 23.8)\n\t\t\t\t(xy 45.6 23.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 48.7 23.7)\n\t\t\t\t(xy 50.4 23.7)\n\t\t\t\t(xy 50.4 23.8)\n\t\t\t\t(xy 48.7 23.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.8)\n\t\t\t\t(xy 23.5 23.8)\n\t\t\t\t(xy 23.5 23.9)\n\t\t\t\t(xy 21.6 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 24.5 23.8)\n\t\t\t\t(xy 39.3 23.8)\n\t\t\t\t(xy 39.3 23.9)\n\t\t\t\t(xy 24.5 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.7 23.8)\n\t\t\t\t(xy 44.3 23.8)\n\t\t\t\t(xy 44.3 23.9)\n\t\t\t\t(xy 40.7 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 45.7 23.8)\n\t\t\t\t(xy 47.5 23.8)\n\t\t\t\t(xy 47.5 23.9)\n\t\t\t\t(xy 45.7 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 48.5 23.8)\n\t\t\t\t(xy 50.4 23.8)\n\t\t\t\t(xy 50.4 23.9)\n\t\t\t\t(xy 48.5 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.9)\n\t\t\t\t(xy 39.1 23.9)\n\t\t\t\t(xy 39.1 24)\n\t\t\t\t(xy 21.6 24)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.9 23.9)\n\t\t\t\t(xy 44.1 23.9)\n\t\t\t\t(xy 44.1 24)\n\t\t\t\t(xy 40.9 24)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 45.9 23.9)\n\t\t\t\t(xy 50.4 23.9)\n\t\t\t\t(xy 50.4 24)\n\t\t\t\t(xy 45.9 24)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 24)\n\t\t\t\t(xy 39 24)\n\t\t\t\t(xy 39 24.1)\n\t\t\t\t(xy 21.6 24.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41 24)\n\t\t\t\t(xy 44 24)\n\t\t\t\t(xy 44 24.1)\n\t\t\t\t(xy 41 24.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46 24)\n\t\t\t\t(xy 50.4 24)\n\t\t\t\t(xy 50.4 24.1)\n\t\t\t\t(xy 46 24.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 24.1)\n\t\t\t\t(xy 38.9 24.1)\n\t\t\t\t(xy 38.9 24.3)\n\t\t\t\t(xy 21.6 24.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.1 24.1)\n\t\t\t\t(xy 43.9 24.1)\n\t\t\t\t(xy 43.9 24.3)\n\t\t\t\t(xy 41.1 24.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46.1 24.1)\n\t\t\t\t(xy 50.4 24.1)\n\t\t\t\t(xy 50.4 24.3)\n\t\t\t\t(xy 46.1 24.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 24.3)\n\t\t\t\t(xy 38.8 24.3)\n\t\t\t\t(xy 38.8 24.4)\n\t\t\t\t(xy 21.6 24.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.2 24.3)\n\t\t\t\t(xy 43.8 24.3)\n\t\t\t\t(xy 43.8 24.4)\n\t\t\t\t(xy 41.2 24.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46.2 24.3)\n\t\t\t\t(xy 50.4 24.3)\n\t\t\t\t(xy 50.4 24.4)\n\t\t\t\t(xy 46.2 24.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 24.4)\n\t\t\t\t(xy 38.7 24.4)\n\t\t\t\t(xy 38.7 24.8)\n\t\t\t\t(xy 21.6 24.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.3 24.4)\n\t\t\t\t(xy 43.7 24.4)\n\t\t\t\t(xy 43.7 24.8)\n\t\t\t\t(xy 41.3 24.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46.3 24.4)\n\t\t\t\t(xy 50.4 24.4)\n\t\t\t\t(xy 50.4 24.8)\n\t\t\t\t(xy 46.3 24.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 24.8)\n\t\t\t\t(xy 38.6 24.8)\n\t\t\t\t(xy 38.6 25.2)\n\t\t\t\t(xy 21.6 25.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.4 24.8)\n\t\t\t\t(xy 50.4 24.8)\n\t\t\t\t(xy 50.4 25.2)\n\t\t\t\t(xy 41.4 25.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 25.2)\n\t\t\t\t(xy 38.7 25.2)\n\t\t\t\t(xy 38.7 25.6)\n\t\t\t\t(xy 21.6 25.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.3 25.2)\n\t\t\t\t(xy 43.7 25.2)\n\t\t\t\t(xy 43.7 25.6)\n\t\t\t\t(xy 41.3 25.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 44.8 25.2)\n\t\t\t\t(xy 45.2 25.2)\n\t\t\t\t(xy 45.2 26.3)\n\t\t\t\t(xy 44.8 26.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46.3 25.2)\n\t\t\t\t(xy 50.4 25.2)\n\t\t\t\t(xy 50.4 25.6)\n\t\t\t\t(xy 46.3 25.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 25.6)\n\t\t\t\t(xy 38.8 25.6)\n\t\t\t\t(xy 38.8 25.7)\n\t\t\t\t(xy 21.6 25.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.2 25.6)\n\t\t\t\t(xy 43.8 25.6)\n\t\t\t\t(xy 43.8 25.7)\n\t\t\t\t(xy 41.2 25.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46.2 25.6)\n\t\t\t\t(xy 50.4 25.6)\n\t\t\t\t(xy 50.4 25.7)\n\t\t\t\t(xy 46.2 25.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 25.7)\n\t\t\t\t(xy 38.9 25.7)\n\t\t\t\t(xy 38.9 25.9)\n\t\t\t\t(xy 21.6 25.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.1 25.7)\n\t\t\t\t(xy 43.9 25.7)\n\t\t\t\t(xy 43.9 25.9)\n\t\t\t\t(xy 41.1 25.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46.1 25.7)\n\t\t\t\t(xy 50.4 25.7)\n\t\t\t\t(xy 50.4 25.9)\n\t\t\t\t(xy 46.1 25.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 25.9)\n\t\t\t\t(xy 39 25.9)\n\t\t\t\t(xy 39 26)\n\t\t\t\t(xy 21.6 26)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41 25.9)\n\t\t\t\t(xy 44 25.9)\n\t\t\t\t(xy 44 26)\n\t\t\t\t(xy 41 26)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46 25.9)\n\t\t\t\t(xy 50.4 25.9)\n\t\t\t\t(xy 50.4 26)\n\t\t\t\t(xy 46 26)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 26)\n\t\t\t\t(xy 39.1 26)\n\t\t\t\t(xy 39.1 26.1)\n\t\t\t\t(xy 21.6 26.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.9 26)\n\t\t\t\t(xy 44.1 26)\n\t\t\t\t(xy 44.1 26.1)\n\t\t\t\t(xy 40.9 26.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 45.9 26)\n\t\t\t\t(xy 50.4 26)\n\t\t\t\t(xy 50.4 26.1)\n\t\t\t\t(xy 45.9 26.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 26.1)\n\t\t\t\t(xy 39.3 26.1)\n\t\t\t\t(xy 39.3 26.2)\n\t\t\t\t(xy 21.6 26.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.7 26.1)\n\t\t\t\t(xy 44.3 26.1)\n\t\t\t\t(xy 44.3 26.2)\n\t\t\t\t(xy 40.7 26.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 45.7 26.1)\n\t\t\t\t(xy 50.4 26.1)\n\t\t\t\t(xy 50.4 26.2)\n\t\t\t\t(xy 45.7 26.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 26.2)\n\t\t\t\t(xy 39.4 26.2)\n\t\t\t\t(xy 39.4 26.3)\n\t\t\t\t(xy 21.6 26.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.6 26.2)\n\t\t\t\t(xy 44.4 26.2)\n\t\t\t\t(xy 44.4 26.3)\n\t\t\t\t(xy 40.6 26.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 45.6 26.2)\n\t\t\t\t(xy 50.4 26.2)\n\t\t\t\t(xy 50.4 26.3)\n\t\t\t\t(xy 45.6 26.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 26.3)\n\t\t\t\t(xy 39.8 26.3)\n\t\t\t\t(xy 39.8 26.4)\n\t\t\t\t(xy 21.6 26.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.2 26.3)\n\t\t\t\t(xy 50.4 26.3)\n\t\t\t\t(xy 50.4 26.4)\n\t\t\t\t(xy 40.2 26.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 26.4)\n\t\t\t\t(xy 50.4 26.4)\n\t\t\t\t(xy 50.4 28.4)\n\t\t\t\t(xy 21.6 28.4)\n\t\t\t)\n\t\t)\n\t)\n)\n"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "(kicad_pcb\n\t(version 20240108)\n\t(generator \"pcbnew\")\n\t(generator_version \"8.0\")\n\t(general (thickness 1.6) (legacy_teardrops no))\n\t(paper \"A4\")\n\t(layers\n\t\t(0 \"F.Cu\" signal)\n\t\t(31 \"B.Cu\" signal)\n\t\t(34 \"F.Paste\" user)\n\t\t(35 \"B.Paste\" user)\n\t\t(36 \"B.SilkS\" user \"B.Silkscreen\")\n\t\t(37 \"F.SilkS\" user \"F.Silkscreen\")\n\t\t(38 \"B.Mask\" user)\n\t\t(39 \"F.Mask\" user)\n\t\t(44 \"Edge.Cuts\" user)\n\t\t(46 \"B.CrtYd\" user \"B.Courtyard\")\n\t\t(47 \"F.CrtYd\" user \"F.Courtyard\")\n\t\t(48 \"B.Fab\" user)\n\t\t(49 \"F.Fab\" user)\n\t)\n\t(setup\n\t\t(pad_to_mask_clearance 0)\n\t\t(allow_soldermask_bridges_in_footprints no)\n\t\t(pcbplotparams\n\t\t\t(layerselection 0x00010fc_ffffffff)\n\t\t\t(plot_on_all_layers_selection 0x0000000_00000000)\n\t\t\t(outputformat 1)\n\t\t\t(outputdirectory \"gerbers/\")\n\t\t)\n\t)\n\t(net 0 \"\")\n\t(net 1 \"GND\")\n\t(net 2 \"VIN\")\n\t(net 3 \"VOUT\")\n\t(footprint \"Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t\t(at 40 25 0)\n\t\t(property \"Reference\" \"C1\"\n\t\t\t(at 0 -2.5 0)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"{{c}}\"\n\t\t\t(at 0 2.5 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Height\" \"5\"\n\t\t\t(at 0 0 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t)\n\t\t(path \"/"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t\t(attr through_hole)\n\t\t(fp_line\n\t\t\t(start -0.12 -1.37)\n\t\t\t(end 5.12 -1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 5.12 -1.37)\n\t\t\t(end 5.12 1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 5.12 1.37)\n\t\t\t(end -0.12 1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -0.12 1.37)\n\t\t\t(end -0.12 -1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 0 -1.25)\n\t\t\t(end 5 -1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 5 -1.25)\n\t\t\t(end 5 1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 5 1.25)\n\t\t\t(end 0 1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 0 1.25)\n\t\t\t(end 0 -1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.05 -1.5)\n\t\t\t(end 6.05 -1.5)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 6.05 -1.5)\n\t\t\t(end 6.05 1.5)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 6.05 1.5)\n\t\t\t(end -1.05 1.5)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.05 1.5)\n\t\t\t(end -1.05 -1.5)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(pad \"1\" thru_hole circle\n\t\t\t(at 0 0 0)\n\t\t\t(size 1.6 1.6)\n\t\t\t(drill 0.8)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 3 \"VOUT\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t\t(pad \"2\" thru_hole circle\n\t\t\t(at 5 0 0)\n\t\t\t(size 1.6 1.6)\n\t\t\t(drill 0.8)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 1 \"GND\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t)\n\t(footprint \"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t\t(at 24 20 0)\n\t\t(property \"Reference\" \"J1\"\n\t\t\t(at 0 -2.5 0)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"Conn_01x02\"\n\t\t\t(at 0 2.5 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Height\" \"2.5\"\n\t\t\t(at 0 0 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t)\n\t\t(path \"/"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t\t(attr through_hole)\n\t\t(fp_line\n\t\t\t(start -1.33 1.27)\n\t\t\t(end 1.33 1.27)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.33 1.27)\n\t\t\t(end 1.33 3.87)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.33 3.87)\n\t\t\t(end -1.33 3.87)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.33 3.87)\n\t\t\t(end -1.33 1.27)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.27 -1.27)\n\t\t\t(end 1.27 -1.27)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.27 -1.27)\n\t\t\t(end 1.27 3.81)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.27 3.81)\n\t\t\t(end -1.27 3.81)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.27 3.81)\n\t\t\t(end -1.27 -1.27)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.8 -1.8)\n\t\t\t(end 1.8 -1.8)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.8 -1.8)\n\t\t\t(end 1.8 4.34)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.8 4.34)\n\t\t\t(end -1.8 4.34)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.8 4.34)\n\t\t\t(end -1.8 -1.8)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(pad \"1\" thru_hole rect\n\t\t\t(at 0 0 0)\n\t\t\t(size 1.7 1.7)\n\t\t\t(drill 1)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 2 \"VIN\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t\t(pad \"2\" thru_hole oval\n\t\t\t(at 0 2.54 0)\n\t\t\t(size 1.7 1.7)\n\t\t\t(drill 1)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 1 \"GND\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t)\n\t(footprint \"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t\t(at 48 20 0)\n\t\t(property \"Reference\" \"J2\"\n\t\t\t(at 0 -2.5 0)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"Conn_01x02\"\n\t\t\t(at 0 2.5 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Height\" \"2.5\"\n\t\t\t(at 0 0 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t)\n\t\t(path \"/"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t\t(attr through_hole)\n\t\t(fp_line\n\t\t\t(start -1.33 1.27)\n\t\t\t(end 1.33 1.27)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.33 1.27)\n\t\t\t(end 1.33 3.87)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.33 3.87)\n\t\t\t(end -1.33 3.87)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.33 3.87)\n\t\t\t(end -1.33 1.27)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.27 -1.27)\n\t\t\t(end 1.27 -1.27)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.27 -1.27)\n\t\t\t(end 1.27 3.81)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.27 3.81)\n\t\t\t(end -1.27 3.81)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.27 3.81)\n\t\t\t(end -1.27 -1.27)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.8 -1.8)\n\t\t\t(end 1.8 -1.8)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.8 -1.8)\n\t\t\t(end 1.8 4.34)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.8 4.34)\n\t\t\t(end -1.8 4.34)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.8 4.34)\n\t\t\t(end -1.8 -1.8)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(pad \"1\" thru_hole rect\n\t\t\t(at 0 0 0)\n\t\t\t(size 1.7 1.7)\n\t\t\t(drill 1)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 3 \"VOUT\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t\t(pad \"2\" thru_hole oval\n\t\t\t(at 0 2.54 0)\n\t\t\t(size 1.7 1.7)\n\t\t\t(drill 1)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 1 \"GND\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t)\n\t(footprint \"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t\t(at 28 20 0)\n\t\t(property \"Reference\" \"R1\"\n\t\t\t(at 0 -2.5 0)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"{{r}}\"\n\t\t\t(at 0 2.5 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(effects\n\t\t\t\t(font (size 1 1) (thickness 0.15))\n\t\t\t)\n\t\t)\n\t\t(property \"Height\" \"2.5\"\n\t\t\t(at 0 0 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t)\n\t\t(path \"/"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t\t(attr through_hole)\n\t\t(fp_line\n\t\t\t(start 1.81 -1.37)\n\t\t\t(end 8.35 -1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 8.35 -1.37)\n\t\t\t(end 8.35 1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 8.35 1.37)\n\t\t\t(end 1.81 1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.81 1.37)\n\t\t\t(end 1.81 -1.37)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.04 0)\n\t\t\t(end 1.81 0)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 9.12 0)\n\t\t\t(end 8.35 0)\n\t\t\t(stroke (width 0.12) (type solid))\n\t\t\t(layer \"F.SilkS\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.93 -1.25)\n\t\t\t(end 8.23 -1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 8.23 -1.25)\n\t\t\t(end 8.23 1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 8.23 1.25)\n\t\t\t(end 1.93 1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 1.93 1.25)\n\t\t\t(end 1.93 -1.25)\n\t\t\t(stroke (width 0.1) (type solid))\n\t\t\t(layer \"F.Fab\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.05 -1.62)\n\t\t\t(end 11.21 -1.62)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 11.21 -1.62)\n\t\t\t(end 11.21 1.62)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start 11.21 1.62)\n\t\t\t(end -1.05 1.62)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -1.05 1.62)\n\t\t\t(end -1.05 -1.62)\n\t\t\t(stroke (width 0.05) (type solid))\n\t\t\t(layer \"F.CrtYd\")\n\t\t)\n\t\t(pad \"1\" thru_hole circle\n\t\t\t(at 0 0 0)\n\t\t\t(size 1.6 1.6)\n\t\t\t(drill 0.8)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 2 \"VIN\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t\t(pad \"2\" thru_hole oval\n\t\t\t(at 10.16 0 0)\n\t\t\t(size 1.6 1.6)\n\t\t\t(drill 0.8)\n\t\t\t(layers \"*.Cu\" \"*.Mask\")\n\t\t\t(net 3 \"VOUT\")\n\t\t\t(pintype \"passive\")\n\t\t)\n\t)\n\t(gr_rect\n\t\t(start 21 16)\n\t\t(end 51 29)\n\t\t(stroke (width 0.05) (type default))\n\t\t(fill none)\n\t\t(layer \"Edge.Cuts\")\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t)\n\t(segment\n\t\t(start 24 20)\n\t\t(end 28 20)\n\t\t(width 0.25)\n\t\t(layer \"F.Cu\")\n\t\t(net 2)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t)\n\t(segment\n\t\t(start 38.16 20)\n\t\t(end 48 20)\n\t\t(width 0.25)\n\t\t(layer \"F.Cu\")\n\t\t(net 3)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t)\n\t(segment\n\t\t(start 40 25)\n\t\t(end 40 21.84)\n\t\t(width 0.25)\n\t\t(layer \"F.Cu\")\n\t\t(net 3)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t)\n\t(segment\n\t\t(start 40 21.84)\n\t\t(end 38.16 20)\n\t\t(width 0.25)\n\t\t(layer \"F.Cu\")\n\t\t(net 3)\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t)\n\t(zone\n\t\t(net 1)\n\t\t(net_name \"GND\")\n\t\t(layer \"B.Cu\")\n\t\t(uuid \""
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/{{project}}.kicad_pcb",
+    "text": "\")\n\t\t(hatch edge 0.5)\n\t\t(connect_pads (clearance 0.5))\n\t\t(min_thickness 0.25)\n\t\t(filled_areas_thickness no)\n\t\t(fill yes (thermal_gap 0.5) (thermal_bridge_width 0.5))\n\t\t(polygon\n\t\t\t(pts\n\t\t\t\t(xy 21.5 16.5)\n\t\t\t\t(xy 50.5 16.5)\n\t\t\t\t(xy 50.5 28.5)\n\t\t\t\t(xy 21.5 28.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 16.6)\n\t\t\t\t(xy 50.4 16.6)\n\t\t\t\t(xy 50.4 18.6)\n\t\t\t\t(xy 21.6 18.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 18.6)\n\t\t\t\t(xy 22.9 18.6)\n\t\t\t\t(xy 22.9 18.7)\n\t\t\t\t(xy 21.6 18.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.1 18.6)\n\t\t\t\t(xy 27.8 18.6)\n\t\t\t\t(xy 27.8 18.7)\n\t\t\t\t(xy 25.1 18.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.2 18.6)\n\t\t\t\t(xy 37.9 18.6)\n\t\t\t\t(xy 37.9 18.7)\n\t\t\t\t(xy 28.2 18.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 38.4 18.6)\n\t\t\t\t(xy 46.9 18.6)\n\t\t\t\t(xy 46.9 18.7)\n\t\t\t\t(xy 38.4 18.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.1 18.6)\n\t\t\t\t(xy 50.4 18.6)\n\t\t\t\t(xy 50.4 18.7)\n\t\t\t\t(xy 49.1 18.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 18.7)\n\t\t\t\t(xy 22.7 18.7)\n\t\t\t\t(xy 22.7 18.9)\n\t\t\t\t(xy 21.6 18.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.3 18.7)\n\t\t\t\t(xy 27.4 18.7)\n\t\t\t\t(xy 27.4 18.8)\n\t\t\t\t(xy 25.3 18.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.6 18.7)\n\t\t\t\t(xy 37.6 18.7)\n\t\t\t\t(xy 37.6 18.8)\n\t\t\t\t(xy 28.6 18.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 38.7 18.7)\n\t\t\t\t(xy 46.7 18.7)\n\t\t\t\t(xy 46.7 18.8)\n\t\t\t\t(xy 38.7 18.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.3 18.7)\n\t\t\t\t(xy 50.4 18.7)\n\t\t\t\t(xy 50.4 18.9)\n\t\t\t\t(xy 49.3 18.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.3 18.8)\n\t\t\t\t(xy 27.3 18.8)\n\t\t\t\t(xy 27.3 18.9)\n\t\t\t\t(xy 25.3 18.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.7 18.8)\n\t\t\t\t(xy 37.4 18.8)\n\t\t\t\t(xy 37.4 18.9)\n\t\t\t\t(xy 28.7 18.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 38.9 18.8)\n\t\t\t\t(xy 46.7 18.8)\n\t\t\t\t(xy 46.7 18.9)\n\t\t\t\t(xy 38.9 18.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 18.9)\n\t\t\t\t(xy 22.6 18.9)\n\t\t\t\t(xy 22.6 21.1)\n\t\t\t\t(xy 21.6 21.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 18.9)\n\t\t\t\t(xy 27.1 18.9)\n\t\t\t\t(xy 27.1 19)\n\t\t\t\t(xy 25.4 19)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.9 18.9)\n\t\t\t\t(xy 37.3 18.9)\n\t\t\t\t(xy 37.3 19)\n\t\t\t\t(xy 28.9 19)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39 18.9)\n\t\t\t\t(xy 46.6 18.9)\n\t\t\t\t(xy 46.6 19)\n\t\t\t\t(xy 39 19)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.4 18.9)\n\t\t\t\t(xy 50.4 18.9)\n\t\t\t\t(xy 50.4 21.1)\n\t\t\t\t(xy 49.4 21.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 19)\n\t\t\t\t(xy 27 19)\n\t\t\t\t(xy 27 19.1)\n\t\t\t\t(xy 25.4 19.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29 19)\n\t\t\t\t(xy 37.2 19)\n\t\t\t\t(xy 37.2 19.1)\n\t\t\t\t(xy 29 19.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.1 19)\n\t\t\t\t(xy 46.6 19)\n\t\t\t\t(xy 46.6 19.1)\n\t\t\t\t(xy 39.1 19.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 19.1)\n\t\t\t\t(xy 26.9 19.1)\n\t\t\t\t(xy 26.9 19.3)\n\t\t\t\t(xy 25.4 19.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.1 19.1)\n\t\t\t\t(xy 37.1 19.1)\n\t\t\t\t(xy 37.1 19.2)\n\t\t\t\t(xy 29.1 19.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.2 19.1)\n\t\t\t\t(xy 46.6 19.1)\n\t\t\t\t(xy 46.6 19.2)\n\t\t\t\t(xy 39.2 19.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.1 19.2)\n\t\t\t\t(xy 37 19.2)\n\t\t\t\t(xy 37 19.3)\n\t\t\t\t(xy 29.1 19.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.3 19.2)\n\t\t\t\t(xy 46.6 19.2)\n\t\t\t\t(xy 46.6 19.3)\n\t\t\t\t(xy 39.3 19.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 19.3)\n\t\t\t\t(xy 26.8 19.3)\n\t\t\t\t(xy 26.8 19.4)\n\t\t\t\t(xy 25.4 19.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.2 19.3)\n\t\t\t\t(xy 37 19.3)\n\t\t\t\t(xy 37 19.4)\n\t\t\t\t(xy 29.2 19.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.4 19.3)\n\t\t\t\t(xy 46.6 19.3)\n\t\t\t\t(xy 46.6 19.5)\n\t\t\t\t(xy 39.4 19.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 19.4)\n\t\t\t\t(xy 26.7 19.4)\n\t\t\t\t(xy 26.7 19.8)\n\t\t\t\t(xy 25.4 19.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.3 19.4)\n\t\t\t\t(xy 36.9 19.4)\n\t\t\t\t(xy 36.9 19.6)\n\t\t\t\t(xy 29.3 19.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.5 19.5)\n\t\t\t\t(xy 46.6 19.5)\n\t\t\t\t(xy 46.6 20.5)\n\t\t\t\t(xy 39.5 20.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.3 19.6)\n\t\t\t\t(xy 36.8 19.6)\n\t\t\t\t(xy 36.8 19.8)\n\t\t\t\t(xy 29.3 19.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 19.8)\n\t\t\t\t(xy 26.6 19.8)\n\t\t\t\t(xy 26.6 20.2)\n\t\t\t\t(xy 25.4 20.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.4 19.8)\n\t\t\t\t(xy 36.8 19.8)\n\t\t\t\t(xy 36.8 20.2)\n\t\t\t\t(xy 29.4 20.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 20.2)\n\t\t\t\t(xy 26.7 20.2)\n\t\t\t\t(xy 26.7 20.6)\n\t\t\t\t(xy 25.4 20.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.3 20.2)\n\t\t\t\t(xy 36.8 20.2)\n\t\t\t\t(xy 36.8 20.4)\n\t\t\t\t(xy 29.3 20.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.3 20.4)\n\t\t\t\t(xy 36.9 20.4)\n\t\t\t\t(xy 36.9 20.6)\n\t\t\t\t(xy 29.3 20.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.4 20.5)\n\t\t\t\t(xy 46.6 20.5)\n\t\t\t\t(xy 46.6 20.7)\n\t\t\t\t(xy 39.4 20.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 20.6)\n\t\t\t\t(xy 26.8 20.6)\n\t\t\t\t(xy 26.8 20.7)\n\t\t\t\t(xy 25.4 20.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.2 20.6)\n\t\t\t\t(xy 37 20.6)\n\t\t\t\t(xy 37 20.7)\n\t\t\t\t(xy 29.2 20.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 20.7)\n\t\t\t\t(xy 26.9 20.7)\n\t\t\t\t(xy 26.9 20.9)\n\t\t\t\t(xy 25.4 20.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.1 20.7)\n\t\t\t\t(xy 37 20.7)\n\t\t\t\t(xy 37 20.8)\n\t\t\t\t(xy 29.1 20.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.3 20.7)\n\t\t\t\t(xy 46.6 20.7)\n\t\t\t\t(xy 46.6 20.8)\n\t\t\t\t(xy 39.3 20.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29.1 20.8)\n\t\t\t\t(xy 37.1 20.8)\n\t\t\t\t(xy 37.1 20.9)\n\t\t\t\t(xy 29.1 20.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.2 20.8)\n\t\t\t\t(xy 46.6 20.8)\n\t\t\t\t(xy 46.6 20.9)\n\t\t\t\t(xy 39.2 20.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 20.9)\n\t\t\t\t(xy 27 20.9)\n\t\t\t\t(xy 27 21)\n\t\t\t\t(xy 25.4 21)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 29 20.9)\n\t\t\t\t(xy 37.2 20.9)\n\t\t\t\t(xy 37.2 21)\n\t\t\t\t(xy 29 21)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39.1 20.9)\n\t\t\t\t(xy 46.6 20.9)\n\t\t\t\t(xy 46.6 21)\n\t\t\t\t(xy 39.1 21)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 21)\n\t\t\t\t(xy 27.1 21)\n\t\t\t\t(xy 27.1 21.1)\n\t\t\t\t(xy 25.4 21.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.9 21)\n\t\t\t\t(xy 37.3 21)\n\t\t\t\t(xy 37.3 21.1)\n\t\t\t\t(xy 28.9 21.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 39 21)\n\t\t\t\t(xy 46.6 21)\n\t\t\t\t(xy 46.6 21.1)\n\t\t\t\t(xy 39 21.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.1)\n\t\t\t\t(xy 22.7 21.1)\n\t\t\t\t(xy 22.7 21.3)\n\t\t\t\t(xy 21.6 21.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.3 21.1)\n\t\t\t\t(xy 27.3 21.1)\n\t\t\t\t(xy 27.3 21.2)\n\t\t\t\t(xy 25.3 21.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.7 21.1)\n\t\t\t\t(xy 37.4 21.1)\n\t\t\t\t(xy 37.4 21.2)\n\t\t\t\t(xy 28.7 21.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 38.9 21.1)\n\t\t\t\t(xy 46.7 21.1)\n\t\t\t\t(xy 46.7 21.2)\n\t\t\t\t(xy 38.9 21.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.3 21.1)\n\t\t\t\t(xy 50.4 21.1)\n\t\t\t\t(xy 50.4 21.3)\n\t\t\t\t(xy 49.3 21.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.3 21.2)\n\t\t\t\t(xy 27.4 21.2)\n\t\t\t\t(xy 27.4 21.3)\n\t\t\t\t(xy 25.3 21.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.6 21.2)\n\t\t\t\t(xy 37.6 21.2)\n\t\t\t\t(xy 37.6 21.3)\n\t\t\t\t(xy 28.6 21.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 38.7 21.2)\n\t\t\t\t(xy 46.7 21.2)\n\t\t\t\t(xy 46.7 21.3)\n\t\t\t\t(xy 38.7 21.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.3)\n\t\t\t\t(xy 22.9 21.3)\n\t\t\t\t(xy 22.9 21.4)\n\t\t\t\t(xy 21.6 21.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.1 21.3)\n\t\t\t\t(xy 27.8 21.3)\n\t\t\t\t(xy 27.8 21.4)\n\t\t\t\t(xy 25.1 21.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 28.2 21.3)\n\t\t\t\t(xy 37.9 21.3)\n\t\t\t\t(xy 37.9 21.4)\n\t\t\t\t(xy 28.2 21.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 38.4 21.3)\n\t\t\t\t(xy 46.9 21.3)\n\t\t\t\t(xy 46.9 21.4)\n\t\t\t\t(xy 38.4 21.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.1 21.3)\n\t\t\t\t(xy 50.4 21.3)\n\t\t\t\t(xy 50.4 21.4)\n\t\t\t\t(xy 49.1 21.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.4)\n\t\t\t\t(xy 23.1 21.4)\n\t\t\t\t(xy 23.1 21.5)\n\t\t\t\t(xy 21.6 21.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 23.8 21.4)\n\t\t\t\t(xy 24.2 21.4)\n\t\t\t\t(xy 24.2 22.3)\n\t\t\t\t(xy 23.8 22.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 24.9 21.4)\n\t\t\t\t(xy 47.1 21.4)\n\t\t\t\t(xy 47.1 21.5)\n\t\t\t\t(xy 24.9 21.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 47.8 21.4)\n\t\t\t\t(xy 48.2 21.4)\n\t\t\t\t(xy 48.2 22.3)\n\t\t\t\t(xy 47.8 22.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 48.9 21.4)\n\t\t\t\t(xy 50.4 21.4)\n\t\t\t\t(xy 50.4 21.5)\n\t\t\t\t(xy 48.9 21.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.5)\n\t\t\t\t(xy 23 21.5)\n\t\t\t\t(xy 23 21.6)\n\t\t\t\t(xy 21.6 21.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25 21.5)\n\t\t\t\t(xy 47 21.5)\n\t\t\t\t(xy 47 21.6)\n\t\t\t\t(xy 25 21.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49 21.5)\n\t\t\t\t(xy 50.4 21.5)\n\t\t\t\t(xy 50.4 21.6)\n\t\t\t\t(xy 49 21.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.6)\n\t\t\t\t(xy 22.9 21.6)\n\t\t\t\t(xy 22.9 21.7)\n\t\t\t\t(xy 21.6 21.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.1 21.6)\n\t\t\t\t(xy 46.9 21.6)\n\t\t\t\t(xy 46.9 21.7)\n\t\t\t\t(xy 25.1 21.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.1 21.6)\n\t\t\t\t(xy 50.4 21.6)\n\t\t\t\t(xy 50.4 21.7)\n\t\t\t\t(xy 49.1 21.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.7)\n\t\t\t\t(xy 22.8 21.7)\n\t\t\t\t(xy 22.8 21.9)\n\t\t\t\t(xy 21.6 21.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.2 21.7)\n\t\t\t\t(xy 46.8 21.7)\n\t\t\t\t(xy 46.8 21.9)\n\t\t\t\t(xy 25.2 21.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.2 21.7)\n\t\t\t\t(xy 50.4 21.7)\n\t\t\t\t(xy 50.4 21.9)\n\t\t\t\t(xy 49.2 21.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 21.9)\n\t\t\t\t(xy 22.7 21.9)\n\t\t\t\t(xy 22.7 22.1)\n\t\t\t\t(xy 21.6 22.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.3 21.9)\n\t\t\t\t(xy 46.7 21.9)\n\t\t\t\t(xy 46.7 22.1)\n\t\t\t\t(xy 25.3 22.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.3 21.9)\n\t\t\t\t(xy 50.4 21.9)\n\t\t\t\t(xy 50.4 22.1)\n\t\t\t\t(xy 49.3 22.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 22.1)\n\t\t\t\t(xy 22.6 22.1)\n\t\t\t\t(xy 22.6 22.3)\n\t\t\t\t(xy 21.6 22.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 22.1)\n\t\t\t\t(xy 46.6 22.1)\n\t\t\t\t(xy 46.6 22.3)\n\t\t\t\t(xy 25.4 22.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.4 22.1)\n\t\t\t\t(xy 50.4 22.1)\n\t\t\t\t(xy 50.4 22.3)\n\t\t\t\t(xy 49.4 22.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 22.3)\n\t\t\t\t(xy 50.4 22.3)\n\t\t\t\t(xy 50.4 22.7)\n\t\t\t\t(xy 21.6 22.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 22.7)\n\t\t\t\t(xy 22.6 22.7)\n\t\t\t\t(xy 22.6 23)\n\t\t\t\t(xy 21.6 23)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 23.8 22.7)\n\t\t\t\t(xy 24.2 22.7)\n\t\t\t\t(xy 24.2 23.9)\n\t\t\t\t(xy 23.8 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.4 22.7)\n\t\t\t\t(xy 46.6 22.7)\n\t\t\t\t(xy 46.6 23)\n\t\t\t\t(xy 25.4 23)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 47.8 22.7)\n\t\t\t\t(xy 48.2 22.7)\n\t\t\t\t(xy 48.2 23.9)\n\t\t\t\t(xy 47.8 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.4 22.7)\n\t\t\t\t(xy 50.4 22.7)\n\t\t\t\t(xy 50.4 23)\n\t\t\t\t(xy 49.4 23)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23)\n\t\t\t\t(xy 22.7 23)\n\t\t\t\t(xy 22.7 23.2)\n\t\t\t\t(xy 21.6 23.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.3 23)\n\t\t\t\t(xy 46.7 23)\n\t\t\t\t(xy 46.7 23.2)\n\t\t\t\t(xy 25.3 23.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.3 23)\n\t\t\t\t(xy 50.4 23)\n\t\t\t\t(xy 50.4 23.2)\n\t\t\t\t(xy 49.3 23.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.2)\n\t\t\t\t(xy 22.8 23.2)\n\t\t\t\t(xy 22.8 23.4)\n\t\t\t\t(xy 21.6 23.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.2 23.2)\n\t\t\t\t(xy 46.8 23.2)\n\t\t\t\t(xy 46.8 23.4)\n\t\t\t\t(xy 25.2 23.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.2 23.2)\n\t\t\t\t(xy 50.4 23.2)\n\t\t\t\t(xy 50.4 23.4)\n\t\t\t\t(xy 49.2 23.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.4)\n\t\t\t\t(xy 22.9 23.4)\n\t\t\t\t(xy 22.9 23.5)\n\t\t\t\t(xy 21.6 23.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25.1 23.4)\n\t\t\t\t(xy 46.9 23.4)\n\t\t\t\t(xy 46.9 23.5)\n\t\t\t\t(xy 25.1 23.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49.1 23.4)\n\t\t\t\t(xy 50.4 23.4)\n\t\t\t\t(xy 50.4 23.5)\n\t\t\t\t(xy 49.1 23.5)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.5)\n\t\t\t\t(xy 23 23.5)\n\t\t\t\t(xy 23 23.6)\n\t\t\t\t(xy 21.6 23.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 25 23.5)\n\t\t\t\t(xy 47 23.5)\n\t\t\t\t(xy 47 23.6)\n\t\t\t\t(xy 25 23.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 49 23.5)\n\t\t\t\t(xy 50.4 23.5)\n\t\t\t\t(xy 50.4 23.6)\n\t\t\t\t(xy 49 23.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.6)\n\t\t\t\t(xy 23.1 23.6)\n\t\t\t\t(xy 23.1 23.7)\n\t\t\t\t(xy 21.6 23.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 24.9 23.6)\n\t\t\t\t(xy 39.8 23.6)\n\t\t\t\t(xy 39.8 23.7)\n\t\t\t\t(xy 24.9 23.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.2 23.6)\n\t\t\t\t(xy 47.1 23.6)\n\t\t\t\t(xy 47.1 23.7)\n\t\t\t\t(xy 40.2 23.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 48.9 23.6)\n\t\t\t\t(xy 50.4 23.6)\n\t\t\t\t(xy 50.4 23.7)\n\t\t\t\t(xy 48.9 23.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.7)\n\t\t\t\t(xy 23.3 23.7)\n\t\t\t\t(xy 23.3 23.8)\n\t\t\t\t(xy 21.6 23.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 24.7 23.7)\n\t\t\t\t(xy 39.4 23.7)\n\t\t\t\t(xy 39.4 23.8)\n\t\t\t\t(xy 24.7 23.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.6 23.7)\n\t\t\t\t(xy 44.4 23.7)\n\t\t\t\t(xy 44.4 23.8)\n\t\t\t\t(xy 40.6 23.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 44.8 23.7)\n\t\t\t\t(xy 45.2 23.7)\n\t\t\t\t(xy 45.2 24.8)\n\t\t\t\t(xy 44.8 24.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 45.6 23.7)\n\t\t\t\t(xy 47.3 23.7)\n\t\t\t\t(xy 47.3 23.8)\n\t\t\t\t(xy 45.6 23.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 48.7 23.7)\n\t\t\t\t(xy 50.4 23.7)\n\t\t\t\t(xy 50.4 23.8)\n\t\t\t\t(xy 48.7 23.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.8)\n\t\t\t\t(xy 23.5 23.8)\n\t\t\t\t(xy 23.5 23.9)\n\t\t\t\t(xy 21.6 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 24.5 23.8)\n\t\t\t\t(xy 39.3 23.8)\n\t\t\t\t(xy 39.3 23.9)\n\t\t\t\t(xy 24.5 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.7 23.8)\n\t\t\t\t(xy 44.3 23.8)\n\t\t\t\t(xy 44.3 23.9)\n\t\t\t\t(xy 40.7 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 45.7 23.8)\n\t\t\t\t(xy 47.5 23.8)\n\t\t\t\t(xy 47.5 23.9)\n\t\t\t\t(xy 45.7 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 48.5 23.8)\n\t\t\t\t(xy 50.4 23.8)\n\t\t\t\t(xy 50.4 23.9)\n\t\t\t\t(xy 48.5 23.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 23.9)\n\t\t\t\t(xy 39.1 23.9)\n\t\t\t\t(xy 39.1 24)\n\t\t\t\t(xy 21.6 24)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.9 23.9)\n\t\t\t\t(xy 44.1 23.9)\n\t\t\t\t(xy 44.1 24)\n\t\t\t\t(xy 40.9 24)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 45.9 23.9)\n\t\t\t\t(xy 50.4 23.9)\n\t\t\t\t(xy 50.4 24)\n\t\t\t\t(xy 45.9 24)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 24)\n\t\t\t\t(xy 39 24)\n\t\t\t\t(xy 39 24.1)\n\t\t\t\t(xy 21.6 24.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41 24)\n\t\t\t\t(xy 44 24)\n\t\t\t\t(xy 44 24.1)\n\t\t\t\t(xy 41 24.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46 24)\n\t\t\t\t(xy 50.4 24)\n\t\t\t\t(xy 50.4 24.1)\n\t\t\t\t(xy 46 24.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 24.1)\n\t\t\t\t(xy 38.9 24.1)\n\t\t\t\t(xy 38.9 24.3)\n\t\t\t\t(xy 21.6 24.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.1 24.1)\n\t\t\t\t(xy 43.9 24.1)\n\t\t\t\t(xy 43.9 24.3)\n\t\t\t\t(xy 41.1 24.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46.1 24.1)\n\t\t\t\t(xy 50.4 24.1)\n\t\t\t\t(xy 50.4 24.3)\n\t\t\t\t(xy 46.1 24.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 24.3)\n\t\t\t\t(xy 38.8 24.3)\n\t\t\t\t(xy 38.8 24.4)\n\t\t\t\t(xy 21.6 24.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.2 24.3)\n\t\t\t\t(xy 43.8 24.3)\n\t\t\t\t(xy 43.8 24.4)\n\t\t\t\t(xy 41.2 24.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46.2 24.3)\n\t\t\t\t(xy 50.4 24.3)\n\t\t\t\t(xy 50.4 24.4)\n\t\t\t\t(xy 46.2 24.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 24.4)\n\t\t\t\t(xy 38.7 24.4)\n\t\t\t\t(xy 38.7 24.8)\n\t\t\t\t(xy 21.6 24.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.3 24.4)\n\t\t\t\t(xy 43.7 24.4)\n\t\t\t\t(xy 43.7 24.8)\n\t\t\t\t(xy 41.3 24.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46.3 24.4)\n\t\t\t\t(xy 50.4 24.4)\n\t\t\t\t(xy 50.4 24.8)\n\t\t\t\t(xy 46.3 24.8)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 24.8)\n\t\t\t\t(xy 38.6 24.8)\n\t\t\t\t(xy 38.6 25.2)\n\t\t\t\t(xy 21.6 25.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.4 24.8)\n\t\t\t\t(xy 50.4 24.8)\n\t\t\t\t(xy 50.4 25.2)\n\t\t\t\t(xy 41.4 25.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 25.2)\n\t\t\t\t(xy 38.7 25.2)\n\t\t\t\t(xy 38.7 25.6)\n\t\t\t\t(xy 21.6 25.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.3 25.2)\n\t\t\t\t(xy 43.7 25.2)\n\t\t\t\t(xy 43.7 25.6)\n\t\t\t\t(xy 41.3 25.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 44.8 25.2)\n\t\t\t\t(xy 45.2 25.2)\n\t\t\t\t(xy 45.2 26.3)\n\t\t\t\t(xy 44.8 26.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46.3 25.2)\n\t\t\t\t(xy 50.4 25.2)\n\t\t\t\t(xy 50.4 25.6)\n\t\t\t\t(xy 46.3 25.6)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 25.6)\n\t\t\t\t(xy 38.8 25.6)\n\t\t\t\t(xy 38.8 25.7)\n\t\t\t\t(xy 21.6 25.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.2 25.6)\n\t\t\t\t(xy 43.8 25.6)\n\t\t\t\t(xy 43.8 25.7)\n\t\t\t\t(xy 41.2 25.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46.2 25.6)\n\t\t\t\t(xy 50.4 25.6)\n\t\t\t\t(xy 50.4 25.7)\n\t\t\t\t(xy 46.2 25.7)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 25.7)\n\t\t\t\t(xy 38.9 25.7)\n\t\t\t\t(xy 38.9 25.9)\n\t\t\t\t(xy 21.6 25.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41.1 25.7)\n\t\t\t\t(xy 43.9 25.7)\n\t\t\t\t(xy 43.9 25.9)\n\t\t\t\t(xy 41.1 25.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46.1 25.7)\n\t\t\t\t(xy 50.4 25.7)\n\t\t\t\t(xy 50.4 25.9)\n\t\t\t\t(xy 46.1 25.9)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 25.9)\n\t\t\t\t(xy 39 25.9)\n\t\t\t\t(xy 39 26)\n\t\t\t\t(xy 21.6 26)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 41 25.9)\n\t\t\t\t(xy 44 25.9)\n\t\t\t\t(xy 44 26)\n\t\t\t\t(xy 41 26)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 46 25.9)\n\t\t\t\t(xy 50.4 25.9)\n\t\t\t\t(xy 50.4 26)\n\t\t\t\t(xy 46 26)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 26)\n\t\t\t\t(xy 39.1 26)\n\t\t\t\t(xy 39.1 26.1)\n\t\t\t\t(xy 21.6 26.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.9 26)\n\t\t\t\t(xy 44.1 26)\n\t\t\t\t(xy 44.1 26.1)\n\t\t\t\t(xy 40.9 26.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 45.9 26)\n\t\t\t\t(xy 50.4 26)\n\t\t\t\t(xy 50.4 26.1)\n\t\t\t\t(xy 45.9 26.1)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 26.1)\n\t\t\t\t(xy 39.3 26.1)\n\t\t\t\t(xy 39.3 26.2)\n\t\t\t\t(xy 21.6 26.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.7 26.1)\n\t\t\t\t(xy 44.3 26.1)\n\t\t\t\t(xy 44.3 26.2)\n\t\t\t\t(xy 40.7 26.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 45.7 26.1)\n\t\t\t\t(xy 50.4 26.1)\n\t\t\t\t(xy 50.4 26.2)\n\t\t\t\t(xy 45.7 26.2)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 26.2)\n\t\t\t\t(xy 39.4 26.2)\n\t\t\t\t(xy 39.4 26.3)\n\t\t\t\t(xy 21.6 26.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.6 26.2)\n\t\t\t\t(xy 44.4 26.2)\n\t\t\t\t(xy 44.4 26.3)\n\t\t\t\t(xy 40.6 26.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 45.6 26.2)\n\t\t\t\t(xy 50.4 26.2)\n\t\t\t\t(xy 50.4 26.3)\n\t\t\t\t(xy 45.6 26.3)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 26.3)\n\t\t\t\t(xy 39.8 26.3)\n\t\t\t\t(xy 39.8 26.4)\n\t\t\t\t(xy 21.6 26.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 40.2 26.3)\n\t\t\t\t(xy 50.4 26.3)\n\t\t\t\t(xy 50.4 26.4)\n\t\t\t\t(xy 40.2 26.4)\n\t\t\t)\n\t\t)\n\t\t(filled_polygon\n\t\t\t(layer \"B.Cu\")\n\t\t\t(pts\n\t\t\t\t(xy 21.6 26.4)\n\t\t\t\t(xy 50.4 26.4)\n\t\t\t\t(xy 50.4 28.4)\n\t\t\t\t(xy 21.6 28.4)\n\t\t\t)\n\t\t)\n\t)\n)\n"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-B_Cu.gbr",
+    "text": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Copper,L2,Bot*%\n%TF.FilePolarity,Positive*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\n%ADD10C,1.600000*%\n%ADD11R,1.700000X1.700000*%\n%ADD12C,1.700000*%\nG04 APERTURE END LIST*\nD10*\nX40000000Y-25000000D03*\nX45000000Y-25000000D03*\nD11*\nX24000000Y-20000000D03*\nD12*\nX24000000Y-22540000D03*\nD11*\nX48000000Y-20000000D03*\nD12*\nX48000000Y-22540000D03*\nD10*\nX28000000Y-20000000D03*\nX38160000Y-20000000D03*\nG36*\nX21600000Y-16600000D02*\nX50400000Y-16600000D01*\nX50400000Y-18600000D01*\nX21600000Y-18600000D01*\nX21600000Y-16600000D01*\nG37*\nG36*\nX21600000Y-18600000D02*\nX22900000Y-18600000D01*\nX22900000Y-18700000D01*\nX21600000Y-18700000D01*\nX21600000Y-18600000D01*\nG37*\nG36*\nX25100000Y-18600000D02*\nX27800000Y-18600000D01*\nX27800000Y-18700000D01*\nX25100000Y-18700000D01*\nX25100000Y-18600000D01*\nG37*\nG36*\nX28200000Y-18600000D02*\nX37900000Y-18600000D01*\nX37900000Y-18700000D01*\nX28200000Y-18700000D01*\nX28200000Y-18600000D01*\nG37*\nG36*\nX38400000Y-18600000D02*\nX46900000Y-18600000D01*\nX46900000Y-18700000D01*\nX38400000Y-18700000D01*\nX38400000Y-18600000D01*\nG37*\nG36*\nX49100000Y-18600000D02*\nX50400000Y-18600000D01*\nX50400000Y-18700000D01*\nX49100000Y-18700000D01*\nX49100000Y-18600000D01*\nG37*\nG36*\nX21600000Y-18700000D02*\nX22700000Y-18700000D01*\nX22700000Y-18900000D01*\nX21600000Y-18900000D01*\nX21600000Y-18700000D01*\nG37*\nG36*\nX25300000Y-18700000D02*\nX27400000Y-18700000D01*\nX27400000Y-18800000D01*\nX25300000Y-18800000D01*\nX25300000Y-18700000D01*\nG37*\nG36*\nX28600000Y-18700000D02*\nX37600000Y-18700000D01*\nX37600000Y-18800000D01*\nX28600000Y-18800000D01*\nX28600000Y-18700000D01*\nG37*\nG36*\nX38700000Y-18700000D02*\nX46700000Y-18700000D01*\nX46700000Y-18800000D01*\nX38700000Y-18800000D01*\nX38700000Y-18700000D01*\nG37*\nG36*\nX49300000Y-18700000D02*\nX50400000Y-18700000D01*\nX50400000Y-18900000D01*\nX49300000Y-18900000D01*\nX49300000Y-18700000D01*\nG37*\nG36*\nX25300000Y-18800000D02*\nX27300000Y-18800000D01*\nX27300000Y-18900000D01*\nX25300000Y-18900000D01*\nX25300000Y-18800000D01*\nG37*\nG36*\nX28700000Y-18800000D02*\nX37400000Y-18800000D01*\nX37400000Y-18900000D01*\nX28700000Y-18900000D01*\nX28700000Y-18800000D01*\nG37*\nG36*\nX38900000Y-18800000D02*\nX46700000Y-18800000D01*\nX46700000Y-18900000D01*\nX38900000Y-18900000D01*\nX38900000Y-18800000D01*\nG37*\nG36*\nX21600000Y-18900000D02*\nX22600000Y-18900000D01*\nX22600000Y-21100000D01*\nX21600000Y-21100000D01*\nX21600000Y-18900000D01*\nG37*\nG36*\nX25400000Y-18900000D02*\nX27100000Y-18900000D01*\nX27100000Y-19000000D01*\nX25400000Y-19000000D01*\nX25400000Y-18900000D01*\nG37*\nG36*\nX28900000Y-18900000D02*\nX37300000Y-18900000D01*\nX37300000Y-19000000D01*\nX28900000Y-19000000D01*\nX28900000Y-18900000D01*\nG37*\nG36*\nX39000000Y-18900000D02*\nX46600000Y-18900000D01*\nX46600000Y-19000000D01*\nX39000000Y-19000000D01*\nX39000000Y-18900000D01*\nG37*\nG36*\nX49400000Y-18900000D02*\nX50400000Y-18900000D01*\nX50400000Y-21100000D01*\nX49400000Y-21100000D01*\nX49400000Y-18900000D01*\nG37*\nG36*\nX25400000Y-19000000D02*\nX27000000Y-19000000D01*\nX27000000Y-19100000D01*\nX25400000Y-19100000D01*\nX25400000Y-19000000D01*\nG37*\nG36*\nX29000000Y-19000000D02*\nX37200000Y-19000000D01*\nX37200000Y-19100000D01*\nX29000000Y-19100000D01*\nX29000000Y-19000000D01*\nG37*\nG36*\nX39100000Y-19000000D02*\nX46600000Y-19000000D01*\nX46600000Y-19100000D01*\nX39100000Y-19100000D01*\nX39100000Y-19000000D01*\nG37*\nG36*\nX25400000Y-19100000D02*\nX26900000Y-19100000D01*\nX26900000Y-19300000D01*\nX25400000Y-19300000D01*\nX25400000Y-19100000D01*\nG37*\nG36*\nX29100000Y-19100000D02*\nX37100000Y-19100000D01*\nX37100000Y-19200000D01*\nX29100000Y-19200000D01*\nX29100000Y-19100000D01*\nG37*\nG36*\nX39200000Y-19100000D02*\nX46600000Y-19100000D01*\nX46600000Y-19200000D01*\nX39200000Y-19200000D01*\nX39200000Y-19100000D01*\nG37*\nG36*\nX29100000Y-19200000D02*\nX37000000Y-19200000D01*\nX37000000Y-19300000D01*\nX29100000Y-19300000D01*\nX29100000Y-19200000D01*\nG37*\nG36*\nX39300000Y-19200000D02*\nX46600000Y-19200000D01*\nX46600000Y-19300000D01*\nX39300000Y-19300000D01*\nX39300000Y-19200000D01*\nG37*\nG36*\nX25400000Y-19300000D02*\nX26800000Y-19300000D01*\nX26800000Y-19400000D01*\nX25400000Y-19400000D01*\nX25400000Y-19300000D01*\nG37*\nG36*\nX29200000Y-19300000D02*\nX37000000Y-19300000D01*\nX37000000Y-19400000D01*\nX29200000Y-19400000D01*\nX29200000Y-19300000D01*\nG37*\nG36*\nX39400000Y-19300000D02*\nX46600000Y-19300000D01*\nX46600000Y-19500000D01*\nX39400000Y-19500000D01*\nX39400000Y-19300000D01*\nG37*\nG36*\nX25400000Y-19400000D02*\nX26700000Y-19400000D01*\nX26700000Y-19800000D01*\nX25400000Y-19800000D01*\nX25400000Y-19400000D01*\nG37*\nG36*\nX29300000Y-19400000D02*\nX36900000Y-19400000D01*\nX36900000Y-19600000D01*\nX29300000Y-19600000D01*\nX29300000Y-19400000D01*\nG37*\nG36*\nX39500000Y-19500000D02*\nX46600000Y-19500000D01*\nX46600000Y-20500000D01*\nX39500000Y-20500000D01*\nX39500000Y-19500000D01*\nG37*\nG36*\nX29300000Y-19600000D02*\nX36800000Y-19600000D01*\nX36800000Y-19800000D01*\nX29300000Y-19800000D01*\nX29300000Y-19600000D01*\nG37*\nG36*\nX25400000Y-19800000D02*\nX26600000Y-19800000D01*\nX26600000Y-20200000D01*\nX25400000Y-20200000D01*\nX25400000Y-19800000D01*\nG37*\nG36*\nX29400000Y-19800000D02*\nX36800000Y-19800000D01*\nX36800000Y-20200000D01*\nX29400000Y-20200000D01*\nX29400000Y-19800000D01*\nG37*\nG36*\nX25400000Y-20200000D02*\nX26700000Y-20200000D01*\nX26700000Y-20600000D01*\nX25400000Y-20600000D01*\nX25400000Y-20200000D01*\nG37*\nG36*\nX29300000Y-20200000D02*\nX36800000Y-20200000D01*\nX36800000Y-20400000D01*\nX29300000Y-20400000D01*\nX29300000Y-20200000D01*\nG37*\nG36*\nX29300000Y-20400000D02*\nX36900000Y-20400000D01*\nX36900000Y-20600000D01*\nX29300000Y-20600000D01*\nX29300000Y-20400000D01*\nG37*\nG36*\nX39400000Y-20500000D02*\nX46600000Y-20500000D01*\nX46600000Y-20700000D01*\nX39400000Y-20700000D01*\nX39400000Y-20500000D01*\nG37*\nG36*\nX25400000Y-20600000D02*\nX26800000Y-20600000D01*\nX26800000Y-20700000D01*\nX25400000Y-20700000D01*\nX25400000Y-20600000D01*\nG37*\nG36*\nX29200000Y-20600000D02*\nX37000000Y-20600000D01*\nX37000000Y-20700000D01*\nX29200000Y-20700000D01*\nX29200000Y-20600000D01*\nG37*\nG36*\nX25400000Y-20700000D02*\nX26900000Y-20700000D01*\nX26900000Y-20900000D01*\nX25400000Y-20900000D01*\nX25400000Y-20700000D01*\nG37*\nG36*\nX29100000Y-20700000D02*\nX37000000Y-20700000D01*\nX37000000Y-20800000D01*\nX29100000Y-20800000D01*\nX29100000Y-20700000D01*\nG37*\nG36*\nX39300000Y-20700000D02*\nX46600000Y-20700000D01*\nX46600000Y-20800000D01*\nX39300000Y-20800000D01*\nX39300000Y-20700000D01*\nG37*\nG36*\nX29100000Y-20800000D02*\nX37100000Y-20800000D01*\nX37100000Y-20900000D01*\nX29100000Y-20900000D01*\nX29100000Y-20800000D01*\nG37*\nG36*\nX39200000Y-20800000D02*\nX46600000Y-20800000D01*\nX46600000Y-20900000D01*\nX39200000Y-20900000D01*\nX39200000Y-20800000D01*\nG37*\nG36*\nX25400000Y-20900000D02*\nX27000000Y-20900000D01*\nX27000000Y-21000000D01*\nX25400000Y-21000000D01*\nX25400000Y-20900000D01*\nG37*\nG36*\nX29000000Y-20900000D02*\nX37200000Y-20900000D01*\nX37200000Y-21000000D01*\nX29000000Y-21000000D01*\nX29000000Y-20900000D01*\nG37*\nG36*\nX39100000Y-20900000D02*\nX46600000Y-20900000D01*\nX46600000Y-21000000D01*\nX39100000Y-21000000D01*\nX39100000Y-20900000D01*\nG37*\nG36*\nX25400000Y-21000000D02*\nX27100000Y-21000000D01*\nX27100000Y-21100000D01*\nX25400000Y-21100000D01*\nX25400000Y-21000000D01*\nG37*\nG36*\nX28900000Y-21000000D02*\nX37300000Y-21000000D01*\nX37300000Y-21100000D01*\nX28900000Y-21100000D01*\nX28900000Y-21000000D01*\nG37*\nG36*\nX39000000Y-21000000D02*\nX46600000Y-21000000D01*\nX46600000Y-21100000D01*\nX39000000Y-21100000D01*\nX39000000Y-21000000D01*\nG37*\nG36*\nX21600000Y-21100000D02*\nX22700000Y-21100000D01*\nX22700000Y-21300000D01*\nX21600000Y-21300000D01*\nX21600000Y-21100000D01*\nG37*\nG36*\nX25300000Y-21100000D02*\nX27300000Y-21100000D01*\nX27300000Y-21200000D01*\nX25300000Y-21200000D01*\nX25300000Y-21100000D01*\nG37*\nG36*\nX28700000Y-21100000D02*\nX37400000Y-21100000D01*\nX37400000Y-21200000D01*\nX28700000Y-21200000D01*\nX28700000Y-21100000D01*\nG37*\nG36*\nX38900000Y-21100000D02*\nX46700000Y-21100000D01*\nX46700000Y-21200000D01*\nX38900000Y-21200000D01*\nX38900000Y-21100000D01*\nG37*\nG36*\nX49300000Y-21100000D02*\nX50400000Y-21100000D01*\nX50400000Y-21300000D01*\nX49300000Y-21300000D01*\nX49300000Y-21100000D01*\nG37*\nG36*\nX25300000Y-21200000D02*\nX27400000Y-21200000D01*\nX27400000Y-21300000D01*\nX25300000Y-21300000D01*\nX25300000Y-21200000D01*\nG37*\nG36*\nX28600000Y-21200000D02*\nX37600000Y-21200000D01*\nX37600000Y-21300000D01*\nX28600000Y-21300000D01*\nX28600000Y-21200000D01*\nG37*\nG36*\nX38700000Y-21200000D02*\nX46700000Y-21200000D01*\nX46700000Y-21300000D01*\nX38700000Y-21300000D01*\nX38700000Y-21200000D01*\nG37*\nG36*\nX21600000Y-21300000D02*\nX22900000Y-21300000D01*\nX22900000Y-21400000D01*\nX21600000Y-21400000D01*\nX21600000Y-21300000D01*\nG37*\nG36*\nX25100000Y-21300000D02*\nX27800000Y-21300000D01*\nX27800000Y-21400000D01*\nX25100000Y-21400000D01*\nX25100000Y-21300000D01*\nG37*\nG36*\nX28200000Y-21300000D02*\nX37900000Y-21300000D01*\nX37900000Y-21400000D01*\nX28200000Y-21400000D01*\nX28200000Y-21300000D01*\nG37*\nG36*\nX38400000Y-21300000D02*\nX46900000Y-21300000D01*\nX46900000Y-21400000D01*\nX38400000Y-21400000D01*\nX38400000Y-21300000D01*\nG37*\nG36*\nX49100000Y-21300000D02*\nX50400000Y-21300000D01*\nX50400000Y-21400000D01*\nX49100000Y-21400000D01*\nX49100000Y-21300000D01*\nG37*\nG36*\nX21600000Y-21400000D02*\nX23100000Y-21400000D01*\nX23100000Y-21500000D01*\nX21600000Y-21500000D01*\nX21600000Y-21400000D01*\nG37*\nG36*\nX23800000Y-21400000D02*\nX24200000Y-21400000D01*\nX24200000Y-22300000D01*\nX23800000Y-22300000D01*\nX23800000Y-21400000D01*\nG37*\nG36*\nX24900000Y-21400000D02*\nX47100000Y-21400000D01*\nX47100000Y-21500000D01*\nX24900000Y-21500000D01*\nX24900000Y-21400000D01*\nG37*\nG36*\nX47800000Y-21400000D02*\nX48200000Y-21400000D01*\nX48200000Y-22300000D01*\nX47800000Y-22300000D01*\nX47800000Y-21400000D01*\nG37*\nG36*\nX48900000Y-21400000D02*\nX50400000Y-21400000D01*\nX50400000Y-21500000D01*\nX48900000Y-21500000D01*\nX48900000Y-21400000D01*\nG37*\nG36*\nX21600000Y-21500000D02*\nX23000000Y-21500000D01*\nX23000000Y-21600000D01*\nX21600000Y-21600000D01*\nX21600000Y-21500000D01*\nG37*\nG36*\nX25000000Y-21500000D02*\nX47000000Y-21500000D01*\nX47000000Y-21600000D01*\nX25000000Y-21600000D01*\nX25000000Y-21500000D01*\nG37*\nG36*\nX49000000Y-21500000D02*\nX50400000Y-21500000D01*\nX50400000Y-21600000D01*\nX49000000Y-21600000D01*\nX49000000Y-21500000D01*\nG37*\nG36*\nX21600000Y-21600000D02*\nX22900000Y-21600000D01*\nX22900000Y-21700000D01*\nX21600000Y-21700000D01*\nX21600000Y-21600000D01*\nG37*\nG36*\nX25100000Y-21600000D02*\nX46900000Y-21600000D01*\nX46900000Y-21700000D01*\nX25100000Y-21700000D01*\nX25100000Y-21600000D01*\nG37*\nG36*\nX49100000Y-21600000D02*\nX50400000Y-21600000D01*\nX50400000Y-21700000D01*\nX49100000Y-21700000D01*\nX49100000Y-21600000D01*\nG37*\nG36*\nX21600000Y-21700000D02*\nX22800000Y-21700000D01*\nX22800000Y-21900000D01*\nX21600000Y-21900000D01*\nX21600000Y-21700000D01*\nG37*\nG36*\nX25200000Y-21700000D02*\nX46800000Y-21700000D01*\nX46800000Y-21900000D01*\nX25200000Y-21900000D01*\nX25200000Y-21700000D01*\nG37*\nG36*\nX49200000Y-21700000D02*\nX50400000Y-21700000D01*\nX50400000Y-21900000D01*\nX49200000Y-21900000D01*\nX49200000Y-21700000D01*\nG37*\nG36*\nX21600000Y-21900000D02*\nX22700000Y-21900000D01*\nX22700000Y-22100000D01*\nX21600000Y-22100000D01*\nX21600000Y-21900000D01*\nG37*\nG36*\nX25300000Y-21900000D02*\nX46700000Y-21900000D01*\nX46700000Y-22100000D01*\nX25300000Y-22100000D01*\nX25300000Y-21900000D01*\nG37*\nG36*\nX49300000Y-21900000D02*\nX50400000Y-21900000D01*\nX50400000Y-22100000D01*\nX49300000Y-22100000D01*\nX49300000Y-21900000D01*\nG37*\nG36*\nX21600000Y-22100000D02*\nX22600000Y-22100000D01*\nX22600000Y-22300000D01*\nX21600000Y-22300000D01*\nX21600000Y-22100000D01*\nG37*\nG36*\nX25400000Y-22100000D02*\nX46600000Y-22100000D01*\nX46600000Y-22300000D01*\nX25400000Y-22300000D01*\nX25400000Y-22100000D01*\nG37*\nG36*\nX49400000Y-22100000D02*\nX50400000Y-22100000D01*\nX50400000Y-22300000D01*\nX49400000Y-22300000D01*\nX49400000Y-22100000D01*\nG37*\nG36*\nX21600000Y-22300000D02*\nX50400000Y-22300000D01*\nX50400000Y-22700000D01*\nX21600000Y-22700000D01*\nX21600000Y-22300000D01*\nG37*\nG36*\nX21600000Y-22700000D02*\nX22600000Y-22700000D01*\nX22600000Y-23000000D01*\nX21600000Y-23000000D01*\nX21600000Y-22700000D01*\nG37*\nG36*\nX23800000Y-22700000D02*\nX24200000Y-22700000D01*\nX24200000Y-23900000D01*\nX23800000Y-23900000D01*\nX23800000Y-22700000D01*\nG37*\nG36*\nX25400000Y-22700000D02*\nX46600000Y-22700000D01*\nX46600000Y-23000000D01*\nX25400000Y-23000000D01*\nX25400000Y-22700000D01*\nG37*\nG36*\nX47800000Y-22700000D02*\nX48200000Y-22700000D01*\nX48200000Y-23900000D01*\nX47800000Y-23900000D01*\nX47800000Y-22700000D01*\nG37*\nG36*\nX49400000Y-22700000D02*\nX50400000Y-22700000D01*\nX50400000Y-23000000D01*\nX49400000Y-23000000D01*\nX49400000Y-22700000D01*\nG37*\nG36*\nX21600000Y-23000000D02*\nX22700000Y-23000000D01*\nX22700000Y-23200000D01*\nX21600000Y-23200000D01*\nX21600000Y-23000000D01*\nG37*\nG36*\nX25300000Y-23000000D02*\nX46700000Y-23000000D01*\nX46700000Y-23200000D01*\nX25300000Y-23200000D01*\nX25300000Y-23000000D01*\nG37*\nG36*\nX49300000Y-23000000D02*\nX50400000Y-23000000D01*\nX50400000Y-23200000D01*\nX49300000Y-23200000D01*\nX49300000Y-23000000D01*\nG37*\nG36*\nX21600000Y-23200000D02*\nX22800000Y-23200000D01*\nX22800000Y-23400000D01*\nX21600000Y-23400000D01*\nX21600000Y-23200000D01*\nG37*\nG36*\nX25200000Y-23200000D02*\nX46800000Y-23200000D01*\nX46800000Y-23400000D01*\nX25200000Y-23400000D01*\nX25200000Y-23200000D01*\nG37*\nG36*\nX49200000Y-23200000D02*\nX50400000Y-23200000D01*\nX50400000Y-23400000D01*\nX49200000Y-23400000D01*\nX49200000Y-23200000D01*\nG37*\nG36*\nX21600000Y-23400000D02*\nX22900000Y-23400000D01*\nX22900000Y-23500000D01*\nX21600000Y-23500000D01*\nX21600000Y-23400000D01*\nG37*\nG36*\nX25100000Y-23400000D02*\nX46900000Y-23400000D01*\nX46900000Y-23500000D01*\nX25100000Y-23500000D01*\nX25100000Y-23400000D01*\nG37*\nG36*\nX49100000Y-23400000D02*\nX50400000Y-23400000D01*\nX50400000Y-23500000D01*\nX49100000Y-23500000D01*\nX49100000Y-23400000D01*\nG37*\nG36*\nX21600000Y-23500000D02*\nX23000000Y-23500000D01*\nX23000000Y-23600000D01*\nX21600000Y-23600000D01*\nX21600000Y-23500000D01*\nG37*\nG36*\nX25000000Y-23500000D02*\nX47000000Y-23500000D01*\nX47000000Y-23600000D01*\nX25000000Y-23600000D01*\nX25000000Y-23500000D01*\nG37*\nG36*\nX49000000Y-23500000D02*\nX50400000Y-23500000D01*\nX50400000Y-23600000D01*\nX49000000Y-23600000D01*\nX49000000Y-23500000D01*\nG37*\nG36*\nX21600000Y-23600000D02*\nX23100000Y-23600000D01*\nX23100000Y-23700000D01*\nX21600000Y-23700000D01*\nX21600000Y-23600000D01*\nG37*\nG36*\nX24900000Y-23600000D02*\nX39800000Y-23600000D01*\nX39800000Y-23700000D01*\nX24900000Y-23700000D01*\nX24900000Y-23600000D01*\nG37*\nG36*\nX40200000Y-23600000D02*\nX47100000Y-23600000D01*\nX47100000Y-23700000D01*\nX40200000Y-23700000D01*\nX40200000Y-23600000D01*\nG37*\nG36*\nX48900000Y-23600000D02*\nX50400000Y-23600000D01*\nX50400000Y-23700000D01*\nX48900000Y-23700000D01*\nX48900000Y-23600000D01*\nG37*\nG36*\nX21600000Y-23700000D02*\nX23300000Y-23700000D01*\nX23300000Y-23800000D01*\nX21600000Y-23800000D01*\nX21600000Y-23700000D01*\nG37*\nG36*\nX24700000Y-23700000D02*\nX39400000Y-23700000D01*\nX39400000Y-23800000D01*\nX24700000Y-23800000D01*\nX24700000Y-23700000D01*\nG37*\nG36*\nX40600000Y-23700000D02*\nX44400000Y-23700000D01*\nX44400000Y-23800000D01*\nX40600000Y-23800000D01*\nX40600000Y-23700000D01*\nG37*\nG36*\nX44800000Y-23700000D02*\nX45200000Y-23700000D01*\nX45200000Y-24800000D01*\nX44800000Y-24800000D01*\nX44800000Y-23700000D01*\nG37*\nG36*\nX45600000Y-23700000D02*\nX47300000Y-23700000D01*\nX47300000Y-23800000D01*\nX45600000Y-23800000D01*\nX45600000Y-23700000D01*\nG37*\nG36*\nX48700000Y-23700000D02*\nX50400000Y-23700000D01*\nX50400000Y-23800000D01*\nX48700000Y-23800000D01*\nX48700000Y-23700000D01*\nG37*\nG36*\nX21600000Y-23800000D02*\nX23500000Y-23800000D01*\nX23500000Y-23900000D01*\nX21600000Y-23900000D01*\nX21600000Y-23800000D01*\nG37*\nG36*\nX24500000Y-23800000D02*\nX39300000Y-23800000D01*\nX39300000Y-23900000D01*\nX24500000Y-23900000D01*\nX24500000Y-23800000D01*\nG37*\nG36*\nX40700000Y-23800000D02*\nX44300000Y-23800000D01*\nX44300000Y-23900000D01*\nX40700000Y-23900000D01*\nX40700000Y-23800000D01*\nG37*\nG36*\nX45700000Y-23800000D02*\nX47500000Y-23800000D01*\nX47500000Y-23900000D01*\nX45700000Y-23900000D01*\nX45700000Y-23800000D01*\nG37*\nG36*\nX48500000Y-23800000D02*\nX50400000Y-23800000D01*\nX50400000Y-23900000D01*\nX48500000Y-23900000D01*\nX48500000Y-23800000D01*\nG37*\nG36*\nX21600000Y-23900000D02*\nX39100000Y-23900000D01*\nX39100000Y-24000000D01*\nX21600000Y-24000000D01*\nX21600000Y-23900000D01*\nG37*\nG36*\nX40900000Y-23900000D02*\nX44100000Y-23900000D01*\nX44100000Y-24000000D01*\nX40900000Y-24000000D01*\nX40900000Y-23900000D01*\nG37*\nG36*\nX45900000Y-23900000D02*\nX50400000Y-23900000D01*\nX50400000Y-24000000D01*\nX45900000Y-24000000D01*\nX45900000Y-23900000D01*\nG37*\nG36*\nX21600000Y-24000000D02*\nX39000000Y-24000000D01*\nX39000000Y-24100000D01*\nX21600000Y-24100000D01*\nX21600000Y-24000000D01*\nG37*\nG36*\nX41000000Y-24000000D02*\nX44000000Y-24000000D01*\nX44000000Y-24100000D01*\nX41000000Y-24100000D01*\nX41000000Y-24000000D01*\nG37*\nG36*\nX46000000Y-24000000D02*\nX50400000Y-24000000D01*\nX50400000Y-24100000D01*\nX46000000Y-24100000D01*\nX46000000Y-24000000D01*\nG37*\nG36*\nX21600000Y-24100000D02*\nX38900000Y-24100000D01*\nX38900000Y-24300000D01*\nX21600000Y-24300000D01*\nX21600000Y-24100000D01*\nG37*\nG36*\nX41100000Y-24100000D02*\nX43900000Y-24100000D01*\nX43900000Y-24300000D01*\nX41100000Y-24300000D01*\nX41100000Y-24100000D01*\nG37*\nG36*\nX46100000Y-24100000D02*\nX50400000Y-24100000D01*\nX50400000Y-24300000D01*\nX46100000Y-24300000D01*\nX46100000Y-24100000D01*\nG37*\nG36*\nX21600000Y-24300000D02*\nX38800000Y-24300000D01*\nX38800000Y-24400000D01*\nX21600000Y-24400000D01*\nX21600000Y-24300000D01*\nG37*\nG36*\nX41200000Y-24300000D02*\nX43800000Y-24300000D01*\nX43800000Y-24400000D01*\nX41200000Y-24400000D01*\nX41200000Y-24300000D01*\nG37*\nG36*\nX46200000Y-24300000D02*\nX50400000Y-24300000D01*\nX50400000Y-24400000D01*\nX46200000Y-24400000D01*\nX46200000Y-24300000D01*\nG37*\nG36*\nX21600000Y-24400000D02*\nX38700000Y-24400000D01*\nX38700000Y-24800000D01*\nX21600000Y-24800000D01*\nX21600000Y-24400000D01*\nG37*\nG36*\nX41300000Y-24400000D02*\nX43700000Y-24400000D01*\nX43700000Y-24800000D01*\nX41300000Y-24800000D01*\nX41300000Y-24400000D01*\nG37*\nG36*\nX46300000Y-24400000D02*\nX50400000Y-24400000D01*\nX50400000Y-24800000D01*\nX46300000Y-24800000D01*\nX46300000Y-24400000D01*\nG37*\nG36*\nX21600000Y-24800000D02*\nX38600000Y-24800000D01*\nX38600000Y-25200000D01*\nX21600000Y-25200000D01*\nX21600000Y-24800000D01*\nG37*\nG36*\nX41400000Y-24800000D02*\nX50400000Y-24800000D01*\nX50400000Y-25200000D01*\nX41400000Y-25200000D01*\nX41400000Y-24800000D01*\nG37*\nG36*\nX21600000Y-25200000D02*\nX38700000Y-25200000D01*\nX38700000Y-25600000D01*\nX21600000Y-25600000D01*\nX21600000Y-25200000D01*\nG37*\nG36*\nX41300000Y-25200000D02*\nX43700000Y-25200000D01*\nX43700000Y-25600000D01*\nX41300000Y-25600000D01*\nX41300000Y-25200000D01*\nG37*\nG36*\nX44800000Y-25200000D02*\nX45200000Y-25200000D01*\nX45200000Y-26300000D01*\nX44800000Y-26300000D01*\nX44800000Y-25200000D01*\nG37*\nG36*\nX46300000Y-25200000D02*\nX50400000Y-25200000D01*\nX50400000Y-25600000D01*\nX46300000Y-25600000D01*\nX46300000Y-25200000D01*\nG37*\nG36*\nX21600000Y-25600000D02*\nX38800000Y-25600000D01*\nX38800000Y-25700000D01*\nX21600000Y-25700000D01*\nX21600000Y-25600000D01*\nG37*\nG36*\nX41200000Y-25600000D02*\nX43800000Y-25600000D01*\nX43800000Y-25700000D01*\nX41200000Y-25700000D01*\nX41200000Y-25600000D01*\nG37*\nG36*\nX46200000Y-25600000D02*\nX50400000Y-25600000D01*\nX50400000Y-25700000D01*\nX46200000Y-25700000D01*\nX46200000Y-25600000D01*\nG37*\nG36*\nX21600000Y-25700000D02*\nX38900000Y-25700000D01*\nX38900000Y-25900000D01*\nX21600000Y-25900000D01*\nX21600000Y-25700000D01*\nG37*\nG36*\nX41100000Y-25700000D02*\nX43900000Y-25700000D01*\nX43900000Y-25900000D01*\nX41100000Y-25900000D01*\nX41100000Y-25700000D01*\nG37*\nG36*\nX46100000Y-25700000D02*\nX50400000Y-25700000D01*\nX50400000Y-25900000D01*\nX46100000Y-25900000D01*\nX46100000Y-25700000D01*\nG37*\nG36*\nX21600000Y-25900000D02*\nX39000000Y-25900000D01*\nX39000000Y-26000000D01*\nX21600000Y-26000000D01*\nX21600000Y-25900000D01*\nG37*\nG36*\nX41000000Y-25900000D02*\nX44000000Y-25900000D01*\nX44000000Y-26000000D01*\nX41000000Y-26000000D01*\nX41000000Y-25900000D01*\nG37*\nG36*\nX46000000Y-25900000D02*\nX50400000Y-25900000D01*\nX50400000Y-26000000D01*\nX46000000Y-26000000D01*\nX46000000Y-25900000D01*\nG37*\nG36*\nX21600000Y-26000000D02*\nX39100000Y-26000000D01*\nX39100000Y-26100000D01*\nX21600000Y-26100000D01*\nX21600000Y-26000000D01*\nG37*\nG36*\nX40900000Y-26000000D02*\nX44100000Y-26000000D01*\nX44100000Y-26100000D01*\nX40900000Y-26100000D01*\nX40900000Y-26000000D01*\nG37*\nG36*\nX45900000Y-26000000D02*\nX50400000Y-26000000D01*\nX50400000Y-26100000D01*\nX45900000Y-26100000D01*\nX45900000Y-26000000D01*\nG37*\nG36*\nX21600000Y-26100000D02*\nX39300000Y-26100000D01*\nX39300000Y-26200000D01*\nX21600000Y-26200000D01*\nX21600000Y-26100000D01*\nG37*\nG36*\nX40700000Y-26100000D02*\nX44300000Y-26100000D01*\nX44300000Y-26200000D01*\nX40700000Y-26200000D01*\nX40700000Y-26100000D01*\nG37*\nG36*\nX45700000Y-26100000D02*\nX50400000Y-26100000D01*\nX50400000Y-26200000D01*\nX45700000Y-26200000D01*\nX45700000Y-26100000D01*\nG37*\nG36*\nX21600000Y-26200000D02*\nX39400000Y-26200000D01*\nX39400000Y-26300000D01*\nX21600000Y-26300000D01*\nX21600000Y-26200000D01*\nG37*\nG36*\nX40600000Y-26200000D02*\nX44400000Y-26200000D01*\nX44400000Y-26300000D01*\nX40600000Y-26300000D01*\nX40600000Y-26200000D01*\nG37*\nG36*\nX45600000Y-26200000D02*\nX50400000Y-26200000D01*\nX50400000Y-26300000D01*\nX45600000Y-26300000D01*\nX45600000Y-26200000D01*\nG37*\nG36*\nX21600000Y-26300000D02*\nX39800000Y-26300000D01*\nX39800000Y-26400000D01*\nX21600000Y-26400000D01*\nX21600000Y-26300000D01*\nG37*\nG36*\nX40200000Y-26300000D02*\nX50400000Y-26300000D01*\nX50400000Y-26400000D01*\nX40200000Y-26400000D01*\nX40200000Y-26300000D01*\nG37*\nG36*\nX21600000Y-26400000D02*\nX50400000Y-26400000D01*\nX50400000Y-28400000D01*\nX21600000Y-28400000D01*\nX21600000Y-26400000D01*\nG37*\nM02*\n"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-B_Mask.gbr",
+    "text": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Soldermask,Bot*%\n%TF.FilePolarity,Negative*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\n%ADD10C,1.600000*%\n%ADD11R,1.700000X1.700000*%\n%ADD12C,1.700000*%\nG04 APERTURE END LIST*\nD10*\nX40000000Y-25000000D03*\nX45000000Y-25000000D03*\nD11*\nX24000000Y-20000000D03*\nD12*\nX24000000Y-22540000D03*\nD11*\nX48000000Y-20000000D03*\nD12*\nX48000000Y-22540000D03*\nD10*\nX28000000Y-20000000D03*\nX38160000Y-20000000D03*\nM02*\n"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-B_SilkS.gbr",
+    "text": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Legend,Bot*%\n%TF.FilePolarity,Positive*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\nG04 APERTURE END LIST*\nM02*\n"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-Edge_Cuts.gbr",
+    "text": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Profile,NP*%\n%TF.FilePolarity,Positive*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\n%ADD10C,0.050000*%\nG04 APERTURE END LIST*\nD10*\nX21000000Y-16000000D02*\nX51000000Y-16000000D01*\nX51000000Y-16000000D02*\nX51000000Y-29000000D01*\nX51000000Y-29000000D02*\nX21000000Y-29000000D01*\nX21000000Y-29000000D02*\nX21000000Y-16000000D01*\nM02*\n"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-F_Cu.gbr",
+    "text": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Copper,L1,Top*%\n%TF.FilePolarity,Positive*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\n%ADD10C,1.600000*%\n%ADD11R,1.700000X1.700000*%\n%ADD12C,1.700000*%\n%ADD13C,0.250000*%\nG04 APERTURE END LIST*\nD10*\nX40000000Y-25000000D03*\nX45000000Y-25000000D03*\nD11*\nX24000000Y-20000000D03*\nD12*\nX24000000Y-22540000D03*\nD11*\nX48000000Y-20000000D03*\nD12*\nX48000000Y-22540000D03*\nD10*\nX28000000Y-20000000D03*\nX38160000Y-20000000D03*\nD13*\nX24000000Y-20000000D02*\nX28000000Y-20000000D01*\nX38160000Y-20000000D02*\nX48000000Y-20000000D01*\nX40000000Y-25000000D02*\nX40000000Y-21840000D01*\nX40000000Y-21840000D02*\nX38160000Y-20000000D01*\nM02*\n"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-F_Mask.gbr",
+    "text": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Soldermask,Top*%\n%TF.FilePolarity,Negative*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\n%ADD10C,1.600000*%\n%ADD11R,1.700000X1.700000*%\n%ADD12C,1.700000*%\nG04 APERTURE END LIST*\nD10*\nX40000000Y-25000000D03*\nX45000000Y-25000000D03*\nD11*\nX24000000Y-20000000D03*\nD12*\nX24000000Y-22540000D03*\nD11*\nX48000000Y-20000000D03*\nD12*\nX48000000Y-22540000D03*\nD10*\nX28000000Y-20000000D03*\nX38160000Y-20000000D03*\nM02*\n"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-F_Paste.gbr",
+    "text": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Paste,Top*%\n%TF.FilePolarity,Positive*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\nG04 APERTURE END LIST*\nM02*\n"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}-F_SilkS.gbr",
+    "text": "%TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*%\n%TF.ProjectId,{{project}},cbf29ce4842243258000ffffffffffff,rev?*%\n%TF.SameCoordinates,Original*%\n%TF.FileFunction,Legend,Top*%\n%TF.FilePolarity,Positive*%\n%FSLAX46Y46*%\nG04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*\nG04 Created by KiCad (PCBNEW 8.0.4)*\n%MOMM*%\n%LPD*%\nG01*\nG04 APERTURE LIST*\n%ADD10C,0.120000*%\n%ADD11C,0.150000*%\nG04 APERTURE END LIST*\nD10*\nX39880000Y-23630000D02*\nX45120000Y-23630000D01*\nX45120000Y-23630000D02*\nX45120000Y-26370000D01*\nX45120000Y-26370000D02*\nX39880000Y-26370000D01*\nX39880000Y-26370000D02*\nX39880000Y-23630000D01*\nD11*\nX42333334Y-22100000D02*\nX41666670Y-22100000D01*\nX41666670Y-22100000D02*\nX41666670Y-23099996D01*\nX41666670Y-23099996D02*\nX42333334Y-23099996D01*\nX42833332Y-22266666D02*\nX42999998Y-22100000D01*\nX42999998Y-22100000D02*\nX42999998Y-23099996D01*\nX42833332Y-23099996D02*\nX43166664Y-23099996D01*\nD10*\nX22670000Y-21270000D02*\nX25330000Y-21270000D01*\nX25330000Y-21270000D02*\nX25330000Y-23870000D01*\nX25330000Y-23870000D02*\nX22670000Y-23870000D01*\nX22670000Y-23870000D02*\nX22670000Y-21270000D01*\nD11*\nX23833334Y-16800000D02*\nX23833334Y-17799996D01*\nX23833334Y-17799996D02*\nX23166670Y-17799996D01*\nX23166670Y-17799996D02*\nX23166670Y-17466664D01*\nX24333332Y-16966666D02*\nX24499998Y-16800000D01*\nX24499998Y-16800000D02*\nX24499998Y-17799996D01*\nX24333332Y-17799996D02*\nX24666664Y-17799996D01*\nD10*\nX46670000Y-21270000D02*\nX49330000Y-21270000D01*\nX49330000Y-21270000D02*\nX49330000Y-23870000D01*\nX49330000Y-23870000D02*\nX46670000Y-23870000D01*\nX46670000Y-23870000D02*\nX46670000Y-21270000D01*\nD11*\nX47833334Y-16800000D02*\nX47833334Y-17799996D01*\nX47833334Y-17799996D02*\nX47166670Y-17799996D01*\nX47166670Y-17799996D02*\nX47166670Y-17466664D01*\nX48166666Y-16800000D02*\nX48833330Y-16800000D01*\nX48833330Y-16800000D02*\nX48833330Y-17299998D01*\nX48833330Y-17299998D02*\nX48166666Y-17299998D01*\nX48166666Y-17299998D02*\nX48166666Y-17799996D01*\nX48166666Y-17799996D02*\nX48833330Y-17799996D01*\nD10*\nX29810000Y-18630000D02*\nX36350000Y-18630000D01*\nX36350000Y-18630000D02*\nX36350000Y-21370000D01*\nX36350000Y-21370000D02*\nX29810000Y-21370000D01*\nX29810000Y-21370000D02*\nX29810000Y-18630000D01*\nX29040000Y-20000000D02*\nX29810000Y-20000000D01*\nX37120000Y-20000000D02*\nX36350000Y-20000000D01*\nD11*\nX32246670Y-17979996D02*\nX32246670Y-16980000D01*\nX32246670Y-16980000D02*\nX32913334Y-16980000D01*\nX32913334Y-16980000D02*\nX32913334Y-17479998D01*\nX32913334Y-17479998D02*\nX32246670Y-17479998D01*\nX32246670Y-17479998D02*\nX32913334Y-17979996D01*\nX33413332Y-17146666D02*\nX33579998Y-16980000D01*\nX33579998Y-16980000D02*\nX33579998Y-17979996D01*\nX33413332Y-17979996D02*\nX33746664Y-17979996D01*\nM02*\n"
+   }
+  },
+  {
+   "file_contains": {
+    "path": "/home/ada/Documents/KiCad/{{project}}/gerbers/{{project}}.drl",
+    "text": "M48\n; DRILL file {KiCad 8.0.4} project {{project}}\n; FORMAT={-:-/ absolute / metric / decimal}\n; #@! TF.GenerationSoftware,Kicad,Pcbnew,8.0.4\n; #@! TF.FileFunction,Plated,1,2,PTH\nFMAT,2\nMETRIC\nT1C0.800\nT2C1.000\n%\nG90\nG05\nT1\nX28Y-20\nX38.16Y-20\nX40Y-25\nX45Y-25\nT2\nX24Y-20\nX24Y-22.54\nX48Y-20\nX48Y-22.54\nM30\n"
+   }
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+# Lantern Media: a small independent media company — a YouTube channel, a podcast and a
+# daily news site — with every person on their own machine. See README.md.
+#
+# `world.json` beside this file is generated from it and is not edited by hand:
+#
+#     cargo run -p cw-blueprint --bin cw-world -- build worlds/lantern-media/world.yml
+#
+# Each machine is `computers/<id>/`; the company's own publication is
+# `services/news/service.json`; its channel on YouTube and its show on Buzzsprout are
+# overlays on those internet sites (`services/<id>/overlay.json`).
+schema_version: 1
+id: "lantern-media"
+defaults:
+  place:
+    zone: "internet"
+    link: {latency_us: 1500}
+    dns:
+      internet: {ttl_us: 300000000, resolver: "dns-public"}
+      local: {ttl_us: 60000000, resolver: "office-core"}
+profiles:
+  - id: "ubuntu"
+    name: "Ubuntu 24.04 workstation"
+    family: "linux"
+    home: "/home/{user}"
+    case_sensitive: true
+    shell: "posix"
+  - id: "macos"
+    name: "macOS laptop"
+    family: "macos"
+    home: "/Users/{user}"
+    case_sensitive: false
+    shell: "posix"
+  - id: "windows"
+    name: "Windows PC"
+    family: "windows"
+    home: "C:/Users/{user}"
+    case_sensitive: false
+    shell: "powershell"
+network:
+  nodes:
+    - {id: "office-core", address: "10.0.0.1", zone: "local"}
+    - {id: "kenji-ws", address: "10.0.0.31", zone: "local"}
+    - {id: "priya-mac", address: "10.0.0.32", zone: "local"}
+    - {id: "tomas-win", address: "10.0.0.33", zone: "local"}
+    - {id: "helen-mac", address: "10.0.0.34", zone: "local"}
+    - {id: "ruth-pc", address: "10.0.0.35", zone: "local"}
+  links:
+    - {from: "office-core", to: "kenji-ws", bidirectional: true, latency_us: 10, loss_per_million: 0}
+    - {from: "office-core", to: "priya-mac", bidirectional: true, latency_us: 10, loss_per_million: 0}
+    - {from: "office-core", to: "tomas-win", bidirectional: true, latency_us: 10, loss_per_million: 0}
+    - {from: "office-core", to: "helen-mac", bidirectional: true, latency_us: 10, loss_per_million: 0}
+    - {from: "office-core", to: "edge-router", bidirectional: true, latency_us: 3000, loss_per_million: 0}
+    # Ruth is the company's outside counsel, on her own connection.
+    - {from: "ruth-pc", to: "edge-router", bidirectional: true, latency_us: 6000, loss_per_million: 0}
+  dns: []
+  routes: []
+  gateway:
+    allow_local: true
+    allow_internet: true
+    allow_host: false
+    host_allowlist: []
+    denied_pairs: []
+metadata:
+  description: "Lantern Media: an independent media company with a YouTube channel, a podcast on Buzzsprout and a daily news site behind a CDN. A video editor, a producer, a reporter, the managing editor and outside counsel, each on their own machine."
+  users: ["kenji", "priya", "tomas", "helen", "ruth"]
+  desktop_themes:
+    "kenji-ws": "ubuntu"
+    "priya-mac": "macos"
+    "tomas-win": "windows"
+    "helen-mac": "macos"
+    "ruth-pc": "windows"
+  device_presentations:
+    "kenji-ws": {kind: "desktop"}
+    "priya-mac": {kind: "laptop"}
+    "tomas-win": {kind: "laptop"}
+    "helen-mac": {kind: "laptop"}
+    "ruth-pc": {kind: "laptop"}
+include:
+  - "computers/kenji-ws/computer.json"
+  - "computers/priya-mac/computer.json"
+  - "computers/tomas-win/computer.json"
+  - "computers/helen-mac/computer.json"
+  - "computers/ruth-pc/computer.json"
+  - "services/news/service.json"
+  - "services/*/overlay.json"

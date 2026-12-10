@@ -1,0 +1,30 @@
+{
+ "entity": "org-compass-pathways-plc-gb--comp360",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "COMP360"
+ },
+ "product": {
+  "maker": "org-compass-pathways-plc-gb",
+  "summary": "Psilocybin therapy combining synthetic psilocybin with psychological support for depression treatment.",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-compass-pathways-plc-gb/Products/comp360/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

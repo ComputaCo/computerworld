@@ -1,0 +1,340 @@
+{
+ "id": "b2b-alibaba-find-manufacturer",
+ "domain": "sourcing",
+ "instruction": "Halyard needs a second source for LED drivers. On alibaba.com, open the Manufacturers tab, tick the capability filters for low-MOQ customization, sample-based customization and certified quality management, follow the LED Driver search the page offers, look at the trending samples, read how dropshipping works, open the full category list, and save Brightquay Lighting as a favorite supplier.",
+ "machine": "omar-win",
+ "phases": [
+  {
+   "label": "Open alibaba.com",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com\n"
+    }
+   ]
+  },
+  {
+   "label": "Click in the search box",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "textbox",
+      "label": "Search Alibaba",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the Manufacturers tab",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Manufacturers",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Tick three capability filters",
+   "gui": [
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Welcome to Alibaba.com",
+      "app": "browser"
+     },
+     "delta_y": 1040
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "label": "Low MOQ for customization",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Welcome to Alibaba.com",
+      "app": "browser"
+     },
+     "delta_y": 1040
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "label": "Sample-based customization",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Welcome to Alibaba.com",
+      "app": "browser"
+     },
+     "delta_y": 1040
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "label": "Quality management certified",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Follow the LED Driver search",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/factory/index.html\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "LED Driver",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Look at the trending samples",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Trending",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Tick one more filter",
+   "gui": [
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Welcome to Alibaba.com",
+      "app": "browser"
+     },
+     "delta_y": 1240
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "label": "R&D capabilities",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Look at the dropshipping section",
+   "gui": [
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Welcome to Alibaba.com",
+      "app": "browser"
+     },
+     "delta_y": 30000
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "Local warehouses · 48h dispatch · AI-picked products",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/factory/index.html\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Welcome to Alibaba.com",
+      "app": "browser"
+     },
+     "delta_y": 30000
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "In-stock items",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Read how it works",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/factory/index.html\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Welcome to Alibaba.com",
+      "app": "browser"
+     },
+     "delta_y": 30000
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "label": "How it works",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the full category list",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/factory/index.html\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Welcome to Alibaba.com",
+      "app": "browser"
+     },
+     "delta_y": 940
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "View more",
+      "app": "browser"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Save Brightquay Lighting as a favorite supplier",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "www.alibaba.com/factory/index.html?q=brightquay\n"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "text": "Welcome to Alibaba.com",
+      "app": "browser"
+     },
+     "delta_y": 540
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "label": "Favorite supplier",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "www.alibaba.com/factory/index.html?q=brightquay"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "sup-brightquay-fav-go"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/alibaba/state/followed/omar",
+     "value": [
+      "brightquay"
+     ]
+    }
+   }
+  }
+ ]
+}

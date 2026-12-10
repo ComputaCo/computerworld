@@ -52,40 +52,36 @@ moves between a local world and a hosted simulation with few changes:
 | `sim.step(actions)`, `observe()`, `scene(w, h)` | `agent.step`, `observe`, `scene` (`scene(elements=True)` adds the interactive elements) |
 | `sim.render(w, h)` → `{"rgba": …}` | `agent.render(w, h)` → PNG bytes (`format="rgba"` for raw) |
 
-Five words name everything here:
+Four words name everything here:
 
-- A **template** is a world definition you start a simulation from: built in, or one of
+- A **template** is a world definition you start an environment from: built in, or one of
   your organization's own. `list_templates`, `get_template`, `create_template`,
   `update_template`, `delete_template`, `template_topology`, `edit_template_topology`; a
-  built-in template's expert procedures (`template_procedures`, `template_procedure`,
-  `instantiate`) and societies (`template_societies`, `template_society`); `vocabulary`
+  built-in template's task specs (`template_procedures`, `template_procedure`,
+  `instantiate`) and multi-agent runs (`template_runs`, `template_run`); `vocabulary`
   and `validate`.
-- An **simulation** is one running world. `create_simulation(template, seed=, name=,
-  platform=, society=, idle_ttl=, place=)`, or `definition=` in place of a template;
-  `list_simulations`, `get_simulation`, `import_simulation(bundle, name, place=)`. `place`
+- An **environment** is one running world. `create_environment(template, seed=, name=,
+  platform=, run=, idle_ttl=, place=)`, or `definition=` in place of a template;
+  `list_environments`, `get_environment`, `import_environment(bundle, name, place=)`. `place`
   says where it runs: `"lightning"` or `"heavy"` (or a Lightning place's id: `"core"`,
   `"office"`, `"media"`), or a list tried in order; left out, Lightning first. `info["place"]`
-  answers where it runs and why, `info["refused"]` the places that refused it. On an `Simulation`:
+  answers where it runs and why, `info["refused"]` the places that refused it. On an `Environment`:
   `rename`, `delete`, `read_file` / `write_file`, `clock` / `state_hash`, `advance("30s")`,
   `reset`, `inspect`, `definition`, `trajectory`, `service_state` / `patch_service_state`, `asks` / `answer_asks`,
   `topology`, `add_computer` / `remove_computer`, `snapshot` / `snapshots` / `restore` (the agents and their
   conversations become the snapshot's) / `snapshot_agents(snapshot)` / `snapshot_messages(snapshot, agent)` / `drop_snapshot` (returns `{snapshots, head}`), `snapshot_frame(snapshot, machine)`
   (the PNG of a machine's screen at a snapshot), `history` (the family's snapshots, forks and
-  heads), `export_snapshot`, and the expert procedures: `stage`, `project`, `verify`, `run`.
-- An **agent** acts in a simulation. `sim.agent(config)` grants an external one (your code,
-  Computatrum) and returns an `Agent` holding its actor token. `sim.agents()` lists every
-  agent: the external ones and, with a society, its simulated people (`kind: "simulated"`,
-  no token). `sim.get_agent(id)` and `sim.revoke(agent)`; `sim.connect_agent(agent, machine)`
-  and `sim.disconnect_agent(agent, machine)` connect it to a machine and disconnect it (it
-  keeps its id, token and thread); `sim.perform(agent, gesture)`
+  heads), `export_snapshot`, task staging (`stage`, `project`, `verify`, `run`), and clocked multi-agent run controls (`run_info`, `run_rounds(count, ask_model=)`, `journal` / `add_journal`, `trace(since=)`, `summary`).
+- An **agent** acts in an environment. `env.agent(config)` grants an external one (your code,
+  Computatrum) and returns an `Agent` holding its actor token. `env.agents()` lists every
+  agent: the external ones and, when a multi-agent run is attached, its simulated actors (`kind: "simulated"`,
+  no token). `env.get_agent(id)` and `env.revoke(agent)`; `env.connect_agent(agent, machine)`
+  and `env.disconnect_agent(agent, machine)` connect it to a machine and disconnect it (it
+  keeps its id, token and thread); `env.perform(agent, gesture)`
   does one grounded gesture.
-- A **society** is the simulated people of a simulation, chosen when it boots
-  (`create_simulation("company-2026", society={"id": "rumor-cascade", "journal": "builtin"})`).
-  `sim.society` has `info`, `run_rounds(count, ask_model=)`, `journal` / `add_journal`,
-  `trace(since=)` and `summary`.
-- A **fork** is a simulation copied from another as it is now: `sim.fork(name=,
-  snapshot=, society_ops=, place=)`; left to itself it runs where its parent does. Its `info["forked_from"]` names the parent and the parent's `forks()`
-  lists them; each fork runs its own society rounds, and `society.summary()` on the parent
+- A **fork** is an environment copied from another as it is now: `env.fork(name=,
+  snapshot=, run_ops=, place=)`; left to itself it runs where its parent does. Its `info["forked_from"]` names the parent and the parent's `forks()`
+  lists them; each fork runs its own rounds, and `env.summary()` on the parent
   compares the outcomes per round of every fork.
 
 What else is here:

@@ -1,0 +1,30 @@
+{
+ "entity": "org-edap-tms-sa-i0--sonablate-hifu",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "Sonablate HIFU"
+ },
+ "product": {
+  "maker": "org-edap-tms-sa-i0",
+  "summary": "High-intensity focused ultrasound for prostate cancer treatment.",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-edap-tms-sa-i0/Products/sonablate-hifu/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

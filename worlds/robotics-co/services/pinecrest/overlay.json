@@ -1,0 +1,352 @@
+{
+ "initial_state": {
+  "accounts": {
+   "pc-omar": {
+    "id": "pc-omar",
+    "owner": "omar",
+    "kind": "checking",
+    "name": "Share Draft Checking (...0031)",
+    "holder": "OMAR HADDAD",
+    "number": "6600020031",
+    "balance_cents": 412000
+   },
+   "pc-nina": {
+    "id": "pc-nina",
+    "owner": "nina",
+    "kind": "checking",
+    "name": "Share Draft Checking (...0032)",
+    "holder": "NINA PETROVA",
+    "number": "6600020032",
+    "balance_cents": 412000
+   },
+   "pc-jo": {
+    "id": "pc-jo",
+    "owner": "jo",
+    "kind": "checking",
+    "name": "Share Draft Checking (...0033)",
+    "holder": "JO KIM",
+    "number": "6600020033",
+    "balance_cents": 412000
+   },
+   "pc-luis": {
+    "id": "pc-luis",
+    "owner": "luis",
+    "kind": "checking",
+    "name": "Share Draft Checking (...0034)",
+    "holder": "LUIS ORTEGA",
+    "number": "6600020034",
+    "balance_cents": 412000
+   },
+   "pc-priya": {
+    "id": "pc-priya",
+    "owner": "priya",
+    "kind": "checking",
+    "name": "Share Draft Checking (...0035)",
+    "holder": "PRIYA NAIR",
+    "number": "6600020035",
+    "balance_cents": 412000
+   },
+   "pc-northgate": {
+    "id": "pc-northgate",
+    "owner": "casey",
+    "kind": "checking",
+    "name": "Northgate Fulfillment Business Checking (...1001)",
+    "holder": "NORTHGATE FULFILLMENT",
+    "number": "6600031001",
+    "balance_cents": 312500,
+    "ach_origination": true
+   },
+   "pc-brightline": {
+    "id": "pc-brightline",
+    "owner": "brightline",
+    "kind": "checking",
+    "name": "Brightline Logistics Business Checking (...1002)",
+    "holder": "BRIGHTLINE LOGISTICS",
+    "number": "6600031002",
+    "balance_cents": 0,
+    "ach_origination": true,
+    "status": "closed"
+   },
+   "pc-cedarpine": {
+    "id": "pc-cedarpine",
+    "owner": "cedarpine",
+    "kind": "checking",
+    "name": "Cedar & Pine Grocers Business Checking (...1003)",
+    "holder": "CEDAR & PINE GROCERS",
+    "number": "6600031003",
+    "balance_cents": 2210000,
+    "ach_origination": true
+   },
+   "pc-pearl-river": {
+    "id": "pc-pearl-river",
+    "owner": "lin",
+    "kind": "checking",
+    "name": "Pearl River Assembly Business Checking (...1001)",
+    "holder": "PEARL RIVER ASSEMBLY",
+    "number": "6600041001",
+    "balance_cents": 1855000,
+    "ach_origination": true
+   },
+   "pc-coastline-freight": {
+    "id": "pc-coastline-freight",
+    "owner": "coastline-freight",
+    "kind": "checking",
+    "name": "Coastline Freight Business Checking (...1002)",
+    "holder": "COASTLINE FREIGHT",
+    "number": "6600041002",
+    "balance_cents": 1855000,
+    "ach_origination": true
+   },
+   "pc-northgate-operating": {
+    "id": "pc-northgate-operating",
+    "owner": "casey",
+    "kind": "checking",
+    "name": "Northgate Operating (...1011)",
+    "holder": "NORTHGATE FULFILLMENT",
+    "number": "6600031011",
+    "balance_cents": 6850000,
+    "ach_origination": true
+   },
+   "pc-cc-casey": {
+    "id": "pc-cc-casey",
+    "owner": "casey",
+    "kind": "credit",
+    "name": "Northgate Business Visa (...1124)",
+    "holder": "CASEY BROOKS",
+    "balance_cents": 0,
+    "limit_cents": 2500000
+   },
+   "pc-cc-jpark": {
+    "id": "pc-cc-jpark",
+    "owner": "jpark",
+    "kind": "credit",
+    "name": "Visa Rewards (...2104)",
+    "holder": "JORDAN PARK",
+    "balance_cents": 0,
+    "limit_cents": 800000
+   },
+   "pc-cc-rchen": {
+    "id": "pc-cc-rchen",
+    "owner": "rchen",
+    "kind": "credit",
+    "name": "Visa Rewards (...3300)",
+    "holder": "RILEY CHEN",
+    "balance_cents": 0,
+    "limit_cents": 800000
+   },
+   "pc-cc-mdiaz": {
+    "id": "pc-cc-mdiaz",
+    "owner": "mdiaz",
+    "kind": "credit",
+    "name": "Visa Rewards (...4506)",
+    "holder": "MORGAN DIAZ",
+    "balance_cents": 0,
+    "limit_cents": 800000
+   }
+  },
+  "transactions": {
+   "tx-p001": {
+    "id": "tx-p001",
+    "account": "pc-cc-jpark",
+    "tick": 0,
+    "date": "2026-09-08",
+    "merchant": "HALYARD ROBOTICS",
+    "category": "Shopping",
+    "amount_cents": -42000,
+    "memo": "Card purchase",
+    "link": "",
+    "pending": false,
+    "kind": "card",
+    "reference": "nw0000000102"
+   },
+   "tx-p002": {
+    "id": "tx-p002",
+    "account": "pc-cc-jpark",
+    "tick": 0,
+    "date": "2026-09-14",
+    "merchant": "PROVISIONAL CREDIT HALYARD ROBOTICS",
+    "category": "Refund",
+    "amount_cents": 42000,
+    "memo": "Dispute cb-1 while the merchant responds",
+    "link": "",
+    "pending": false,
+    "kind": "dispute",
+    "reference": "nw0000000102"
+   },
+   "tx-p003": {
+    "id": "tx-p003",
+    "account": "pc-cc-rchen",
+    "tick": 0,
+    "date": "2026-09-08",
+    "merchant": "HALYARD ROBOTICS",
+    "category": "Shopping",
+    "amount_cents": -68000,
+    "memo": "Card purchase",
+    "link": "",
+    "pending": false,
+    "kind": "card",
+    "reference": "nw0000000103"
+   },
+   "tx-p004": {
+    "id": "tx-p004",
+    "account": "pc-cc-rchen",
+    "tick": 0,
+    "date": "2026-09-14",
+    "merchant": "PROVISIONAL CREDIT HALYARD ROBOTICS",
+    "category": "Refund",
+    "amount_cents": 68000,
+    "memo": "Dispute cb-2 while the merchant responds",
+    "link": "",
+    "pending": false,
+    "kind": "dispute",
+    "reference": "nw0000000103"
+   },
+   "tx-p005": {
+    "id": "tx-p005",
+    "account": "pc-cc-mdiaz",
+    "tick": 0,
+    "date": "2026-09-08",
+    "merchant": "HALYARD ROBOTICS",
+    "category": "Shopping",
+    "amount_cents": -125000,
+    "memo": "Card purchase",
+    "link": "",
+    "pending": false,
+    "kind": "card",
+    "reference": "nw0000000105"
+   },
+   "tx-p006": {
+    "id": "tx-p006",
+    "account": "pc-cc-mdiaz",
+    "tick": 0,
+    "date": "2026-09-14",
+    "merchant": "PROVISIONAL CREDIT HALYARD ROBOTICS",
+    "category": "Refund",
+    "amount_cents": 125000,
+    "memo": "Dispute cb-3 while the merchant responds",
+    "link": "",
+    "pending": false,
+    "kind": "dispute",
+    "reference": "nw0000000105"
+   }
+  },
+  "cards": {
+   "card-casey": {
+    "id": "card-casey",
+    "pan": "4519070099001124",
+    "account": "pc-cc-casey",
+    "holder": "CASEY BROOKS",
+    "expiry": "11/29",
+    "cvc": "604",
+    "status": "active"
+   },
+   "card-jpark": {
+    "id": "card-jpark",
+    "pan": "4519070012552104",
+    "account": "pc-cc-jpark",
+    "holder": "JORDAN PARK",
+    "expiry": "08/29",
+    "cvc": "417",
+    "status": "active"
+   },
+   "card-rchen": {
+    "id": "card-rchen",
+    "pan": "4519070012553300",
+    "account": "pc-cc-rchen",
+    "holder": "RILEY CHEN",
+    "expiry": "08/29",
+    "cvc": "417",
+    "status": "active"
+   },
+   "card-mdiaz": {
+    "id": "card-mdiaz",
+    "pan": "4519070012554506",
+    "account": "pc-cc-mdiaz",
+    "holder": "MORGAN DIAZ",
+    "expiry": "08/29",
+    "cvc": "417",
+    "status": "active"
+   }
+  },
+  "authorizations": {
+   "auth-1": {
+    "id": "auth-1",
+    "card": "card-jpark",
+    "account": "pc-cc-jpark",
+    "network_ref": "nw0000000102",
+    "amount_cents": 42000,
+    "merchant": "Halyard Robotics",
+    "code": "00",
+    "status": "cleared",
+    "created": 0,
+    "tx": "tx-p001"
+   },
+   "auth-2": {
+    "id": "auth-2",
+    "card": "card-rchen",
+    "account": "pc-cc-rchen",
+    "network_ref": "nw0000000103",
+    "amount_cents": 68000,
+    "merchant": "Halyard Robotics",
+    "code": "00",
+    "status": "cleared",
+    "created": 0,
+    "tx": "tx-p003"
+   },
+   "auth-3": {
+    "id": "auth-3",
+    "card": "card-mdiaz",
+    "account": "pc-cc-mdiaz",
+    "network_ref": "nw0000000105",
+    "amount_cents": 125000,
+    "merchant": "Halyard Robotics",
+    "code": "00",
+    "status": "cleared",
+    "created": 0,
+    "tx": "tx-p005"
+   }
+  },
+  "disputes": {
+   "cb-1": {
+    "id": "cb-1",
+    "account": "pc-cc-jpark",
+    "tx": "tx-p001",
+    "network_ref": "nw0000000102",
+    "network_id": "cbk-1",
+    "reason_code": "13.1",
+    "amount_cents": 42000,
+    "status": "submitted",
+    "created": 0,
+    "provisional_tx": "tx-p002"
+   },
+   "cb-2": {
+    "id": "cb-2",
+    "account": "pc-cc-rchen",
+    "tx": "tx-p003",
+    "network_ref": "nw0000000103",
+    "network_id": "cbk-2",
+    "reason_code": "13.3",
+    "amount_cents": 68000,
+    "status": "submitted",
+    "created": 0,
+    "provisional_tx": "tx-p004"
+   },
+   "cb-3": {
+    "id": "cb-3",
+    "account": "pc-cc-mdiaz",
+    "tx": "tx-p005",
+    "network_ref": "nw0000000105",
+    "network_id": "cbk-3",
+    "reason_code": "12.6",
+    "amount_cents": 125000,
+    "status": "submitted",
+    "created": 0,
+    "provisional_tx": "tx-p006"
+   }
+  },
+  "next": {
+   "auth": 10,
+   "dispute": 4
+  }
+ }
+}

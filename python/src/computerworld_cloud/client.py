@@ -1,4 +1,4 @@
-"""The client and the handles it returns: ``Simulation``, ``Agent``, ``Society``."""
+"""The client and the handles it returns: ``Environment``, ``Agent``."""
 
 from __future__ import annotations
 
@@ -281,26 +281,26 @@ class Client:
             _drop_none({"seed": seed, "overrides": overrides}),
         )
 
-    def template_societies(self, template_id: str) -> List[JSON]:
-        return self._get(f"/templates/{_q(template_id)}/societies")["societies"]
+    def template_runs(self, template_id: str) -> List[JSON]:
+        return self._get(f"/templates/{_q(template_id)}/runs")["runs"]
 
-    def template_society(self, template_id: str, society_id: str) -> JSON:
-        return self._get(f"/templates/{_q(template_id)}/societies/{_q(society_id)}")
+    def template_run(self, template_id: str, run_id: str) -> JSON:
+        return self._get(f"/templates/{_q(template_id)}/runs/{_q(run_id)}")
 
     def vocabulary(self) -> JSON:
         return self._get("/vocabulary")
 
-    def validate(self, definition: JSON, *, society: Optional[JSON] = None) -> JSON:
+    def validate(self, definition: JSON, *, run: Optional[JSON] = None) -> JSON:
         """Boot a definition with the engine and drop it: ``{ok, errors, machines, ...}``; with
-        ``society``, also the number of people it compiles to."""
-        return self._post("/validate", _drop_none({"definition": definition, "society": society}))
+        ``run``, also the number of actors it compiles to."""
+        return self._post("/validate", _drop_none({"definition": definition, "run": run}))
 
     # -- simulations ------------------------------------------------------------------------
 
-    def list_simulations(self) -> List[JSON]:
-        return self._get("/simulations")["simulations"]
+    def list_environments(self) -> List[JSON]:
+        return self._get("/environments")["environments"]
 
-    def create_simulation(
+    def create_environment(
         self,
         template: Optional[str] = None,
         *,
@@ -308,13 +308,13 @@ class Client:
         seed: int = 1,
         name: Optional[str] = None,
         platform: Optional[str] = None,
-        society: Union[str, JSON, None] = None,
+        run: Union[str, JSON, None] = None,
         idle_ttl: Optional[int] = None,
         place: Union[str, Sequence[str], None] = None,
-    ) -> "Simulation":
+    ) -> "Environment":
         """Boot a simulation from a template id or a definition.
 
-        ``society`` (``{"id" | "spec", "rule", "journal", "rounds"}``, or a template's society
+        ``run`` (``{"id" | "spec", "rule", "journal", "rounds"}``, or a template's run
         id) adds simulated agents; ``"journal": "builtin"`` replays the recorded decisions.
         ``idle_ttl`` (seconds): the service deletes the simulation after that long with no
         request to it. ``place``: where it runs, ``"lightning"`` or ``"heavy"`` (or a Lightning
@@ -332,29 +332,29 @@ class Client:
                 "seed": seed,
                 "name": name,
                 "platform": platform,
-                "society": {"id": society} if isinstance(society, str) else society,
+                "run": {"id": run} if isinstance(run, str) else run,
                 "idle_ttl": idle_ttl,
                 "place": _place(place),
             }
         )
-        return Simulation(self, self._post("/simulations", body))
+        return Environment(self, self._post("/environments", body))
 
-    def get_simulation(self, simulation_id: str) -> "Simulation":
-        return Simulation(self, self._get(f"/simulations/{_q(simulation_id)}"))
+    def get_environment(self, simulation_id: str) -> "Environment":
+        return Environment(self, self._get(f"/environments/{_q(simulation_id)}"))
 
-    def import_simulation(
+    def import_environment(
         self,
         bundle: JSON,
         name: Optional[str] = None,
         *,
         place: Union[str, Sequence[str], None] = None,
         idle_ttl: Optional[int] = None,
-    ) -> "Simulation":
+    ) -> "Environment":
         """Boot a new simulation from what :meth:`Simulation.export_snapshot` returned;
         ``place`` is as for :meth:`create_simulation`."""
         options = _drop_none({"name": name, "place": _place(place), "idle_ttl": idle_ttl})
         form = _bundle_form(bundle, options=options)
-        return Simulation(self, self._t.request("POST", "/simulations/import", raw_body=form).json())
+        return Environment(self, self._t.request("POST", "/environments/import", raw_body=form).json())
 
     # -- agent models (OpenAI's paths) ---------------------------------------------------------
 
@@ -376,7 +376,7 @@ class Client:
         return Browser(self)
 
 
-class Simulation:
+class Environment:
     """A running simulation the organization owns: one world with its clock, machines,
     snapshots, agents and forks. Use as a context manager to delete it on exit.
     """
@@ -385,18 +385,17 @@ class Simulation:
         self._c = client
         self.info = info
         self.id: str = info["id"]
-        self._p = f"/simulations/{_q(self.id)}"
+        self._p = f"/environments/{_q(self.id)}"
         self._agents: Dict[str, Agent] = {}
         for grant in info.get("agents") or []:
             if isinstance(grant, dict) and grant.get("token"):
                 agent = Agent._from_grant(client, self.id, grant)
                 self._agents[agent.id] = agent
-        self.society = Society(client, self._p)
 
     def __repr__(self) -> str:
-        return f"Simulation(id={self.id!r}, source={self.info.get('source')!r})"
+        return f"Environment(id={self.id!r}, source={self.info.get('source')!r})"
 
-    def __enter__(self) -> "Simulation":
+    def __enter__(self) -> "Environment":
         return self
 
     def __exit__(self, *exc: Any) -> None:
@@ -555,13 +554,13 @@ class Simulation:
         *,
         name: Optional[str] = None,
         snapshot: Union[str, JSON, None] = None,
-        society_ops: Optional[Sequence[JSON]] = None,
+        run_ops: Optional[Sequence[JSON]] = None,
         place: Union[str, Sequence[str], None] = None,
         idle_ttl: Optional[int] = None,
-    ) -> "Simulation":
+    ) -> "Environment":
         """A new simulation copied from this one as it is now (``forked_from`` names this one).
 
-        A society comes over with its runner state and ``society_ops`` (an arm's rule ops)
+        A run comes over with its runner state and ``run_ops`` (an arm's rule ops)
         applied to it. External agents come over under new tokens: ``fork.get_agent(agent_id)``.
         ``snapshot`` forks from a kept snapshot. ``place`` is as for a new simulation; left
         out, the fork runs where its parent does (``"lightning"`` moves a Heavy simulation's copy
@@ -571,16 +570,40 @@ class Simulation:
             {
                 "name": name,
                 "snapshot": None if snapshot is None else _id(snapshot),
-                "society_ops": list(society_ops) if society_ops is not None else None,
+                "run_ops": list(run_ops) if run_ops is not None else None,
                 "place": _place(place),
                 "idle_ttl": idle_ttl,
             }
         )
-        return Simulation(self._c, self._c._post(self._p + "/fork", body))
+        return Environment(self._c, self._c._post(self._p + "/fork", body))
 
     def forks(self) -> List[str]:
-        """The ids of this simulation's forks."""
+        """The ids of this environment's forks."""
         return self.refresh().get("forks") or []
+
+    # -- clocked multi-agent rounds, journal, trace & matched-fork summary ---------------------
+
+    def run_info(self) -> JSON:
+        """``{spec_id, people, round, rounds, metrics}`` for this environment's clocked run."""
+        return self._c._get(self._p + "/run")
+
+    def run_rounds(self, count: int = 1, *, ask_model: bool = False) -> JSON:
+        """Run 1 to 100 clocked rounds in this environment."""
+        return self._c._post(self._p + "/rounds", _drop_none({"count": count, "ask_model": ask_model or None}))
+
+    def journal(self) -> List[JSON]:
+        return _ndjson(self._c._t.request("GET", self._p + "/journal").body)
+
+    def add_journal(self, entries: Sequence[JSON]) -> JSON:
+        """Answers for pending decisions: ``[{key, reply}]``."""
+        return self._c._post(self._p + "/journal", {"entries": list(entries)})
+
+    def trace(self, since: Optional[int] = None) -> List[JSON]:
+        return _ndjson(self._c._t.request("GET", self._p + "/trace", params={"since": since}).body)
+
+    def summary(self) -> JSON:
+        """Outcomes per round for this environment and each fork, their divergence and state hashes."""
+        return self._c._get(self._p + "/summary")
 
     # -- ingress (a real client's way in) ------------------------------------------------------
 
@@ -647,11 +670,11 @@ class Simulation:
 
     def agents(self) -> List[JSON]:
         """Every agent: the external ones (``kind: "external"``, never their tokens), the hosted
-        ones, and the society's people (``kind: "simulated"``)."""
+        ones, and the run's people (``kind: "simulated"``)."""
         return self._c._get(self._p + "/agents")["agents"]
 
     def person(self, person_id: str) -> "Agent":
-        """A handle on one of the society's people, for its thread (what they did in the rounds;
+        """A handle on one of the run's people, for its thread (what they did in the rounds;
         it takes no prompt)."""
         return Agent(self._c._t, self.id, person_id, grant={"id": person_id, "kind": "simulated"}, owner=self._c)
 
@@ -778,7 +801,7 @@ class Agent:
         self._owner = owner
         self.width = width
         self.height = height
-        self._p = f"/simulations/{_q(simulation_id)}/agents/{_q(agent_id)}"
+        self._p = f"/environments/{_q(simulation_id)}/agents/{_q(agent_id)}"
 
     @classmethod
     def _from_grant(cls, client: Client, simulation_id: str, grant: JSON) -> "Agent":
@@ -987,7 +1010,7 @@ class Agent:
         """One grounded gesture through this agent (an owner call: needs the API key)."""
         if self._owner is None or not self._owner._t.token:
             raise ComputerWorldError("perform is an owner call; this handle has only an actor token")
-        return Simulation(self._owner, {"id": self.simulation_id}).perform(
+        return Environment(self._owner, {"id": self.simulation_id}).perform(
             self.id, gesture, width=self.width, height=self.height
         )
 
@@ -999,40 +1022,6 @@ class ActionFailed(ComputerWorldError):
         self.action = action
         self.outcome = outcome
         super().__init__(f"{action['family']} {action['op']} failed: {json.dumps(outcome.get('error'))}")
-
-
-class Society:
-    """A simulation's society: its simulated agents, their rules and rounds."""
-
-    def __init__(self, client: Client, simulation_path: str) -> None:
-        self._c = client
-        self._p = simulation_path + "/society"
-
-    def __repr__(self) -> str:
-        return f"Society({self._p!r})"
-
-    def info(self) -> JSON:
-        """``{spec_id, people, round, rounds, metrics}``; ``NotFoundError`` when the simulation has none."""
-        return self._c._get(self._p)
-
-    def run_rounds(self, count: int = 1, *, ask_model: bool = False) -> JSON:
-        """Run 1 to 100 rounds in this simulation only (a fork runs its own); ``pending``
-        lists the model decisions the journal lacks."""
-        return self._c._post(self._p + "/rounds", _drop_none({"count": count, "ask_model": ask_model or None}))
-
-    def journal(self) -> List[JSON]:
-        return _ndjson(self._c._t.request("GET", self._p + "/journal").body)
-
-    def add_journal(self, entries: Sequence[JSON]) -> JSON:
-        """Answers for pending decisions: ``[{key, reply}]``."""
-        return self._c._post(self._p + "/journal", {"entries": list(entries)})
-
-    def trace(self, since: Optional[int] = None) -> List[JSON]:
-        return _ndjson(self._c._t.request("GET", self._p + "/trace", params={"since": since}).body)
-
-    def summary(self) -> JSON:
-        """Outcomes per round for this simulation and each fork, their divergence and state hashes."""
-        return self._c._get(self._p + "/summary")
 
 
 class Screenshot(Frame):

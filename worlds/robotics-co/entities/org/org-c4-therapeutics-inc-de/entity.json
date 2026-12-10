@@ -1,0 +1,110 @@
+{
+ "entity": "org-c4-therapeutics-inc-de",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts",
+  "media"
+ ],
+ "terms": [
+  "sec-edgar",
+  "importer-derived"
+ ],
+ "identity": {
+  "name": "C4 Therapeutics, Inc.",
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-DE",
+  "website": "http://c4therapeutics.com/",
+  "founded": "2015-01-01",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Watertown",
+   "region": "MA"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "2836",
+   "label": "Biological Products, (No Diagnostic Substances)"
+  },
+  "ids": {
+   "sec_cik": "0001662579",
+   "ein": "475617627",
+   "lei": null,
+   "wikidata": "Q64142088"
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "CCCC"
+   }
+  ],
+  "about": "C4 Therapeutics, Inc. is an operating company that trades as CCCC (Nasdaq). Its SEC industry code is 2836 (Biological Products, (No Diagnostic Substances)). It is based in Watertown, MA and is incorporated in Delaware. Its fiscal year ends on 31 December. It was founded on 2015-01-01. Category: public-company (rank 2523 by revenue). Revenue for the year ended 2025-12-31: USD 36 million. Net income: USD -104994000. Total assets: USD 359 million. Source: 10-K filed 2026-02-26, accession 0001628280-26-012000.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 123025136,
+    "sharesAsOf": "2026-07-31",
+    "publicFloat": 100051846,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-c4-therapeutics-inc-de/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @C4Therapeutic",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  },
+  {
+   "fact": "the revenue post",
+   "url": "seed/drive/public-record/companies/org-c4-therapeutics-inc-de/Finance/income-statement.csv",
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "worded by the importer from the statement row it names"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report for the year ended 2025-12-31",
+   "status": "accepted",
+   "reference": "0001628280-26-012000"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "C4Therapeutic",
+   "bio": "Biological Products, (No Diagnostic Substances)"
+  }
+ },
+ "media": {
+  "posts": [
+   {
+    "site": "x-social",
+    "id": "rev-c4-therapeutics-inc-de",
+    "text": "C4 Therapeutics, Inc. reported revenue of USD 36 million for the year to 2025-12-31 (10-K).",
+    "at": 0
+   }
+  ]
+ }
+}

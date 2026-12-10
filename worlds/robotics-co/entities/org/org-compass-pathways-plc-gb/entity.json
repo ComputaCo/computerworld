@@ -1,0 +1,94 @@
+{
+ "entity": "org-compass-pathways-plc-gb",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts"
+ ],
+ "terms": [
+  "sec-edgar"
+ ],
+ "identity": {
+  "name": "Compass Pathways plc",
+  "legal_names": [
+   "COMPASS Pathways plc",
+   "Compass Rx Ltd."
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "UNITED KINGDOM",
+  "website": "https://compasspathways.com/",
+  "founded": "2016-06-13",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "Chesire",
+   "region": "X0"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "2834",
+   "label": "Pharmaceutical Preparations"
+  },
+  "ids": {
+   "sec_cik": "0001816590",
+   "ein": null,
+   "lei": null,
+   "wikidata": "Q56481140"
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "CMPS"
+   }
+  ],
+  "about": "Compass Pathways plc is an operating company that trades as CMPS (Nasdaq). Its SEC industry code is 2834 (Pharmaceutical Preparations). It is based in Chesire, X0 and is incorporated in United Kingdom. Its fiscal year ends on 31 December. It was founded on 2016-06-13. Category: public-company. Net income: USD -287862000. Total assets: USD 210 million. Source: 10-K filed 2026-03-24, accession 0001816590-26-000020.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 138476822,
+    "sharesAsOf": "2026-07-30",
+    "publicFloat": 257100000,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-compass-pathways-plc-gb/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @CompassPathwa",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report",
+   "status": "accepted",
+   "reference": "0001816590-26-000020"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "CompassPathwa",
+   "bio": "Pharmaceutical Preparations"
+  }
+ }
+}

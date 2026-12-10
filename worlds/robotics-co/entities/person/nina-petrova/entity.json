@@ -1,0 +1,85 @@
+{
+ "entity": "nina-petrova",
+ "kind": "person",
+ "modules": [
+  "identity",
+  "contacts",
+  "relations",
+  "devices",
+  "accounts",
+  "behavior"
+ ],
+ "terms": [
+  "hand-written"
+ ],
+ "identity": {
+  "name": "Nina Petrova",
+  "kind": "human",
+  "title": "Head of sales",
+  "location": "Oakland, CA",
+  "timezone": "America/Los_Angeles"
+ },
+ "contacts": {
+  "emails": [
+   {
+    "address": "nina@halyardrobotics.example",
+    "kind": "work"
+   }
+  ]
+ },
+ "relations": [
+  {
+   "rel": "member_of",
+   "target": "halyard-robotics",
+   "title": "Head of sales",
+   "unit": "Sales"
+  },
+  {
+   "rel": "follows",
+   "target": "user-andre-whitfield"
+  }
+ ],
+ "devices": [
+  {
+   "id": "work",
+   "machine": "nina-win",
+   "existing": true,
+   "apps": [
+    "x-social"
+   ]
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "ninasells",
+   "existing": true
+  }
+ },
+ "behavior": {
+  "persona": {
+   "goal": "Turn the pilot lot into the first fleet orders.",
+   "temperament": "Warm, quick, quotes a number in every reply."
+  },
+  "rules": [
+   "Never promise a ship date the CTO has not confirmed."
+  ],
+  "policy": {
+   "kind": "scripted",
+   "repost": 0.3,
+   "like": 0.5,
+   "reply": 0.0
+  },
+  "activation": {
+   "propensity": "hours(8-18:0.8, else:0.05)"
+  }
+ },
+ "sources": [
+  {
+   "fact": "written by hand for the robotics-co demo",
+   "url": null,
+   "via": "hand",
+   "read_by": "author",
+   "observed_at": "2026-10-28"
+  }
+ ]
+}

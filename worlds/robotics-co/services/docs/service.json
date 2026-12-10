@@ -1,0 +1,130 @@
+{
+  "id": "docs",
+  "kind": "docs",
+  "node": "docs-node",
+  "domains": [
+    "docs.halyardrobotics.example"
+  ],
+  "port": 80,
+  "initial_state": {
+    "next_id": 0,
+    "documents": {
+      "r1-spec": {
+        "id": "r1-spec",
+        "title": "Halyard Rover R1 product spec",
+        "owner": "rosa",
+        "readers": [
+          "maya",
+          "dev",
+          "sam",
+          "rosa",
+          "omar",
+          "nina",
+          "jo"
+        ],
+        "writers": [
+          "maya",
+          "dev",
+          "sam",
+          "rosa",
+          "omar",
+          "nina",
+          "jo"
+        ],
+        "body": "Halyard Rover R1\nPayload: one 600 x 400 mm tote, 30 kg\nTop speed: 1.5 m/s, 400 ms ramp\nPack: 7S2P Li-ion, 25.2 V full, 21.0 V empty, eight hours a shift\nFootprint: 640 x 460 mm; fits 1 m aisles\nStatus light bar: green ok, amber low, red critical\nFirmware: github.com/halyard/rover-firmware\n",
+        "revision": 1,
+        "history": [],
+        "comments": []
+      },
+      "r1-bom": {
+        "id": "r1-bom",
+        "title": "R1 bill of materials",
+        "owner": "omar",
+        "readers": [
+          "maya",
+          "dev",
+          "sam",
+          "rosa",
+          "omar",
+          "nina",
+          "jo"
+        ],
+        "writers": [
+          "maya",
+          "dev",
+          "sam",
+          "rosa",
+          "omar",
+          "nina",
+          "jo"
+        ],
+        "body": "HR-100 chassis plate x1 | HR-110 motor bracket x2 | HR-120 battery bay lid x1 | HR-200 hub motor x2 | HR-210 caster x2 | HR-300 main board rev C x1 | HR-310 status light bar x1 | HR-400 battery pack x1 | HR-500 final assembly and test x1\nSupplier for all lines: Pearl River Assembly\n",
+        "revision": 1,
+        "history": [],
+        "comments": []
+      },
+      "launch-plan": {
+        "id": "launch-plan",
+        "title": "R1 launch plan",
+        "owner": "jo",
+        "readers": [
+          "maya",
+          "dev",
+          "sam",
+          "rosa",
+          "omar",
+          "nina",
+          "jo"
+        ],
+        "writers": [
+          "maya",
+          "dev",
+          "sam",
+          "rosa",
+          "omar",
+          "nina",
+          "jo"
+        ],
+        "body": "Launch day: post on X from @HalyardRobotics, announce in #launch, shop live.\nCustomers buy at http://shop.halyardrobotics.example/ ; fleet quotes from Nina.\nStatus: pilot lot pending\n",
+        "revision": 1,
+        "history": [],
+        "comments": []
+      },
+      "supplier-handbook": {
+        "id": "supplier-handbook",
+        "title": "Working with Pearl River",
+        "owner": "omar",
+        "readers": [
+          "maya",
+          "dev",
+          "sam",
+          "rosa",
+          "omar",
+          "nina",
+          "jo"
+        ],
+        "writers": [
+          "maya",
+          "dev",
+          "sam",
+          "rosa",
+          "omar",
+          "nina",
+          "jo"
+        ],
+        "body": "Raise each purchase order as an issue in SUP on the tracker: title 'PO <number>: <part> x <qty>'.\nEmail Lin the ticket link. Lin acknowledges on the ticket with the ship date and takes it.\nOmar closes the ticket when the goods are received.\n",
+        "revision": 1,
+        "history": [],
+        "comments": []
+      }
+    }
+  },
+  "place": {
+    "address": "10.0.1.30",
+    "zone": "local",
+    "link": {
+      "from": "office-core",
+      "latency_us": 10
+    }
+  }
+}

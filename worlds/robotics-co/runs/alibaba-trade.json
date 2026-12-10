@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "id": "alibaba-trade",
+  "world": "worlds/robotics-co",
+  "seed": 7,
+  "clock": {"start": "2026-09-17T09:00:00-07:00", "quantum": "2h", "rounds": 180, "slot": "2m"},
+  "structure": {"description": "Fifteen days of trade on alibaba.com. The suppliers' sales people (24 stores, in China), the people at the site's three freight forwarders and six buyers who write to Pearl River Assembly's store are decided by a language model: they keep their own working hours, answer after a while or not at all, negotiate, send quotations, proforma invoices, catalogues and pictures, pay through the world's banks, book and quote freight, and collect goods. AI Mode is answered by the same model, with the site's tools. Nobody in this society has a device: the two seats, Omar (who buys for Halyard) and Lin (who runs the store), are for the agents or people under test."},
+  "asks": {"services": ["alibaba"], "reasoning": "none", "max_per_round": 14}
+}

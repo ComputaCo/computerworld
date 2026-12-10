@@ -1,0 +1,9 @@
+{
+  "initial_state": {
+    "residents": {
+      "alice": {"name": "Alice Chen", "dob": "1991-06-14", "ssn": "532-18-4471", "address": "220 Harbor Street, Port Linden, AN 97301", "zip": "97301"},
+      "bob": {"name": "Bob Martinez", "dob": "1985-02-27", "ssn": "547-90-2316", "address": "41 Cedar Avenue, Port Linden, AN 97302", "zip": "97302"},
+      "carol": {"name": "Carol Nakamura", "dob": "1993-10-05", "ssn": "561-33-8820", "address": "9 Ferry Road, Port Linden, AN 97303", "zip": "97303"}
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+ "schema_version": 1,
+ "id": "halyard-market",
+ "world": "worlds/robotics-co",
+ "description": "Halyard Robotics' market: the parts distributors it buys from, a contract manufacturer, the agencies it files with, a sample of public companies and their officers from SEC EDGAR (through CommandAGI's seed), TensaCo's AI-agent executives, and Oakland warehouse people who follow it all on x.com.",
+ "directory": {
+  "service": "directory",
+  "domain": "directory.example",
+  "title": "Open Company Directory",
+  "tagline": "Every organisation, person, store, agency and product in this world, with where each record came from. A simulated directory: the records are copies, and nothing here is contacted.",
+  "page_size": 100
+ },
+ "terms": {
+  "commandagi-seed": {
+   "owner": "CommandAGI",
+   "license": "the seed's own terms",
+   "attribution": "CommandAGI seed drive (seed/drive)",
+   "share": false
+  },
+  "hand-written": {
+   "owner": "ComputerWorld",
+   "license": "Apache-2.0 with the repository",
+   "attribution": "written for the robotics-co demo",
+   "share": true
+  },
+  "importer-derived": {
+   "owner": "ComputerWorld",
+   "license": "derived",
+   "attribution": "derived by scripts/entities/import_commandagi.py from the rows it names",
+   "share": true
+  },
+  "model-written": {
+   "owner": "CommandAGI",
+   "license": "unchecked",
+   "attribution": "written by a model; not checked against a source",
+   "share": false
+  },
+  "sec-edgar": {
+   "owner": "U.S. Securities and Exchange Commission",
+   "license": "public domain",
+   "attribution": "SEC EDGAR (public domain)",
+   "share": true
+  },
+  "wikidata": {
+   "owner": "Wikidata contributors",
+   "license": "CC0",
+   "attribution": "Wikidata (CC0)",
+   "share": true
+  }
+ },
+ "society": {
+  "seed": 7,
+  "clock": {
+   "start": "2026-11-09T08:00:00-08:00",
+   "quantum": "1h",
+   "rounds": 2,
+   "slot": "1m"
+  },
+  "network": {
+   "hub": "office-core"
+  },
+  "operation": {
+   "observation": "semantic",
+   "max_actions_per_activation": 3,
+   "max_actions_per_session": 40
+  },
+  "checks": [
+   {
+    "id": "engagement",
+    "metric": "size(x-social.likes) + size(x-social.reposts)",
+    "min": 1
+   }
+  ],
+  "outcomes": {
+   "secondary": [
+    {
+     "id": "likes",
+     "metric": "size(x-social.likes)"
+    },
+    {
+     "id": "reposts",
+     "metric": "size(x-social.reposts)"
+    },
+    {
+     "id": "posts",
+     "metric": "count(x-social.posts)"
+    }
+   ]
+  }
+ }
+}

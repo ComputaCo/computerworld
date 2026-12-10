@@ -1,0 +1,52 @@
+{
+ "entity": "org-shop-alibaba-szyuhan",
+ "kind": "store",
+ "modules": [
+  "identity",
+  "storefront"
+ ],
+ "terms": [
+  "commandagi-seed"
+ ],
+ "identity": {
+  "name": "Shenzhen Yuhan Precision Technology Co., Ltd.",
+  "category": "store",
+  "kind": "operating",
+  "website": "https://szyuhan.en.alibaba.com/"
+ },
+ "storefront": {
+  "service": "alibaba",
+  "platform": "Alibaba",
+  "real_url": "https://szyuhan.en.alibaba.com/",
+  "mirrors": "every product on the supplier's product list.",
+  "currency": "USD",
+  "category": "szyuhan",
+  "existing": true,
+  "listings": "Inventory/listings.csv"
+ },
+ "sources": [
+  {
+   "fact": "the page and the company name",
+   "url": "https://szyuhan.en.alibaba.com/",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "found by a research agent with web search on 2026-10-09"
+  },
+  {
+   "fact": "identity and storefront",
+   "url": "seed/drive/stores/org-shop-alibaba-szyuhan/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "2026-10-09: not fetched; seen only as a web search result (a WebFetch of ldomotors.en.alibaba.com came back empty)."
+  },
+  {
+   "fact": "listings: invented for the simulation, three a store; none was read from the store's pages",
+   "url": null,
+   "via": "invented",
+   "read_by": "agent:claude",
+   "observed_at": "2026-11-23"
+  }
+ ]
+}

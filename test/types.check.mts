@@ -2,7 +2,7 @@
 import { Agent, ApiError, Client, findElement, type Frame, type StepResult } from '../computerworld-cloud.mjs';
 
 const client = new Client('cw_live_…', { baseUrl: 'https://computaco.ai', maxRetries: 2 });
-const simulation = await client.createSimulation('agent-desktop', { seed: 1 });
+const simulation = await client.createEnvironment('agent-desktop', { seed: 1 });
 const agent: Agent = await simulation.agent({ label: 'agent' });
 const scene = await agent.scene({ elements: true });
 const el = findElement(scene, { role: 'button', interaction: /^shell:launch:/ });
@@ -12,13 +12,13 @@ const frame: Frame | null = await agent.render({ width: 640, height: 400 });
 const bytes: Uint8Array | undefined = frame?.bytes;
 const run = await (await simulation.fork()).run('agent-desktop/legal-engagement', { seed: 2, includeSteps: true });
 const passed: boolean = run.verification.passed;
-const town = await client.createSimulation('company-2026', { society: { id: 'rumor-cascade', journal: 'builtin' } });
-await town.society.runRounds(4);
-const arm = await town.fork({ societyOps: [{ op: 'add_rule' }] });
+const town = await client.createEnvironment('company-2026', { run: { id: 'rumor-cascade', journal: 'builtin' } });
+await town.runRounds(4);
+const arm = await town.fork({ runOps: [{ op: 'add_rule' }] });
 const simulated = (await arm.agents()).filter((a) => a.kind === 'simulated').length;
-const summary = await town.society.summary();
+const summary = await town.summary();
 try {
-  await client.getSimulation('w_nope');
+  await client.getEnvironment('w_nope');
 } catch (e) {
   if (e instanceof ApiError && e.code === 'not_found') console.log(e.status, e.retryAfter);
 }

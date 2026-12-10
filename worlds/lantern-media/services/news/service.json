@@ -1,0 +1,89 @@
+{
+  "id": "news",
+  "kind": "press",
+  "node": "news-node",
+  "domains": [
+    "lanterndaily.example",
+    "www.lanterndaily.example"
+  ],
+  "port": 80,
+  "initial_state": {
+    "layout": "wire",
+    "brand": "Lantern Daily",
+    "tagline": "Freight, ports and the people who move things.",
+    "theme": {
+      "accent": "#b45309",
+      "background": "#ffffff",
+      "surface": "#faf7f2",
+      "ink": "#1c1917",
+      "muted": "#78716c",
+      "content_width": 960
+    },
+    "sections": [
+      {
+        "id": "business",
+        "title": "Business"
+      },
+      {
+        "id": "tech",
+        "title": "Tech"
+      },
+      {
+        "id": "local",
+        "title": "Local"
+      }
+    ],
+    "articles": {
+      "port-volumes-september": {
+        "id": "port-volumes-september",
+        "section": "business",
+        "year": "2026",
+        "title": "Oakland port volumes climb for a third month",
+        "dek": "Container moves are up 6% on last year.",
+        "byline": "Tomas Reyes",
+        "date": "Sep 15, 2026",
+        "tick": 0,
+        "read_minutes": 3,
+        "body": [
+          "Container moves at the Port of Oakland rose for a third straight month in August.",
+          "Terminal operators credit longer gate hours."
+        ],
+        "links": [],
+        "tags": [
+          "ports"
+        ],
+        "comments": []
+      }
+    },
+    "subscribers": [],
+    "saved": {},
+    "follows": {},
+    "newsroom": {
+      "staff": {
+        "tomas": "reporter",
+        "helen": "editor",
+        "ruth": "legal"
+      },
+      "legal_terms": [
+        "alleged",
+        "allegedly",
+        "fraud",
+        "lawsuit",
+        "sued",
+        "bribe",
+        "criminal"
+      ],
+      "cdn": {
+        "ttl_us": 3600000000
+      }
+    }
+  },
+  "place": {
+    "address": "198.51.100.230",
+    "zone": "internet",
+    "link": {
+      "from": "pop-west",
+      "latency_us": 1500
+    }
+  }
+}

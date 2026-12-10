@@ -1,0 +1,14 @@
+[package]
+name = "cw-pyvm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "A deterministic Python 3 interpreter for simulated computers: bytecode VM, stdlib, CPython-compatible output."
+repository.workspace = true
+homepage.workspace = true
+[dependencies]
+cw-script-host = { version = "0.4.0", path = "../script-host" }
+cw-regex = { version = "0.4.0", path = "../regex" }
+cw-tz = { version = "0.4.0", path = "../tz" }
+cw-zlib = { version = "0.4.0", path = "../zlib" }
+sha2.workspace = true

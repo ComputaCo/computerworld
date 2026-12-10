@@ -1,0 +1,93 @@
+{
+ "entity": "org-heron-therapeutics-inc-de",
+ "kind": "org",
+ "modules": [
+  "identity",
+  "finances",
+  "obligations",
+  "accounts"
+ ],
+ "terms": [
+  "sec-edgar"
+ ],
+ "identity": {
+  "name": "Heron Therapeutics, Inc.",
+  "legal_names": [
+   "HERON THERAPEUTICS, INC. /DE/",
+   "ADVANCED POLYMER SYSTEMS INC /DE/",
+   "AP PHARMA INC /DE/"
+  ],
+  "category": "public-company",
+  "kind": "operating",
+  "jurisdiction": "US-DE",
+  "fiscal_year_end": "12-31",
+  "headquarters": {
+   "city": "San Diego",
+   "region": "CA"
+  },
+  "industry": {
+   "scheme": "SIC",
+   "code": "2834",
+   "label": "Pharmaceutical Preparations"
+  },
+  "ids": {
+   "sec_cik": "0000818033",
+   "ein": "942875566",
+   "lei": null,
+   "wikidata": null
+  },
+  "listings": [
+   {
+    "venue": "XNAS",
+    "symbol": "HRTX"
+   }
+  ],
+  "about": "Heron Therapeutics, Inc. is an operating company that trades as HRTX (Nasdaq). Its SEC industry code is 2834 (Pharmaceutical Preparations). It is based in San Diego, CA and is incorporated in Delaware. Its fiscal year ends on 31 December. Category: public-company. Net income: USD -20195000. Total assets: USD 256 million. Source: 10-K filed 2026-02-26, accession 0001193125-26-073515.",
+  "extra": {
+   "capital": {
+    "sharesOutstanding": 189852307,
+    "sharesAsOf": "2026-08-05",
+    "publicFloat": 235100000,
+    "publicFloatAsOf": "2025-06-30"
+   }
+  }
+ },
+ "sources": [
+  {
+   "fact": "identity, ids and listings",
+   "url": "seed/drive/public-record/companies/org-heron-therapeutics-inc-de/org.json",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's org.json, itself extracted from SEC EDGAR by script:extract-issuers"
+  },
+  {
+   "fact": "the x.com handle @HeronTherapeu",
+   "url": null,
+   "via": "derived",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "made up from the company's name; the company's real account, if any, is not used"
+  }
+ ],
+ "finances": {
+  "statements": "Finance/statements.csv",
+  "currency": "USD"
+ },
+ "obligations": [
+  {
+   "agency": "agency-us-sec",
+   "kind": "report",
+   "form": "10-K",
+   "name": "Annual report",
+   "status": "accepted",
+   "reference": "0001193125-26-073515"
+  }
+ ],
+ "accounts": {
+  "x-social": {
+   "handle": "HeronTherapeu",
+   "bio": "Pharmaceutical Preparations"
+  }
+ }
+}

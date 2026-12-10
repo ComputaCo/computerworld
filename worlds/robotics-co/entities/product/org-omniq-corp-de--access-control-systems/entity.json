@@ -1,0 +1,30 @@
+{
+ "entity": "org-omniq-corp-de--access-control-systems",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "Access control systems"
+ },
+ "product": {
+  "maker": "org-omniq-corp-de",
+  "summary": "Vision-based authentication and access management for facilities",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-omniq-corp-de/Products/access-control-systems/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

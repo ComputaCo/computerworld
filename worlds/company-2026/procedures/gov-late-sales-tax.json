@@ -1,0 +1,3261 @@
+{
+  "id": "gov-late-sales-tax",
+  "domain": "government",
+  "instruction": "Register {{venture.name}} with the government. Alice, the founder (alice-mac), opens accounts as herself (Alice Chen, born 06/14/1991, SSN 532-18-4471, 220 Harbor Street, Port Linden, AN 97301, alice@northstar.example) at the Arden Secretary of State (sos.arden.gov.example), the Federal Revenue Service (frs.gov.example) and the Arden Department of Revenue (revenue.arden.gov.example). She checks the name is available and files Articles of Organization for {{venture.name}}: principal office {{venture.office}}, registered agent {{agent.name}} at {{agent.address}} (who has agreed to serve), {{management}}, paying the $100 fee with the card {{card}}, expiry {{expiry}}, CVC {{cvc}}. She gets its EIN as a single-member LLC formed in AN, with herself as responsible party (Member), mailing address the principal office, started {{start.typed}} as a new business, principal activity {{venture.activity}}, {{employees}} employees expected. Then she applies for an Arden sales tax license with the new entity number and EIN, selling {{venture.products}} at the principal office from {{start.typed}}, as Member, paying by the same card, and authorises bob on the license. Bob, the bookkeeper (bob-windows), opens his own Revenue account (Bob Martinez, born 02/27/1985, SSN 547-90-2316, 41 Cedar Avenue, Port Linden, AN 97302, bob@northstar.example) and files the license's first return: gross sales ${{gross}}, exempt sales ${{exempt}}, paying the tax by ACH from routing 123456780, account {{account}}. Then nobody files October's return. After the deadline on November 20 has passed (and the non-filing notice has gone out), Bob files the overdue October return: gross sales ${{late_gross}}, exempt sales $0, and pays the tax and the late penalty by ACH from routing 123456780, account {{late_account}}.",
+  "roles": {
+    "founder": {
+      "machine": "alice-mac",
+      "user": "alice",
+      "title": "Founder"
+    },
+    "bookkeeper": {
+      "machine": "bob-windows",
+      "user": "bob",
+      "title": "Bookkeeper"
+    }
+  },
+  "desktops": {
+    "alice-mac": "macos",
+    "bob-windows": "windows"
+  },
+  "params": [
+    {
+      "name": "venture",
+      "kind": "record",
+      "choices": [
+        {
+          "id": "press",
+          "name": "Northstar Press LLC",
+          "products": "Printed field guides",
+          "activity": "Retail",
+          "office": "220 Harbor Street, Port Linden, AN 97301"
+        },
+        {
+          "id": "goods",
+          "name": "Northstar Goods LLC",
+          "products": "Developer stickers and mugs",
+          "activity": "Retail",
+          "office": "18 Foundry Road, Port Linden, AN 97303"
+        },
+        {
+          "id": "labs",
+          "name": "Atlas Test Labs LLC",
+          "products": "Test hardware kits",
+          "activity": "Software and technology",
+          "office": "502 Quay Street, Port Linden, AN 97301"
+        },
+        {
+          "id": "supply",
+          "name": "Seedline Supply L.L.C.",
+          "products": "Lab notebooks and printed manuals",
+          "activity": "Wholesale",
+          "office": "77 Ropewalk Lane, Port Linden, AN 97302"
+        }
+      ]
+    },
+    {
+      "name": "agent",
+      "kind": "record",
+      "choices": [
+        {
+          "id": "self",
+          "name": "Alice Chen",
+          "address": "220 Harbor Street, Port Linden, AN 97301"
+        },
+        {
+          "id": "service",
+          "name": "Harbor Registered Agents Inc.",
+          "address": "1 Customs House Square, Port Linden, AN 97301"
+        }
+      ]
+    },
+    {
+      "name": "management",
+      "kind": "choice",
+      "choices": [
+        "Member-managed",
+        "Manager-managed"
+      ]
+    },
+    {
+      "name": "start",
+      "kind": "record",
+      "choices": [
+        {
+          "id": "now",
+          "typed": "09/17/2026",
+          "iso": "2026-09-17"
+        },
+        {
+          "id": "oct",
+          "typed": "10/01/2026",
+          "iso": "2026-10-01"
+        },
+        {
+          "id": "mid",
+          "typed": "10/15/2026",
+          "iso": "2026-10-15"
+        }
+      ]
+    },
+    {
+      "name": "employees",
+      "kind": "integer",
+      "min": 0,
+      "max": 6
+    },
+    {
+      "name": "card",
+      "kind": "choice",
+      "choices": [
+        "4242 4242 4242 4242",
+        "5555 5555 5555 4444",
+        "4000 0566 5566 5556"
+      ]
+    },
+    {
+      "name": "expiry",
+      "kind": "choice",
+      "choices": [
+        "04/28",
+        "09/29",
+        "12/30"
+      ]
+    },
+    {
+      "name": "cvc",
+      "kind": "integer",
+      "min": 100,
+      "max": 999
+    },
+    {
+      "name": "gross",
+      "kind": "integer",
+      "min": 1200,
+      "max": 9800
+    },
+    {
+      "name": "exempt",
+      "kind": "integer",
+      "min": 0,
+      "max": 900
+    },
+    {
+      "name": "taxable",
+      "kind": "expr",
+      "expr": "gross - exempt",
+      "decimals": 0
+    },
+    {
+      "name": "tax",
+      "kind": "expr",
+      "expr": "floor((taxable * 100 * 625 + 5000) / 10000)",
+      "decimals": 0
+    },
+    {
+      "name": "account",
+      "kind": "integer",
+      "min": 10000000,
+      "max": 99999999
+    },
+    {
+      "name": "late_gross",
+      "kind": "integer",
+      "min": 1200,
+      "max": 4000
+    },
+    {
+      "name": "late_tax",
+      "kind": "expr",
+      "expr": "floor((late_gross * 100 * 625 + 5000) / 10000)",
+      "decimals": 0
+    },
+    {
+      "name": "late_total",
+      "kind": "expr",
+      "expr": "late_tax + 1500",
+      "decimals": 0
+    },
+    {
+      "name": "late_account",
+      "kind": "integer",
+      "min": 10000000,
+      "max": 99999999
+    }
+  ],
+  "setup": [],
+  "phases": [
+    {
+      "label": "Open an account at sos.arden.gov.example",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:maximize",
+            "app": "browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "sos.arden.gov.example/account\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Alice Chen"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-dob"
+          }
+        },
+        {
+          "do": "type",
+          "text": "06/14/1991"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-ssn"
+          }
+        },
+        {
+          "do": "type",
+          "text": "532-18-4471"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:acct-ssn"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "220 Harbor Street, Port Linden, AN 97301"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-zip"
+          }
+        },
+        {
+          "do": "type",
+          "text": "97301"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-email"
+          }
+        },
+        {
+          "do": "type",
+          "text": "alice@northstar.example"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:account-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "sos.arden.gov.example/account"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-name",
+            "value": "Alice Chen"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-dob",
+            "value": "06/14/1991"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-ssn",
+            "value": "532-18-4471"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-address",
+            "value": "220 Harbor Street, Port Linden, AN 97301"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-zip",
+            "value": "97301"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-email",
+            "value": "alice@northstar.example"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "account"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Check the name is free and start the Articles of Organization",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "sos.arden.gov.example/name-check\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:name-q"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{venture.name}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:name-submit"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "sos.arden.gov.example/services/llc\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:start-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "sos.arden.gov.example/name-check"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "name-q",
+            "value": "{{venture.name}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "name-check"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "sos.arden.gov.example/services/llc"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "start"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "sos_case",
+          "from": {
+            "state": {
+              "pointer": "/state/services/gov-arden-sos/state/cases",
+              "where": {
+                "/program": "llc",
+                "/actor": "alice"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Name the company",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-entity_name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{venture.name}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-entity_name"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "sos.arden.gov.example/cases/{{@sos_case}}/page/1"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-entity_name",
+            "value": "{{venture.name}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Give the principal office",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-principal_address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{venture.office}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-principal_address"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "sos.arden.gov.example/cases/{{@sos_case}}/page/2"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-principal_address",
+            "value": "{{venture.office}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Name the registered agent",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-agent_name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{agent.name}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-agent_address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{agent.address}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-agent_consent"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Yes"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-agent_consent"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "sos.arden.gov.example/cases/{{@sos_case}}/page/3"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-agent_name",
+            "value": "{{agent.name}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-agent_address",
+            "value": "{{agent.address}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-agent_consent",
+            "value": "Yes"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Choose the management",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-management"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{management}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-management"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "sos.arden.gov.example/cases/{{@sos_case}}/page/4"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-management",
+            "value": "{{management}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Review and sign",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:summary"
+          },
+          "delta_y": 1200
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:signature"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Alice Chen"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:sign-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "sos.arden.gov.example/cases/{{@sos_case}}/review"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "signature",
+            "value": "Alice Chen"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "sign"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Pay by card",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Alice Chen"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-number"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{card}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:card-number"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-expiry"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{expiry}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-cvc"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{cvc}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:card-cvc"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "sos.arden.gov.example/cases/{{@sos_case}}/pay"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "card-name",
+            "value": "Alice Chen"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "card-number",
+            "value": "{{card}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "card-expiry",
+            "value": "{{expiry}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "card-cvc",
+            "value": "{{cvc}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "pay-card"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "entity",
+          "from": {
+            "state": {
+              "pointer": "/state/services/gov-arden-sos/state/records",
+              "where": {
+                "/case": "{{@sos_case}}"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Open an account at frs.gov.example",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "frs.gov.example/account\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Alice Chen"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-dob"
+          }
+        },
+        {
+          "do": "type",
+          "text": "06/14/1991"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-ssn"
+          }
+        },
+        {
+          "do": "type",
+          "text": "532-18-4471"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:acct-ssn"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "220 Harbor Street, Port Linden, AN 97301"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-zip"
+          }
+        },
+        {
+          "do": "type",
+          "text": "97301"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-email"
+          }
+        },
+        {
+          "do": "type",
+          "text": "alice@northstar.example"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:account-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "frs.gov.example/account"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-name",
+            "value": "Alice Chen"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-dob",
+            "value": "06/14/1991"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-ssn",
+            "value": "532-18-4471"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-address",
+            "value": "220 Harbor Street, Port Linden, AN 97301"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-zip",
+            "value": "97301"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-email",
+            "value": "alice@northstar.example"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "account"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Start the EIN application",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "frs.gov.example/services/ein\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:start-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "frs.gov.example/services/ein"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "start"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "frs_case",
+          "from": {
+            "state": {
+              "pointer": "/state/services/gov-frs/state/cases",
+              "where": {
+                "/program": "ein",
+                "/actor": "alice"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Describe the entity",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-entity_type"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Limited liability company"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-members"
+          }
+        },
+        {
+          "do": "type",
+          "text": "1"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-formed_in"
+          }
+        },
+        {
+          "do": "type",
+          "text": "AN"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-formed_in"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "frs.gov.example/cases/{{@frs_case}}/page/1"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-entity_type",
+            "value": "Limited liability company"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-members",
+            "value": "1"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-formed_in",
+            "value": "AN"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Name the responsible party",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-responsible_ssn"
+          }
+        },
+        {
+          "do": "type",
+          "text": "532-18-4471"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-responsible_title"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Member"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-responsible_title"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "frs.gov.example/cases/{{@frs_case}}/page/2"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-responsible_ssn",
+            "value": "532-18-4471"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-responsible_title",
+            "value": "Member"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Describe the business",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-legal_name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{venture.name}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-mailing_address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{venture.office}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-mailing_address"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-start_date"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{start.typed}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-reason"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Started a new business"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-reason"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-activity"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{venture.activity}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-employees"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{employees}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-employees"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "frs.gov.example/cases/{{@frs_case}}/page/3"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-legal_name",
+            "value": "{{venture.name}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-mailing_address",
+            "value": "{{venture.office}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-start_date",
+            "value": "{{start.typed}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-reason",
+            "value": "Started a new business"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-activity",
+            "value": "{{venture.activity}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-employees",
+            "value": "{{employees}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Review and sign",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:summary"
+          },
+          "delta_y": 1200
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:signature"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Alice Chen"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:sign-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "frs.gov.example/cases/{{@frs_case}}/review"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "signature",
+            "value": "Alice Chen"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "sign"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "ein",
+          "from": {
+            "state": {
+              "pointer": "/state/services/gov-frs/state/records",
+              "where": {
+                "/case": "{{@frs_case}}"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Open an account at revenue.arden.gov.example",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "revenue.arden.gov.example/account\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Alice Chen"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-dob"
+          }
+        },
+        {
+          "do": "type",
+          "text": "06/14/1991"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-ssn"
+          }
+        },
+        {
+          "do": "type",
+          "text": "532-18-4471"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:acct-ssn"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "220 Harbor Street, Port Linden, AN 97301"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-zip"
+          }
+        },
+        {
+          "do": "type",
+          "text": "97301"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-email"
+          }
+        },
+        {
+          "do": "type",
+          "text": "alice@northstar.example"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:account-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/account"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-name",
+            "value": "Alice Chen"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-dob",
+            "value": "06/14/1991"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-ssn",
+            "value": "532-18-4471"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-address",
+            "value": "220 Harbor Street, Port Linden, AN 97301"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-zip",
+            "value": "97301"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-email",
+            "value": "alice@northstar.example"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "account"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Start the sales tax license",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "revenue.arden.gov.example/services/sales-tax-license\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:start-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/services/sales-tax-license"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "start"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "dor_case",
+          "from": {
+            "state": {
+              "pointer": "/state/services/gov-arden-revenue/state/cases",
+              "where": {
+                "/program": "sales-tax-license",
+                "/actor": "alice"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Identify the business",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-business_name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{venture.name}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-entity_number"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{@entity}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-ein"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{@ein}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-ein"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/cases/{{@dor_case}}/page/1"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-business_name",
+            "value": "{{venture.name}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-entity_number",
+            "value": "{{@entity}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-ein",
+            "value": "{{@ein}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Say where and what it sells",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-location_address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{venture.office}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-start_date"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{start.typed}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-products"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{venture.products}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-products"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/cases/{{@dor_case}}/page/2"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-location_address",
+            "value": "{{venture.office}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-start_date",
+            "value": "{{start.typed}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-products",
+            "value": "{{venture.products}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Name the responsible person",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-owner_title"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Member"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-owner_title"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/cases/{{@dor_case}}/page/3"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-owner_title",
+            "value": "Member"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Review and sign",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:summary"
+          },
+          "delta_y": 1200
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:signature"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Alice Chen"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:sign-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/cases/{{@dor_case}}/review"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "signature",
+            "value": "Alice Chen"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "sign"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Pay by card",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Alice Chen"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-number"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{card}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:card-number"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-expiry"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{expiry}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-cvc"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{cvc}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:card-cvc"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:card-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/cases/{{@dor_case}}/pay"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "card-name",
+            "value": "Alice Chen"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "card-number",
+            "value": "{{card}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "card-expiry",
+            "value": "{{expiry}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "card-cvc",
+            "value": "{{cvc}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "pay-card"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "license",
+          "from": {
+            "state": {
+              "pointer": "/state/services/gov-arden-revenue/state/records",
+              "where": {
+                "/case": "{{@dor_case}}"
+              }
+            }
+          },
+          "last": true
+        },
+        {
+          "name": "filing",
+          "from": {
+            "state": {
+              "pointer": "/state/services/gov-arden-revenue/state/obligations",
+              "where": {
+                "/record": "{{@license}}"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "Authorise Bob on the license",
+      "role": "founder",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "revenue.arden.gov.example/records/{{@license}}\n"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:record"
+          },
+          "delta_y": 3000
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:team-member"
+          }
+        },
+        {
+          "do": "type",
+          "text": "bob"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:team-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/records/{{@license}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "team-member",
+            "value": "bob"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "team-form"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Open the browser",
+      "role": "bookkeeper",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:maximize",
+            "app": "browser"
+          }
+        }
+      ],
+      "tool": []
+    },
+    {
+      "label": "Open an account at revenue.arden.gov.example",
+      "role": "bookkeeper",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "revenue.arden.gov.example/account\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Bob Martinez"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-dob"
+          }
+        },
+        {
+          "do": "type",
+          "text": "02/27/1985"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-ssn"
+          }
+        },
+        {
+          "do": "type",
+          "text": "547-90-2316"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:acct-ssn"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "41 Cedar Avenue, Port Linden, AN 97302"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-zip"
+          }
+        },
+        {
+          "do": "type",
+          "text": "97302"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:acct-email"
+          }
+        },
+        {
+          "do": "type",
+          "text": "bob@northstar.example"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:account-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/account"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-name",
+            "value": "Bob Martinez"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-dob",
+            "value": "02/27/1985"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-ssn",
+            "value": "547-90-2316"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-address",
+            "value": "41 Cedar Avenue, Port Linden, AN 97302"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-zip",
+            "value": "97302"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "acct-email",
+            "value": "bob@northstar.example"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "account"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Open the filing that is due",
+      "role": "bookkeeper",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "revenue.arden.gov.example/account\n"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:profile"
+          },
+          "delta_y": 600
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:file-{{@filing}}"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:start-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/account"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "click",
+          "payload": {
+            "id": "file-{{@filing}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "start"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "ret_case",
+          "from": {
+            "state": {
+              "pointer": "/state/services/gov-arden-revenue/state/cases",
+              "where": {
+                "/program": "sales-tax-return",
+                "/actor": "bob"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Report the month's sales",
+      "role": "bookkeeper",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-gross_sales"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{gross}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-exempt_sales"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{exempt}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-exempt_sales"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/cases/{{@ret_case}}/page/1"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-gross_sales",
+            "value": "{{gross}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-exempt_sales",
+            "value": "{{exempt}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Review and sign",
+      "role": "bookkeeper",
+      "gui": [
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:summary"
+          },
+          "delta_y": 1200
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:signature"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Bob Martinez"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:sign-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/cases/{{@ret_case}}/review"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "signature",
+            "value": "Bob Martinez"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "sign"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Pay from the bank account",
+      "role": "bookkeeper",
+      "gui": [
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:due-now"
+          },
+          "delta_y": 3000
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:bank-name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Bob Martinez"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:bank-routing"
+          }
+        },
+        {
+          "do": "type",
+          "text": "123456780"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:bank-account"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{account}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:bank-account"
+          },
+          "delta_y": 3000
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:bank-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/cases/{{@ret_case}}/pay"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "bank-name",
+            "value": "Bob Martinez"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "bank-routing",
+            "value": "123456780"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "bank-account",
+            "value": "{{account}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "pay-bank"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Nobody files October; the 20th of November passes",
+      "role": "bookkeeper",
+      "gui": [
+        {
+          "do": "wait",
+          "days": 66
+        }
+      ],
+      "tool": [
+        {
+          "family": "clock",
+          "op": "advance",
+          "payload": {
+            "days": 66
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "overdue",
+          "from": {
+            "state": {
+              "pointer": "/state/services/gov-arden-revenue/state/obligations",
+              "where": {
+                "/record": "{{@license}}",
+                "/label": "October 2026"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Open the overdue filing",
+      "role": "bookkeeper",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "revenue.arden.gov.example/account\n"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:profile"
+          },
+          "delta_y": 600
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:file-{{@overdue}}"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:start-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/account"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "click",
+          "payload": {
+            "id": "file-{{@overdue}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "start"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "late_case",
+          "from": {
+            "state": {
+              "pointer": "/state/services/gov-arden-revenue/state/cases",
+              "where": {
+                "/program": "sales-tax-return",
+                "/actor": "bob"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Report October's sales",
+      "role": "bookkeeper",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-gross_sales"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{late_gross}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:f-exempt_sales"
+          }
+        },
+        {
+          "do": "type",
+          "text": "0"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:f-exempt_sales"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:next"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/cases/{{@late_case}}/page/1"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-gross_sales",
+            "value": "{{late_gross}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "f-exempt_sales",
+            "value": "0"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "page"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Review and sign",
+      "role": "bookkeeper",
+      "gui": [
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:summary"
+          },
+          "delta_y": 1200
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:signature"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Bob Martinez"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:sign-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/cases/{{@late_case}}/review"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "signature",
+            "value": "Bob Martinez"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "sign"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Pay the tax and the penalty",
+      "role": "bookkeeper",
+      "gui": [
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:due-now"
+          },
+          "delta_y": 3000
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:bank-name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Bob Martinez"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:bank-routing"
+          }
+        },
+        {
+          "do": "type",
+          "text": "123456780"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:bank-account"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{late_account}}"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:bank-account"
+          },
+          "delta_y": 3000
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:bank-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "revenue.arden.gov.example/cases/{{@late_case}}/pay"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "bank-name",
+            "value": "Bob Martinez"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "bank-routing",
+            "value": "123456780"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "bank-account",
+            "value": "{{late_account}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "pay-bank"
+          }
+        }
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-sos/state/records/{{@entity}}/name",
+          "value": "{{venture.name}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-sos/state/records/{{@entity}}/owner",
+          "value": "alice"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-sos/state/records/{{@entity}}/status",
+          "value": "active"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-sos/state/records/{{@entity}}/fields/agent_name",
+          "value": "{{agent.name}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-sos/state/records/{{@entity}}/fields/principal_address",
+          "value": "{{venture.office}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-sos/state/records/{{@entity}}/fields/management",
+          "value": "{{management}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-sos/state/cases/{{@sos_case}}/paid_cents",
+          "value": 10000
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-frs/state/records/{{@ein}}/name",
+          "value": "{{venture.name}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-frs/state/records/{{@ein}}/fields/start_date",
+          "value": "{{start.iso}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-frs/state/records/{{@ein}}/fields/activity",
+          "value": "{{venture.activity}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-frs/state/records/{{@ein}}/fields/employees",
+          "value": "{{employees}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/cases/{{@dor_case}}/checks",
+          "value": {
+            "0": "matched",
+            "1": "matched"
+          }
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/records/{{@license}}/name",
+          "value": "{{venture.name}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/records/{{@license}}/team",
+          "value": [
+            "bob"
+          ]
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/records/{{@license}}/fields/products",
+          "value": "{{venture.products}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/records/{{@license}}/status",
+          "value": "active"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/cases/{{@ret_case}}/actor",
+          "value": "bob"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/cases/{{@ret_case}}/status",
+          "value": "approved"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/cases/{{@ret_case}}/period",
+          "value": "September 2026"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/cases/{{@ret_case}}/computed/tax",
+          "value": "{{#tax}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/cases/{{@ret_case}}/paid_cents",
+          "value": "{{#tax}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/obligations/{{@filing}}/status",
+          "value": "filed"
+        }
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/gov-arden-revenue/state/payments",
+        "where": {
+          "/case": "{{@ret_case}}",
+          "/method": "bank",
+          "/actor": "bob"
+        },
+        "count": 1
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/gov-post/state/letters",
+        "where": {
+          "/to": "alice",
+          "/subject": "Certificate of Organization: {{venture.name}}"
+        }
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/gov-post/state/letters",
+        "where": {
+          "/to": "alice",
+          "/subject": "CP 575: We assigned you an Employer Identification Number"
+        }
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/gov-post/state/letters",
+        "where": {
+          "/to": "alice",
+          "/subject": "Your Arden sales tax license {{@license}}"
+        },
+        "count": 1
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/gov-post/state/letters",
+        "where": {
+          "/to": "bob",
+          "/subject": "Return received: September 2026, license {{@license}}"
+        },
+        "count": 1
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/obligations/{{@overdue}}/status",
+          "value": "filed"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/obligations/{{@overdue}}/case",
+          "value": "{{@late_case}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/cases/{{@late_case}}/fee_cents",
+          "value": "{{#late_tax}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/cases/{{@late_case}}/late_cents",
+          "value": 1500
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/cases/{{@late_case}}/paid_cents",
+          "value": "{{#late_total}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/gov-arden-revenue/state/records/{{@license}}/status",
+          "value": "active"
+        }
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/gov-arden-revenue/state/letters",
+        "where": {
+          "/kind": "notice",
+          "/to": "alice",
+          "/record": "{{@license}}",
+          "/subject": "Notice of non-filing: sales tax return for October 2026"
+        },
+        "count": 1
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/gov-post/state/letters",
+        "where": {
+          "/to": "alice",
+          "/subject": "Notice of non-filing: sales tax return for October 2026"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "browser",
+  "profile": "ubuntu",
+  "address": "10.0.0.10",
+  "user": "browser",
+  "installed_apps": ["browser"],
+  "packages": []
+}

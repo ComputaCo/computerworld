@@ -1,0 +1,22 @@
+[package]
+name = "cw-service-assistant"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "A synthetic internet service of ComputerWorld: an assistant"
+[dependencies]
+cw-protocol = { version = "0.4.0", path = "../../core/protocol" }
+cw-sdk = { version = "0.4.0", path = "../../core/sdk" }
+serde.workspace = true
+serde_json.workspace = true
+cw-service-common = { version = "0.4.0", path = "../common" }
+
+[dev-dependencies]
+cw-service-common = { path = "../common", features = ["stills"] }
+cw-web = { path = "../../web/engine" }
+
+[features]
+# Runs the tests that read the reference company world (not public): ComputaCo links it at worlds/company-2026.
+reference-world = []

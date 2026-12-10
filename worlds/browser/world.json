@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "browser",
+  "internet": false,
+  "profiles": [
+    {
+      "id": "ubuntu",
+      "name": "Ubuntu 24.04",
+      "family": "linux",
+      "home": "/home/{user}",
+      "case_sensitive": true,
+      "shell": "posix"
+    }
+  ],
+  "computers": [
+    {
+      "id": "browser",
+      "profile": "ubuntu",
+      "address": "10.0.0.10",
+      "user": "browser",
+      "installed_apps": [
+        "browser"
+      ],
+      "packages": []
+    }
+  ],
+  "network": {
+    "nodes": [
+      {
+        "id": "browser",
+        "address": "10.0.0.10",
+        "zone": "local"
+      },
+      {
+        "id": "start-server",
+        "address": "10.0.1.10",
+        "zone": "local"
+      }
+    ],
+    "links": [
+      {
+        "from": "browser",
+        "to": "start-server",
+        "bidirectional": true,
+        "latency_us": 10,
+        "loss_per_million": 0
+      }
+    ],
+    "dns": [
+      {
+        "name": "start.internal",
+        "address": "10.0.1.10",
+        "ttl_us": 60000000,
+        "resolver": "start-server"
+      }
+    ],
+    "routes": [],
+    "gateway": {
+      "allow_local": true,
+      "allow_internet": false,
+      "allow_host": true,
+      "host_allowlist": [
+        "*"
+      ],
+      "sources": [
+        "browser"
+      ],
+      "schemes": [
+        "https",
+        "http"
+      ],
+      "ports": [
+        443,
+        80
+      ],
+      "allowed_cidrs": [
+        "0.0.0.0/0",
+        "::/0"
+      ]
+    }
+  },
+  "services": [
+    {
+      "id": "start",
+      "kind": "static-site",
+      "node": "start-server",
+      "domains": [
+        "start.internal"
+      ],
+      "port": 80,
+      "initial_state": {
+        "files": {
+          "/index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>New session</title>\n<style>\n  body { font-family: sans-serif; margin: 0; padding: 48px; background: #fbfaf7; color: #1d1d1b; }\n  h1 { font-size: 28px; margin: 0 0 12px; }\n  p { font-size: 16px; line-height: 1.5; max-width: 640px; }\n  a { color: #2456c7; }\n</style></head>\n<body>\n<h1>A browser on a simulated Linux machine</h1>\n<p>This session has not been sent to a page yet. Send it one with a <code>navigate</code> action.</p>\n<p id=\"clock\">The page's script has not run.</p>\n<p><a href=\"/about.html\">About this browser</a></p>\n<script>\n  document.getElementById('clock').textContent = 'The page\\'s script ran.';\n</script>\n</body>\n</html>\n",
+          "/about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>About this browser</title></head>\n<body>\n<h1>About this browser</h1>\n<h2>What it is</h2>\n<p>It runs on a simulated Linux machine, and its whole screen is this page.</p>\n<ul>\n  <li><a href=\"/\">Start page</a></li>\n  <li><a href=\"https://example.com/\">An outside page</a></li>\n</ul>\n</body>\n</html>\n"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "description": "One Ubuntu machine whose whole screen is a web browser, with no desktop around it, and a gateway that admits any real host on ports 80 and 443. The world a hosted browser session runs in.",
+    "actor_session": {
+      "actor": "browser",
+      "machines": [
+        "browser"
+      ],
+      "actions": [
+        "browser.v1",
+        "keyboard.v1",
+        "pointer.v1"
+      ],
+      "observations": [
+        "browser.v1",
+        "document.v1",
+        "pixels.v1"
+      ],
+      "action_budget": 1024
+    }
+  }
+}

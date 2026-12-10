@@ -42,7 +42,7 @@ class LiveSmoke(unittest.TestCase):
             with timed("health"):
                 self.assertTrue(client.health()["ok"])
             with timed("boot agent-desktop"):
-                simulation = client.create_simulation("agent-desktop", seed=1, name="sdk-smoke-python")
+                simulation = client.create_environment("agent-desktop", seed=1, name="sdk-smoke-python")
             made.append(simulation)
             with timed("grant agent"):
                 agent = simulation.agent(label="smoke")
@@ -88,7 +88,7 @@ class LiveSmoke(unittest.TestCase):
                         e.delete()
                     except NotFoundError:
                         pass
-        left = {e["id"] for e in client.list_simulations()}
+        left = {e["id"] for e in client.list_environments()}
         self.assertFalse(left & {e.id for e in made})
         agent.close()
         client.close()

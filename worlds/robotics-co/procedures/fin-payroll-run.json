@@ -1,0 +1,450 @@
+{
+ "id": "fin-payroll-run",
+ "domain": "accounting",
+ "instruction": "Run Halyard Robotics' payroll for 16-30 September 2026, paid 2026-09-30, in QuickBooks (qbo.intuit.com). Omar (omar-win) prepares it with the hourly staff's timesheets: Luis Ortega {{hours.luis}} hours, Priya Nair {{hours.priya}} hours; the salaried staff are paid their twenty-fourth. Rosa (rosa-mac), the approver, approves it, which sends the direct deposits to Northwind as one ACH file. Omar then checks the file at northwind.example.",
+ "roles": {
+  "preparer": {
+   "machine": "omar-win",
+   "user": "omar",
+   "title": "Operations and purchasing"
+  },
+  "approver": {
+   "machine": "rosa-mac",
+   "user": "rosa",
+   "title": "CTO, approver"
+  }
+ },
+ "params": [
+  {
+   "name": "hours",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "84-80",
+     "luis": "84",
+     "priya": "80",
+     "luis_gross": "289800",
+     "luis_net": "221428",
+     "priya_gross": "248000",
+     "priya_net": "201375",
+     "gross": "4341966",
+     "net": "3205778"
+    },
+    {
+     "id": "86.5-72",
+     "luis": "86.5",
+     "priya": "72",
+     "luis_gross": "298425",
+     "luis_net": "226978",
+     "priya_gross": "223200",
+     "priya_net": "182914",
+     "gross": "4325791",
+     "net": "3192867"
+    },
+    {
+     "id": "80-88.25",
+     "luis": "80",
+     "priya": "88.25",
+     "luis_gross": "276000",
+     "luis_net": "212548",
+     "priya_gross": "273575",
+     "priya_net": "220389",
+     "gross": "4353741",
+     "net": "3215912"
+    },
+    {
+     "id": "91.75-76.5",
+     "luis": "91.75",
+     "priya": "76.5",
+     "luis_gross": "316538",
+     "luis_net": "238634",
+     "priya_gross": "237150",
+     "priya_net": "193308",
+     "gross": "4357854",
+     "net": "3214917"
+    }
+   ]
+  }
+ ],
+ "desktops": {
+  "omar-win": "windows",
+  "rosa-mac": "macos"
+ },
+ "phases": [
+  {
+   "label": "Prepare the 16-30 September payroll",
+   "role": "preparer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/payroll\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:run-start"
+     }
+    },
+    {
+     "do": "type",
+     "text": "2026-09-16"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:run-end"
+     }
+    },
+    {
+     "do": "type",
+     "text": "2026-09-30"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:run-pay"
+     }
+    },
+    {
+     "do": "type",
+     "text": "2026-09-30"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:run-hours-luis"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{hours.luis}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:run-hours-priya"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{hours.priya}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:run-hours-luis"
+     },
+     "delta_y": 300
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:run-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/payroll"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "run-start",
+      "value": "2026-09-16"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "run-end",
+      "value": "2026-09-30"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "run-pay",
+      "value": "2026-09-30"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "run-hours-luis",
+      "value": "{{hours.luis}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "run-hours-priya",
+      "value": "{{hours.priya}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "run"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "run",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/payroll",
+       "where": {
+        "/created_by": "omar",
+        "/period_start": "2026-09-16"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Approve it",
+   "role": "approver",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/payroll/{{@run}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:approve-submit"
+     }
+    },
+    {
+     "do": "wait",
+     "seconds": 1
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/payroll/{{@run}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "approve"
+     }
+    },
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "seconds": 1
+     }
+    }
+   ]
+  },
+  {
+   "label": "See the direct deposit file at the bank",
+   "role": "preparer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "northwind.example/moves\n"
+    }
+   ],
+   "tool": []
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/payroll/{{@run}}/status",
+     "value": "approved"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/payroll/{{@run}}/created_by",
+     "value": "omar"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/payroll/{{@run}}/approved_by",
+     "value": "rosa"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/payroll/{{@run}}/period_start",
+     "value": "2026-09-16"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/payroll/{{@run}}/pay_date",
+     "value": "2026-09-30"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/payroll/{{@run}}/gross_cents",
+     "value": "{{#hours.gross}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/payroll/{{@run}}/net_cents",
+     "value": "{{#hours.net}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/payroll/{{@run}}/stubs/2/gross_cents",
+     "value": "{{#hours.luis_gross}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/payroll/{{@run}}/stubs/2/net_cents",
+     "value": "{{#hours.luis_net}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/payroll/{{@run}}/stubs/6/gross_cents",
+     "value": "{{#hours.priya_gross}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/payroll/{{@run}}/stubs/6/net_cents",
+     "value": "{{#hours.priya_net}}"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/northwind/state/ach",
+    "where": {
+     "/entry/description": "PAYROLL",
+     "/entry/receiver_account": "6600020034",
+     "/entry/amount_cents": "{{#hours.luis_net}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/northwind/state/ach",
+    "where": {
+     "/entry/description": "PAYROLL",
+     "/entry/receiver_account": "6600020035",
+     "/entry/amount_cents": "{{#hours.priya_net}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/northwind/state/ach",
+    "where": {
+     "/entry/description": "PAYROLL",
+     "/entry/receiver_account": "4400310021",
+     "/entry/receiver_routing": "125000105",
+     "/status": "scheduled"
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/northwind/state/ach",
+    "where": {
+     "/entry/description": "PAYROLL"
+    },
+    "count": 9
+   }
+  }
+ ]
+}

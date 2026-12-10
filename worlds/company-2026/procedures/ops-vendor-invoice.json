@@ -1,0 +1,683 @@
+{
+  "id": "ops-vendor-invoice",
+  "domain": "finance",
+  "instruction": "Bob forwards Alice in accounts payable an approved invoice by Gmail: INV-{{invoice}} from {{vendor.name}} for ${{dollars}}, payable to the account ending {{account}}. Alice sets the vendor up as a payee in Northwind Bank, pays the invoice from Everyday Checking, and replies to Bob with the amount and the bank's reference.",
+  "roles": {
+    "requester": {
+      "machine": "bob-windows",
+      "user": "bob",
+      "title": "Office manager"
+    },
+    "payables": {
+      "machine": "alice-mac",
+      "user": "alice",
+      "title": "Accounts payable"
+    }
+  },
+  "params": [
+    {
+      "name": "vendor",
+      "kind": "record",
+      "choices": [
+        {
+          "id": "kestrel-facilities-group",
+          "name": "Kestrel Facilities Group",
+          "service": "September office cleaning"
+        },
+        {
+          "id": "alder-street-services",
+          "name": "Alder Street Services",
+          "service": "Q4 HVAC maintenance"
+        },
+        {
+          "id": "harbor-pike-llc",
+          "name": "Harbor & Pike LLC",
+          "service": "printer lease for October"
+        },
+        {
+          "id": "quarry-lane-catering",
+          "name": "Quarry Lane Catering",
+          "service": "catering for the all-hands"
+        },
+        {
+          "id": "bluewater-office-partners",
+          "name": "Bluewater Office Partners",
+          "service": "furniture assembly for the new floor"
+        },
+        {
+          "id": "ridgeline-security-ltd",
+          "name": "Ridgeline Security Ltd",
+          "service": "badge readers for the third floor"
+        }
+      ]
+    },
+    {
+      "name": "account",
+      "kind": "integer",
+      "min": 1000,
+      "max": 9999
+    },
+    {
+      "name": "invoice",
+      "kind": "integer",
+      "min": 40000,
+      "max": 49999
+    },
+    {
+      "name": "amount",
+      "kind": "integer",
+      "min": 42050,
+      "max": 489975
+    },
+    {
+      "name": "due",
+      "kind": "integer",
+      "min": 5,
+      "max": 30
+    },
+    {
+      "name": "dollars",
+      "kind": "expr",
+      "expr": "amount / 100",
+      "decimals": 2,
+      "grouping": true
+    },
+    {
+      "name": "debit",
+      "kind": "expr",
+      "expr": "0 - amount",
+      "decimals": 0
+    }
+  ],
+  "phases": [
+    {
+      "label": "Forward the approved invoice to payables",
+      "role": "requester",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:maximize",
+            "app": "browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "mail.google.com\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:compose"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:new-to"
+          }
+        },
+        {
+          "do": "type",
+          "text": "alice@northstar.example"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:new-subject"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Invoice INV-{{invoice}} from {{vendor.name}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:new-body"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Hi Alice, {{vendor.name}} sent invoice INV-{{invoice}} for ${{dollars}}, {{vendor.service}}, due {{due}} October. Pay it to their account ending {{account}}. It is approved on my side. Bob"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:new-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "mail.google.com/?folder=inbox&compose=1"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "new-to",
+            "value": "alice@northstar.example"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "new-subject",
+            "value": "Invoice INV-{{invoice}} from {{vendor.name}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "new-body",
+            "value": "Hi Alice, {{vendor.name}} sent invoice INV-{{invoice}} for ${{dollars}}, {{vendor.service}}, due {{due}} October. Pay it to their account ending {{account}}. It is approved on my side. Bob"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "new"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "request",
+          "from": {
+            "state": {
+              "pointer": "/state/services/google-mail/state/messages",
+              "where": {
+                "/sender": "bob",
+                "/subject": "Invoice INV-{{invoice}} from {{vendor.name}}"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Read the invoice mail",
+      "role": "payables",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:maximize",
+            "app": "browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "mail.google.com\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "text": "Invoice INV-{{invoice}} from {{vendor.name}}",
+            "app": "browser"
+          }
+        }
+      ],
+      "tool": []
+    },
+    {
+      "label": "Set the vendor up as a payee",
+      "role": "payables",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "northwind.example/transfers\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:addpayee-name"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{vendor.name}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:addpayee-hint"
+          }
+        },
+        {
+          "do": "type",
+          "text": "...{{account}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:addpayee-go"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "northwind.example/transfers"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "addpayee-name",
+            "value": "{{vendor.name}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "addpayee-hint",
+            "value": "...{{account}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "addpayee"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Pay the invoice from checking",
+      "role": "payables",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:pay-account"
+          }
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "type",
+          "text": "chk-4417"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:pay-payee"
+          }
+        },
+        {
+          "do": "type",
+          "text": "{{vendor}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:pay-amount"
+          }
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "type",
+          "text": "{{amount}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:pay-go"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "northwind.example/transfers"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "pay-account",
+            "value": "chk-4417"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "pay-payee",
+            "value": "{{vendor}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "pay-amount",
+            "value": "{{amount}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "pay"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "tx",
+          "from": {
+            "state": {
+              "pointer": "/state/services/northwind/state/transactions",
+              "where": {
+                "/account": "chk-4417",
+                "/merchant": "{{vendor.name}}",
+                "/amount_cents": "{{#debit}}"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    },
+    {
+      "label": "Confirm the payment to the requester",
+      "role": "payables",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:shell:address"
+          }
+        },
+        {
+          "do": "type",
+          "text": "mail.google.com\n"
+        },
+        {
+          "do": "click",
+          "target": {
+            "text": "Invoice INV-{{invoice}} from {{vendor.name}}",
+            "app": "browser"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:reply-body"
+          }
+        },
+        {
+          "do": "type",
+          "text": "Hi Bob, paid: ${{dollars}} to {{vendor.name}} from Everyday Checking, Northwind reference {{@tx}}. INV-{{invoice}} is settled. Alice"
+        },
+        {
+          "do": "scroll",
+          "target": {
+            "interaction": "window:*:content:reply-body"
+          },
+          "delta_y": 400
+        },
+        {
+          "do": "click",
+          "target": {
+            "interaction": "window:*:content:reply-submit"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "browser.v1",
+          "op": "navigate",
+          "payload": {
+            "url": "mail.google.com/?folder=inbox&thread={{@request}}"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "fill",
+          "payload": {
+            "id": "reply-body",
+            "value": "Hi Bob, paid: ${{dollars}} to {{vendor.name}} from Everyday Checking, Northwind reference {{@tx}}. INV-{{invoice}} is settled. Alice"
+          }
+        },
+        {
+          "family": "browser.v1",
+          "op": "submit",
+          "payload": {
+            "id": "reply"
+          }
+        }
+      ],
+      "capture": [
+        {
+          "name": "reply",
+          "from": {
+            "state": {
+              "pointer": "/state/services/google-mail/state/messages",
+              "where": {
+                "/sender": "alice",
+                "/thread_id": "{{@request}}"
+              }
+            }
+          },
+          "last": true
+        }
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@request}}/sender",
+          "value": "bob"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@request}}/to",
+          "value": [
+            "alice@northstar.example"
+          ]
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@request}}/subject",
+          "value": "Invoice INV-{{invoice}} from {{vendor.name}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@request}}/body",
+          "value": "Hi Alice, {{vendor.name}} sent invoice INV-{{invoice}} for ${{dollars}}, {{vendor.service}}, due {{due}} October. Pay it to their account ending {{account}}. It is approved on my side. Bob"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/northwind/state/payees/{{vendor}}",
+          "value": {
+            "id": "{{vendor}}",
+            "name": "{{vendor.name}}",
+            "account_hint": "...{{account}}"
+          }
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/northwind/state/transactions/{{@tx}}/account",
+          "value": "chk-4417"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/northwind/state/transactions/{{@tx}}/merchant",
+          "value": "{{vendor.name}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/northwind/state/transactions/{{@tx}}/memo",
+          "value": "Payment to {{vendor.name}} ...{{account}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/northwind/state/transactions/{{@tx}}/amount_cents",
+          "value": "{{#debit}}"
+        }
+      }
+    },
+    {
+      "find": {
+        "pointer": "/state/services/northwind/state/transactions",
+        "where": {
+          "/merchant": "{{vendor.name}}",
+          "/amount_cents": "{{#debit}}"
+        },
+        "count": 1
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@reply}}/sender",
+          "value": "alice"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@reply}}/to",
+          "value": [
+            "bob@northstar.example"
+          ]
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@reply}}/subject",
+          "value": "Re: Invoice INV-{{invoice}} from {{vendor.name}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@reply}}/thread_id",
+          "value": "{{@request}}"
+        }
+      }
+    },
+    {
+      "state": {
+        "Equals": {
+          "pointer": "/state/services/google-mail/state/messages/{{@reply}}/body",
+          "value": "Hi Bob, paid: ${{dollars}} to {{vendor.name}} from Everyday Checking, Northwind reference {{@tx}}. INV-{{invoice}} is settled. Alice"
+        }
+      }
+    }
+  ],
+  "desktops": {
+    "alice-mac": "macos",
+    "bob-windows": "windows",
+    "carol-ubuntu": "ubuntu"
+  }
+}

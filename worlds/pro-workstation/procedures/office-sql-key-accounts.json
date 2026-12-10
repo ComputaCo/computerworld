@@ -1,0 +1,497 @@
+{
+  "id": "office-sql-key-accounts",
+  "domain": "data-analysis",
+  "instruction": "Sales operations wants the {{region}} key accounts for the Q2 2026 business review. The CRM extracts are in ~/Analytics/2026-Q2 (customers.csv and orders.csv). In DB Browser for SQLite, load both into a new database and find the customers in the {{region}} region with at least two shipped orders dated in Q2 (2026-04-01 to 2026-06-30) whose shipped Q2 revenue is at least $5,000. Store the answer as a table named key_accounts with the columns customer (the customer's name), shipped_orders and revenue, highest revenue first, and export it as key_accounts.csv in the same folder.",
+  "machine": "workstation",
+  "params": [
+    {
+      "name": "region",
+      "kind": "choice",
+      "choices": [
+        "Northeast",
+        "Midwest",
+        "South",
+        "West"
+      ]
+    },
+    {
+      "name": "abroad",
+      "kind": "choice",
+      "choices": [
+        "Canada",
+        "EMEA",
+        "LATAM",
+        "APAC"
+      ]
+    },
+    {
+      "name": "c1",
+      "kind": "choice",
+      "choices": [
+        "Brightline Medical Supply",
+        "Cascade Freight Partners",
+        "Northgate Hospitality Group",
+        "Summit Ridge Builders"
+      ]
+    },
+    {
+      "name": "c2",
+      "kind": "choice",
+      "choices": [
+        "Oakmont Dental Group",
+        "Riverbend Logistics",
+        "Pinecrest Senior Living",
+        "Ironwood Fabrication"
+      ]
+    },
+    {
+      "name": "c3",
+      "kind": "choice",
+      "choices": [
+        "Harborview Clinics",
+        "Keystone Packaging",
+        "Bluewater Marine Services",
+        "Redstone Energy Services"
+      ]
+    },
+    {
+      "name": "c4",
+      "kind": "choice",
+      "choices": [
+        "Maple Street Bakery",
+        "Corner Office Supply",
+        "Lakeside Florists",
+        "Elm Grove Pharmacy"
+      ]
+    },
+    {
+      "name": "c5",
+      "kind": "choice",
+      "choices": [
+        "Fraser Valley Growers",
+        "Nordhavn Shipping",
+        "Andes Copper Trading",
+        "Kowloon Components"
+      ]
+    },
+    {
+      "name": "c6",
+      "kind": "choice",
+      "choices": [
+        "Granite Peak Outfitters",
+        "Silverline Dental Labs",
+        "Westfield Auto Group",
+        "Copperleaf Hotels"
+      ]
+    },
+    {
+      "name": "c7",
+      "kind": "choice",
+      "choices": [
+        "Fieldstone Veterinary",
+        "Prairie Wind Energy",
+        "Tidewater Engineering",
+        "Clearwater Labs"
+      ]
+    },
+    {
+      "name": "c8",
+      "kind": "choice",
+      "choices": [
+        "Hilltop Coffee Roasters",
+        "Meridian Print Works",
+        "Sandpiper Pediatrics",
+        "Quarry Lane Builders"
+      ]
+    },
+    {
+      "name": "d1",
+      "kind": "integer",
+      "min": 10,
+      "max": 28
+    },
+    {
+      "name": "d2",
+      "kind": "integer",
+      "min": 10,
+      "max": 28
+    },
+    {
+      "name": "d3",
+      "kind": "integer",
+      "min": 10,
+      "max": 28
+    },
+    {
+      "name": "d4",
+      "kind": "integer",
+      "min": 10,
+      "max": 28
+    },
+    {
+      "name": "d5",
+      "kind": "integer",
+      "min": 10,
+      "max": 28
+    },
+    {
+      "name": "d6",
+      "kind": "integer",
+      "min": 10,
+      "max": 28
+    },
+    {
+      "name": "a1",
+      "kind": "integer",
+      "min": 4000,
+      "max": 6300
+    },
+    {
+      "name": "a2",
+      "kind": "integer",
+      "min": 4000,
+      "max": 6300
+    },
+    {
+      "name": "a3",
+      "kind": "integer",
+      "min": 4000,
+      "max": 6300
+    },
+    {
+      "name": "b1",
+      "kind": "integer",
+      "min": 3000,
+      "max": 5500
+    },
+    {
+      "name": "b2",
+      "kind": "integer",
+      "min": 3000,
+      "max": 5500
+    },
+    {
+      "name": "x1",
+      "kind": "integer",
+      "min": 2000,
+      "max": 4000
+    },
+    {
+      "name": "g1",
+      "kind": "integer",
+      "min": 2500,
+      "max": 2900
+    },
+    {
+      "name": "g2",
+      "kind": "integer",
+      "min": 2500,
+      "max": 2900
+    },
+    {
+      "name": "big1",
+      "kind": "integer",
+      "min": 7000,
+      "max": 9500
+    },
+    {
+      "name": "big2",
+      "kind": "integer",
+      "min": 3000,
+      "max": 6000
+    },
+    {
+      "name": "h1",
+      "kind": "integer",
+      "min": 2000,
+      "max": 2450
+    },
+    {
+      "name": "h2",
+      "kind": "integer",
+      "min": 2000,
+      "max": 2450
+    },
+    {
+      "name": "s1",
+      "kind": "integer",
+      "min": 300,
+      "max": 1200
+    },
+    {
+      "name": "s2",
+      "kind": "integer",
+      "min": 300,
+      "max": 1200
+    },
+    {
+      "name": "e1",
+      "kind": "integer",
+      "min": 3000,
+      "max": 8000
+    },
+    {
+      "name": "e2",
+      "kind": "integer",
+      "min": 3000,
+      "max": 8000
+    },
+    {
+      "name": "e3",
+      "kind": "integer",
+      "min": 3000,
+      "max": 8000
+    },
+    {
+      "name": "m1",
+      "kind": "integer",
+      "min": 2500,
+      "max": 5000
+    },
+    {
+      "name": "m2",
+      "kind": "integer",
+      "min": 2500,
+      "max": 5000
+    },
+    {
+      "name": "m3",
+      "kind": "integer",
+      "min": 800,
+      "max": 2000
+    },
+    {
+      "name": "r1",
+      "kind": "sum",
+      "of": [
+        "a1",
+        "a2",
+        "a3"
+      ]
+    },
+    {
+      "name": "r2",
+      "kind": "sum",
+      "of": [
+        "b1",
+        "b2"
+      ]
+    },
+    {
+      "name": "r7",
+      "kind": "sum",
+      "of": [
+        "g1",
+        "g2"
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "path": "/home/ada/Analytics/2026-Q2/customers.csv",
+      "content": "customer_id,name,region,segment\n1041,{{c1}},{{region}},Enterprise\n1042,{{c2}},{{region}},Mid-Market\n1043,{{c3}},{{region}},Enterprise\n1044,{{c4}},{{region}},Small Business\n1045,{{c5}},{{abroad}},Enterprise\n1046,{{c6}},{{region}},Mid-Market\n1047,{{c7}},{{region}},Mid-Market\n1048,{{c8}},{{region}},Small Business\n"
+    },
+    {
+      "path": "/home/ada/Analytics/2026-Q2/orders.csv",
+      "content": "order_id,customer_id,order_date,status,amount\n50211,1046,2026-03-{{d4}},shipped,{{m1}}\n50236,1041,2026-04-{{d1}},shipped,{{a1}}\n50240,1045,2026-04-{{d2}},shipped,{{e1}}\n50244,1042,2026-04-{{d3}},shipped,{{b1}}\n50251,1047,2026-04-{{d5}},shipped,{{g1}}\n50258,1048,2026-04-{{d6}},shipped,{{h1}}\n50263,1044,2026-05-{{d1}},shipped,{{s1}}\n50270,1043,2026-05-{{d2}},shipped,{{big1}}\n50278,1041,2026-05-{{d3}},shipped,{{a2}}\n50282,1042,2026-05-{{d4}},cancelled,{{x1}}\n50295,1045,2026-06-{{d1}},shipped,{{e2}}\n50301,1044,2026-06-{{d2}},shipped,{{s2}}\n50307,1042,2026-06-{{d3}},shipped,{{b2}}\n50312,1046,2026-06-{{d4}},shipped,{{m2}}\n50318,1041,2026-06-{{d5}},shipped,{{a3}}\n50320,1047,2026-06-{{d6}},shipped,{{g2}}\n50324,1045,2026-06-{{d5}},shipped,{{e3}}\n50327,1048,2026-06-{{d2}},shipped,{{h2}}\n50329,1046,2026-06-{{d6}},returned,{{m3}}\n50333,1043,2026-07-{{d1}},shipped,{{big2}}\n"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Start DB Browser and create a scratch database",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Show applications"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "DB Browser for SQLite"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "New Database",
+            "app": "database"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Import the customers extract",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "File",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Import Table from CSV file...",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "..",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Analytics",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "2026-Q2",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "customers.csv",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "OK",
+            "app": "database"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Import the orders extract",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "File",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Import Table from CSV file...",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "orders.csv",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "OK",
+            "app": "database"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Write and run the key-accounts query",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Execute SQL",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "SQL editor",
+            "app": "database"
+          }
+        },
+        {
+          "do": "type",
+          "text": "CREATE TABLE key_accounts AS\nSELECT c.name AS customer, COUNT(*) AS shipped_orders, SUM(o.amount) AS revenue\nFROM orders o\nJOIN customers c ON c.customer_id = o.customer_id\nWHERE c.region = '{{region}}'\n  AND o.status = 'shipped'\n  AND o.order_date BETWEEN '2026-04-01' AND '2026-06-30'\nGROUP BY c.customer_id, c.name\nHAVING COUNT(*) >= 2 AND SUM(o.amount) >= 5000\nORDER BY revenue DESC;"
+        },
+        {
+          "do": "key",
+          "key": "F5"
+        }
+      ]
+    },
+    {
+      "label": "Export the key_accounts table as CSV",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "Browse Data",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Table",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "key_accounts",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Export CSV",
+            "app": "database"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "OK",
+            "app": "database"
+          }
+        }
+      ],
+      "tool": [
+        {
+          "family": "filesystem.v1",
+          "op": "write",
+          "payload": {
+            "path": "/home/ada/Analytics/2026-Q2/key_accounts.csv",
+            "content": "customer,shipped_orders,revenue\n{{c1}},3,{{r1}}\n{{c2}},2,{{r2}}\n{{c7}},2,{{r7}}\n"
+          }
+        }
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "file_equals": {
+        "path": "/home/ada/Analytics/2026-Q2/key_accounts.csv",
+        "content": "customer,shipped_orders,revenue\n{{c1}},3,{{r1}}\n{{c2}},2,{{r2}}\n{{c7}},2,{{r7}}\n"
+      }
+    }
+  ]
+}

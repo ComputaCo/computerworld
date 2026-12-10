@@ -1,0 +1,290 @@
+{
+ "id": "fin-chargeback-response",
+ "domain": "accounting",
+ "instruction": "{{case.name}}'s bank charged back Halyard's Stripe payment {{case.pay}} with reason {{case.reason}}: dispute {{case.dp}}. As Nina (nina-win), answer it in the Stripe dashboard (dashboard.stripe.com) before the deadline with the evidence that reason calls for, from the fulfillment record in Documents/Disputes/{{case.dp}}.txt: {{case.k1}}: \"{{v1}}\"; {{case.k2}}: \"{{v2}}\".",
+ "machine": "nina-win",
+ "roles": {
+  "sales": {
+   "machine": "nina-win",
+   "user": "nina",
+   "title": "Sales lead"
+  }
+ },
+ "params": [
+  {
+   "name": "case",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "dp-1",
+     "dp": "dp-1",
+     "cbk": "cbk-1",
+     "pay": "pay-2",
+     "reason": "13.1",
+     "name": "Jordan Park",
+     "k1": "shipping_tracking",
+     "k2": "delivery_confirmation",
+     "v1_a": "UPS 1Z4F7A83",
+     "v1_b": "",
+     "v2_a": "UPS 1Z4F7A83",
+     "v2_b": " delivered 2026-09-10 14:12 to the front desk, signed J. PARK",
+     "facts_a": "Shipped by UPS, tracking 1Z4F7A83",
+     "facts_b": ". Delivered 2026-09-10 14:12, signed J. PARK."
+    },
+    {
+     "id": "dp-2",
+     "dp": "dp-2",
+     "cbk": "cbk-2",
+     "pay": "pay-3",
+     "reason": "13.3",
+     "name": "Riley Chen",
+     "k1": "product_description",
+     "k2": "customer_communication",
+     "v1_a": "R1 tote kit: two 600 x 400 mm totes and the lid, as listed when order ",
+     "v1_b": " was placed",
+     "v2_a": "Riley Chen wrote on 2026-09-11 (ticket ",
+     "v2_b": ") that the totes fit their racks",
+     "facts_a": "The listing shows two 600 x 400 mm totes and the lid. Support ticket ",
+     "facts_b": ": Riley Chen confirmed the fit on 2026-09-11."
+    },
+    {
+     "id": "dp-3",
+     "dp": "dp-3",
+     "cbk": "cbk-3",
+     "pay": "pay-5",
+     "reason": "12.6",
+     "name": "Morgan Diaz",
+     "k1": "duplicate_explanation",
+     "k2": "receipt",
+     "v1_a": "pay-5 is order ",
+     "v1_b": ", one charging dock; pay-4 is a separate order for two spare batteries",
+     "v2_a": "Receipt pay-5: one R1 charging dock, order ",
+     "v2_b": ", shipped 2026-09-09",
+     "facts_a": "pay-5 is order ",
+     "facts_b": ", one R1 charging dock; pay-4 is a different order (two spare batteries)."
+    }
+   ]
+  },
+  {
+   "name": "n",
+   "kind": "integer",
+   "min": 10000000,
+   "max": 99999999
+  },
+  {
+   "name": "v1",
+   "kind": "format",
+   "template": "{{case.v1_a}}{{n}}{{case.v1_b}}"
+  },
+  {
+   "name": "v2",
+   "kind": "format",
+   "template": "{{case.v2_a}}{{n}}{{case.v2_b}}"
+  },
+  {
+   "name": "facts",
+   "kind": "format",
+   "template": "{{case.facts_a}}{{n}}{{case.facts_b}}"
+  }
+ ],
+ "setup": [
+  {
+   "machine": "nina-win",
+   "path": "C:/Users/nina/Documents/Disputes/{{case.dp}}.txt",
+   "content": "Fulfillment record for {{case.pay}} ({{case.name}})\n{{facts}}\n"
+  }
+ ],
+ "desktops": {
+  "nina-win": "windows"
+ },
+ "phases": [
+  {
+   "label": "Open the dispute",
+   "role": "sales",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "dashboard.stripe.com/disputes/{{case.dp}}\n"
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "dashboard.stripe.com/disputes/{{case.dp}}"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Submit the evidence",
+   "role": "sales",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ev-{{case.k1}}"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{v1}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ev-{{case.k2}}"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{v2}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:ev-{{case.k2}}"
+     },
+     "delta_y": 600
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:evidence-submit"
+     }
+    },
+    {
+     "do": "wait",
+     "seconds": 1
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ev-{{case.k1}}",
+      "value": "{{v1}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ev-{{case.k2}}",
+      "value": "{{v2}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "evidence"
+     }
+    },
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "seconds": 1
+     }
+    }
+   ]
+  },
+  {
+   "label": "Check the dispute list",
+   "role": "sales",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "dashboard.stripe.com/disputes\n"
+    }
+   ],
+   "tool": []
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/disputes/{{case.dp}}/status",
+     "value": "under_review"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/disputes/{{case.dp}}/submitted_by",
+     "value": "nina"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/disputes/{{case.dp}}/evidence/{{case.k1}}",
+     "value": "{{v1}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/disputes/{{case.dp}}/evidence/{{case.k2}}",
+     "value": "{{v2}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/keystone/state/disputes/{{case.cbk}}/status",
+     "value": "under_review"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/keystone/state/disputes/{{case.cbk}}/dispute/evidence/{{case.k1}}",
+     "value": "{{v1}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/keystone/state/disputes/{{case.cbk}}/dispute/evidence/{{case.k2}}",
+     "value": "{{v2}}"
+    }
+   }
+  }
+ ]
+}

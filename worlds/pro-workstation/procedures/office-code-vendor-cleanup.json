@@ -1,0 +1,671 @@
+{
+  "id": "office-code-vendor-cleanup",
+  "domain": "data-analysis",
+  "instruction": "The ERP vendor import runs tonight. Clean ~/Data/vendor-master/vendors.csv in place in Visual Studio Code following cleaning-spec.txt in the same folder, and save it.",
+  "machine": "workstation",
+  "params": [
+    {
+      "name": "vb",
+      "kind": "integer",
+      "min": 31,
+      "max": 78
+    },
+    {
+      "name": "tn",
+      "kind": "integer",
+      "min": 101,
+      "max": 999
+    },
+    {
+      "name": "n1",
+      "kind": "choice",
+      "choices": [
+        "Apex Industrial Supply",
+        "Bluefin Packaging"
+      ]
+    },
+    {
+      "name": "c1",
+      "kind": "choice",
+      "choices": [
+        "USA",
+        "U.S.",
+        "United States",
+        "US"
+      ]
+    },
+    {
+      "name": "s1",
+      "kind": "choice",
+      "choices": [
+        "active",
+        "Active",
+        "ACTIVE"
+      ]
+    },
+    {
+      "name": "t1",
+      "kind": "choice",
+      "choices": [
+        "Net 30",
+        "NET 30",
+        "net 30",
+        "Net30",
+        "NET30"
+      ]
+    },
+    {
+      "name": "n2",
+      "kind": "choice",
+      "choices": [
+        "Carver Steel Works",
+        "Delta Lab Services"
+      ]
+    },
+    {
+      "name": "c2",
+      "kind": "choice",
+      "choices": [
+        "Canada",
+        "CAN",
+        "CA"
+      ]
+    },
+    {
+      "name": "s2",
+      "kind": "choice",
+      "choices": [
+        "active",
+        "Active",
+        "ACTIVE"
+      ]
+    },
+    {
+      "name": "t2",
+      "kind": "choice",
+      "choices": [
+        "Net 45",
+        "NET 45",
+        "net 45",
+        "Net45",
+        "NET45"
+      ]
+    },
+    {
+      "name": "n3",
+      "kind": "choice",
+      "choices": [
+        "Evergreen Janitorial",
+        "Foxglove Printing"
+      ]
+    },
+    {
+      "name": "c3",
+      "kind": "choice",
+      "choices": [
+        "USA",
+        "U.S.",
+        "United States",
+        "US"
+      ]
+    },
+    {
+      "name": "s3",
+      "kind": "choice",
+      "choices": [
+        "inactive",
+        "Inactive",
+        "INACTIVE"
+      ]
+    },
+    {
+      "name": "t3",
+      "kind": "choice",
+      "choices": [
+        "Net 60",
+        "NET 60",
+        "net 60",
+        "Net60",
+        "NET60"
+      ]
+    },
+    {
+      "name": "n4",
+      "kind": "choice",
+      "choices": [
+        "Granite State Electric",
+        "Hudson Valley Freight"
+      ]
+    },
+    {
+      "name": "c4",
+      "kind": "choice",
+      "choices": [
+        "USA",
+        "U.S.",
+        "United States",
+        "US"
+      ]
+    },
+    {
+      "name": "s4",
+      "kind": "choice",
+      "choices": [
+        "active",
+        "Active",
+        "ACTIVE"
+      ]
+    },
+    {
+      "name": "t4",
+      "kind": "choice",
+      "choices": [
+        "Net 30",
+        "NET 30",
+        "net 30",
+        "Net30",
+        "NET30"
+      ]
+    },
+    {
+      "name": "n5",
+      "kind": "choice",
+      "choices": [
+        "Ironclad Fasteners",
+        "Juniper Office Furniture"
+      ]
+    },
+    {
+      "name": "c5",
+      "kind": "choice",
+      "choices": [
+        "Canada",
+        "CAN",
+        "CA"
+      ]
+    },
+    {
+      "name": "s5",
+      "kind": "choice",
+      "choices": [
+        "inactive",
+        "Inactive",
+        "INACTIVE"
+      ]
+    },
+    {
+      "name": "t5",
+      "kind": "choice",
+      "choices": [
+        "Net 30",
+        "NET 30",
+        "net 30",
+        "Net30",
+        "NET30"
+      ]
+    },
+    {
+      "name": "n6",
+      "kind": "choice",
+      "choices": [
+        "Kestrel IT Solutions",
+        "Lumen Lighting Co"
+      ]
+    },
+    {
+      "name": "c6",
+      "kind": "choice",
+      "choices": [
+        "USA",
+        "U.S.",
+        "United States",
+        "US"
+      ]
+    },
+    {
+      "name": "s6",
+      "kind": "choice",
+      "choices": [
+        "active",
+        "Active",
+        "ACTIVE"
+      ]
+    },
+    {
+      "name": "t6",
+      "kind": "choice",
+      "choices": [
+        "Net 60",
+        "NET 60",
+        "net 60",
+        "Net60",
+        "NET60"
+      ]
+    },
+    {
+      "name": "n7",
+      "kind": "choice",
+      "choices": [
+        "Meridian Lab Glass",
+        "Northwind Courier"
+      ]
+    },
+    {
+      "name": "c7",
+      "kind": "choice",
+      "choices": [
+        "Canada",
+        "CAN",
+        "CA"
+      ]
+    },
+    {
+      "name": "s7",
+      "kind": "choice",
+      "choices": [
+        "active",
+        "Active",
+        "ACTIVE"
+      ]
+    },
+    {
+      "name": "t7",
+      "kind": "choice",
+      "choices": [
+        "Net 30",
+        "NET 30",
+        "net 30",
+        "Net30",
+        "NET30"
+      ]
+    },
+    {
+      "name": "n8",
+      "kind": "choice",
+      "choices": [
+        "Orchard Uniform Rental",
+        "Pioneer Calibration"
+      ]
+    },
+    {
+      "name": "c8",
+      "kind": "choice",
+      "choices": [
+        "USA",
+        "U.S.",
+        "United States",
+        "US"
+      ]
+    },
+    {
+      "name": "s8",
+      "kind": "choice",
+      "choices": [
+        "active",
+        "Active",
+        "ACTIVE"
+      ]
+    },
+    {
+      "name": "t8",
+      "kind": "choice",
+      "choices": [
+        "Net 45",
+        "NET 45",
+        "net 45",
+        "Net45",
+        "NET45"
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "path": "/home/ada/Data/vendor-master/vendors.csv",
+      "content": "vendor_id,vendor_name,country,status,payment_terms\nV{{vb}}01,{{n1}},{{c1}},{{s1}},{{t1}}\nV{{vb}}02,{{n2}} ,{{c2}},{{s2}},{{t2}}\nV{{vb}}03,{{n3}},{{c3}},{{s3}},{{t3}}   \nTEST-{{tn}}3,Test Vendor Do Not Use,US,active,Net 30\nV{{vb}}04,{{n4}} , {{c4}},{{s4}},{{t4}}   \nV{{vb}}05,{{n5}},{{c5}},{{s5}},{{t5}}\nV{{vb}}06,{{n6}},{{c6}},{{s6}},{{t6}}   \nTEST-{{tn}}6,Test Vendor Do Not Use,US,active,Net 30\nV{{vb}}07,{{n7}} ,{{c7}},{{s7}},{{t7}}\nV{{vb}}08,{{n8}},{{c8}},{{s8}},{{t8}}\n"
+    },
+    {
+      "path": "/home/ada/Data/vendor-master/cleaning-spec.txt",
+      "content": "VENDOR MASTER - CLEANING RULES FOR THE ERP IMPORT\n\nThe import job reads ~/Data/vendor-master/vendors.csv as it is. Before each load:\n\n1. Remove test vendors: every row whose vendor_id starts with TEST-.\n2. No spaces around the commas and none at the end of a line.\n3. country is the ISO 3166 alpha-2 code: US for the United States, CA for Canada.\n4. status is lower case: active or inactive.\n5. payment_terms is written \"Net <days>\", e.g. Net 30.\n\nFix the file in place; keep the rows in their order.\n"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Open the vendor-master folder in Visual Studio Code",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "interaction": "shell:launch:code"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Open Folder...",
+            "app": "code"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "Data",
+            "app": "code"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "vendor-master",
+            "app": "code"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "OK",
+            "app": "code"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Read the cleaning rules and open the vendor file",
+      "gui": [
+        {
+          "do": "click",
+          "target": {
+            "label": "cleaning-spec.txt",
+            "app": "code"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "label": "vendors.csv",
+            "app": "code"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Remove the test vendors",
+      "gui": [
+        {
+          "do": "key",
+          "key": "Ctrl+h"
+        },
+        {
+          "do": "key",
+          "key": "Alt+r"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+f"
+        },
+        {
+          "do": "type",
+          "text": "^TEST-.*\\n"
+        },
+        {
+          "do": "key",
+          "key": "Tab"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+Alt+Enter"
+        },
+        {
+          "do": "key",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
+      "label": "Trim spaces around commas and at line ends",
+      "gui": [
+        {
+          "do": "key",
+          "key": "Ctrl+h"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+f"
+        },
+        {
+          "do": "type",
+          "text": " *, *"
+        },
+        {
+          "do": "key",
+          "key": "Tab"
+        },
+        {
+          "do": "type",
+          "text": ","
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+Alt+Enter"
+        },
+        {
+          "do": "key",
+          "key": "Escape"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+h"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+f"
+        },
+        {
+          "do": "type",
+          "text": " +$"
+        },
+        {
+          "do": "key",
+          "key": "Tab"
+        },
+        {
+          "do": "key",
+          "key": "Backspace"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+Alt+Enter"
+        },
+        {
+          "do": "key",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
+      "label": "Normalize countries to ISO codes",
+      "gui": [
+        {
+          "do": "key",
+          "key": "Ctrl+h"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+f"
+        },
+        {
+          "do": "type",
+          "text": ",(USA|U\\.S\\.|United States),"
+        },
+        {
+          "do": "key",
+          "key": "Tab"
+        },
+        {
+          "do": "type",
+          "text": ",US,"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+Alt+Enter"
+        },
+        {
+          "do": "key",
+          "key": "Escape"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+h"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+f"
+        },
+        {
+          "do": "type",
+          "text": ",(Canada|CAN),"
+        },
+        {
+          "do": "key",
+          "key": "Tab"
+        },
+        {
+          "do": "type",
+          "text": ",CA,"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+Alt+Enter"
+        },
+        {
+          "do": "key",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
+      "label": "Lower-case the status",
+      "gui": [
+        {
+          "do": "key",
+          "key": "Ctrl+h"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+f"
+        },
+        {
+          "do": "type",
+          "text": ",active,"
+        },
+        {
+          "do": "key",
+          "key": "Tab"
+        },
+        {
+          "do": "type",
+          "text": ",active,"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+Alt+Enter"
+        },
+        {
+          "do": "key",
+          "key": "Escape"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+h"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+f"
+        },
+        {
+          "do": "type",
+          "text": ",inactive,"
+        },
+        {
+          "do": "key",
+          "key": "Tab"
+        },
+        {
+          "do": "type",
+          "text": ",inactive,"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+Alt+Enter"
+        },
+        {
+          "do": "key",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
+      "label": "Normalize payment terms",
+      "gui": [
+        {
+          "do": "key",
+          "key": "Ctrl+h"
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+f"
+        },
+        {
+          "do": "type",
+          "text": ",net ?"
+        },
+        {
+          "do": "key",
+          "key": "Tab"
+        },
+        {
+          "do": "type",
+          "text": ",Net "
+        },
+        {
+          "do": "key",
+          "key": "Ctrl+Alt+Enter"
+        },
+        {
+          "do": "key",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
+      "label": "Save the cleaned file",
+      "gui": [
+        {
+          "do": "key",
+          "key": "Ctrl+s"
+        }
+      ],
+      "tool": [
+        {
+          "family": "filesystem.v1",
+          "op": "write",
+          "payload": {
+            "path": "/home/ada/Data/vendor-master/vendors.csv",
+            "content": "vendor_id,vendor_name,country,status,payment_terms\nV{{vb}}01,{{n1}},US,active,Net 30\nV{{vb}}02,{{n2}},CA,active,Net 45\nV{{vb}}03,{{n3}},US,inactive,Net 60\nV{{vb}}04,{{n4}},US,active,Net 30\nV{{vb}}05,{{n5}},CA,inactive,Net 30\nV{{vb}}06,{{n6}},US,active,Net 60\nV{{vb}}07,{{n7}},CA,active,Net 30\nV{{vb}}08,{{n8}},US,active,Net 45\n"
+          }
+        }
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "file_equals": {
+        "path": "/home/ada/Data/vendor-master/vendors.csv",
+        "content": "vendor_id,vendor_name,country,status,payment_terms\nV{{vb}}01,{{n1}},US,active,Net 30\nV{{vb}}02,{{n2}},CA,active,Net 45\nV{{vb}}03,{{n3}},US,inactive,Net 60\nV{{vb}}04,{{n4}},US,active,Net 30\nV{{vb}}05,{{n5}},CA,inactive,Net 30\nV{{vb}}06,{{n6}},US,active,Net 60\nV{{vb}}07,{{n7}},CA,active,Net 30\nV{{vb}}08,{{n8}},US,active,Net 45\n"
+      }
+    }
+  ]
+}

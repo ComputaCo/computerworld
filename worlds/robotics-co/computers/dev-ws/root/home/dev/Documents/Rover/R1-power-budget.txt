@@ -1,0 +1,10 @@
+R1 power budget (Dev)
+
+Pack: 7S2P Li-ion, 25.2 V full, 21.0 V empty, 7 Ah.
+  drive (2 x hub motor, cruise)   2 x 38 W
+  compute + sensors               14 W
+  status light bar                1.2 W
+
+Battery sense: divider into the MCU ADC (3.3 V full scale).
+Status LED: driven from the 5 V rail through a series resistor.
+New boards get a KiCad project of their own under ~/Documents/KiCad.

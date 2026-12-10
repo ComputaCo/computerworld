@@ -1,0 +1,5 @@
+Shop tolerances (Pearl River, laser + brake)
+  linear     +/- 0.2 mm
+  holes      +0.1 / -0 mm
+  bends      +/- 1 deg
+Clearance holes, medium fit (ISO 273): M6 6.6, M8 9.0, M10 11.0

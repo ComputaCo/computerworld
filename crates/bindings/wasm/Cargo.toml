@@ -1,0 +1,58 @@
+[package]
+name = "cw-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "WebAssembly bindings of computerworld (full application suite and synthetic internet)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+start = []
+default = [
+    "start",
+    "os-macos", "os-windows", "os-ubuntu", "os-ios", "os-android",
+    "internet", "services", "python", "node", "sqlite",
+    "code", "freecad", "kicad", "office", "video", "music", "maps",
+]
+internet = ["computerworld/internet"]
+services = ["computerworld/services"]
+python = ["computerworld/python"]
+node = ["computerworld/node"]
+sqlite = ["computerworld/sqlite"]
+os-macos = ["computerworld/os-macos"]
+os-windows = ["computerworld/os-windows"]
+os-ubuntu = ["computerworld/os-ubuntu"]
+os-ios = ["computerworld/os-ios"]
+os-android = ["computerworld/os-android"]
+app-modules = ["computerworld/app-modules"]
+python-module = ["computerworld/python-module"]
+internet-on-demand = ["computerworld/internet-on-demand"]
+code-modules = []
+lazy-fonts = ["computerworld/lazy-fonts", "cw-render/lazy-fonts", "cw-scene/lazy-faces"]
+lazy-render = ["lazy-fonts", "computerworld/lazy-render", "cw-render/lazy-render"]
+lazy-metrics = ["lazy-fonts", "cw-scene/lazy-metrics"]
+code = ["computerworld/code"]
+freecad = ["computerworld/freecad"]
+kicad = ["computerworld/kicad"]
+office = ["computerworld/office"]
+video = ["computerworld/video"]
+music = ["computerworld/music"]
+maps = ["computerworld/maps"]
+
+[dependencies]
+cw-packages = { version = "0.4.0", path = "../../core/packages" }
+computerworld = { version = "0.4.0", path = "../../computerworld", default-features = false, features = ["render"] }
+cw-protocol = { version = "0.4.0", path = "../../core/protocol" }
+serde.workspace = true
+serde_json.workspace = true
+wasm-bindgen = "0.2"
+serde-wasm-bindgen = "0.6"
+js-sys = "0.3"
+cw-scene = { version = "0.4.0", path = "../../graphics/scene" }
+cw-render = { version = "0.4.0", path = "../../graphics/render", default-features = false }
+cw-applications = { version = "0.4.0", path = "../../applications", default-features = false, features = ["base-apps"] }
+cw-modules = { version = "0.4.0", path = "../../core/modules" }

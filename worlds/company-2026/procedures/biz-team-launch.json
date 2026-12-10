@@ -1,0 +1,1601 @@
+{
+ "id": "biz-team-launch",
+ "domain": "business",
+ "instruction": "Launch {{venture.product}} for ${{venture.price}}. Alice, the founder (alice-mac), activates payments on Stripe (dashboard.stripe.com) as {{venture.business}} with the website https://{{venture.site}}.netlify.app/ and carol on the team, adds the product \"{{venture.product}}\" ({{venture.description}}) at ${{venture.price}} and creates its payment link, which the page's Buy button points at. Carol, the engineer (carol-ubuntu), creates the Netlify site {{venture.site}} (app.netlify.com) with alice on the team, uploads index.html, deploys it as \"Launch {{venture.product}}\" and checks it live. The page, with the payment link's id where it says so:\n<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>{{venture.product}}</title></head>\n<body>\n<h1 id=\"hero\">{{venture.product}}</h1>\n<p id=\"pitch\">{{venture.pitch}}</p>\n<p id=\"price\">${{venture.price}}</p>\n<a id=\"buy\" href=\"https://buy.stripe.com/<payment link id>\">Buy now</a>\n<script>\nvar buy = document.getElementById('buy');\nif (location.search) { buy.setAttribute('href', buy.getAttribute('href') + location.search); }\n</script>\n</body>\n</html>\nAlice opens an X Ads account (ads.x.com) for {{venture.business}} with the same website, adds http://ads.x.com/conversions/{{venture.account}} as a Stripe webhook endpoint so sales count as conversions, and launches the campaign \"{{venture.product}} launch\" on the X home timeline (placement x-home): headline \"{{venture.headline}}\", text \"{{venture.text}}\", interest software, regions {{regions.typed}}, ${{budget}} a day at most ${{bid}} a click. Bob (bob-windows) sees the ad on his X timeline, follows it, and buys {{qty}} from the page with the card 4242 4242 4242 4242, expiry {{expiry}}, CVC {{cvc}}, as Bob Martinez <{{email}}>. Alice then reads the campaign report and the payment.",
+ "roles": {
+  "founder": {
+   "machine": "alice-mac",
+   "user": "alice",
+   "title": "Founder"
+  },
+  "engineer": {
+   "machine": "carol-ubuntu",
+   "user": "carol",
+   "title": "Engineer"
+  },
+  "customer": {
+   "machine": "bob-windows",
+   "user": "bob",
+   "title": "Customer"
+  }
+ },
+ "params": [
+  {
+   "name": "venture",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "guide",
+     "site": "atlas-field-guide",
+     "business": "Northstar Press",
+     "account": "northstar-press",
+     "product": "Atlas Field Guide",
+     "description": "The PDF and its example repository",
+     "price": "39",
+     "headline": "Make your tests replay byte for byte",
+     "text": "The Atlas Field Guide is out: deterministic testing from the people who wrote the runtime.",
+     "pitch": "Deterministic testing, from the people who wrote the runtime."
+    },
+    {
+     "id": "workshop",
+     "site": "replay-workshop",
+     "business": "Northstar Training",
+     "account": "northstar-training",
+     "product": "Deterministic Testing Workshop seat",
+     "description": "One seat, two days, remote",
+     "price": "249",
+     "headline": "Two days to kill your flaky tests",
+     "text": "A remote workshop on record, replay and fork. Ten seats a cohort.",
+     "pitch": "A two-day remote workshop on record, replay and fork."
+    },
+    {
+     "id": "pro",
+     "site": "atlas-pro",
+     "business": "Northstar Labs",
+     "account": "northstar-labs",
+     "product": "Atlas Pro annual license",
+     "description": "One developer, twelve months, priority support",
+     "price": "480",
+     "headline": "Atlas Pro: replay every CI failure",
+     "text": "Snapshots, forks and a replay debugger for your whole test suite.",
+     "pitch": "Replay any CI failure on your own machine, byte for byte."
+    },
+    {
+     "id": "audit",
+     "site": "flaky-test-audit",
+     "business": "Northstar Consulting",
+     "account": "northstar-consulting",
+     "product": "Flaky Test Audit",
+     "description": "A week of our engineers on your test suite",
+     "price": "1200",
+     "headline": "We find your flaky tests in a week",
+     "text": "Fixed price, a written report, and a replay of every failure we find.",
+     "pitch": "A week of our engineers on your test suite, at a fixed price."
+    },
+    {
+     "id": "stickers",
+     "site": "atlas-stickers",
+     "business": "Northstar Shop",
+     "account": "northstar-shop",
+     "product": "Atlas sticker pack",
+     "description": "Eight vinyl stickers, shipped worldwide",
+     "price": "12",
+     "headline": "Seed 42, on your laptop",
+     "text": "Eight vinyl stickers for people who like their tests reproducible.",
+     "pitch": "Eight vinyl stickers for people who like their tests reproducible."
+    },
+    {
+     "id": "hoodie",
+     "site": "seed-hoodie",
+     "business": "Northstar Merch",
+     "account": "northstar-merch",
+     "product": "Seed 42 hoodie",
+     "description": "Heavyweight cotton, embroidered",
+     "price": "65",
+     "headline": "The hoodie that always replays the same",
+     "text": "Heavyweight cotton with the seed embroidered on the sleeve.",
+     "pitch": "Heavyweight cotton, with the seed embroidered on the sleeve."
+    }
+   ]
+  },
+  {
+   "name": "price",
+   "kind": "format",
+   "template": "{{venture.price}}"
+  },
+  {
+   "name": "cents",
+   "kind": "expr",
+   "expr": "price * 100",
+   "decimals": 0
+  },
+  {
+   "name": "qty",
+   "kind": "integer",
+   "min": 1,
+   "max": 3
+  },
+  {
+   "name": "amount",
+   "kind": "expr",
+   "expr": "cents * qty",
+   "decimals": 0
+  },
+  {
+   "name": "fee",
+   "kind": "expr",
+   "expr": "floor((amount * 290 + 5000) / 10000) + 30",
+   "decimals": 0
+  },
+  {
+   "name": "net",
+   "kind": "expr",
+   "expr": "amount - fee",
+   "decimals": 0
+  },
+  {
+   "name": "budget",
+   "kind": "choice",
+   "choices": [
+    "15",
+    "20",
+    "25",
+    "40"
+   ]
+  },
+  {
+   "name": "budget_cents",
+   "kind": "expr",
+   "expr": "budget * 100",
+   "decimals": 0
+  },
+  {
+   "name": "bid",
+   "kind": "choice",
+   "choices": [
+    "0.40",
+    "0.55",
+    "0.75",
+    "0.90"
+   ]
+  },
+  {
+   "name": "bid_cents",
+   "kind": "expr",
+   "expr": "round(bid * 100)",
+   "decimals": 0
+  },
+  {
+   "name": "regions",
+   "kind": "record",
+   "choices": [
+    {
+     "id": "us",
+     "typed": "US",
+     "list": "US"
+    },
+    {
+     "id": "us-ca",
+     "typed": "US, CA",
+     "list": "US|CA"
+    }
+   ]
+  },
+  {
+   "name": "expiry",
+   "kind": "choice",
+   "choices": [
+    "04 / 28",
+    "09 / 29",
+    "12 / 30",
+    "06 / 31"
+   ]
+  },
+  {
+   "name": "cvc",
+   "kind": "integer",
+   "min": 100,
+   "max": 999
+  },
+  {
+   "name": "email",
+   "kind": "choice",
+   "choices": [
+    "bob@northstar.example",
+    "bmartinez@outlook.com",
+    "bob.martinez@gmail.com"
+   ]
+  }
+ ],
+ "desktops": {
+  "alice-mac": "macos",
+  "bob-windows": "windows",
+  "carol-ubuntu": "ubuntu"
+ },
+ "phases": [
+  {
+   "label": "Activate payments on Stripe",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "dashboard.stripe.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-name"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.business}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-website"
+     }
+    },
+    {
+     "do": "type",
+     "text": "https://{{venture.site}}.netlify.app/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-team"
+     }
+    },
+    {
+     "do": "type",
+     "text": "carol"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "dashboard.stripe.com"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "account-name",
+      "value": "{{venture.business}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "account-website",
+      "value": "https://{{venture.site}}.netlify.app/"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "account-team",
+      "value": "carol"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "account"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Add the product to the catalog",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "dashboard.stripe.com/products\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:product-name"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.product}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:product-description"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.description}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:product-price"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.price}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:product-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "dashboard.stripe.com/products"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "product-name",
+      "value": "{{venture.product}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "product-description",
+      "value": "{{venture.description}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "product-price",
+      "value": "{{venture.price}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "product"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "product",
+     "from": {
+      "state": {
+       "pointer": "/state/services/stripe-dashboard/state/products",
+       "where": {
+        "/name": "{{venture.product}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Create the payment link",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:create-link-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "dashboard.stripe.com/products/{{@product}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "create-link"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "link",
+     "from": {
+      "state": {
+       "pointer": "/state/services/stripe-dashboard/state/links",
+       "where": {
+        "/product": "{{@product}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Create the site on Netlify",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "app.netlify.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-site-name"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.site}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-site-team"
+     }
+    },
+    {
+     "do": "type",
+     "text": "alice"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:new-site-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "app.netlify.com"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-site-name",
+      "value": "{{venture.site}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "new-site-team",
+      "value": "alice"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "new-site"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Upload the landing page",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:upload-content"
+     }
+    },
+    {
+     "do": "type",
+     "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>{{venture.product}}</title></head>\n<body>\n<h1 id=\"hero\">{{venture.product}}</h1>\n<p id=\"pitch\">{{venture.pitch}}</p>\n<p id=\"price\">${{venture.price}}</p>\n<a id=\"buy\" href=\"https://buy.stripe.com/{{@link}}\">Buy now</a>\n<script>\nvar buy = document.getElementById('buy');\nif (location.search) { buy.setAttribute('href', buy.getAttribute('href') + location.search); }\n</script>\n</body>\n</html>",
+     "verbatim": true
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:files-empty"
+     },
+     "delta_y": 400
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:upload-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "app.netlify.com/sites/{{venture.site}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "upload-content",
+      "value": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>{{venture.product}}</title></head>\n<body>\n<h1 id=\"hero\">{{venture.product}}</h1>\n<p id=\"pitch\">{{venture.pitch}}</p>\n<p id=\"price\">${{venture.price}}</p>\n<a id=\"buy\" href=\"https://buy.stripe.com/{{@link}}\">Buy now</a>\n<script>\nvar buy = document.getElementById('buy');\nif (location.search) { buy.setAttribute('href', buy.getAttribute('href') + location.search); }\n</script>\n</body>\n</html>"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "upload"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Deploy it",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:deploy-message"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Launch {{venture.product}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:deploy-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "app.netlify.com/sites/{{venture.site}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "deploy-message",
+      "value": "Launch {{venture.product}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "deploy"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "deploy",
+     "from": {
+      "state": {
+       "pointer": "/state/services/netlify/state/sites/{{venture.site}}/published"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "Open the live page",
+   "role": "engineer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "https://{{venture.site}}.netlify.app/\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "{{venture.pitch}}",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": []
+  },
+  {
+   "label": "Open an X Ads account",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "ads.x.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-name"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.business}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-website"
+     }
+    },
+    {
+     "do": "type",
+     "text": "https://{{venture.site}}.netlify.app/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:account-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "ads.x.com"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "account-name",
+      "value": "{{venture.business}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "account-website",
+      "value": "https://{{venture.site}}.netlify.app/"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "account"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Send Stripe's sales to X Ads",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "dashboard.stripe.com/webhooks\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:webhook-url"
+     }
+    },
+    {
+     "do": "type",
+     "text": "http://ads.x.com/conversions/{{venture.account}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:webhook-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "dashboard.stripe.com/webhooks"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "webhook-url",
+      "value": "http://ads.x.com/conversions/{{venture.account}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "webhook"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Launch the campaign",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "ads.x.com/campaigns/new\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-name"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.product}} launch"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-headline"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.headline}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-text"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{venture.text}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-interests"
+     }
+    },
+    {
+     "do": "type",
+     "text": "software"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:campaign-interests"
+     },
+     "delta_y": 400
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-regions"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{regions.typed}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-placements"
+     }
+    },
+    {
+     "do": "type",
+     "text": "x-home"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:campaign-placements"
+     },
+     "delta_y": 400
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-budget"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{budget}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-bid"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{bid}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:campaign-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "ads.x.com/campaigns/new"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-name",
+      "value": "{{venture.product}} launch"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-headline",
+      "value": "{{venture.headline}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-text",
+      "value": "{{venture.text}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-interests",
+      "value": "software"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-regions",
+      "value": "{{regions.typed}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-placements",
+      "value": "x-home"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-budget",
+      "value": "{{budget}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "campaign-bid",
+      "value": "{{bid}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "campaign"
+     }
+    }
+   ]
+  },
+  {
+   "label": "See the ad on X and follow it",
+   "role": "customer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "x.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "{{venture.headline}}",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "x.com"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "ad-x-home-link"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "campaign",
+     "from": {
+      "state": {
+       "pointer": "/state/services/x-ads/state/campaigns",
+       "where": {
+        "/advertiser": "{{venture.account}}"
+       }
+      }
+     },
+     "last": true
+    },
+    {
+     "name": "click",
+     "from": {
+      "state": {
+       "pointer": "/state/services/x-ads/state/impressions",
+       "where": {
+        "/actor": "bob",
+        "/campaign": "{{@campaign}}"
+       },
+       "field": "/click"
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Buy from the landing page",
+   "role": "customer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:buy"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-email"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{email}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-card"
+     }
+    },
+    {
+     "do": "type",
+     "text": "4242 4242 4242 4242"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-exp"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{expiry}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-cvc"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{cvc}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-name"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Bob Martinez"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-qty"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "type",
+     "text": "{{qty}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:pay-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "click",
+     "payload": {
+      "id": "buy"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "pay-email",
+      "value": "{{email}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "pay-card",
+      "value": "4242 4242 4242 4242"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "pay-exp",
+      "value": "{{expiry}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "pay-cvc",
+      "value": "{{cvc}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "pay-name",
+      "value": "Bob Martinez"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "pay-qty",
+      "value": "{{qty}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "pay"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "payment",
+     "from": {
+      "state": {
+       "pointer": "/state/services/stripe-dashboard/state/payments",
+       "where": {
+        "/customer": "bob",
+        "/metadata/xclid": "{{@click}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Read the campaign report and the payment",
+   "role": "founder",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "ads.x.com/reports\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "dashboard.stripe.com\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:payment-{{@payment}}"
+     }
+    }
+   ],
+   "tool": []
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/netlify/state/sites/{{venture.site}}/team",
+     "value": [
+      "carol",
+      "alice"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/netlify/state/sites/{{venture.site}}/deploys/{{@deploy}}/author",
+     "value": "carol"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/netlify/state/sites/{{venture.site}}/deploys/{{@deploy}}/message",
+     "value": "Launch {{venture.product}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/netlify/state/sites/{{venture.site}}/deploys/{{@deploy}}/files",
+     "value": {
+      "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>{{venture.product}}</title></head>\n<body>\n<h1 id=\"hero\">{{venture.product}}</h1>\n<p id=\"pitch\">{{venture.pitch}}</p>\n<p id=\"price\">${{venture.price}}</p>\n<a id=\"buy\" href=\"https://buy.stripe.com/{{@link}}\">Buy now</a>\n<script>\nvar buy = document.getElementById('buy');\nif (location.search) { buy.setAttribute('href', buy.getAttribute('href') + location.search); }\n</script>\n</body>\n</html>"
+     }
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/accounts/{{venture.account}}/owner",
+     "value": "alice"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/accounts/{{venture.account}}/team",
+     "value": [
+      "alice",
+      "carol"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/accounts/{{venture.account}}/website",
+     "value": "https://{{venture.site}}.netlify.app/"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/products/{{@product}}/name",
+     "value": "{{venture.product}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/products/{{@product}}/price_cents",
+     "value": "{{#cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/links/{{@link}}/product",
+     "value": "{{@product}}"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/stripe-dashboard/state/webhooks",
+    "where": {
+     "/url": "http://ads.x.com/conversions/{{venture.account}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/x-ads/state/advertisers/{{venture.account}}/owner",
+     "value": "alice"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/x-ads/state/campaigns/{{@campaign}}/advertiser",
+     "value": "{{venture.account}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/x-ads/state/campaigns/{{@campaign}}/headline",
+     "value": "{{venture.headline}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/x-ads/state/campaigns/{{@campaign}}/url",
+     "value": "https://{{venture.site}}.netlify.app/"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/x-ads/state/campaigns/{{@campaign}}/interests",
+     "value": [
+      "software"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/x-ads/state/campaigns/{{@campaign}}/placements",
+     "value": [
+      "x-home"
+     ]
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/x-ads/state/campaigns/{{@campaign}}/daily_budget_cents",
+     "value": "{{#budget_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/x-ads/state/campaigns/{{@campaign}}/bid_cents",
+     "value": "{{#bid_cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/x-ads/state/campaigns/{{@campaign}}/status",
+     "value": "active"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/x-ads/state/impressions",
+    "where": {
+     "/actor": "bob",
+     "/campaign": "{{@campaign}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/x-ads/state/clicks/{{@click}}/actor",
+     "value": "bob"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/x-ads/state/clicks/{{@click}}/cost_cents",
+     "value": 25
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/x-ads/state/campaigns/{{@campaign}}/spend_cents",
+     "value": 25
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/payments/{{@payment}}/customer",
+     "value": "bob"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/payments/{{@payment}}/email",
+     "value": "{{email}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/payments/{{@payment}}/quantity",
+     "value": "{{#qty}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/payments/{{@payment}}/amount_cents",
+     "value": "{{#amount}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/payments/{{@payment}}/fee_cents",
+     "value": "{{#fee}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/payments/{{@payment}}/metadata",
+     "value": {
+      "utm_source": "x",
+      "utm_medium": "cpc",
+      "utm_campaign": "{{@campaign}}",
+      "xclid": "{{@click}}"
+     }
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/stripe-dashboard/state/payments",
+    "where": {
+     "/customer": "bob",
+     "/metadata/xclid": "{{@click}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/stripe-dashboard/state/accounts/{{venture.account}}/balance_cents",
+     "value": "{{#net}}"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/stripe-dashboard/state/deliveries",
+    "where": {
+     "/payment": "{{@payment}}",
+     "/status": "delivered"
+    },
+    "count": 1
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/x-ads/state/conversions",
+    "where": {
+     "/click": "{{@click}}",
+     "/method": "click_id",
+     "/order": "{{@payment}}",
+     "/value_cents": "{{#amount}}"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/x-ads/state/campaigns/{{@campaign}}/revenue_cents",
+     "value": "{{#amount}}"
+    }
+   }
+  }
+ ]
+}

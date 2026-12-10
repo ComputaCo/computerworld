@@ -1,0 +1,15 @@
+person,name,title,relationship,shares,shares as of,last filed,source,via,read_by,observed_at
+user-bruce-culleton,Bruce Culleton,Chief Executive Officer,"Director,Officer",,,2026-03-03,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-james-coulston,James Coulston,Chief Financial Officer,Officer,,,2026-03-03,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-darin-weber,Darin J. Weber,Chief Regulatory Officer,Officer,0,2025-07-08,2026-03-03,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-kenneth-locke,Kenneth Thomas Locke,Chief Technical Officer,Officer,,,2026-06-10,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-todd-girolamo,Todd C. Girolamo,Chief Legal Officer,Officer,327713,2026-06-12,2026-06-15,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-aaron-cowen,Aaron Cowen,10% owner,TenPercentOwner,712583,2024-10-22,2025-07-11,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-alan-lotvin,Alan Lotvin,Director,Director,,,2026-05-29,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-brian-pereira,Brian Jg Pereira,Director,Director,81928,2025-02-04,2026-05-29,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-empresarial-control,Empresarial De Capitales S.a. De C.v. Control,10% owner,"TenPercentOwner,Other",73842723,2026-04-28,2026-04-30,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-jennifer-fox,Jennifer A. Fox,Director,Director,,,2026-05-29,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-pablo-legorreta,Pablo G. Legorreta,Director,"Director,TenPercentOwner",,,2026-05-29,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-santos-jimenez,Santos Jose Ignacio Jimenez,Director,Director,,,2026-05-29,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-uma-sinha,Uma Sinha,Director,Director,,,2026-05-29,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07
+user-william-doyle,William F. Doyle,Director,Director,,,2026-05-29,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,dataset,script:extract-insiders,2026-10-07

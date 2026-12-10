@@ -1,0 +1,234 @@
+{
+  "initial_state": {
+    "workspace": "Halyard Robotics",
+    "channels": {
+      "general": {
+        "title": "general",
+        "topic": "Halyard Robotics",
+        "purpose": "Company-wide announcements",
+        "members": [
+          "maya",
+          "dev",
+          "sam",
+          "rosa",
+          "omar",
+          "nina",
+          "jo"
+        ],
+        "messages": [
+          {
+            "id": "chat-1",
+            "author": "rosa",
+            "text": "Pilot build PO goes to Pearl River this week. Launch is the week after the pilot lot lands.",
+            "time": 340060000000,
+            "reactions": {}
+          },
+          {
+            "id": "chat-2",
+            "author": "omar",
+            "text": "Reminder: purchase orders go through the SUP project on the tracker, not email alone.",
+            "time": 340120000000,
+            "reactions": {}
+          }
+        ]
+      },
+      "hardware": {
+        "title": "hardware",
+        "topic": "R1 mechanical and electrical",
+        "purpose": "Brackets, boards and the BOM",
+        "members": [
+          "maya",
+          "dev",
+          "rosa",
+          "omar"
+        ],
+        "messages": [
+          {
+            "id": "chat-3",
+            "author": "maya",
+            "text": "Motor bracket for the pilot build: moving to 6 mm plate and a cable hole through the upright.",
+            "time": 340180000000,
+            "reactions": {}
+          },
+          {
+            "id": "chat-4",
+            "author": "dev",
+            "text": "I need a battery sense divider and the light-bar LED circuit captured before the board spin.",
+            "time": 340240000000,
+            "reactions": {}
+          },
+          {
+            "id": "chat-5",
+            "author": "rosa",
+            "text": "Both by Friday please, the PO waits on the bracket drawing.",
+            "time": 340300000000,
+            "reactions": {}
+          }
+        ]
+      },
+      "firmware": {
+        "title": "firmware",
+        "topic": "R1 firmware: halyard/rover-firmware",
+        "purpose": "Reviews, releases and field bugs",
+        "members": [
+          "rosa",
+          "sam",
+          "dev",
+          "maya",
+          "nina"
+        ],
+        "messages": [
+          {
+            "id": "chat-6",
+            "author": "nina",
+            "text": "Field note from the Northgate pilot: R1 overshot a 3000 mm/s teleop command. Filed as #3.",
+            "time": 340360000000,
+            "reactions": {}
+          },
+          {
+            "id": "chat-7",
+            "author": "sam",
+            "text": "Confirmed on the bench, motor_step() never clamps the target.",
+            "time": 340420000000,
+            "reactions": {}
+          },
+          {
+            "id": "chat-8",
+            "author": "dev",
+            "text": "Cold-dock numbers are in: the pack sags 600 mV at 4 C. #5 has them.",
+            "time": 340480000000,
+            "reactions": {}
+          },
+          {
+            "id": "chat-9",
+            "author": "rosa",
+            "text": "Firmware 1.2 = #3 and #5. Small PRs, one reviewer each.",
+            "time": 340540000000,
+            "reactions": {}
+          }
+        ]
+      },
+      "launch": {
+        "title": "launch",
+        "topic": "R1 launch",
+        "purpose": "Launch plan, copy and the shop",
+        "members": [
+          "maya",
+          "dev",
+          "sam",
+          "rosa",
+          "omar",
+          "nina",
+          "jo"
+        ],
+        "messages": [
+          {
+            "id": "chat-10",
+            "author": "jo",
+            "text": "Launch copy draft is in docs: http://docs.halyardrobotics.example/documents/launch-plan",
+            "time": 340600000000,
+            "reactions": {}
+          },
+          {
+            "id": "chat-11",
+            "author": "nina",
+            "text": "Shop is live at http://shop.halyardrobotics.example/ with the rover, dock, tote kit and battery.",
+            "time": 340660000000,
+            "reactions": {}
+          }
+        ]
+      },
+      "sales": {
+        "title": "sales",
+        "topic": "Pipeline",
+        "purpose": "Deals and customer questions",
+        "members": [
+          "nina",
+          "rosa",
+          "jo",
+          "omar"
+        ],
+        "messages": [
+          {
+            "id": "chat-12",
+            "author": "nina",
+            "text": "Northgate wants a quote for 3-5 rovers after the pilot. Sending fleet pricing.",
+            "time": 340720000000,
+            "reactions": {}
+          }
+        ]
+      },
+      "pearl-river": {
+        "title": "pearl-river",
+        "topic": "Shared with Pearl River Assembly",
+        "purpose": "Slack Connect with our contract manufacturer",
+        "members": [
+          "omar",
+          "maya",
+          "dev",
+          "lin"
+        ],
+        "messages": [
+          {
+            "id": "chat-13",
+            "author": "lin",
+            "text": "Hello Halyard team. Line 3 is free from the 10th for your pilot build.",
+            "time": 340780000000,
+            "reactions": {}
+          },
+          {
+            "id": "chat-14",
+            "author": "omar",
+            "text": "Thanks Lin, the PO comes through the SUP tracker with the BOM attached.",
+            "time": 340840000000,
+            "reactions": {}
+          }
+        ]
+      }
+    },
+    "dms": {},
+    "members": {
+      "maya": {
+        "display_name": "maya",
+        "title": "Mechanical engineer",
+        "status": ""
+      },
+      "dev": {
+        "display_name": "dev",
+        "title": "Electrical engineer",
+        "status": ""
+      },
+      "sam": {
+        "display_name": "sam",
+        "title": "Firmware engineer",
+        "status": ""
+      },
+      "rosa": {
+        "display_name": "rosa",
+        "title": "CTO",
+        "status": ""
+      },
+      "omar": {
+        "display_name": "omar",
+        "title": "Operations and purchasing",
+        "status": ""
+      },
+      "nina": {
+        "display_name": "nina",
+        "title": "Sales lead",
+        "status": ""
+      },
+      "jo": {
+        "display_name": "jo",
+        "title": "Marketing lead",
+        "status": ""
+      },
+      "lin": {
+        "display_name": "lin",
+        "title": "Account manager, Pearl River Assembly",
+        "status": "Pearl River Assembly (external)"
+      }
+    },
+    "next_id": 14
+  }
+}

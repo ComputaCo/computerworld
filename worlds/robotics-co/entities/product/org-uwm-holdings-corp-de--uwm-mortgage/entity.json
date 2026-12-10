@@ -1,0 +1,30 @@
+{
+ "entity": "org-uwm-holdings-corp-de--uwm-mortgage",
+ "kind": "product",
+ "modules": [
+  "identity",
+  "product"
+ ],
+ "terms": [
+  "sec-edgar",
+  "model-written"
+ ],
+ "identity": {
+  "name": "UWM Mortgage"
+ },
+ "product": {
+  "maker": "org-uwm-holdings-corp-de",
+  "summary": "Digital mortgage lending and origination for homebuyers.",
+  "status": "not ours: made and sold by the maker"
+ },
+ "sources": [
+  {
+   "fact": "name and summary",
+   "url": "seed/drive/public-record/companies/org-uwm-holdings-corp-de/Products/uwm-mortgage/README.md",
+   "via": "file",
+   "read_by": "script:import_commandagi",
+   "observed_at": "2026-10-07",
+   "note": "the seed's product README; its rows are a model's unless a source is named"
+  }
+ ]
+}

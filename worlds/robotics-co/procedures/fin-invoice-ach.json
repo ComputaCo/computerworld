@@ -1,0 +1,917 @@
+{
+ "id": "fin-invoice-ach",
+ "domain": "accounting",
+ "instruction": "Nina (nina-win) invoices Northgate Fulfillment in QuickBooks (qbo.intuit.com) for {{rovers}} Halyard Rover R1 at $8,950 and {{docks}} R1 charging dock at $1,250, both taxable, on its net 15 terms; QuickBooks mails it to Casey. Casey (casey-pc) reads the invoice mail and pays ${{total}} by ACH from Northgate's operating account (pc-northgate-operating) at Pinecrest (pinecrest.example) to Halyard Robotics, routing 125000105, account 5500402210, with the invoice number in the memo. The next morning, once it has settled, Omar (omar-win) updates the bank feed in QuickBooks and matches the deposit to the invoice.",
+ "roles": {
+  "sales": {
+   "machine": "nina-win",
+   "user": "nina",
+   "title": "Sales lead"
+  },
+  "customer": {
+   "machine": "casey-pc",
+   "user": "casey",
+   "title": "Operations manager, Northgate Fulfillment"
+  },
+  "accountant": {
+   "machine": "omar-win",
+   "user": "omar",
+   "title": "Operations and purchasing"
+  }
+ },
+ "params": [
+  {
+   "name": "rovers",
+   "kind": "integer",
+   "min": 1,
+   "max": 4
+  },
+  {
+   "name": "docks",
+   "kind": "integer",
+   "min": 1,
+   "max": 3
+  },
+  {
+   "name": "sub",
+   "kind": "expr",
+   "expr": "rovers * 895000 + docks * 125000",
+   "decimals": 0
+  },
+  {
+   "name": "tax",
+   "kind": "expr",
+   "expr": "floor((sub * 725 + 5000) / 10000)",
+   "decimals": 0
+  },
+  {
+   "name": "cents",
+   "kind": "expr",
+   "expr": "sub + tax",
+   "decimals": 0
+  },
+  {
+   "name": "total",
+   "kind": "expr",
+   "expr": "cents / 100",
+   "decimals": 2,
+   "grouping": true
+  }
+ ],
+ "desktops": {
+  "nina-win": "windows",
+  "casey-pc": "windows",
+  "omar-win": "windows"
+ },
+ "phases": [
+  {
+   "label": "Invoice Northgate",
+   "role": "sales",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/invoices\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:inv-customer"
+     }
+    },
+    {
+     "do": "type",
+     "text": "northgate"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:inv-l1-desc"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Halyard Rover R1"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:inv-l1-qty"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{rovers}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:inv-l1-rate"
+     }
+    },
+    {
+     "do": "type",
+     "text": "8,950"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:inv-l1-taxable"
+     }
+    },
+    {
+     "do": "type",
+     "text": "yes"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:inv-l2-desc"
+     }
+    },
+    {
+     "do": "type",
+     "text": "R1 charging dock"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:inv-l2-qty"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{docks}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:inv-l2-rate"
+     }
+    },
+    {
+     "do": "type",
+     "text": "1,250"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:inv-l2-taxable"
+     }
+    },
+    {
+     "do": "type",
+     "text": "yes"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:inv-l2-taxable"
+     },
+     "delta_y": 400
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:inv-submit"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/invoices"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "inv-customer",
+      "value": "northgate"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "inv-l1-desc",
+      "value": "Halyard Rover R1"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "inv-l1-qty",
+      "value": "{{rovers}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "inv-l1-rate",
+      "value": "8,950"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "inv-l1-taxable",
+      "value": "yes"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "inv-l2-desc",
+      "value": "R1 charging dock"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "inv-l2-qty",
+      "value": "{{docks}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "inv-l2-rate",
+      "value": "1,250"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "inv-l2-taxable",
+      "value": "yes"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "invoice"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "inv",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/invoices",
+       "where": {
+        "/customer": "northgate",
+        "/created_by": "nina",
+        "/total_cents": "{{#cents}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Read the invoice mail",
+   "role": "customer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "mail.google.com/?folder=inbox\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "text": "Invoice {{@inv}} from Halyard Robotics",
+      "app": "browser"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "mail.google.com/?folder=inbox"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Pay it by ACH from Northgate's operating account",
+   "role": "customer",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "pinecrest.example/moves\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ext-account"
+     }
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "key",
+     "key": "Backspace"
+    },
+    {
+     "do": "type",
+     "text": "pc-northgate-operating"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ext-routing"
+     }
+    },
+    {
+     "do": "type",
+     "text": "125000105"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ext-number"
+     }
+    },
+    {
+     "do": "type",
+     "text": "5500402210"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ext-name"
+     }
+    },
+    {
+     "do": "type",
+     "text": "Halyard Robotics"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ext-amount"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{total}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ext-memo"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{@inv}}"
+    },
+    {
+     "do": "scroll",
+     "target": {
+      "interaction": "window:*:content:ext-memo"
+     },
+     "delta_y": 300
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:ext-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "pinecrest.example/moves"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ext-account",
+      "value": "pc-northgate-operating"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ext-routing",
+      "value": "125000105"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ext-number",
+      "value": "5500402210"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ext-name",
+      "value": "Halyard Robotics"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ext-amount",
+      "value": "{{total}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "ext-memo",
+      "value": "{{@inv}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "ext"
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "entry",
+     "from": {
+      "state": {
+       "pointer": "/state/services/pinecrest/state/ach",
+       "where": {
+        "/entry/addenda": "{{@inv}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Overnight: the 10:00 cut-off sends it and the operator settles it at 08:30",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "wait",
+     "hours": 24
+    }
+   ],
+   "tool": [
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "hours": 24
+     }
+    }
+   ]
+  },
+  {
+   "label": "Pull the bank feed",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "shell:launch:browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:maximize",
+      "app": "browser"
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:sync-1000-go"
+     }
+    },
+    {
+     "do": "wait",
+     "seconds": 1
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "sync-1000"
+     }
+    },
+    {
+     "family": "clock",
+     "op": "advance",
+     "payload": {
+      "seconds": 1
+     }
+    }
+   ],
+   "capture": [
+    {
+     "name": "deposit",
+     "from": {
+      "state": {
+       "pointer": "/state/services/quickbooks/state/companies/halyard/feed",
+       "where": {
+        "/description": "ACH CREDIT NORTHGATE FULFILLMENT",
+        "/amount_cents": "{{#cents}}"
+       }
+      }
+     },
+     "last": true
+    }
+   ]
+  },
+  {
+   "label": "Match the deposit to the invoice",
+   "role": "accountant",
+   "gui": [
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:shell:address"
+     }
+    },
+    {
+     "do": "type",
+     "text": "qbo.intuit.com/banking/{{@deposit}}\n"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-target"
+     }
+    },
+    {
+     "do": "type",
+     "text": "{{@inv}}"
+    },
+    {
+     "do": "click",
+     "target": {
+      "interaction": "window:*:content:match-go"
+     }
+    }
+   ],
+   "tool": [
+    {
+     "family": "browser.v1",
+     "op": "navigate",
+     "payload": {
+      "url": "qbo.intuit.com/banking/{{@deposit}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "fill",
+     "payload": {
+      "id": "match-target",
+      "value": "{{@inv}}"
+     }
+    },
+    {
+     "family": "browser.v1",
+     "op": "submit",
+     "payload": {
+      "id": "match"
+     }
+    }
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/invoices/{{@inv}}/customer",
+     "value": "northgate"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/invoices/{{@inv}}/created_by",
+     "value": "nina"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/invoices/{{@inv}}/subtotal_cents",
+     "value": "{{#sub}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/invoices/{{@inv}}/tax_cents",
+     "value": "{{#tax}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/invoices/{{@inv}}/total_cents",
+     "value": "{{#cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/invoices/{{@inv}}/due",
+     "value": "2026-10-02"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/google-mail/state/messages",
+    "where": {
+     "/sender": "nina",
+     "/subject": "Invoice {{@inv}} from Halyard Robotics",
+     "/to": [
+      "casey.brooks@northgate-fulfillment.example"
+     ]
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/pinecrest/state/ach/{{@entry}}/account",
+     "value": "pc-northgate-operating"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/pinecrest/state/ach/{{@entry}}/status",
+     "value": "settled"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/pinecrest/state/ach/{{@entry}}/entry/effective_date",
+     "value": "2026-09-18"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/pinecrest/state/ach/{{@entry}}/entry/direction",
+     "value": "credit"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/pinecrest/state/ach/{{@entry}}/entry/amount_cents",
+     "value": "{{#cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/pinecrest/state/ach/{{@entry}}/entry/receiver_routing",
+     "value": "125000105"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/pinecrest/state/ach/{{@entry}}/entry/receiver_account",
+     "value": "5500402210"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/pinecrest/state/ach/{{@entry}}/entry/addenda",
+     "value": "{{@inv}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Not": {
+     "Exists": {
+      "pointer": "/state/services/pinecrest/state/accounts/pc-northgate-operating/hold_cents"
+     }
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@deposit}}/description",
+     "value": "ACH CREDIT NORTHGATE FULFILLMENT"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@deposit}}/date",
+     "value": "2026-09-18"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@deposit}}/amount_cents",
+     "value": "{{#cents}}"
+    }
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/feed/{{@deposit}}/status",
+     "value": "matched"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/quickbooks/state/companies/halyard/payments",
+    "where": {
+     "/applied": [
+      [
+       "{{@inv}}",
+       "{{#cents}}"
+      ]
+     ],
+     "/method": "ach_credit"
+    },
+    "count": 1
+   }
+  },
+  {
+   "state": {
+    "Equals": {
+     "pointer": "/state/services/quickbooks/state/companies/halyard/invoices/{{@inv}}/status",
+     "value": "paid"
+    }
+   }
+  },
+  {
+   "find": {
+    "pointer": "/state/services/northwind/state/transactions",
+    "where": {
+     "/account": "halyard-operating",
+     "/merchant": "ACH CREDIT NORTHGATE FULFILLMENT",
+     "/amount_cents": "{{#cents}}"
+    }
+   }
+  }
+ ]
+}

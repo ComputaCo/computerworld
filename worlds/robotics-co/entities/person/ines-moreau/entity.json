@@ -1,0 +1,67 @@
+{
+ "entity": "ines-moreau",
+ "kind": "person",
+ "modules": [
+  "identity",
+  "relations",
+  "devices",
+  "accounts",
+  "behavior"
+ ],
+ "terms": [
+  "hand-written"
+ ],
+ "identity": {
+  "name": "Ines Moreau",
+  "kind": "human",
+  "title": "Logistics reporter",
+  "location": "Oakland, CA",
+  "timezone": "America/Los_Angeles"
+ },
+ "relations": [
+  {
+   "rel": "follows",
+   "target": "halyard-robotics"
+  },
+  {
+   "rel": "follows",
+   "target": "org-tensaco"
+  }
+ ],
+ "devices": [
+  {
+   "id": "phone",
+   "profile": "ios",
+   "apps": [
+    "x-social"
+   ]
+  }
+ ],
+ "accounts": {
+  "x-social": "ines_moreau"
+ },
+ "behavior": {
+  "persona": {
+   "backstory": "Writes about warehouse automation."
+  },
+  "policy": {
+   "kind": "scripted",
+   "repost": 0.2,
+   "like": 0.3,
+   "reply": 0.05,
+   "reply_text": "Where can I see one running?"
+  },
+  "activation": {
+   "propensity": "hours(7-21:0.7, else:0.1)"
+  }
+ },
+ "sources": [
+  {
+   "fact": "written by hand for the robotics-co demo",
+   "url": null,
+   "via": "hand",
+   "read_by": "author",
+   "observed_at": "2026-10-28"
+  }
+ ]
+}

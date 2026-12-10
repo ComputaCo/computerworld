@@ -1,0 +1,114 @@
+# Halyard Robotics: a small company that designs, builds and sells a warehouse tote rover,
+# with every person on their own device. See README.md for the people, the channels and
+# the procedures.
+#
+# `world.json` beside this file is generated from it and is not edited by hand:
+#
+#     cargo run -p cw-blueprint --bin cw-world -- build worlds/robotics-co/world.yml
+#
+# Each machine is a directory under `computers/` (its definition, and under `root/` the
+# files it starts with); each service the company runs is `services/<id>/service.json`,
+# placed by its `place:` block; the company's content on internet services (Gmail as its
+# Google Workspace, Slack, GitHub, X) is `services/<id>/overlay.json`. Pearl River
+# Assembly's account manager and a customer at Northgate Fulfillment sit outside the
+# office: they reach the public services, not the internal docs.
+schema_version: 1
+id: "robotics-co"
+defaults:
+  place:
+    zone: "internet"
+    link: {latency_us: 1500}
+    dns:
+      internet: {ttl_us: 300000000, resolver: "dns-public"}
+      local: {ttl_us: 60000000, resolver: "office-core"}
+profiles:
+  - id: "ubuntu"
+    name: "Ubuntu 24.04 workstation"
+    family: "linux"
+    home: "/home/{user}"
+    case_sensitive: true
+    shell: "posix"
+  - id: "macos"
+    name: "macOS laptop"
+    family: "macos"
+    home: "/Users/{user}"
+    case_sensitive: false
+    shell: "posix"
+  - id: "windows"
+    name: "Windows PC"
+    family: "windows"
+    home: "C:/Users/{user}"
+    case_sensitive: false
+    shell: "powershell"
+network:
+  nodes:
+    - {id: "office-core", address: "10.0.0.1", zone: "local"}
+    - {id: "maya-ws", address: "10.0.0.21", zone: "local"}
+    - {id: "dev-ws", address: "10.0.0.22", zone: "local"}
+    - {id: "sam-mac", address: "10.0.0.23", zone: "local"}
+    - {id: "rosa-mac", address: "10.0.0.24", zone: "local"}
+    - {id: "omar-win", address: "10.0.0.25", zone: "local"}
+    - {id: "nina-win", address: "10.0.0.26", zone: "local"}
+    - {id: "jo-mac", address: "10.0.0.27", zone: "local"}
+    - {id: "lin-pc", address: "10.0.0.28", zone: "local"}
+    - {id: "casey-pc", address: "10.0.0.29", zone: "local"}
+  links:
+    - {from: "office-core", to: "maya-ws", bidirectional: true, latency_us: 10, loss_per_million: 0}
+    - {from: "office-core", to: "dev-ws", bidirectional: true, latency_us: 10, loss_per_million: 0}
+    - {from: "office-core", to: "sam-mac", bidirectional: true, latency_us: 10, loss_per_million: 0}
+    - {from: "office-core", to: "rosa-mac", bidirectional: true, latency_us: 10, loss_per_million: 0}
+    - {from: "office-core", to: "omar-win", bidirectional: true, latency_us: 10, loss_per_million: 0}
+    - {from: "office-core", to: "nina-win", bidirectional: true, latency_us: 10, loss_per_million: 0}
+    - {from: "office-core", to: "jo-mac", bidirectional: true, latency_us: 10, loss_per_million: 0}
+    - {from: "office-core", to: "edge-router", bidirectional: true, latency_us: 3000, loss_per_million: 0}
+    # Pearl River and Northgate are on their own connections, straight to the internet.
+    - {from: "lin-pc", to: "edge-router", bidirectional: true, latency_us: 9000, loss_per_million: 0}
+    - {from: "casey-pc", to: "edge-router", bidirectional: true, latency_us: 4000, loss_per_million: 0}
+  dns:
+    - {name: "halyard.slack.com", address: "slack.com", ttl_us: 300000000, resolver: "dns-public"}
+  routes: []
+  gateway:
+    allow_local: true
+    allow_internet: true
+    allow_host: false
+    host_allowlist: []
+    denied_pairs: []
+metadata:
+  description: "Halyard Robotics: designs, builds and sells the R1 warehouse tote rover. Seven employees on their own machines, the contract manufacturer's account manager and a customer, sharing Gmail, Slack, GitHub, X, the company tracker, docs and shop."
+  users: ["maya", "dev", "sam", "rosa", "omar", "nina", "jo", "lin", "casey"]
+  desktop_apps:
+    - {id: "kicad", label: "KiCad", kind: "native", url: "", icon: "kicad"}
+  desktop_themes:
+    "maya-ws": "ubuntu"
+    "dev-ws": "ubuntu"
+    "sam-mac": "macos"
+    "rosa-mac": "macos"
+    "omar-win": "windows"
+    "nina-win": "windows"
+    "jo-mac": "macos"
+    "lin-pc": "windows"
+    "casey-pc": "windows"
+  device_presentations:
+    "maya-ws": {kind: "laptop"}
+    "dev-ws": {kind: "laptop"}
+    "sam-mac": {kind: "laptop"}
+    "rosa-mac": {kind: "laptop"}
+    "omar-win": {kind: "desktop"}
+    "nina-win": {kind: "laptop"}
+    "jo-mac": {kind: "laptop"}
+    "lin-pc": {kind: "desktop"}
+    "casey-pc": {kind: "laptop"}
+include:
+  - "computers/maya-ws/computer.json"
+  - "computers/dev-ws/computer.json"
+  - "computers/sam-mac/computer.json"
+  - "computers/rosa-mac/computer.json"
+  - "computers/omar-win/computer.json"
+  - "computers/nina-win/computer.json"
+  - "computers/jo-mac/computer.json"
+  - "computers/lin-pc/computer.json"
+  - "computers/casey-pc/computer.json"
+  - "services/shop/service.json"
+  - "services/tracker/service.json"
+  - "services/docs/service.json"
+  - "services/*/overlay.json"
