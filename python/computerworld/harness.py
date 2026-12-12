@@ -1,33 +1,42 @@
-"""Canonical Harness shim — single source of truth shared across platform, Python SDK, and JS/TS SDK.
+"""Properly Decoupled ``Harness`` Base Class + Concrete Subclasses + Transport Executors.
 
-Every ComputaCo harness is defined once in ``packages/harnesses.json`` (matching live
-``GET /v1/harnesses``) and identified by its canonical id:
-
-- ``<family>-<version>-<effort>`` (e.g. ``computatrum-1.1-normal``,
-  ``compiled-operation-2026-11-19-normal``, ``psych-energy-2026-11-23-normal``,
-  ``open-energy-2026-11-23-normal``, ``distilled-energy-2026-11-23-normal``,
-  ``tribe-v2-energy-2026-11-23-xhigh``, ``gemini-flash-1.1-normal``)
-- ``scripted-<uuid>`` (an organization's stored deterministic script)
-
-There are no separate local-only harness classes. One ``Harness`` shim wraps any canonical
-harness id (executing locally via ``computerworld-harnesses`` when ``family == "compiled-operation"``,
-locally for deterministic scripts, or via ``POST /v1/harnesses/{id}/decide`` through a cloud client),
-or any user Python callable ``fn(observation, context) -> action``. Passing ``None`` means idle.
+Architecture (exact mirror of ``cloud/src/core/harness.ts`` and ``js/harnesses.mjs``):
+- **Single source of truth:** ``packages/harnesses.json`` (matching live ``GET /v1/harnesses``).
+- **Abstract Base ``Harness``:** defines identity (``id``, ``name``, ``kind``, ``owner``,
+  ``base_id``), editable ``config``, declarative ``facts``, and the uniform 3-method lifecycle
+  (``decide``, ``snapshot``, ``restore``) + ``to_record()`` / ``clone()``.
+- **Decoupled Subclasses (one per decider algorithm, zero transport logic inside):**
+  - ``ScriptedHarness`` — deterministic steps or seeded social rule policy (just one subclass!)
+  - ``VlmHarness`` — multimodal VLM operator (``computatrum-*``, ``gemini-flash-*``, org clones)
+  - ``CompiledHarness`` — compiled deterministic rules (``compiled-operation-*``, org clones)
+  - ``EnergyHarness`` — psychometric / open / distilled / TRIBE v2 energy models
+  - ``PersonaHarness`` — DOM-anchored psychometric visitor cohort harness
+  - ``CallableHarness`` — adapts any local Python callable ``fn(obs, ctx) -> action``
+- **Decoupled Transport (``HarnessExecutor``):**
+  - ``LocalOperatorExecutor`` — runs ComputaCo's compiled ``operator`` binary locally
+  - ``CloudExecutor`` — delegates ``decide()`` to ``POST /v1/harnesses/:id/decide`` via any cloud client
 """
 from __future__ import annotations
 
+import copy
 import json
 import os
 import pathlib
 import re
 import shutil
 import subprocess
+from abc import ABC, abstractmethod
 from typing import Any, Callable
+
+from .action import normalize_action, to_engine_actions
 
 LOOP_VERBS: tuple[str, ...] = ("done", "fail", "ask_user", "tell", "switch_computer", "wait")
 DEFAULT_BUDGET_S: int = 600
 
 _UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+_ORG_ID_RE = re.compile(
+    r"^(scripted|vlm|compiled|energy|persona)-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$"
+)
 _VERSIONED_RE = re.compile(
     r"^([a-z][a-z0-9]*(?:-[a-z0-9]+)*?)-(\d{4}-\d{2}-\d{2}|\d+(?:\.\d+)+)-([a-z]+)$"
 )
@@ -64,19 +73,20 @@ DEFAULT_HARNESS: str = _load_catalog()["default"]
 
 
 def parse_harness_id(harness_id: str | None) -> dict[str, str] | None:
-    """Parse a canonical harness id into ``{family, version, effort}`` or ``{family: 'scripted', script}``."""
+    """Parse any canonical system or org-owned harness id."""
     s = str(harness_id or "")
-    if s.startswith("scripted-"):
-        tail = s[9:]
-        return {"family": "scripted", "script": tail} if _UUID_RE.match(tail) else None
-    m = _VERSIONED_RE.match(s)
-    if not m:
-        return None
-    return {"family": m.group(1), "version": m.group(2), "effort": m.group(3)}
+    om = _ORG_ID_RE.match(s)
+    if om:
+        kind, uid = om.group(1), om.group(2)
+        return {"family": kind, "kind": kind, **({"script": uid} if kind == "scripted" else {"uuid": uid})}
+    vm = _VERSIONED_RE.match(s)
+    if vm:
+        return {"family": vm.group(1), "version": vm.group(2), "effort": vm.group(3)}
+    return None
 
 
 def harness_facts(entry: dict[str, Any] | None, *, runs: str = "local") -> dict[str, Any]:
-    """Canonical facts dict matching ``@computaco/core/src/agent/facts.mjs``."""
+    """Canonical declarative facts dict (identical across platform, Python, and JS/TS)."""
     e = entry if isinstance(entry, dict) else {}
     raw_emits = e.get("emits")
     emits = (
@@ -114,20 +124,20 @@ def harness_facts(entry: dict[str, Any] | None, *, runs: str = "local") -> dict[
 
 
 def list_harnesses(*, client: Any = None) -> list[dict[str, Any]]:
-    """Return canonical harness catalog entries (from live ``client.harnesses()`` if given, else ``packages/harnesses.json``)."""
+    """Return all canonical harness records (from live ``client.harnesses()`` if given, else ``packages/harnesses.json``)."""
     if client is not None:
         res = client.harnesses()
         return list(res["harnesses"] if isinstance(res, dict) else res)
-    return [dict(h) for h in _load_catalog()["harnesses"]]
+    return [copy.deepcopy(h) for h in _load_catalog()["harnesses"]]
 
 
 def get_harness(harness_id: str, *, client: Any = None) -> dict[str, Any]:
-    """Return one canonical harness catalog entry by id."""
+    """Return one canonical harness record by id."""
     if client is not None:
         return dict(client.harness(harness_id))
     for h in _load_catalog()["harnesses"]:
         if h["id"] == harness_id:
-            return dict(h)
+            return copy.deepcopy(h)
     raise KeyError(f"Unknown canonical harness id {harness_id!r}; call list_harnesses() to inspect available ids.")
 
 
@@ -151,131 +161,59 @@ def _discover_operator_binary() -> str | None:
     return None
 
 
-class Harness:
-    """Single canonical Harness shim for ComputerWorld.
+# ---------------------------------------------------------------------------
+# Decoupled Execution Transports (`HarnessExecutor`)
+# ---------------------------------------------------------------------------
 
-    Wraps:
-    - Any canonical platform harness id from ``packages/harnesses.json`` or ``GET /v1/harnesses``
-      (e.g. ``"compiled-operation-2026-11-19-normal"``, ``"computatrum-1.1-normal"``,
-      ``"psych-energy-2026-11-23-normal"``, ``"scripted-<uuid>"``).
-    - Any user Python callable ``fn(observation, context) -> action`` (PyTorch, vLLM, RL policy).
-    - An inline deterministic run-spec policy dict (e.g. ``{"kind": "scripted", ...}``).
-    """
 
-    def __init__(
-        self,
-        spec: str | Callable[[dict[str, Any], dict[str, Any]], Any] | dict[str, Any] = DEFAULT_HARNESS,
-        *,
-        client: Any = None,
-        binary: str | None = None,
-        app: str | None = None,
-        theme: str | None = None,
-        script: dict[str, Any] | None = None,
-        timeout: float = 30.0,
-    ):
-        self._client = client
-        self._binary = binary
-        self._app = app
-        self._theme = theme
-        self._timeout = float(timeout)
+class HarnessExecutor(ABC):
+    """Execution backend injected into harnesses that delegate matching/inference."""
+
+    @abstractmethod
+    def decide(self, record: dict[str, Any], observation: dict[str, Any], context: dict[str, Any]) -> Any:
+        """Execute one decision step and return an action / decision."""
+
+    def close(self) -> None:
+        pass
+
+
+class CloudExecutor(HarnessExecutor):
+    """Delegates any harness's ``decide()`` to ``POST /v1/harnesses/:id/decide`` via a cloud client."""
+
+    def __init__(self, client: Any):
+        self.client = client
+
+    def decide(self, record: dict[str, Any], observation: dict[str, Any], context: dict[str, Any]) -> Any:
+        payload: dict[str, Any] = {
+            "task": context.get("goal") or observation.get("instruction") or context.get("intent") or "",
+            "step": context.get("step", 0),
+            "scene": observation.get("scene"),
+        }
+        if observation.get("semantic") is not None:
+            payload["tree"] = observation["semantic"]
+        if context.get("app"):
+            payload["app"] = context["app"]
+        if context.get("theme"):
+            payload["theme"] = context["theme"]
+        return self.client.decide_harness(record["id"], payload)
+
+
+class LocalOperatorExecutor(HarnessExecutor):
+    """Executes ``CompiledHarness`` locally over the compiled ``operator serve`` JSON-lines binary."""
+
+    def __init__(self, binary: str | None = None):
+        self.binary = binary or _discover_operator_binary()
         self._proc: subprocess.Popen[str] | None = None
-        self._step: int = 0
-        self._fn: Callable[[dict[str, Any], dict[str, Any]], Any] | None = None
-        self._script: dict[str, Any] | None = script
-        self._inline_rule: dict[str, Any] | None = None
+        self._step = 0
 
-        if isinstance(spec, Harness):
-            self.id = spec.id
-            self.family = spec.family
-            self.version = spec.version
-            self.effort = spec.effort
-            self.entry = dict(spec.entry)
-            self.facts = dict(spec.facts)
-            self._client = client or spec._client
-            self._binary = binary or spec._binary
-            self._app = app if app is not None else spec._app
-            self._theme = theme if theme is not None else spec._theme
-            self._fn = spec._fn
-            self._script = script if script is not None else spec._script
-            self._inline_rule = dict(spec._inline_rule) if spec._inline_rule else None
-            return
-
-        if callable(spec):
-            name = getattr(spec, "__name__", "custom")
-            self.id = name
-            self.family = "custom"
-            self.version = None
-            self.effort = None
-            self.entry = {"id": name, "family": "custom", "runs": "local"}
-            self.facts = harness_facts(self.entry, runs="local")
-            self._fn = spec
-            return
-
-        if isinstance(spec, dict):
-            if "harness" in spec and isinstance(spec["harness"], str):
-                self._init_from_id(spec["harness"])
-                return
-            if spec.get("kind") == "compiled":
-                self._init_from_id("compiled-operation-2026-11-19-normal")
-                return
-            if spec.get("kind") == "scripted" or "steps" in spec:
-                self.id = str(spec.get("id") or "scripted-inline")
-                self.family = "scripted"
-                self.version = None
-                self.effort = None
-                self.entry = {"id": self.id, "family": "scripted", "runs": "scripted"}
-                self.facts = harness_facts(self.entry, runs="scripted")
-                if "steps" in spec:
-                    self._script = spec
-                else:
-                    self._inline_rule = dict(spec)
-                return
-            raise TypeError(f"Unsupported harness spec dict: {spec!r}")
-
-        if isinstance(spec, str):
-            self._init_from_id(spec)
-            return
-
-        raise TypeError(f"Cannot build Harness from {type(spec).__name__}: expected canonical id, callable, or dict")
-
-    def _init_from_id(self, harness_id: str) -> None:
-        parsed = parse_harness_id(harness_id)
-        if not parsed:
-            raise ValueError(
-                f"{harness_id!r} is not a canonical harness id "
-                f"(expected '<family>-<version>-<effort>' such as {DEFAULT_HARNESS!r}, or 'scripted-<uuid>')"
-            )
-        self.id = harness_id
-        self.family = parsed["family"]
-        self.version = parsed.get("version")
-        self.effort = parsed.get("effort")
-        if self.family == "scripted":
-            if self._client is not None:
-                self.entry = dict(self._client.harness(harness_id))
-                if self._script is None and isinstance(self.entry.get("script"), dict):
-                    self._script = self.entry["script"]
-            else:
-                self.entry = {"id": harness_id, "family": "scripted", "runs": "scripted"}
-            self.facts = harness_facts(self.entry, runs="scripted")
-        else:
-            self.entry = get_harness(harness_id, client=self._client)
-            self.facts = harness_facts(self.entry, runs=str(self.entry.get("runs") or "local"))
-            if self.family == "compiled-operation" and self._binary is None:
-                self._binary = _discover_operator_binary()
-
-    # ------------------------------------------------------------------
-    # Compiled operator subprocess transport (`operator serve`)
-    # ------------------------------------------------------------------
-
-    def _ensure_operator_proc(self) -> subprocess.Popen[str]:
-        if not self._binary:
+    def _ensure_proc(self) -> subprocess.Popen[str]:
+        if not self.binary:
             raise FileNotFoundError(
-                f"Harness {self.id!r} needs either the local binary wheel "
-                "(`pip install computerworld-harnesses` / CW_OPERATOR_BIN) or a cloud `client=`."
+                "Compiled operator binary not found. Install `computerworld-harnesses` or set CW_OPERATOR_BIN."
             )
         if self._proc is None or self._proc.poll() is not None:
             self._proc = subprocess.Popen(
-                [self._binary, "serve"],
+                [self.binary, "serve"],
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
@@ -284,63 +222,17 @@ class Harness:
             self._step = 0
         return self._proc
 
-    @staticmethod
-    def _find_interaction_center(scene: Any, interaction: str) -> tuple[float, float] | None:
-        if not isinstance(scene, dict):
-            return None
-        for node in scene.get("nodes") or []:
-            if node.get("interaction") == interaction:
-                bounds = node.get("bounds") or {}
-                x = float(bounds.get("x", 0.0)) + float(bounds.get("width", 0.0)) / 2.0
-                y = float(bounds.get("y", 0.0)) + float(bounds.get("height", 0.0)) / 2.0
-                return (x, y)
-        return None
-
-    @classmethod
-    def _translate_operator_action(cls, act: Any, scene: Any) -> Any:
-        if not isinstance(act, dict) or "family" in act:
-            return act
-        kind = act.get("do")
-        if kind == "click":
-            pt = cls._find_interaction_center(scene, str(act.get("interaction", "")))
-            if pt is not None:
-                return {"family": "pointer.v1", "op": "click", "payload": {"x": pt[0], "y": pt[1]}}
-            return {"gesture": "click", "target": {"interaction": act.get("interaction", "")}}
-        if kind == "type_into":
-            pt = cls._find_interaction_center(scene, str(act.get("interaction", "")))
-            text = str(act.get("text", ""))
-            if pt is not None:
-                return [
-                    {"family": "pointer.v1", "op": "click", "payload": {"x": pt[0], "y": pt[1]}},
-                    {"family": "keyboard.v1", "op": "type_text", "payload": {"text": text}},
-                ]
-            return {"gesture": "type", "target": {"interaction": act.get("interaction", "")}, "text": text}
-        if kind == "key":
-            return {"family": "keyboard.v1", "op": "press_key", "payload": {"key": str(act.get("key", ""))}}
-        if kind == "type":
-            return {"family": "keyboard.v1", "op": "type_text", "payload": {"text": str(act.get("text", ""))}}
-        if kind == "swipe":
-            pt = cls._find_interaction_center(scene, str(act.get("interaction", "")))
-            dx = float(act.get("dx", 0))
-            dy = float(act.get("dy", 0))
-            if pt is not None:
-                return {
-                    "family": "pointer.v1",
-                    "op": "drag",
-                    "payload": {"from_x": pt[0], "from_y": pt[1], "to_x": pt[0] + dx, "to_y": pt[1] + dy},
-                }
-        return act
-
-    def _decide_compiled_local(self, observation: dict[str, Any], context: dict[str, Any]) -> Any:
-        proc = self._ensure_operator_proc()
+    def decide(self, record: dict[str, Any], observation: dict[str, Any], context: dict[str, Any]) -> Any:
+        proc = self._ensure_proc()
         assert proc.stdin is not None and proc.stdout is not None
+        cfg = record.get("config") or {}
         req: dict[str, Any] = {
             "step": context.get("step", self._step),
             "goal": context.get("goal") or observation.get("instruction") or context.get("intent") or "",
             "scene": observation.get("scene"),
         }
-        app = self._app or context.get("app")
-        theme = self._theme or context.get("theme")
+        app = context.get("app") or cfg.get("app")
+        theme = context.get("theme") or cfg.get("theme")
         if app:
             req["app"] = app
         if theme:
@@ -353,7 +245,7 @@ class Harness:
         line = proc.stdout.readline()
         if not line:
             stderr = proc.stderr.read() if proc.stderr else ""
-            raise RuntimeError(f"Harness {self.id} ({self._binary} serve) exited: {stderr.strip()}")
+            raise RuntimeError(f"LocalOperatorExecutor ({self.binary} serve) exited: {stderr.strip()}")
         reply = json.loads(line)
         decision = reply.get("decision")
         if decision in ("done", "ask"):
@@ -361,80 +253,13 @@ class Harness:
         if decision == "wait":
             return {"wait": "100ms", "_operator": reply}
         if decision == "act" and "action" in reply:
-            return self._translate_operator_action(reply["action"], observation.get("scene"))
+            engine = to_engine_actions(normalize_action(reply["action"]), observation.get("scene"))
+            if len(engine) == 1:
+                return engine[0]
+            if len(engine) > 1:
+                return engine
+            return reply["action"]
         return reply
-
-    def _decide_scripted(self, observation: dict[str, Any], context: dict[str, Any]) -> Any:
-        if self._script is not None:
-            steps = self._script.get("steps") or []
-            if self._step >= len(steps):
-                return {"done": True}
-            item = steps[self._step]
-            self._step += 1
-            return item.get("action", item) if isinstance(item, dict) else item
-
-        if self._inline_rule is not None:
-            from ._runtime import uniform
-
-            rule = self._inline_rule
-            repost = float(rule.get("repost", 0.0))
-            like = float(rule.get("like", 0.0))
-            reply_p = float(rule.get("reply", 0.0))
-            reply_text = str(rule.get("reply_text", ""))
-            avoid_repost = set(rule.get("avoid_repost") or [])
-
-            seed = int(context.get("seed", 0))
-            actor = str(context.get("actor", "actor"))
-            seen: set[str] = context.setdefault("_scripted_seen", set())
-            scene = observation.get("scene") or {}
-            for node in scene.get("nodes") or []:
-                inter = node.get("interaction") or ""
-                if not inter.startswith("post:") and ":post:" not in inter:
-                    continue
-                post_id = inter.split(":")[-1]
-                if not post_id or post_id in seen:
-                    continue
-                seen.add(post_id)
-                roll = uniform(seed, f"policy/{actor}/{post_id}", 0)
-                if post_id not in avoid_repost and roll < repost:
-                    return {"gesture": "click", "target": {"interaction": f"*repost*{post_id}*"}}
-                if roll < repost + like:
-                    return {"gesture": "click", "target": {"interaction": f"*like*{post_id}*"}}
-                if reply_p > 0 and roll < repost + like + reply_p:
-                    return {
-                        "gesture": "reply",
-                        "target": {"interaction": f"*reply*{post_id}*"},
-                        "text": reply_text,
-                    }
-        return {"done": True}
-
-    def decide(self, observation: dict[str, Any], context: dict[str, Any] | None = None) -> Any:
-        """Compute the next action for ``(observation, context)``."""
-        ctx = context if context is not None else {}
-        if self._fn is not None:
-            return self._fn(observation, ctx)
-        if self.family == "scripted":
-            return self._decide_scripted(observation, ctx)
-        if self.family == "compiled-operation" and self._binary:
-            return self._decide_compiled_local(observation, ctx)
-        if self._client is not None:
-            payload: dict[str, Any] = {
-                "task": ctx.get("goal") or observation.get("instruction") or ctx.get("intent") or "",
-                "step": ctx.get("step", self._step),
-                "scene": observation.get("scene"),
-            }
-            if observation.get("semantic") is not None:
-                payload["tree"] = observation["semantic"]
-            if self._app or ctx.get("app"):
-                payload["app"] = self._app or ctx.get("app")
-            if self._theme or ctx.get("theme"):
-                payload["theme"] = self._theme or ctx.get("theme")
-            self._step += 1
-            return self._client.decide_harness(self.id, payload)
-        raise RuntimeError(
-            f"Harness {self.id!r} (runs={self.facts['runs']!r}) requires a cloud `client=` "
-            "(or `pip install computerworld-harnesses` for compiled-operation harnesses)."
-        )
 
     def close(self) -> None:
         if self._proc is not None and self._proc.poll() is None:
@@ -456,17 +281,431 @@ class Harness:
         except Exception:
             pass
 
+
+# ---------------------------------------------------------------------------
+# Abstract Base `Harness` + Clean Decoupled Subclasses
+# ---------------------------------------------------------------------------
+
+
+class Harness(ABC):
+    """Abstract base class for every ComputaCo Harness.
+
+    Every concrete subclass shares the exact same metadata (``id``, ``name``, ``kind``,
+    ``owner``, ``base_id``, ``config``, ``facts``) and lifecycle (``decide``, ``snapshot``,
+    ``restore``, ``to_record``, ``clone``).
+    """
+
+    kind: str = "custom"
+
+    def __init__(
+        self,
+        *,
+        id: str,
+        name: str | None = None,
+        owner: str = "local",
+        base_id: str | None = None,
+        summary: str = "",
+        config: dict[str, Any] | None = None,
+        facts: dict[str, Any] | None = None,
+        family: str | None = None,
+        version: str | None = None,
+        effort: str | None = None,
+        executor: HarnessExecutor | None = None,
+    ):
+        self.id = id
+        self.name = name or id
+        self.owner = owner
+        self.base_id = base_id
+        self.summary = summary
+        self.config: dict[str, Any] = copy.deepcopy(config) if config is not None else {}
+        self.facts: dict[str, Any] = harness_facts(facts) if facts is not None else harness_facts({"runs": "local"})
+        self.family = family or self.kind
+        self.version = version
+        self.effort = effort
+        self._executor = executor
+
+    @abstractmethod
+    def decide(self, observation: dict[str, Any], context: dict[str, Any] | None = None) -> Any:
+        """Produce the next action / decision for ``(observation, context)``."""
+
+    def snapshot(self) -> Any:
+        return None
+
+    def restore(self, state: Any) -> None:
+        pass
+
+    def to_record(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "name": self.name,
+            "kind": self.kind,
+            "family": self.family,
+            "version": self.version,
+            "effort": self.effort,
+            "owner": self.owner,
+            "base_id": self.base_id,
+            "summary": self.summary,
+            "config": copy.deepcopy(self.config),
+            "facts": copy.deepcopy(self.facts),
+        }
+
+    def clone(
+        self,
+        *,
+        name: str | None = None,
+        config: dict[str, Any] | None = None,
+        executor: HarnessExecutor | None = None,
+    ) -> "Harness":
+        """Create an editable copy of ANY harness kind with merged ``config`` overrides."""
+        rec = self.to_record()
+        rec["base_id"] = self.base_id or (self.id if self.owner == "system" else None)
+        rec["owner"] = "local"
+        if name is not None:
+            rec["name"] = name
+        if config is not None:
+            rec["config"] = {**rec["config"], **copy.deepcopy(config)}
+        return harness_from_record(rec, executor=executor or self._executor)
+
+    def close(self) -> None:
+        if self._executor is not None:
+            self._executor.close()
+
     def __repr__(self) -> str:
-        return f"Harness({self.id!r}, runs={self.facts['runs']!r})"
+        return f"{type(self).__name__}(id={self.id!r}, kind={self.kind!r}, owner={self.owner!r})"
+
+    @classmethod
+    def from_id(
+        cls,
+        harness_id: str = DEFAULT_HARNESS,
+        *,
+        client: Any = None,
+        binary: str | None = None,
+        executor: HarnessExecutor | None = None,
+        config: dict[str, Any] | None = None,
+    ) -> "Harness":
+        """Instantiate the right decoupled ``Harness`` subclass for any canonical id."""
+        parsed = parse_harness_id(harness_id)
+        if not parsed:
+            raise ValueError(
+                f"{harness_id!r} is not a canonical harness id "
+                f"(expected '<family>-<version>-<effort>' or '<kind>-<uuid>')"
+            )
+        if parsed.get("kind") and client is None:
+            rec: dict[str, Any] = {
+                "id": harness_id,
+                "name": harness_id,
+                "kind": parsed["kind"],
+                "family": parsed["family"],
+                "owner": "local",
+                "config": copy.deepcopy(config or {}),
+            }
+        else:
+            rec = get_harness(harness_id, client=client)
+            if config:
+                rec["config"] = {**(rec.get("config") or {}), **copy.deepcopy(config)}
+        return harness_from_record(rec, client=client, binary=binary, executor=executor)
+
+
+class ScriptedHarness(Harness):
+    """Deterministic scripted harness — one normal subclass of ``Harness``, editable like any other."""
+
+    kind = "scripted"
+
+    def __init__(
+        self,
+        config: dict[str, Any] | None = None,
+        *,
+        id: str = "scripted-local",
+        name: str | None = None,
+        owner: str = "local",
+        base_id: str | None = None,
+        summary: str = "",
+        facts: dict[str, Any] | None = None,
+        **rule_kwargs: Any,
+    ):
+        merged = {**(config or {}), **rule_kwargs}
+        super().__init__(
+            id=id,
+            name=name or id,
+            owner=owner,
+            base_id=base_id,
+            summary=summary,
+            config=merged,
+            facts=facts or {"runs": "scripted", "hears": False, "pixels": False},
+            family="scripted",
+        )
+        self._cursor = 0
+        self._seen: set[str] = set()
+
+    def decide(self, observation: dict[str, Any], context: dict[str, Any] | None = None) -> Any:
+        ctx = context or {}
+        steps = self.config.get("steps")
+        if isinstance(steps, list):
+            if self._cursor >= len(steps):
+                return {"done": True, **({"summary": self.config["done"]} if self.config.get("done") else {})}
+            item = steps[self._cursor]
+            self._cursor += 1
+            return item.get("action", item) if isinstance(item, dict) else item
+
+        # Deterministic seeded social/web rule policy
+        from ._runtime import uniform
+
+        repost = float(self.config.get("repost", 0.0))
+        like = float(self.config.get("like", 0.0))
+        reply_p = float(self.config.get("reply", 0.0))
+        reply_text = str(self.config.get("reply_text", ""))
+        avoid_repost = set(self.config.get("avoid_repost") or [])
+
+        seed = int(ctx.get("seed", 0))
+        actor = str(ctx.get("actor", "actor"))
+        scene = observation.get("scene") or {}
+        for node in scene.get("nodes") or []:
+            inter = node.get("interaction") or ""
+            if not inter.startswith("post:") and ":post:" not in inter:
+                continue
+            post_id = inter.split(":")[-1]
+            if not post_id or post_id in self._seen:
+                continue
+            self._seen.add(post_id)
+            roll = uniform(seed, f"policy/{actor}/{post_id}", 0)
+            if post_id not in avoid_repost and roll < repost:
+                return {"gesture": "click", "target": {"interaction": f"*repost*{post_id}*"}}
+            if roll < repost + like:
+                return {"gesture": "click", "target": {"interaction": f"*like*{post_id}*"}}
+            if reply_p > 0 and roll < repost + like + reply_p:
+                return {
+                    "gesture": "reply",
+                    "target": {"interaction": f"*reply*{post_id}*"},
+                    "text": reply_text,
+                }
+        return {"done": True}
+
+    def snapshot(self) -> dict[str, Any]:
+        return {"cursor": self._cursor, "seen": sorted(self._seen)}
+
+    def restore(self, state: Any) -> None:
+        if isinstance(state, dict):
+            if isinstance(state.get("cursor"), int):
+                self._cursor = state["cursor"]
+            if isinstance(state.get("seen"), list):
+                self._seen = set(state["seen"])
+
+
+class VlmHarness(Harness):
+    """Multimodal VLM operator harness (``computatrum-*``, ``gemini-flash-*``, or org-edited clones)."""
+
+    kind = "vlm"
+
+    def __init__(self, **kwargs: Any):
+        super().__init__(**kwargs)
+        self._step = 0
+
+    def decide(self, observation: dict[str, Any], context: dict[str, Any] | None = None) -> Any:
+        if self._executor is None:
+            raise RuntimeError(f"VlmHarness {self.id!r} requires a `client=` or `executor=`.")
+        ctx = {"step": self._step, **(context or {})}
+        self._step += 1
+        return self._executor.decide(self.to_record(), observation, ctx)
+
+    def snapshot(self) -> dict[str, Any]:
+        return {"step": self._step}
+
+    def restore(self, state: Any) -> None:
+        if isinstance(state, dict) and isinstance(state.get("step"), int):
+            self._step = state["step"]
+
+
+class CompiledHarness(Harness):
+    """Compiled rule-first harness (``compiled-operation-*``); runs via ``LocalOperatorExecutor`` or ``CloudExecutor``."""
+
+    kind = "compiled"
+
+    def __init__(self, **kwargs: Any):
+        super().__init__(**kwargs)
+        self._step = 0
+
+    def decide(self, observation: dict[str, Any], context: dict[str, Any] | None = None) -> Any:
+        if self._executor is None:
+            raise RuntimeError(
+                f"CompiledHarness {self.id!r} needs either `computerworld-harnesses` installed locally "
+                "or a cloud `client=` / `executor=`."
+            )
+        ctx = {"step": self._step, **(context or {})}
+        self._step += 1
+        return self._executor.decide(self.to_record(), observation, ctx)
+
+    def snapshot(self) -> dict[str, Any]:
+        return {"step": self._step}
+
+    def restore(self, state: Any) -> None:
+        if isinstance(state, dict) and isinstance(state.get("step"), int):
+            self._step = state["step"]
+
+
+class EnergyHarness(Harness):
+    """Psychometric / open / distilled / TRIBE v2 energy harness."""
+
+    kind = "energy"
+
+    def decide(self, observation: dict[str, Any], context: dict[str, Any] | None = None) -> Any:
+        if self._executor is None:
+            raise RuntimeError(f"EnergyHarness {self.id!r} requires a `client=` or `executor=`.")
+        return self._executor.decide(self.to_record(), observation, context or {})
+
+
+class PersonaHarness(Harness):
+    """DOM-anchored psychometric visitor cohort harness."""
+
+    kind = "persona"
+
+    def decide(self, observation: dict[str, Any], context: dict[str, Any] | None = None) -> Any:
+        if self._executor is None:
+            raise RuntimeError(f"PersonaHarness {self.id!r} requires a `client=` or `executor=`.")
+        return self._executor.decide(self.to_record(), observation, context or {})
+
+
+class CallableHarness(Harness):
+    """Adapts any local Python callable ``fn(observation, context) -> action`` to the base ``Harness`` contract."""
+
+    kind = "custom"
+
+    def __init__(self, fn: Callable[[dict[str, Any], dict[str, Any]], Any], *, name: str | None = None):
+        if not callable(fn):
+            raise TypeError("CallableHarness requires a callable fn(observation, context)")
+        label = name or getattr(fn, "__name__", "custom")
+        super().__init__(id=label, name=label, owner="local", family="custom", facts={"runs": "local"})
+        self._fn = fn
+
+    def decide(self, observation: dict[str, Any], context: dict[str, Any] | None = None) -> Any:
+        return self._fn(observation, context or {})
+
+    def clone(
+        self,
+        *,
+        name: str | None = None,
+        config: dict[str, Any] | None = None,
+        executor: HarnessExecutor | None = None,
+    ) -> "CallableHarness":
+        return CallableHarness(self._fn, name=name or self.name)
+
+
+def harness_from_record(
+    record: dict[str, Any],
+    *,
+    client: Any = None,
+    binary: str | None = None,
+    executor: HarnessExecutor | None = None,
+) -> Harness:
+    """Instantiate the concrete decoupled ``Harness`` subclass for a canonical record."""
+    kind = str(record.get("kind") or "")
+    if not kind:
+        fam = str(record.get("family") or "")
+        runs = str(record.get("runs") or "")
+        if fam == "scripted" or runs == "scripted":
+            kind = "scripted"
+        elif fam == "compiled-operation" or runs == "compiled":
+            kind = "compiled"
+        elif fam == "persona":
+            kind = "persona"
+        elif fam.endswith("-energy"):
+            kind = "energy"
+        else:
+            kind = "vlm"
+
+    common = {
+        "id": str(record.get("id") or f"{kind}-local"),
+        "name": str(record.get("name") or record.get("title") or record.get("id") or kind),
+        "owner": str(record.get("owner") or "system"),
+        "base_id": record.get("base_id"),
+        "summary": str(record.get("summary") or ""),
+        "config": dict(record.get("config") or {}),
+        "facts": harness_facts(record.get("facts") or record, runs=str(record.get("runs") or "local")),
+        "family": str(record.get("family") or kind),
+        "version": record.get("version"),
+        "effort": record.get("effort"),
+    }
+
+    if kind == "scripted":
+        return ScriptedHarness(
+            config=common["config"],
+            id=common["id"],
+            name=common["name"],
+            owner=common["owner"],
+            base_id=common["base_id"],
+            summary=common["summary"],
+            facts=common["facts"],
+        )
+
+    exec_inst = executor
+    if exec_inst is None:
+        if kind == "compiled":
+            bin_path = binary or _discover_operator_binary()
+            if bin_path:
+                exec_inst = LocalOperatorExecutor(bin_path)
+            elif client is not None:
+                exec_inst = CloudExecutor(client)
+        elif client is not None:
+            exec_inst = CloudExecutor(client)
+
+    if kind == "compiled":
+        return CompiledHarness(**common, executor=exec_inst)
+    if kind == "energy":
+        return EnergyHarness(**common, executor=exec_inst)
+    if kind == "persona":
+        return PersonaHarness(**common, executor=exec_inst)
+    if kind == "vlm":
+        return VlmHarness(**common, executor=exec_inst)
+    raise ValueError(f"Unknown harness kind {kind!r}")
+
+
+def resolve_harness(
+    spec: Any,
+    *,
+    client: Any = None,
+    binary: str | None = None,
+    executor: HarnessExecutor | None = None,
+) -> Harness | None:
+    """Resolve ``None`` (idle), a ``Harness`` subclass, a canonical id, a callable, or a record dict."""
+    if spec is None:
+        return None
+    if isinstance(spec, Harness):
+        return spec
+    if callable(spec):
+        return CallableHarness(spec)
+    if isinstance(spec, str):
+        return Harness.from_id(spec, client=client, binary=binary, executor=executor)
+    if isinstance(spec, dict):
+        if spec.get("kind") == "idle":
+            return None
+        if isinstance(spec.get("harness"), str):
+            return Harness.from_id(spec["harness"], client=client, binary=binary, executor=executor)
+        if spec.get("kind") == "scripted" or "steps" in spec:
+            cfg = dict(spec.get("config") if isinstance(spec.get("config"), dict) else spec)
+            return ScriptedHarness(config=cfg, id=str(spec.get("id") or "scripted-inline"), name=spec.get("name"))
+        if spec.get("kind") in ("vlm", "compiled", "energy", "persona"):
+            return harness_from_record(spec, client=client, binary=binary, executor=executor)
+        raise TypeError(f"Unsupported harness spec dict: {spec!r}")
+    raise TypeError(f"Cannot resolve Harness from {type(spec).__name__}")
 
 
 __all__ = [
     "DEFAULT_HARNESS",
     "DEFAULT_BUDGET_S",
     "LOOP_VERBS",
+    "HarnessExecutor",
+    "CloudExecutor",
+    "LocalOperatorExecutor",
     "Harness",
+    "ScriptedHarness",
+    "VlmHarness",
+    "CompiledHarness",
+    "EnergyHarness",
+    "PersonaHarness",
+    "CallableHarness",
     "parse_harness_id",
+    "harness_facts",
     "list_harnesses",
     "get_harness",
-    "harness_facts",
+    "harness_from_record",
+    "resolve_harness",
 ]

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "default": "computatrum-1.1-normal",
   "entitlements": [],
   "harnesses": [
@@ -17,7 +17,17 @@
       "requires": [],
       "licence": null,
       "pixels": true,
-      "chooser": "jev"
+      "chooser": "jev",
+      "name": "Computatrum · fast",
+      "kind": "vlm",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "computatrum",
+        "version": "1.1",
+        "effort": "fast",
+        "chooser": "jev"
+      }
     },
     {
       "id": "computatrum-1.1-normal",
@@ -33,7 +43,17 @@
       "requires": [],
       "licence": null,
       "pixels": true,
-      "chooser": "jev"
+      "chooser": "jev",
+      "name": "Computatrum · normal",
+      "kind": "vlm",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "computatrum",
+        "version": "1.1",
+        "effort": "normal",
+        "chooser": "jev"
+      }
     },
     {
       "id": "computatrum-1.1-careful",
@@ -49,7 +69,17 @@
       "requires": [],
       "licence": null,
       "pixels": true,
-      "chooser": null
+      "chooser": null,
+      "name": "Computatrum · careful",
+      "kind": "vlm",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "computatrum",
+        "version": "1.1",
+        "effort": "careful",
+        "chooser": null
+      }
     },
     {
       "id": "computatrum-clef-flash-1.1-fast",
@@ -65,7 +95,17 @@
       "requires": [],
       "licence": null,
       "pixels": true,
-      "chooser": "clef-flash"
+      "chooser": "clef-flash",
+      "name": "Computatrum · Clef-flash · fast",
+      "kind": "vlm",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "computatrum-clef-flash",
+        "version": "1.1",
+        "effort": "fast",
+        "chooser": "clef-flash"
+      }
     },
     {
       "id": "computatrum-clef-flash-1.1-normal",
@@ -81,7 +121,17 @@
       "requires": [],
       "licence": null,
       "pixels": true,
-      "chooser": "clef-flash"
+      "chooser": "clef-flash",
+      "name": "Computatrum · Clef-flash · normal",
+      "kind": "vlm",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "computatrum-clef-flash",
+        "version": "1.1",
+        "effort": "normal",
+        "chooser": "clef-flash"
+      }
     },
     {
       "id": "computatrum-clef-1.1-fast",
@@ -97,7 +147,17 @@
       "requires": [],
       "licence": null,
       "pixels": true,
-      "chooser": "clef"
+      "chooser": "clef",
+      "name": "Computatrum · Clef · fast",
+      "kind": "vlm",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "computatrum-clef",
+        "version": "1.1",
+        "effort": "fast",
+        "chooser": "clef"
+      }
     },
     {
       "id": "computatrum-clef-1.1-normal",
@@ -113,7 +173,17 @@
       "requires": [],
       "licence": null,
       "pixels": true,
-      "chooser": "clef"
+      "chooser": "clef",
+      "name": "Computatrum · Clef · normal",
+      "kind": "vlm",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "computatrum-clef",
+        "version": "1.1",
+        "effort": "normal",
+        "chooser": "clef"
+      }
     },
     {
       "id": "computatrum-gemini-decision-1.1-fast",
@@ -129,7 +199,17 @@
       "requires": [],
       "licence": null,
       "pixels": true,
-      "chooser": "gemini-decision"
+      "chooser": "gemini-decision",
+      "name": "Computatrum · Gemini Decision 1 · fast",
+      "kind": "vlm",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "computatrum-gemini-decision",
+        "version": "1.1",
+        "effort": "fast",
+        "chooser": "gemini-decision"
+      }
     },
     {
       "id": "computatrum-gemini-decision-1.1-normal",
@@ -145,7 +225,17 @@
       "requires": [],
       "licence": null,
       "pixels": true,
-      "chooser": "gemini-decision"
+      "chooser": "gemini-decision",
+      "name": "Computatrum · Gemini Decision 1 · normal",
+      "kind": "vlm",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "computatrum-gemini-decision",
+        "version": "1.1",
+        "effort": "normal",
+        "chooser": "gemini-decision"
+      }
     },
     {
       "id": "gemini-flash-1.1-normal",
@@ -161,7 +251,17 @@
       "requires": [],
       "licence": null,
       "pixels": true,
-      "chooser": null
+      "chooser": null,
+      "name": "Gemini Flash · one call",
+      "kind": "vlm",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "gemini-flash",
+        "version": "1.1",
+        "effort": "normal",
+        "chooser": null
+      }
     },
     {
       "id": "gemini-flash-1.1-fast",
@@ -177,7 +277,17 @@
       "requires": [],
       "licence": null,
       "pixels": true,
-      "chooser": "gemini-decision"
+      "chooser": "gemini-decision",
+      "name": "Gemini Flash · one call · fast",
+      "kind": "vlm",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "gemini-flash",
+        "version": "1.1",
+        "effort": "fast",
+        "chooser": "gemini-decision"
+      }
     },
     {
       "id": "psych-energy-2026-11-23-normal",
@@ -199,7 +309,17 @@
       "budget_s": 600,
       "requires": [],
       "licence": null,
-      "pixels": true
+      "pixels": true,
+      "name": "Psych energy · normal",
+      "kind": "energy",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "psych-energy",
+        "version": "2026-11-23",
+        "effort": "normal",
+        "sampling": "argmin"
+      }
     },
     {
       "id": "psych-energy-2026-11-23-sampled",
@@ -221,7 +341,17 @@
       "budget_s": 600,
       "requires": [],
       "licence": null,
-      "pixels": true
+      "pixels": true,
+      "name": "Psych energy · sampled",
+      "kind": "energy",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "psych-energy",
+        "version": "2026-11-23",
+        "effort": "sampled",
+        "sampling": "boltzmann"
+      }
     },
     {
       "id": "open-energy-2026-11-23-normal",
@@ -243,7 +373,17 @@
       "budget_s": 600,
       "requires": [],
       "licence": null,
-      "pixels": true
+      "pixels": true,
+      "name": "Open energy · normal",
+      "kind": "energy",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "open-energy",
+        "version": "2026-11-23",
+        "effort": "normal",
+        "sampling": "argmin"
+      }
     },
     {
       "id": "open-energy-2026-11-23-sampled",
@@ -265,7 +405,17 @@
       "budget_s": 600,
       "requires": [],
       "licence": null,
-      "pixels": true
+      "pixels": true,
+      "name": "Open energy · sampled",
+      "kind": "energy",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "open-energy",
+        "version": "2026-11-23",
+        "effort": "sampled",
+        "sampling": "boltzmann"
+      }
     },
     {
       "id": "distilled-energy-2026-11-23-normal",
@@ -293,7 +443,17 @@
         "of": "TRIBE v2",
         "url": "https://creativecommons.org/licenses/by-nc/4.0/"
       },
-      "pixels": true
+      "pixels": true,
+      "name": "Distilled energy · normal",
+      "kind": "energy",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "distilled-energy",
+        "version": "2026-11-23",
+        "effort": "normal",
+        "sampling": "argmin"
+      }
     },
     {
       "id": "distilled-energy-2026-11-23-sampled",
@@ -321,7 +481,17 @@
         "of": "TRIBE v2",
         "url": "https://creativecommons.org/licenses/by-nc/4.0/"
       },
-      "pixels": true
+      "pixels": true,
+      "name": "Distilled energy · sampled",
+      "kind": "energy",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "distilled-energy",
+        "version": "2026-11-23",
+        "effort": "sampled",
+        "sampling": "boltzmann"
+      }
     },
     {
       "id": "tribe-v2-energy-2026-11-23-normal",
@@ -352,7 +522,17 @@
         "of": "TRIBE v2",
         "url": "https://creativecommons.org/licenses/by-nc/4.0/"
       },
-      "pixels": true
+      "pixels": true,
+      "name": "TRIBE v2 energy · normal",
+      "kind": "energy",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "tribe-v2-energy",
+        "version": "2026-11-23",
+        "effort": "normal",
+        "sampling": "argmin"
+      }
     },
     {
       "id": "tribe-v2-energy-2026-11-23-sampled",
@@ -383,7 +563,17 @@
         "of": "TRIBE v2",
         "url": "https://creativecommons.org/licenses/by-nc/4.0/"
       },
-      "pixels": true
+      "pixels": true,
+      "name": "TRIBE v2 energy · sampled",
+      "kind": "energy",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "tribe-v2-energy",
+        "version": "2026-11-23",
+        "effort": "sampled",
+        "sampling": "boltzmann"
+      }
     },
     {
       "id": "tribe-v2-energy-2026-11-23-xhigh",
@@ -415,7 +605,17 @@
         "of": "TRIBE v2",
         "url": "https://creativecommons.org/licenses/by-nc/4.0/"
       },
-      "pixels": true
+      "pixels": true,
+      "name": "TRIBE v2 energy · xhigh",
+      "kind": "energy",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "tribe-v2-energy",
+        "version": "2026-11-23",
+        "effort": "xhigh",
+        "sampling": "argmin"
+      }
     },
     {
       "id": "compiled-operation-2026-11-19-normal",
@@ -434,7 +634,16 @@
       "budget_s": 600,
       "requires": [],
       "licence": null,
-      "pixels": false
+      "pixels": false,
+      "name": "Compiled operation · normal",
+      "kind": "compiled",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "compiled-operation",
+        "version": "2026-11-19",
+        "effort": "normal"
+      }
     }
   ]
 }

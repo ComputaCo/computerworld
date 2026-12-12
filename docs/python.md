@@ -38,9 +38,9 @@ run = Run.from_template("pro-workstation/cad-l-bracket", seed=1)
 res = run.replay(run.project(mode="gui"))
 assert res["reward"] == 1.0
 
-# 3. Canonical harness shim (exact same definitions as GET /v1/harnesses)
+# 3. Decoupled Harness base + subclasses (exact same definitions as GET /v1/harnesses)
 print([h["id"] for h in cw.list_harnesses()])
-h = Harness("compiled-operation-2026-11-19-normal")
+h = Harness.from_id("compiled-operation-2026-11-19-normal")
 
 # 4. Multi-agent clocked run & matched-fork counterfactual
 base = Run.from_template("company-2026/rumor-cascade", seed=7)

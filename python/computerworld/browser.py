@@ -11,6 +11,9 @@ import shutil
 import subprocess
 from typing import Any
 
+from .action import normalize_action
+from .computer import Computer
+
 
 def _find_bridge() -> pathlib.Path:
     here = pathlib.Path(__file__).resolve()
@@ -21,7 +24,7 @@ def _find_bridge() -> pathlib.Path:
     raise FileNotFoundError("Could not locate browser-computer/bridge.mjs")
 
 
-class BrowserComputer:
+class BrowserComputer(Computer):
     """Drive a local WebAssembly OS VM (``linux``, ``windows``, or ``macos``) from Python."""
 
     def __init__(
@@ -38,6 +41,7 @@ class BrowserComputer:
     ):
         if os_kind not in ("linux", "windows", "macos"):
             raise ValueError(f"os_kind must be 'linux', 'windows', or 'macos', got {os_kind!r}")
+        super().__init__(f"browser-vm-{os_kind}", "browser-vm")
         node = node_bin or shutil.which("node")
         if not node:
             raise RuntimeError("Node 24+ is required to run local BrowserComputer Wasm VMs.")
@@ -54,6 +58,8 @@ class BrowserComputer:
             env=env,
         )
         self._req_id = 0
+        self.width = width
+        self.height = height
         self.info = self._call(
             "boot",
             {
@@ -95,8 +101,36 @@ class BrowserComputer:
             "rgba": base64.b64decode(res["rgba_b64"]),
         }
 
-    def act(self, action: dict[str, Any]) -> dict[str, Any]:
-        return self._call("act", {"action": action})
+    def render(self, width: int = 1024, height: int = 640) -> dict[str, Any]:
+        return self.screenshot() or {"width": width, "height": height, "bytes": 0, "rgba": b""}
+
+    def observe(
+        self,
+        *,
+        pixels: bool = True,
+        scene: bool = False,
+        semantic: bool = False,
+        width: int = 1024,
+        height: int = 640,
+    ) -> dict[str, Any]:
+        obs: dict[str, Any] = {"computer_id": self.id, "os": self.os}
+        if pixels:
+            obs["frame"] = self.render(width, height)
+        return obs
+
+    def act(self, action: dict[str, Any] | list[dict[str, Any]]) -> dict[str, Any]:
+        items = action if isinstance(action, list) else [action]
+        outcomes: list[Any] = []
+        for item in items:
+            if isinstance(item, dict) and "kind" in item:
+                a = normalize_action(item)
+                if a.get("kind") == "shell":
+                    outcomes.append(self.exec("sh", ["-c", str(a.get("command", ""))]))
+                    continue
+                outcomes.append(self._call("act", {"action": a}))
+            else:
+                outcomes.append(self._call("act", {"action": item}))
+        return outcomes[0] if len(outcomes) == 1 else {"ok": True, "outcomes": outcomes}
 
     def exec(self, cmd: str, args: list[str] | None = None) -> dict[str, Any]:
         return self._call("exec", {"cmd": cmd, "args": args or []})
@@ -112,6 +146,9 @@ class BrowserComputer:
                 self._proc.wait(timeout=5)
             except subprocess.TimeoutExpired:
                 self._proc.kill()
+
+    def close(self) -> None:
+        self.stop()
 
     def __enter__(self) -> "BrowserComputer":
         return self

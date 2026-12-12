@@ -15,6 +15,14 @@
       "default": "./computerworld-cloud.mjs"
     },
     "./browser-computer": "./browser-computer/browser-computer.mjs",
+    "./action": {
+      "types": "./js/action.d.mts",
+      "default": "./js/action.mjs"
+    },
+    "./computer": {
+      "types": "./js/computer.d.mts",
+      "default": "./js/computer.mjs"
+    },
     "./harnesses": {
       "types": "./js/harnesses.d.mts",
       "default": "./js/harnesses.mjs"
@@ -27,6 +35,10 @@
     "computerworld-cloud.d.mts",
     "cw-ssh-transport.mjs",
     "browser-computer/",
+    "js/action.mjs",
+    "js/action.d.mts",
+    "js/computer.mjs",
+    "js/computer.d.mts",
     "js/harnesses.mjs",
     "js/harnesses.d.mts",
     "js/run/",
@@ -39,7 +51,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test test/client.test.mjs test/transport.test.mjs",
+    "test": "node --test test/client.test.mjs test/transport.test.mjs test/core-primitives.test.mjs",
     "test:live": "node --test test/live.test.mjs",
     "test:browser-computer": "node browser-computer/test-browser-computer.mjs",
     "typecheck": "tsc -p ."

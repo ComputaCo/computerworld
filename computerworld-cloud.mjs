@@ -320,6 +320,12 @@ export class Client {
   _post(path, body = {}) {
     return this._t.json('POST', path, body);
   }
+  _put(path, body = {}) {
+    return this._t.json('PUT', path, body);
+  }
+  _patch(path, body = {}) {
+    return this._t.json('PATCH', path, body);
+  }
   async _delete(path) {
     await this._t.request('DELETE', path);
   }
@@ -460,26 +466,33 @@ export class Client {
     return (this._browser ??= new Browser(this));
   }
 
-  // canonical harnesses (/v1/harnesses)
-  /** List all canonical harnesses and this account's entitlements/availability. */
+  // canonical harnesses (/v1/harnesses) — uniform CRUD + /decide across every harness kind
+  /** List all canonical system presets and this organization's custom harnesses. */
   harnesses() {
     return this._get('/harnesses');
   }
-  /** Fetch one canonical harness entry by id (including script for `scripted-<uuid>`). */
+  /** Fetch one canonical harness entry by id (system preset or org-owned). */
   harness(id) {
     return this._get(`/harnesses/${q(id)}`);
   }
-  /** Ask a remote/compiled harness to decide one step (`POST /v1/harnesses/:id/decide`). */
-  decideHarness(id, input) {
-    return this._post(`/harnesses/${q(id)}/decide`, { input });
+  /** Ask any harness (scripted, vlm, compiled, energy, persona) to decide one step (`POST /v1/harnesses/:id/decide`). */
+  decideHarness(id, input, { state } = {}) {
+    return this._post(`/harnesses/${q(id)}/decide`, dropUndefined({ input, state }));
   }
-  createScriptedHarness(name, script) {
-    return this._post('/harnesses/scripted', { name, script });
+  /** Create an org-owned harness of any kind (`scripted`, `vlm`, `compiled`, `energy`, `persona`), standalone or cloned via `base_id`. */
+  createHarness({ kind, name, base_id, config = {} }) {
+    return this._post('/harnesses', dropUndefined({ kind, name, base_id, config }));
   }
-  updateScriptedHarness(id, { name, script }) {
-    return this._put(`/harnesses/${q(id)}`, { name, script });
+  /** Replace name and/or config on any org-owned harness (`PUT /v1/harnesses/:id`). */
+  updateHarness(id, { name, config }) {
+    return this._put(`/harnesses/${q(id)}`, dropUndefined({ name, config }));
   }
-  async deleteScriptedHarness(id) {
+  /** Partially edit name and/or merge config fields on any org-owned harness (`PATCH /v1/harnesses/:id`). */
+  patchHarness(id, { name, config }) {
+    return this._patch(`/harnesses/${q(id)}`, dropUndefined({ name, config }));
+  }
+  /** Delete any org-owned harness (`DELETE /v1/harnesses/:id`). */
+  async deleteHarness(id) {
     await this._delete(`/harnesses/${q(id)}`);
   }
 

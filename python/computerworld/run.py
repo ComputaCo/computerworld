@@ -28,7 +28,10 @@ from ._runtime import (
     propensity,
     uniform,
 )
-from .harness import Harness
+from .action import normalize_action, to_engine_actions
+from .actor import Actor
+from .computer import SimComputer
+from .harness import Harness, resolve_harness
 
 GUI_FAMILIES = ("pointer.v1", "keyboard.v1")
 DEFAULT_ACTIONS = ("application.v1", "pointer.v1", "keyboard.v1", "browser.v1", "terminal.v1", "filesystem.v1")
@@ -77,7 +80,10 @@ class Run:
         self._spec_path: pathlib.Path | None = None
 
         self._harnesses: dict[str, Harness] = {}
+        self._harness_initial_states: dict[str, Any] = {}
         self._sessions: dict[str, Any] = {}
+        self._computers: dict[str, SimComputer] = {}
+        self._actors: dict[str, Actor] = {}
         self._actor_machines: dict[str, str] = {}
         self._primary_actor: str | None = None
         self._steps: int = 0
@@ -161,8 +167,39 @@ class Run:
             defn.setdefault("metadata", {}).setdefault("desktop_themes", {}).update(spec["desktops"])
         return defn
 
+    def _bind_actor(
+        self,
+        aid: str,
+        machine: str,
+        env: Any,
+        *,
+        rules: list[str] | None = None,
+        context: dict[str, Any] | None = None,
+        harness_spec: Any = None,
+    ) -> None:
+        self._actor_machines[aid] = machine
+        self._sessions[aid] = env
+        comp = SimComputer(machine, self.world, env, width=self.width, height=self.height)
+        self._computers[aid] = comp
+        self._actor_rules[aid] = list(rules or [])
+        self._actor_contexts[aid] = dict(context or {"actor": aid, "seed": self.seed})
+        resolved = resolve_harness(harness_spec) if harness_spec is not None else self._harnesses.get(aid)
+        if resolved is not None:
+            self._harnesses[aid] = resolved
+            if aid not in self._harness_initial_states:
+                self._harness_initial_states[aid] = resolved.snapshot()
+        self._actors[aid] = Actor(
+            id=aid,
+            computers=[comp],
+            harness=resolved,
+            rules=self._actor_rules[aid],
+            metadata=self._actor_contexts[aid],
+        )
+
     def _setup_actors(self, user_harnesses: dict[str, Any], *, rule: str | None = None) -> None:
         self._sessions.clear()
+        self._computers.clear()
+        self._actors.clear()
         self._actor_machines.clear()
         self._actor_rules.clear()
         self._actor_contexts.clear()
@@ -172,22 +209,20 @@ class Run:
                 aid = actor["id"]
                 devs = actor.get("devices") or []
                 machine = devs[0]["machine"] if devs else self._compiled_definition["computers"][0]["id"]
-                self._actor_machines[aid] = machine
-                self._sessions[aid] = self.world.environment(_default_grants(aid, machine))
+                env = self.world.environment(_default_grants(aid, machine))
                 rules = list(actor.get("rules") or [])
                 if rule:
                     rules.append(rule)
-                self._actor_rules[aid] = rules
-                self._actor_contexts[aid] = {"actor": aid, "seed": self.seed, "persona": actor.get("persona") or {}}
+                ctx = {"actor": aid, "seed": self.seed, "persona": actor.get("persona") or {}}
+                h_spec: Any = None
                 if aid in user_harnesses:
-                    uh = user_harnesses[aid]
-                    if uh is not None:
-                        self._harnesses[aid] = Harness(uh)
+                    h_spec = user_harnesses[aid]
                 else:
                     pol = actor.get("policy") or {}
                     pk = pol.get("kind", "idle")
-                    if pk in ("scripted", "compiled") or isinstance(pol.get("harness"), str):
-                        self._harnesses[aid] = Harness(pol)
+                    if pk in ("scripted", "compiled", "vlm", "energy", "persona") or isinstance(pol.get("harness"), str):
+                        h_spec = pol
+                self._bind_actor(aid, machine, env, rules=rules, context=ctx, harness_spec=h_spec)
             if self._plan["actors"]:
                 self._primary_actor = self._plan["actors"][0]["id"]
         elif self._kind == "task" and self._task_spec is not None:
@@ -196,34 +231,39 @@ class Run:
                 for role_name, rinfo in roles.items():
                     machine = rinfo["machine"]
                     user = rinfo["user"]
-                    self._actor_machines[role_name] = machine
-                    self._sessions[role_name] = self.world.environment(_default_grants(user, machine))
-                    self._actor_contexts[role_name] = {"actor": role_name, "user": user, "seed": self.seed}
-                    if role_name in user_harnesses and user_harnesses[role_name] is not None:
-                        self._harnesses[role_name] = Harness(user_harnesses[role_name])
+                    env = self.world.environment(_default_grants(user, machine))
+                    ctx = {"actor": role_name, "user": user, "seed": self.seed}
+                    self._bind_actor(
+                        role_name,
+                        machine,
+                        env,
+                        context=ctx,
+                        harness_spec=user_harnesses.get(role_name),
+                    )
                 self._primary_actor = next(iter(roles))
             else:
                 machine = self._task_spec.get("machine") or self._compiled_definition["computers"][0]["id"]
                 comp = next(c for c in self._compiled_definition["computers"] if c["id"] == machine)
                 user = comp["user"]
-                self._actor_machines[user] = machine
-                self._sessions[user] = self.world.environment(_default_grants(user, machine))
-                self._actor_contexts[user] = {"actor": user, "seed": self.seed}
+                env = self.world.environment(_default_grants(user, machine))
                 self._primary_actor = user
-                if user in user_harnesses and user_harnesses[user] is not None:
-                    self._harnesses[user] = Harness(user_harnesses[user])
-                elif "default" in user_harnesses and user_harnesses["default"] is not None:
-                    self._harnesses[user] = Harness(user_harnesses["default"])
+                h_spec = user_harnesses.get(user)
+                if h_spec is None:
+                    h_spec = user_harnesses.get("default")
+                self._bind_actor(user, machine, env, context={"actor": user, "seed": self.seed}, harness_spec=h_spec)
         else:
             for comp in self._compiled_definition.get("computers") or []:
                 user = comp.get("user", "user")
                 mid = comp["id"]
                 aid = user if user not in self._sessions else mid
-                self._actor_machines[aid] = mid
-                self._sessions[aid] = self.world.environment(_default_grants(user, mid))
-                self._actor_contexts[aid] = {"actor": aid, "seed": self.seed}
-                if aid in user_harnesses and user_harnesses[aid] is not None:
-                    self._harnesses[aid] = Harness(user_harnesses[aid])
+                env = self.world.environment(_default_grants(user, mid))
+                self._bind_actor(
+                    aid,
+                    mid,
+                    env,
+                    context={"actor": aid, "seed": self.seed},
+                    harness_spec=user_harnesses.get(aid),
+                )
             if self._sessions:
                 self._primary_actor = next(iter(self._sessions))
 
@@ -316,10 +356,27 @@ class Run:
         return int(self._plan["clock"]["rounds"]) if self._plan else 0
 
     def attach_harness(self, actor: str, harness: Any) -> None:
-        if harness is None:
+        resolved = resolve_harness(harness)
+        if resolved is None:
             self._harnesses.pop(actor, None)
-            return
-        self._harnesses[actor] = Harness(harness)
+            self._harness_initial_states.pop(actor, None)
+        else:
+            self._harnesses[actor] = resolved
+            self._harness_initial_states[actor] = resolved.snapshot()
+        if actor in self._actors:
+            self._actors[actor].harness = resolved
+
+    def actor(self, actor: str | None = None) -> Actor:
+        aid = actor or self._primary_actor
+        if aid is None or aid not in self._actors:
+            raise KeyError(f"Unknown actor {aid!r}; available: {self.actors}")
+        return self._actors[aid]
+
+    def computer(self, actor: str | None = None) -> SimComputer:
+        aid = actor or self._primary_actor
+        if aid is None or aid not in self._computers:
+            raise KeyError(f"Unknown actor {aid!r}; available: {self.actors}")
+        return self._computers[aid]
 
     def replay(
         self,
@@ -358,6 +415,9 @@ class Run:
         self._steps = 0
         self._round = 0
         self._trace = []
+        for aid, h in self._harnesses.items():
+            if aid in self._harness_initial_states:
+                h.restore(self._harness_initial_states[aid])
         self._setup_actors(self._harnesses)
         if self._kind == "task" and self._task_spec is not None:
             self._stage_task(self.seed)
@@ -399,7 +459,7 @@ class Run:
         """Apply one raw action (or wait/owner/done control) and return ``(obs, reward, done, info)``."""
         self._steps += 1
         aid = action.get("actor") or actor or self._primary_actor
-        if action.get("wait"):
+        if action.get("wait") is not None:
             ticks = duration_ticks(action["wait"])
             self.world.advance(ticks)
             return self.observe(aid, pixels=pixels, scene=scene), 0.0, False, {"waited": ticks}
@@ -407,22 +467,62 @@ class Run:
             ow = action["owner"]
             self.world.patch_service_state(ow["service"], ow["patch"])
             return self.observe(aid, pixels=pixels, scene=scene), 0.0, False, {"owner": ow}
-        if action.get("done") or self._steps >= self.max_steps:
+        if action.get("done") or action.get("kind") in ("done", "fail") or self._steps >= self.max_steps:
             verdict = self.evaluate()
             reward = 1.0 if verdict.get("passed") else 0.0
             return self.observe(aid, pixels=pixels, scene=scene), reward, True, {"evaluation": verdict}
+        if action.get("kind") == "wait":
+            ticks = duration_ticks(f"{int(action.get('ms', 100))}ms")
+            self.world.advance(ticks)
+            return self.observe(aid, pixels=pixels, scene=scene), 0.0, False, {"waited": ticks}
 
-        family = action.get("family")
-        if gui_only and family not in GUI_FAMILIES:
-            raise ValueError(f"gui_only=True requires action family in {GUI_FAMILIES}, got {family!r}")
-        machine = action.get("machine") or self._actor_machines[aid]
-        payload = dict(action.get("payload") or {})
-        if family == "pointer.v1":
-            payload.setdefault("width", self.width)
-            payload.setdefault("height", self.height)
         env = self.session(aid)
-        outcome = env.step([{"family": family, "op": action["op"], "machine": machine, "payload": payload}])["outcomes"][0]
-        return self.observe(aid, pixels=pixels, scene=scene), 0.0, False, {"outcome": outcome}
+        if "gesture" in action:
+            res = self.world.perform(env.id, action, {"width": self.width, "height": self.height})
+            return self.observe(aid, pixels=pixels, scene=scene), 0.0, False, {"gesture": res}
+
+        machine = action.get("machine") or self._actor_machines[aid]
+        if isinstance(action.get("family"), str):
+            raw_list = [{
+                "family": action["family"],
+                "op": action["op"],
+                "machine": machine,
+                "payload": dict(action.get("payload") or {}),
+            }]
+        else:
+            canon = normalize_action(action)
+            if canon.get("kind") in ("done", "fail"):
+                verdict = self.evaluate()
+                reward = 1.0 if verdict.get("passed") else 0.0
+                return self.observe(aid, pixels=pixels, scene=scene), reward, True, {"evaluation": verdict}
+            if canon.get("kind") == "wait":
+                ticks = duration_ticks(f"{int(canon.get('ms', 100))}ms")
+                self.world.advance(ticks)
+                return self.observe(aid, pixels=pixels, scene=scene), 0.0, False, {"waited": ticks}
+            scene_for_target = env.scene(self.width, self.height) if canon.get("target") else None
+            compiled = to_engine_actions(canon, scene_for_target)
+            raw_list = [
+                {
+                    "family": item["family"],
+                    "op": item["op"],
+                    "machine": machine,
+                    "payload": dict(item.get("payload") or {}),
+                }
+                for item in compiled
+            ]
+
+        if not raw_list:
+            return self.observe(aid, pixels=pixels, scene=scene), 0.0, False, {"outcome": None}
+
+        for item in raw_list:
+            family = item.get("family")
+            if gui_only and family not in GUI_FAMILIES:
+                raise ValueError(f"gui_only=True requires action family in {GUI_FAMILIES}, got {family!r}")
+            if family == "pointer.v1":
+                item["payload"].setdefault("width", self.width)
+                item["payload"].setdefault("height", self.height)
+        outcomes = env.step(raw_list)["outcomes"]
+        return self.observe(aid, pixels=pixels, scene=scene), 0.0, False, {"outcome": outcomes[-1] if outcomes else None, "outcomes": outcomes}
 
     # ------------------------------------------------------------------
     # Clocked multi-agent execution & run_to_end
@@ -487,12 +587,12 @@ class Run:
                     break
                 actions = decision if isinstance(decision, list) else [decision]
                 for act in actions:
-                    if isinstance(act, dict) and act.get("done"):
+                    if isinstance(act, dict) and (act.get("done") or act.get("kind") in ("done", "fail")):
                         break
                     if isinstance(act, dict) and "gesture" in act:
                         res = self.world.perform(self.session(aid).id, act, {"width": self.width, "height": self.height})
                         self._trace.append({"type": "action", "round": r, "actor": aid, "gesture": act, "result": res})
-                    elif isinstance(act, dict) and "family" in act:
+                    elif isinstance(act, dict) and ("family" in act or "kind" in act or "verb" in act or "do" in act):
                         _, _, _, info = self.step(act, actor=aid, pixels=False, scene=False)
                         self._trace.append({"type": "action", "round": r, "actor": aid, "action": act, "info": info})
 
@@ -597,14 +697,41 @@ class Run:
         child._journal = dict(self._journal)
         child._actor_rules = copy.deepcopy(self._actor_rules)
         child._actor_contexts = copy.deepcopy(self._actor_contexts)
-        child._harnesses = dict(self._harnesses)
+        child._harnesses = {}
+        child._harness_initial_states = {}
+        for aid, h in self._harnesses.items():
+            # Preserve isolated harness cursor/state across forked treatment arms
+            try:
+                cloned = h.clone()
+                cloned.restore(h.snapshot())
+                child._harnesses[aid] = cloned
+            except Exception:
+                child._harnesses[aid] = h
+            child._harness_initial_states[aid] = child._harnesses[aid].snapshot()
         child._forked_at = self._round
         if harnesses:
             for aid, h in harnesses.items():
-                if h is None:
+                resolved = resolve_harness(h)
+                if resolved is None:
                     child._harnesses.pop(aid, None)
+                    child._harness_initial_states.pop(aid, None)
                 else:
-                    child._harnesses[aid] = Harness(h)
+                    child._harnesses[aid] = resolved
+                    child._harness_initial_states[aid] = resolved.snapshot()
+        child._computers = {
+            aid: SimComputer(child._actor_machines[aid], child.world, env, width=child.width, height=child.height)
+            for aid, env in child._sessions.items()
+        }
+        child._actors = {
+            aid: Actor(
+                id=aid,
+                computers=[child._computers[aid]],
+                harness=child._harnesses.get(aid),
+                rules=child._actor_rules.get(aid, []),
+                metadata=child._actor_contexts.get(aid, {}),
+            )
+            for aid in child._sessions
+        }
         if ops:
             child._apply_ops(ops)
         return child
@@ -618,13 +745,12 @@ class Run:
                 if text:
                     for aid in selected:
                         self._actor_rules.setdefault(aid, []).append(text)
+                        if aid in self._actors:
+                            self._actors[aid].rules = self._actor_rules[aid]
             elif kind == "set_policy":
                 pol = op.get("set") or {}
                 for aid in selected:
-                    if pol.get("kind") == "idle":
-                        self._harnesses.pop(aid, None)
-                    else:
-                        self._harnesses[aid] = Harness(pol)
+                    self.attach_harness(aid, None if pol.get("kind") == "idle" else pol)
             elif kind == "patch_service":
                 self.world.patch_service_state(op["service"], op["patch"])
 

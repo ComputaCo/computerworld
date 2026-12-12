@@ -420,10 +420,11 @@ export declare class Client {
 
   harnesses(): Promise<Json>;
   harness(id: string): Promise<Json>;
-  decideHarness(id: string, input: Json): Promise<Json>;
-  createScriptedHarness(name: string, script: Json): Promise<Json>;
-  updateScriptedHarness(id: string, body: { name: string; script: Json }): Promise<Json>;
-  deleteScriptedHarness(id: string): Promise<void>;
+  decideHarness(id: string, input: Json, options?: { state?: Json }): Promise<Json>;
+  createHarness(body: { kind?: 'scripted' | 'vlm' | 'compiled' | 'energy' | 'persona'; name: string; base_id?: string; config?: Json }): Promise<Json>;
+  updateHarness(id: string, body: { name?: string; config?: Json }): Promise<Json>;
+  patchHarness(id: string, body: { name?: string; config?: Json }): Promise<Json>;
+  deleteHarness(id: string): Promise<void>;
 
   models(): Promise<Json[]>;
   chat(body: Json): Promise<Json>;

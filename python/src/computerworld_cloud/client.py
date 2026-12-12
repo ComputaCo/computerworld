@@ -164,6 +164,12 @@ class Client:
     def _post(self, path: str, body: Any = None) -> Any:
         return self._json("POST", path, {} if body is None else body)
 
+    def _put(self, path: str, body: Any = None) -> Any:
+        return self._json("PUT", path, {} if body is None else body)
+
+    def _patch(self, path: str, body: Any = None) -> Any:
+        return self._json("PATCH", path, {} if body is None else body)
+
     def _delete(self, path: str) -> None:
         self._t.request("DELETE", path)
 
@@ -356,27 +362,62 @@ class Client:
         form = _bundle_form(bundle, options=options)
         return Environment(self, self._t.request("POST", "/environments/import", raw_body=form).json())
 
-    # -- canonical harnesses (/v1/harnesses) ----------------------------------------------------
+    # -- canonical harnesses (/v1/harnesses) — uniform CRUD + /decide across every kind --------
 
     def harnesses(self) -> JSON:
-        """List all canonical harnesses and this account's availability/entitlements."""
+        """List all canonical system presets and this organization's custom harnesses."""
         return self._get("/harnesses")
 
     def harness(self, harness_id: str) -> JSON:
-        """Fetch one canonical harness entry by id (including script for ``scripted-<uuid>``)."""
+        """Fetch one canonical harness entry by id (system preset or org-owned)."""
         return self._get(f"/harnesses/{_q(harness_id)}")
 
-    def decide_harness(self, harness_id: str, input_payload: JSON) -> JSON:
-        """Ask a remote/compiled harness to decide one step (``POST /v1/harnesses/:id/decide``)."""
-        return self._post(f"/harnesses/{_q(harness_id)}/decide", {"input": input_payload})
+    def decide_harness(
+        self,
+        harness_id: str,
+        input_payload: JSON,
+        *,
+        state: Optional[JSON] = None,
+    ) -> JSON:
+        """Ask any harness (scripted, vlm, compiled, energy, persona) to decide one step."""
+        return self._post(f"/harnesses/{_q(harness_id)}/decide", _drop_none({"input": input_payload, "state": state}))
 
-    def create_scripted_harness(self, name: str, script: JSON) -> JSON:
-        return self._post("/harnesses/scripted", {"name": name, "script": script})
+    def create_harness(
+        self,
+        *,
+        name: str,
+        kind: Optional[str] = None,
+        base_id: Optional[str] = None,
+        config: Optional[JSON] = None,
+    ) -> JSON:
+        """Create an org-owned harness of any kind (standalone or cloned from a system preset via ``base_id``)."""
+        return self._post(
+            "/harnesses",
+            _drop_none({"kind": kind, "name": name, "base_id": base_id, "config": config if config is not None else {}}),
+        )
 
-    def update_scripted_harness(self, harness_id: str, *, name: str, script: JSON) -> JSON:
-        return self._put(f"/harnesses/{_q(harness_id)}", {"name": name, "script": script})
+    def update_harness(
+        self,
+        harness_id: str,
+        *,
+        name: Optional[str] = None,
+        config: Optional[JSON] = None,
+    ) -> JSON:
+        """Replace ``name`` and/or ``config`` on any org-owned harness (``PUT /v1/harnesses/:id``)."""
+        return self._put(f"/harnesses/{_q(harness_id)}", _drop_none({"name": name, "config": config}))
 
-    def delete_scripted_harness(self, harness_id: str) -> None:
+    def patch_harness(
+        self,
+        harness_id: str,
+        *,
+        name: Optional[str] = None,
+        config: Optional[JSON] = None,
+    ) -> JSON:
+        """Partially update ``name`` and/or merge ``config`` keys on any org-owned harness (``PATCH /v1/harnesses/:id``)."""
+        return self._patch(f"/harnesses/{_q(harness_id)}", _drop_none({"name": name, "config": config}))
+
+    def delete_harness(self, harness_id: str) -> None:
+        """Delete any org-owned harness (``DELETE /v1/harnesses/:id``)."""
         self._delete(f"/harnesses/{_q(harness_id)}")
 
     # -- agent models (OpenAI's paths) ---------------------------------------------------------
