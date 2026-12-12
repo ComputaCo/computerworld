@@ -410,7 +410,7 @@ export declare class Client {
   vocabulary(): Promise<Json>;
   validate(definition: Json, options?: { run?: RunChoice }): Promise<{ ok: boolean; errors?: string[]; machines?: number; services?: number; people?: number; [k: string]: any }>;
 
-  listSimulations(): Promise<SimulationInfo[]>;
+  listEnvironments(): Promise<SimulationInfo[]>;
   createEnvironment(
     template: string | null,
     options?: { definition?: Json; seed?: number; name?: string; platform?: string; run?: string | RunChoice; idleTtl?: number; place?: PlaceChoice },
