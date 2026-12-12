@@ -6,7 +6,6 @@ import json
 import pathlib
 from typing import Any
 
-from .harness import OracleHarness
 from .run import Run
 
 try:
@@ -90,12 +89,9 @@ class GymEnv(_BaseEnv):  # type: ignore[misc]
         child._last_obs = self._last_obs
         return child
 
-    def oracle_actions(self, *, mode: str = "gui", typing: str = "text", drop_step: int | None = None) -> list[dict[str, Any]]:
-        """Generate the grounded raw action sequence for the current seed via ``OracleHarness``."""
-        oracle = OracleHarness(
-            mode=mode, typing=typing, width=self.width, height=self.height, drop_step=drop_step
-        )
-        return self.run._project_oracle_actions(oracle)
+    def project(self, *, mode: str = "gui", typing: str = "text", drop_step: int | None = None) -> list[dict[str, Any]]:
+        """Project the grounded raw action sequence for the current seed."""
+        return self.run.project(mode=mode, typing=typing, drop_step=drop_step)
 
     def close(self) -> None:
         pass
@@ -182,10 +178,9 @@ def generate_dataset(
     episodes: list[dict[str, Any]] = []
     for seed in seeds:
         # 1. Verified positive episode
-        oracle = OracleHarness(mode=mode, typing=typing, width=width, height=height)
         run = Run(template_or_spec, seed=int(seed), width=width, height=height)
-        run.attach_harness(run.actors[0], oracle)
-        res = run.run_to_end(pixels=False)
+        actions = run.project(mode=mode, typing=typing)
+        res = run.replay(actions, pixels=False)
         episodes.append({
             "seed": int(seed),
             "corrupted": False,
@@ -199,12 +194,9 @@ def generate_dataset(
         })
         # 2. Corrupted negative episodes
         for c_idx in range(int(corruptions_per_seed)):
-            bad_oracle = OracleHarness(
-                mode=mode, typing=typing, width=width, height=height, drop_step=c_idx
-            )
             bad_run = Run(template_or_spec, seed=int(seed), width=width, height=height)
-            bad_run.attach_harness(bad_run.actors[0], bad_oracle)
-            bad_res = bad_run.run_to_end(pixels=False)
+            bad_actions = bad_run.project(mode=mode, typing=typing, drop_step=c_idx)
+            bad_res = bad_run.replay(bad_actions, pixels=False)
             episodes.append({
                 "seed": int(seed),
                 "corrupted": True,

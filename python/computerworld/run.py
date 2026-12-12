@@ -2,7 +2,7 @@
 
 One ``Run`` primitive handles:
 - Single-agent RL episodes (``reset(seed)`` / ``step(action)`` / ``evaluate()``)
-- Gold demonstration & corrupted negative generation via ``OracleHarness``
+- Grounded task reference projection & corrupted negative generation via ``Run.project()`` / ``Run.replay()``
 - Clocked multi-agent simulations with procedural populations, social graphs, exogenous events,
   pluggable actor harnesses, replayable journals, and matched-fork A/B counterfactuals
 - Raw exploratory stepping on any ``World`` definition
@@ -28,7 +28,7 @@ from ._runtime import (
     propensity,
     uniform,
 )
-from .harness import Harness, IdleHarness, OracleHarness, ScriptedHarness, coerce_harness
+from .harness import Harness
 
 GUI_FAMILIES = ("pointer.v1", "keyboard.v1")
 DEFAULT_ACTIONS = ("application.v1", "pointer.v1", "keyboard.v1", "browser.v1", "terminal.v1", "filesystem.v1")
@@ -180,15 +180,14 @@ class Run:
                 self._actor_rules[aid] = rules
                 self._actor_contexts[aid] = {"actor": aid, "seed": self.seed, "persona": actor.get("persona") or {}}
                 if aid in user_harnesses:
-                    self._harnesses[aid] = coerce_harness(user_harnesses[aid])
+                    uh = user_harnesses[aid]
+                    if uh is not None:
+                        self._harnesses[aid] = Harness(uh)
                 else:
-                    pol = actor.get("policy") or {"kind": "idle"}
+                    pol = actor.get("policy") or {}
                     pk = pol.get("kind", "idle")
-                    if pk in ("idle", "oracle", "procedure", "scripted", "compiled"):
-                        self._harnesses[aid] = coerce_harness(pol)
-                    else:
-                        # LLM / custom policies default to Idle until user binds a PolicyHarness
-                        self._harnesses[aid] = IdleHarness()
+                    if pk in ("scripted", "compiled") or isinstance(pol.get("harness"), str):
+                        self._harnesses[aid] = Harness(pol)
             if self._plan["actors"]:
                 self._primary_actor = self._plan["actors"][0]["id"]
         elif self._kind == "task" and self._task_spec is not None:
@@ -200,8 +199,8 @@ class Run:
                     self._actor_machines[role_name] = machine
                     self._sessions[role_name] = self.world.environment(_default_grants(user, machine))
                     self._actor_contexts[role_name] = {"actor": role_name, "user": user, "seed": self.seed}
-                    if role_name in user_harnesses:
-                        self._harnesses[role_name] = coerce_harness(user_harnesses[role_name])
+                    if role_name in user_harnesses and user_harnesses[role_name] is not None:
+                        self._harnesses[role_name] = Harness(user_harnesses[role_name])
                 self._primary_actor = next(iter(roles))
             else:
                 machine = self._task_spec.get("machine") or self._compiled_definition["computers"][0]["id"]
@@ -211,10 +210,10 @@ class Run:
                 self._sessions[user] = self.world.environment(_default_grants(user, machine))
                 self._actor_contexts[user] = {"actor": user, "seed": self.seed}
                 self._primary_actor = user
-                if user in user_harnesses:
-                    self._harnesses[user] = coerce_harness(user_harnesses[user])
-                elif "default" in user_harnesses:
-                    self._harnesses[user] = coerce_harness(user_harnesses["default"])
+                if user in user_harnesses and user_harnesses[user] is not None:
+                    self._harnesses[user] = Harness(user_harnesses[user])
+                elif "default" in user_harnesses and user_harnesses["default"] is not None:
+                    self._harnesses[user] = Harness(user_harnesses["default"])
         else:
             for comp in self._compiled_definition.get("computers") or []:
                 user = comp.get("user", "user")
@@ -223,8 +222,8 @@ class Run:
                 self._actor_machines[aid] = mid
                 self._sessions[aid] = self.world.environment(_default_grants(user, mid))
                 self._actor_contexts[aid] = {"actor": aid, "seed": self.seed}
-                if aid in user_harnesses:
-                    self._harnesses[aid] = coerce_harness(user_harnesses[aid])
+                if aid in user_harnesses and user_harnesses[aid] is not None:
+                    self._harnesses[aid] = Harness(user_harnesses[aid])
             if self._sessions:
                 self._primary_actor = next(iter(self._sessions))
 
@@ -232,35 +231,48 @@ class Run:
         assert self._task_spec is not None
         self._task_instance = _native.instantiate(self._task_spec, int(seed))
         self.world.stage(self._task_instance)
-        # If any OracleHarness is attached, pre-project its grounded raw action stream on a CoW fork
-        for aid, h in self._harnesses.items():
-            if isinstance(h, OracleHarness):
-                h.reset(self._project_oracle_actions(h))
 
-    def _project_oracle_actions(self, oracle: OracleHarness) -> list[dict[str, Any]]:
-        assert self._task_spec is not None and self._task_instance is not None
+    def project(
+        self,
+        *,
+        mode: str = "gui",
+        typing: str = "text",
+        drop_step: int | None = None,
+    ) -> list[dict[str, Any]]:
+        """Project the task spec into grounded raw actions on a clean copy-on-write fork.
+
+        Set ``drop_step`` (0-based index of a state-writing step) to produce a verified-failing
+        corrupted action sequence for DPO / RLHF / verifier training.
+        """
+        if self._kind != "task" or self._task_spec is None or self._task_instance is None:
+            raise ValueError("Run.project() requires a task run spec.")
+        if mode not in ("gui", "tool"):
+            raise ValueError(f"mode must be 'gui' or 'tool', got {mode!r}")
+        if typing not in ("text", "keys"):
+            raise ValueError(f"typing must be 'text' or 'keys', got {typing!r}")
         fork_world = self._base_world.fork(self._base_snapshot)
-        spec_for_oracle = copy.deepcopy(self._task_spec)
-        if oracle.drop_step is not None:
-            phases = spec_for_oracle.get("phases") or []
+        spec_for_proj = copy.deepcopy(self._task_spec)
+        if drop_step is not None:
+            phases = spec_for_proj.get("phases") or []
             writable = [i for i, p in enumerate(phases) if p.get("tool") or p.get("owner")]
             if writable:
-                drop_idx = writable[oracle.drop_step % len(writable)]
-                spec_for_oracle["phases"] = [p for i, p in enumerate(phases) if i != drop_idx]
-        inst = _native.instantiate(spec_for_oracle, self.seed)
+                drop_idx = writable[drop_step % len(writable)]
+                spec_for_proj["phases"] = [p for i, p in enumerate(phases) if i != drop_idx]
+        inst = _native.instantiate(spec_for_proj, self.seed)
         fork_world.stage(inst)
-        roles = spec_for_oracle.get("roles") or {}
+        opts = {"width": self.width, "height": self.height, "mode": mode, "typing": typing}
+        roles = spec_for_proj.get("roles") or {}
         if roles:
             sess_map = {
                 r: fork_world.environment(_default_grants(info["user"], info["machine"])).id
                 for r, info in roles.items()
             }
-            shown = fork_world.project(sess_map, inst, oracle.options())
+            shown = fork_world.project(sess_map, inst, opts)
         else:
-            machine = spec_for_oracle.get("machine") or self._compiled_definition["computers"][0]["id"]
+            machine = spec_for_proj.get("machine") or self._compiled_definition["computers"][0]["id"]
             comp = next(c for c in self._compiled_definition["computers"] if c["id"] == machine)
             env = fork_world.environment(_default_grants(comp["user"], machine))
-            shown = fork_world.project(env.id, inst, oracle.options())
+            shown = fork_world.project(env.id, inst, opts)
         out: list[dict[str, Any]] = []
         for s in shown.get("steps") or []:
             if s.get("advance"):
@@ -304,10 +316,29 @@ class Run:
         return int(self._plan["clock"]["rounds"]) if self._plan else 0
 
     def attach_harness(self, actor: str, harness: Any) -> None:
-        h = coerce_harness(harness)
-        self._harnesses[actor] = h
-        if isinstance(h, OracleHarness) and self._kind == "task" and self._task_instance is not None:
-            h.reset(self._project_oracle_actions(h))
+        if harness is None:
+            self._harnesses.pop(actor, None)
+            return
+        self._harnesses[actor] = Harness(harness)
+
+    def replay(
+        self,
+        actions: list[dict[str, Any]],
+        *,
+        pixels: bool = False,
+        gui_only: bool = False,
+    ) -> dict[str, Any]:
+        """Execute a raw action sequence through ``step()`` and return the evaluation summary."""
+        for act in actions:
+            target_actor = act.get("actor") if isinstance(act, dict) else None
+            self.step(act, actor=target_actor, pixels=pixels, scene=False, gui_only=gui_only)
+        _, reward, _, info = self.step({"done": True}, pixels=pixels, scene=False, gui_only=gui_only)
+        return {
+            "steps": self._steps,
+            "reward": reward,
+            "evaluation": info.get("evaluation") or self.evaluate(),
+            "state_hash": self.world.state_hash(),
+        }
 
     def session(self, actor: str | None = None) -> Any:
         aid = actor or self._primary_actor
@@ -439,7 +470,7 @@ class Run:
             if slot > 0:
                 self.world.advance(slot)
             harness = self._harnesses.get(aid)
-            if harness is None or isinstance(harness, IdleHarness):
+            if harness is None:
                 continue
             ctx = dict(self._actor_contexts.get(aid) or {})
             ctx.update({
@@ -570,7 +601,10 @@ class Run:
         child._forked_at = self._round
         if harnesses:
             for aid, h in harnesses.items():
-                child._harnesses[aid] = coerce_harness(h)
+                if h is None:
+                    child._harnesses.pop(aid, None)
+                else:
+                    child._harnesses[aid] = Harness(h)
         if ops:
             child._apply_ops(ops)
         return child
@@ -587,7 +621,10 @@ class Run:
             elif kind == "set_policy":
                 pol = op.get("set") or {}
                 for aid in selected:
-                    self._harnesses[aid] = coerce_harness(pol)
+                    if pol.get("kind") == "idle":
+                        self._harnesses.pop(aid, None)
+                    else:
+                        self._harnesses[aid] = Harness(pol)
             elif kind == "patch_service":
                 self.world.patch_service_state(op["service"], op["patch"])
 

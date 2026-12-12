@@ -38,6 +38,7 @@ features = ["pyo3/extension-module"]
 include = [
     { path = "worlds/**/*", format = ["sdist", "wheel"] },
     { path = "packages/catalog.json", format = ["sdist", "wheel"] },
+    { path = "packages/harnesses.json", format = ["sdist", "wheel"] },
     { path = "browser-computer/**/*", format = ["sdist", "wheel"] },
     { path = "examples/native/**/*", format = "sdist" },
     { path = "crates/graphics/fonts/fonts/FONT-LICENSE.txt", format = "wheel" },

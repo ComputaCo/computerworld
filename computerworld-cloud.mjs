@@ -460,6 +460,29 @@ export class Client {
     return (this._browser ??= new Browser(this));
   }
 
+  // canonical harnesses (/v1/harnesses)
+  /** List all canonical harnesses and this account's entitlements/availability. */
+  harnesses() {
+    return this._get('/harnesses');
+  }
+  /** Fetch one canonical harness entry by id (including script for `scripted-<uuid>`). */
+  harness(id) {
+    return this._get(`/harnesses/${q(id)}`);
+  }
+  /** Ask a remote/compiled harness to decide one step (`POST /v1/harnesses/:id/decide`). */
+  decideHarness(id, input) {
+    return this._post(`/harnesses/${q(id)}/decide`, { input });
+  }
+  createScriptedHarness(name, script) {
+    return this._post('/harnesses/scripted', { name, script });
+  }
+  updateScriptedHarness(id, { name, script }) {
+    return this._put(`/harnesses/${q(id)}`, { name, script });
+  }
+  async deleteScriptedHarness(id) {
+    await this._delete(`/harnesses/${q(id)}`);
+  }
+
   // agent models (OpenAI's paths)
   async models() {
     return (await this._get('/models')).data;

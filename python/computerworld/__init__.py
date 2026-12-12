@@ -2,9 +2,9 @@
 
 Core primitives:
 - ``World``: deterministic simulated computers, full desktop app suite, and synthetic internet.
-- ``Harness``: decider interface (``OracleHarness``, ``PolicyHarness``, ``ScriptedHarness``,
-  ``IdleHarness``, ``CompiledHarness``).
-- ``Run``: unified execution of a World (single-agent RL, gold/negative demo generation, or
+- ``Harness``: single canonical decider shim around ``packages/harnesses.json`` / ``GET /v1/harnesses``
+  (plus any user Python callable ``fn(obs, ctx) -> action``).
+- ``Run``: unified execution of a World (single-agent RL, grounded task projection/replay, or
   clocked multi-agent runs with matched-fork A/B comparisons).
 - ``rl``: ``GymEnv``, ``VectorEnv``, and ``generate_dataset``.
 - ``BrowserComputer``: local WebAssembly Linux/Windows/macOS VMs via ``unkernel``.
@@ -24,13 +24,13 @@ from ._native import (
 from . import cloud, rl, worlds
 from .browser import BrowserComputer
 from .harness import (
-    CompiledHarness,
+    DEFAULT_HARNESS,
+    LOOP_VERBS,
     Harness,
-    IdleHarness,
-    OracleHarness,
-    PolicyHarness,
-    ScriptedHarness,
-    coerce_harness,
+    get_harness,
+    harness_facts,
+    list_harnesses,
+    parse_harness_id,
 )
 from .run import Run
 
@@ -40,13 +40,13 @@ __all__ = [
     "World",
     "Environment",
     "Snapshot",
+    "DEFAULT_HARNESS",
+    "LOOP_VERBS",
     "Harness",
-    "OracleHarness",
-    "PolicyHarness",
-    "ScriptedHarness",
-    "IdleHarness",
-    "CompiledHarness",
-    "coerce_harness",
+    "list_harnesses",
+    "get_harness",
+    "parse_harness_id",
+    "harness_facts",
     "Run",
     "BrowserComputer",
     "cloud",

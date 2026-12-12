@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "default": "computatrum-1.1-normal",
+  "entitlements": [],
+  "harnesses": [
+    {
+      "id": "computatrum-1.1-fast",
+      "family": "computatrum",
+      "version": "1.1",
+      "effort": "fast",
+      "title": "Computatrum · fast",
+      "summary": "ComputaCo's models. Acts from the screen's outline as soon as it holds a control, and lets the quick chooser (TypeSafe's Jev) take more steps between plans.",
+      "runs": "local",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "chooser": "jev"
+    },
+    {
+      "id": "computatrum-1.1-normal",
+      "family": "computatrum",
+      "version": "1.1",
+      "effort": "normal",
+      "title": "Computatrum · normal",
+      "summary": "ComputaCo's models: a vision read of the screen, a decision by the chat model, and routine clicks picked by the quick chooser (TypeSafe's Jev).",
+      "runs": "local",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "chooser": "jev"
+    },
+    {
+      "id": "computatrum-1.1-careful",
+      "family": "computatrum",
+      "version": "1.1",
+      "effort": "careful",
+      "title": "Computatrum · careful",
+      "summary": "ComputaCo's models. Reads every screen before it decides, never uses the quick chooser, and may take 60 steps.",
+      "runs": "local",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "chooser": null
+    },
+    {
+      "id": "computatrum-clef-flash-1.1-fast",
+      "family": "computatrum-clef-flash",
+      "version": "1.1",
+      "effort": "fast",
+      "title": "Computatrum · Clef-flash · fast",
+      "summary": "Computatrum's read and plan, acting from the outline as soon as it holds a control, with Cloudflare's Clef-flash as the quick chooser of routine moves.",
+      "runs": "local",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "chooser": "clef-flash"
+    },
+    {
+      "id": "computatrum-clef-flash-1.1-normal",
+      "family": "computatrum-clef-flash",
+      "version": "1.1",
+      "effort": "normal",
+      "title": "Computatrum · Clef-flash · normal",
+      "summary": "Computatrum's read and plan, with Cloudflare's Clef-flash as the quick chooser of routine moves.",
+      "runs": "local",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "chooser": "clef-flash"
+    },
+    {
+      "id": "computatrum-clef-1.1-fast",
+      "family": "computatrum-clef",
+      "version": "1.1",
+      "effort": "fast",
+      "title": "Computatrum · Clef · fast",
+      "summary": "Computatrum's read and plan, acting from the outline as soon as it holds a control, with Cloudflare's Clef as the quick chooser of routine moves.",
+      "runs": "local",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "chooser": "clef"
+    },
+    {
+      "id": "computatrum-clef-1.1-normal",
+      "family": "computatrum-clef",
+      "version": "1.1",
+      "effort": "normal",
+      "title": "Computatrum · Clef · normal",
+      "summary": "Computatrum's read and plan, with Cloudflare's Clef as the quick chooser of routine moves.",
+      "runs": "local",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "chooser": "clef"
+    },
+    {
+      "id": "computatrum-gemini-decision-1.1-fast",
+      "family": "computatrum-gemini-decision",
+      "version": "1.1",
+      "effort": "fast",
+      "title": "Computatrum · Gemini Decision 1 · fast",
+      "summary": "Computatrum's read and plan, acting from the outline as soon as it holds a control, with Google's Gemini Decision 1 as the quick chooser of routine moves.",
+      "runs": "local",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "chooser": "gemini-decision"
+    },
+    {
+      "id": "computatrum-gemini-decision-1.1-normal",
+      "family": "computatrum-gemini-decision",
+      "version": "1.1",
+      "effort": "normal",
+      "title": "Computatrum · Gemini Decision 1 · normal",
+      "summary": "Computatrum's read and plan, with Google's Gemini Decision 1 as the quick chooser of routine moves.",
+      "runs": "local",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "chooser": "gemini-decision"
+    },
+    {
+      "id": "gemini-flash-1.1-normal",
+      "family": "gemini-flash",
+      "version": "1.1",
+      "effort": "normal",
+      "title": "Gemini Flash · one call",
+      "summary": "One model call a step: Google's Gemini Flash reads the screenshot and the outline and decides. No vision model reads the screen first.",
+      "runs": "local",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "chooser": null
+    },
+    {
+      "id": "gemini-flash-1.1-fast",
+      "family": "gemini-flash",
+      "version": "1.1",
+      "effort": "fast",
+      "title": "Gemini Flash · one call · fast",
+      "summary": "One Gemini Flash call a step, and Google's Gemini Decision 1 picks routine moves between its decisions.",
+      "runs": "local",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "chooser": "gemini-decision"
+    },
+    {
+      "id": "psych-energy-2026-11-23-normal",
+      "family": "psych-energy",
+      "version": "2026-11-23",
+      "effort": "normal",
+      "title": "Psych energy · normal",
+      "summary": "Scores every action the screen offers by how near its words are to the task and by how it is likely to feel (effort, stress, control and pleasure, estimated from the screen's structure, its words and its pixels), and takes the lowest. One model call a screen proposes the values its fields could take. In a hosted agent a task ends only when Computatrum's harness judges it done and the task's goal is found on the screen, in the application it names; a prompt with no goal never ends that way. Over six typing tasks no task ended that was not done, and two of the six still go on to the step limit.",
+      "runs": "remote",
+      "emits": [
+        "press",
+        "click",
+        "set_text",
+        "type",
+        "key",
+        "scroll"
+      ],
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true
+    },
+    {
+      "id": "psych-energy-2026-11-23-sampled",
+      "family": "psych-energy",
+      "version": "2026-11-23",
+      "effort": "sampled",
+      "title": "Psych energy · sampled",
+      "summary": "Psych energy, and it draws the action from a Boltzmann distribution over the scores instead of taking the lowest, so each decision says how likely every action was. One model call a screen proposes the values its fields could take. In a hosted agent a task ends only when Computatrum's harness judges it done and the task's goal is found on the screen, in the application it names; a prompt with no goal never ends that way. Over six typing tasks no task ended that was not done, and two of the six still go on to the step limit.",
+      "runs": "remote",
+      "emits": [
+        "press",
+        "click",
+        "set_text",
+        "type",
+        "key",
+        "scroll"
+      ],
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true
+    },
+    {
+      "id": "open-energy-2026-11-23-normal",
+      "family": "open-energy",
+      "version": "2026-11-23",
+      "effort": "normal",
+      "title": "Open energy · normal",
+      "summary": "Scores every action the screen offers by its nearness to the task and how it is likely to feel, with ComputaCo's own estimators trained only on data that allows commercial use, and takes the lowest. One model call a screen proposes the values its fields could take. In a hosted agent a task ends only when Computatrum's harness judges it done and the task's goal is found on the screen, in the application it names; a prompt with no goal never ends that way. Over six typing tasks no task ended that was not done, and two of the six still go on to the step limit.",
+      "runs": "remote",
+      "emits": [
+        "press",
+        "click",
+        "set_text",
+        "type",
+        "key",
+        "scroll"
+      ],
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true
+    },
+    {
+      "id": "open-energy-2026-11-23-sampled",
+      "family": "open-energy",
+      "version": "2026-11-23",
+      "effort": "sampled",
+      "title": "Open energy · sampled",
+      "summary": "Open energy, and it draws the action from a Boltzmann distribution over the scores instead of taking the lowest, so each decision says how likely every action was. One model call a screen proposes the values its fields could take. In a hosted agent a task ends only when Computatrum's harness judges it done and the task's goal is found on the screen, in the application it names; a prompt with no goal never ends that way. Over six typing tasks no task ended that was not done, and two of the six still go on to the step limit.",
+      "runs": "remote",
+      "emits": [
+        "press",
+        "click",
+        "set_text",
+        "type",
+        "key",
+        "scroll"
+      ],
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true
+    },
+    {
+      "id": "distilled-energy-2026-11-23-normal",
+      "family": "distilled-energy",
+      "version": "2026-11-23",
+      "effort": "normal",
+      "title": "Distilled energy · normal",
+      "summary": "Scores every action the screen offers by its nearness to the task and how it is likely to feel, with ComputaCo's own estimators distilled from TRIBE v2's predicted brain responses, and takes the lowest. For noncommercial research. One model call a screen proposes the values its fields could take. In a hosted agent a task ends only when Computatrum's harness judges it done and the task's goal is found on the screen, in the application it names; a prompt with no goal never ends that way. Over six typing tasks no task ended that was not done, and two of the six still go on to the step limit.",
+      "runs": "remote",
+      "emits": [
+        "press",
+        "click",
+        "set_text",
+        "type",
+        "key",
+        "scroll"
+      ],
+      "latency": null,
+      "budget_s": 600,
+      "requires": [
+        "noncommercial-research"
+      ],
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "of": "TRIBE v2",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "pixels": true
+    },
+    {
+      "id": "distilled-energy-2026-11-23-sampled",
+      "family": "distilled-energy",
+      "version": "2026-11-23",
+      "effort": "sampled",
+      "title": "Distilled energy · sampled",
+      "summary": "Distilled energy, and it draws the action from a Boltzmann distribution over the scores instead of taking the lowest, so each decision says how likely every action was. One model call a screen proposes the values its fields could take. In a hosted agent a task ends only when Computatrum's harness judges it done and the task's goal is found on the screen, in the application it names; a prompt with no goal never ends that way. Over six typing tasks no task ended that was not done, and two of the six still go on to the step limit.",
+      "runs": "remote",
+      "emits": [
+        "press",
+        "click",
+        "set_text",
+        "type",
+        "key",
+        "scroll"
+      ],
+      "latency": null,
+      "budget_s": 600,
+      "requires": [
+        "noncommercial-research"
+      ],
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "of": "TRIBE v2",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "pixels": true
+    },
+    {
+      "id": "tribe-v2-energy-2026-11-23-normal",
+      "family": "tribe-v2-energy",
+      "version": "2026-11-23",
+      "effort": "normal",
+      "title": "TRIBE v2 energy · normal",
+      "summary": "Distilled energy, and TRIBE v2's predicted brain response to each action's words, read into the same feelings, and takes the lowest. A research harness. One model call a screen proposes the values its fields could take. In a hosted agent a task ends only when Computatrum's harness judges it done and the task's goal is found on the screen, in the application it names; a prompt with no goal never ends that way. Over six typing tasks no task ended that was not done, and three of the six still go on to the step limit.",
+      "runs": "remote",
+      "emits": [
+        "press",
+        "click",
+        "set_text",
+        "type",
+        "key",
+        "scroll"
+      ],
+      "latency": {
+        "cold_s": 13,
+        "per": "screen of action words it has not read"
+      },
+      "budget_s": 3600,
+      "requires": [
+        "noncommercial-research"
+      ],
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "of": "TRIBE v2",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "pixels": true
+    },
+    {
+      "id": "tribe-v2-energy-2026-11-23-sampled",
+      "family": "tribe-v2-energy",
+      "version": "2026-11-23",
+      "effort": "sampled",
+      "title": "TRIBE v2 energy · sampled",
+      "summary": "TRIBE v2 energy, and it draws the action from a Boltzmann distribution over the scores instead of taking the lowest, so each decision says how likely every action was. One model call a screen proposes the values its fields could take. In a hosted agent a task ends only when Computatrum's harness judges it done and the task's goal is found on the screen, in the application it names; a prompt with no goal never ends that way. Over six typing tasks no task ended that was not done, and three of the six still go on to the step limit.",
+      "runs": "remote",
+      "emits": [
+        "press",
+        "click",
+        "set_text",
+        "type",
+        "key",
+        "scroll"
+      ],
+      "latency": {
+        "cold_s": 13,
+        "per": "screen of action words it has not read"
+      },
+      "budget_s": 3600,
+      "requires": [
+        "noncommercial-research"
+      ],
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "of": "TRIBE v2",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "pixels": true
+    },
+    {
+      "id": "tribe-v2-energy-2026-11-23-xhigh",
+      "family": "tribe-v2-energy",
+      "version": "2026-11-23",
+      "effort": "xhigh",
+      "title": "TRIBE v2 energy · xhigh",
+      "summary": "TRIBE v2 energy, and TRIBE v2 also predicts the response to the screen itself and to each action's place on it, seen and seen with its words spoken, which tells how the screen feels when it decides whether the task is done. One model call a screen proposes the values its fields could take. In a hosted agent a task ends only when Computatrum's harness judges it done and the task's goal is found on the screen, in the application it names; a prompt with no goal never ends that way. Over six typing tasks no task ended that was not done, and three of the six still go on to the step limit.",
+      "runs": "remote",
+      "emits": [
+        "press",
+        "click",
+        "set_text",
+        "type",
+        "key",
+        "scroll"
+      ],
+      "latency": {
+        "cold_s": 130,
+        "per": "screen it has not seen, with 20 actions' places"
+      },
+      "budget_s": 3600,
+      "requires": [
+        "noncommercial-research",
+        "vetted"
+      ],
+      "licence": {
+        "name": "CC BY-NC 4.0",
+        "of": "TRIBE v2",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "pixels": true
+    },
+    {
+      "id": "compiled-operation-2026-11-19-normal",
+      "family": "compiled-operation",
+      "version": "2026-11-19",
+      "effort": "normal",
+      "title": "Compiled operation · normal",
+      "summary": "Rules learned from ComputaCo's simulated Mail, Messages and Docs decide each step from the screen's structure, with no language model. Where the rules cannot tell two steps apart, a model chooses between the steps they offer.",
+      "runs": "compiled",
+      "emits": [
+        "click",
+        "type",
+        "key"
+      ],
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": false
+    }
+  ]
+}

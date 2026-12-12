@@ -356,6 +356,29 @@ class Client:
         form = _bundle_form(bundle, options=options)
         return Environment(self, self._t.request("POST", "/environments/import", raw_body=form).json())
 
+    # -- canonical harnesses (/v1/harnesses) ----------------------------------------------------
+
+    def harnesses(self) -> JSON:
+        """List all canonical harnesses and this account's availability/entitlements."""
+        return self._get("/harnesses")
+
+    def harness(self, harness_id: str) -> JSON:
+        """Fetch one canonical harness entry by id (including script for ``scripted-<uuid>``)."""
+        return self._get(f"/harnesses/{_q(harness_id)}")
+
+    def decide_harness(self, harness_id: str, input_payload: JSON) -> JSON:
+        """Ask a remote/compiled harness to decide one step (``POST /v1/harnesses/:id/decide``)."""
+        return self._post(f"/harnesses/{_q(harness_id)}/decide", {"input": input_payload})
+
+    def create_scripted_harness(self, name: str, script: JSON) -> JSON:
+        return self._post("/harnesses/scripted", {"name": name, "script": script})
+
+    def update_scripted_harness(self, harness_id: str, *, name: str, script: JSON) -> JSON:
+        return self._put(f"/harnesses/{_q(harness_id)}", {"name": name, "script": script})
+
+    def delete_scripted_harness(self, harness_id: str) -> None:
+        self._delete(f"/harnesses/{_q(harness_id)}")
+
     # -- agent models (OpenAI's paths) ---------------------------------------------------------
 
     def models(self) -> List[JSON]:

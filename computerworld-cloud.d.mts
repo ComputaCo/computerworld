@@ -418,6 +418,13 @@ export declare class Client {
   getEnvironment(id: string): Promise<Environment>;
   importEnvironment(bundle: ExportBundle, name?: string, options?: { place?: PlaceChoice; idleTtl?: number }): Promise<Environment>;
 
+  harnesses(): Promise<Json>;
+  harness(id: string): Promise<Json>;
+  decideHarness(id: string, input: Json): Promise<Json>;
+  createScriptedHarness(name: string, script: Json): Promise<Json>;
+  updateScriptedHarness(id: string, body: { name: string; script: Json }): Promise<Json>;
+  deleteScriptedHarness(id: string): Promise<void>;
+
   models(): Promise<Json[]>;
   chat(body: Json): Promise<Json>;
   /** The browser: a web browser on a simulated Linux machine whose whole screen is the browser. */
