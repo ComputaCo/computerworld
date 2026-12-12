@@ -16,6 +16,7 @@ from computerworld import (
     Computer,
     EnergyHarness,
     Harness,
+    NeurosymbolicHarness,
     PersonaHarness,
     Run,
     ScriptedHarness,
@@ -87,12 +88,12 @@ def test_decoupled_harness_base_subclasses_and_single_source_of_truth():
         Harness(id="bad")  # type: ignore[abstract]
 
     catalog = list_harnesses()
-    assert len(catalog) == 21
+    assert len(catalog) == 22
     assert DEFAULT_HARNESS == "computatrum-1.1-normal"
     for h in catalog:
         assert h["owner"] == "system"
         assert h["base_id"] is None
-        assert h["kind"] in ("vlm", "compiled", "energy", "persona")
+        assert h["kind"] in ("vlm", "compiled", "neurosymbolic", "energy", "persona")
         assert isinstance(h["config"], dict)
 
     # parse_harness_id supports system versioned IDs and all 5 org-owned <kind>-<uuid> IDs
@@ -288,6 +289,8 @@ def test_compiled_harness_local_binary():
 
     h = cwh.harness()
     assert isinstance(h, CompiledHarness) and isinstance(h, Harness)
+    ns = Harness.from_id("neurosymbolic-1.0-normal")
+    assert isinstance(ns, NeurosymbolicHarness) and isinstance(ns, Harness)
     assert h.id == "compiled-operation-2026-11-19-normal"
     assert h.kind == "compiled"
     assert h.facts["runs"] == "compiled"

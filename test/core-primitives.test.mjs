@@ -9,6 +9,7 @@ import {
   ScriptedHarness,
   VlmHarness,
   CompiledHarness,
+  NeurosymbolicHarness,
   EnergyHarness,
   PersonaHarness,
   CallableHarness,
@@ -46,12 +47,12 @@ test('decoupled Harness base + subclasses + uniform clone/snapshot/restore', asy
   assert.throws(() => new Harness({ id: 'x', name: 'x', config: {} }), TypeError);
 
   const catalog = listHarnesses();
-  assert.equal(catalog.length, 21);
+  assert.equal(catalog.length, 22);
   assert.equal(DEFAULT_HARNESS, 'computatrum-1.1-normal');
   for (const h of catalog) {
     assert.equal(h.owner, 'system');
     assert.equal(h.base_id, null);
-    assert.ok(['vlm', 'compiled', 'energy', 'persona'].includes(h.kind));
+    assert.ok(['vlm', 'compiled', 'neurosymbolic', 'energy', 'persona'].includes(h.kind));
     assert.equal(typeof h.config, 'object');
   }
 
@@ -69,6 +70,7 @@ test('decoupled Harness base + subclasses + uniform clone/snapshot/restore', asy
   assert.equal(edited.config.system_prompt, 'Verify all totals.');
 
   assert.ok(Harness.fromId('compiled-operation-2026-11-19-normal') instanceof CompiledHarness);
+  assert.ok(Harness.fromId('neurosymbolic-1.0-normal') instanceof NeurosymbolicHarness);
   assert.ok(Harness.fromId('psych-energy-2026-11-23-normal') instanceof EnergyHarness);
   assert.ok(new PersonaHarness({ id: `persona-${uid}`, name: 'cohort', config: {} }) instanceof Harness);
 

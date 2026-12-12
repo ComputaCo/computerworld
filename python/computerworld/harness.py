@@ -35,7 +35,7 @@ DEFAULT_BUDGET_S: int = 600
 
 _UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 _ORG_ID_RE = re.compile(
-    r"^(scripted|vlm|compiled|energy|persona)-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$"
+    r"^(scripted|vlm|compiled|neurosymbolic|energy|persona)-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$"
 )
 _VERSIONED_RE = re.compile(
     r"^([a-z][a-z0-9]*(?:-[a-z0-9]+)*?)-(\d{4}-\d{2}-\d{2}|\d+(?:\.\d+)+)-([a-z]+)$"
@@ -564,6 +564,83 @@ class PersonaHarness(Harness):
         return self._executor.decide(self.to_record(), observation, context or {})
 
 
+class NeurosymbolicHarness(Harness):
+    """Unified omni-modal neurosymbolic harness (backed by ``neurosymbolic-harness`` locally or ``CloudExecutor`` remotely)."""
+
+    kind = "neurosymbolic"
+
+    def __init__(self, *, executor: HarnessExecutor | None = None, **kwargs: Any):
+        super().__init__(**kwargs)
+        self._executor = executor
+        self._engine: Any = None
+        self._state: Any = None
+
+    def _ensure_local_engine(self) -> Any:
+        if self._engine is not None:
+            return self._engine
+        try:
+            from neurosymbolic_harness import NeurosymbolicHarness as _Engine
+        except ImportError:
+            return None
+        cfg = self.config or {}
+        if self._state is not None:
+            self._engine = _Engine.restore(self._state)
+        elif cfg.get("snapshot"):
+            self._engine = _Engine.restore(cfg["snapshot"])
+        else:
+            self._engine = _Engine(
+                harness_id=self.id,
+                name=self.name,
+                dim=int(cfg.get("dim", 32)),
+                rank=int(cfg.get("rank", 8)),
+                hops=int(cfg.get("hops", 2)),
+                assoc_threshold=float(cfg.get("assoc_threshold", 0.35)),
+                confidence_threshold=float(cfg.get("confidence_threshold", 0.45)),
+                max_plan_steps=int(cfg.get("max_plan_steps", 1)),
+                library=cfg.get("library"),
+                associator=cfg.get("associator"),
+            )
+        return self._engine
+
+    def decide(self, observation: dict[str, Any], context: dict[str, Any] | None = None) -> Any:
+        ctx = context or {}
+        if self._executor is not None:
+            return self._executor.decide(self.to_record(), observation, ctx)
+        engine = self._ensure_local_engine()
+        if engine is None:
+            raise RuntimeError(
+                f"NeurosymbolicHarness {self.id!r} requires either a `client=`/`executor=` "
+                "or `pip install git+https://github.com/CommandAGI/neurosymbolic-harness.git`."
+            )
+        obs = observation or {}
+        omni: dict[str, Any] = {}
+        for k in ("image", "saccades", "tokens", "parseTree", "parse_tree", "world", "queryEmbedding", "query_embedding", "queryLabel", "outputModes"):
+            if k in obs:
+                omni[k] = obs[k]
+        goal = obs.get("sentence") or obs.get("goal") or obs.get("instruction") or ctx.get("goal")
+        if goal:
+            omni["sentence"] = str(goal)
+        ux = obs.get("ux") or obs.get("scene") or obs.get("semantic")
+        if ux:
+            omni["ux"] = ux
+        res = engine.decide(omni)
+        out = res.get("output")
+        if out and out.get("kind") == "action":
+            actions = [normalize_action(out["payload"])]
+        elif out:
+            actions = [{"kind": "done", "summary": json.dumps({"kind": out["kind"], "payload": out["payload"]})}]
+        else:
+            actions = [{"kind": "wait", "ms": 200}]
+        return {"actions": actions, "thought": out["motifName"] if out else "", "state": res}
+
+    def snapshot(self) -> Any:
+        return self._engine.snapshot() if self._engine is not None else self._state
+
+    def restore(self, state: Any) -> None:
+        self._state = state
+        self._engine = None
+
+
 class CallableHarness(Harness):
     """Adapts any local Python callable ``fn(observation, context) -> action`` to the base ``Harness`` contract."""
 
@@ -603,6 +680,8 @@ def harness_from_record(
         runs = str(record.get("runs") or "")
         if fam == "scripted" or runs == "scripted":
             kind = "scripted"
+        elif fam == "neurosymbolic":
+            kind = "neurosymbolic"
         elif fam == "compiled-operation" or runs == "compiled":
             kind = "compiled"
         elif fam == "persona":
@@ -649,6 +728,8 @@ def harness_from_record(
 
     if kind == "compiled":
         return CompiledHarness(**common, executor=exec_inst)
+    if kind == "neurosymbolic":
+        return NeurosymbolicHarness(**common, executor=exec_inst)
     if kind == "energy":
         return EnergyHarness(**common, executor=exec_inst)
     if kind == "persona":
@@ -682,7 +763,7 @@ def resolve_harness(
         if spec.get("kind") == "scripted" or "steps" in spec:
             cfg = dict(spec.get("config") if isinstance(spec.get("config"), dict) else spec)
             return ScriptedHarness(config=cfg, id=str(spec.get("id") or "scripted-inline"), name=spec.get("name"))
-        if spec.get("kind") in ("vlm", "compiled", "energy", "persona"):
+        if spec.get("kind") in ("vlm", "compiled", "neurosymbolic", "energy", "persona"):
             return harness_from_record(spec, client=client, binary=binary, executor=executor)
         raise TypeError(f"Unsupported harness spec dict: {spec!r}")
     raise TypeError(f"Cannot resolve Harness from {type(spec).__name__}")
@@ -699,6 +780,7 @@ __all__ = [
     "ScriptedHarness",
     "VlmHarness",
     "CompiledHarness",
+    "NeurosymbolicHarness",
     "EnergyHarness",
     "PersonaHarness",
     "CallableHarness",

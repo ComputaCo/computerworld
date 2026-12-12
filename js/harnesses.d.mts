@@ -1,7 +1,7 @@
 import type { CanonicalAction, CanonicalDecision, CanonicalObservation } from './action.d.mts';
 
 export type HarnessRunMode = 'local' | 'scripted' | 'remote' | 'compiled';
-export type CanonicalHarnessKind = 'vlm' | 'compiled' | 'energy' | 'scripted' | 'persona' | 'custom';
+export type CanonicalHarnessKind = 'vlm' | 'compiled' | 'neurosymbolic' | 'energy' | 'scripted' | 'persona' | 'custom';
 
 export interface HarnessLatency {
   cold_s: number;
@@ -54,7 +54,7 @@ export interface HarnessCatalogEntry {
 
 export type ParsedHarnessId =
   | { family: 'scripted'; kind: 'scripted'; script: string }
-  | { family: 'vlm' | 'compiled' | 'energy' | 'persona'; kind: 'vlm' | 'compiled' | 'energy' | 'persona'; uuid: string }
+  | { family: 'vlm' | 'compiled' | 'neurosymbolic' | 'energy' | 'persona'; kind: 'vlm' | 'compiled' | 'neurosymbolic' | 'energy' | 'persona'; uuid: string }
   | { family: string; version: string; effort: string };
 
 export interface HarnessExecutor {
@@ -108,6 +108,11 @@ export declare class VlmHarness extends Harness {
 
 export declare class CompiledHarness extends Harness {
   readonly kind: 'compiled';
+  constructor(record: Record<string, unknown>, executor?: HarnessExecutor | null);
+}
+
+export declare class NeurosymbolicHarness extends Harness {
+  readonly kind: 'neurosymbolic';
   constructor(record: Record<string, unknown>, executor?: HarnessExecutor | null);
 }
 

@@ -644,6 +644,33 @@
         "version": "2026-11-19",
         "effort": "normal"
       }
+    },
+    {
+      "id": "neurosymbolic-1.0-normal",
+      "family": "neurosymbolic",
+      "version": "1.0",
+      "effort": "normal",
+      "title": "Neurosymbolic · normal",
+      "summary": "Unified omni-modal neurosymbolic harness (CommandAGI/neurosymbolic-harness): low-rank graph neural association + pre-provided & learnable symbolic subgraph library over image walls, saccade graphs, token strings, formal parse trees, UX graphs, and world tools.",
+      "runs": "remote",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "name": "Neurosymbolic · normal",
+      "kind": "neurosymbolic",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "dim": 32,
+        "rank": 8,
+        "hops": 2,
+        "assoc_threshold": 0.35,
+        "confidence_threshold": 0.45,
+        "max_plan_steps": 1
+      }
     }
   ]
 }

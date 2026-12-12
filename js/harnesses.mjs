@@ -10,7 +10,7 @@ export const DEFAULT_HARNESS = CATALOG.default;
 export const DEFAULT_BUDGET_S = 600;
 export const LOOP_VERBS = Object.freeze(['done', 'fail', 'ask_user', 'tell', 'switch_computer', 'wait']);
 
-const ORG_ID = /^(scripted|vlm|compiled|energy|persona)-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
+const ORG_ID = /^(scripted|vlm|compiled|neurosymbolic|energy|persona)-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
 const VERSIONED = /^([a-z][a-z0-9]*(?:-[a-z0-9]+)*?)-(\d{4}-\d{2}-\d{2}|\d+(?:\.\d+)+)-([a-z]+)$/;
 const RUNS = new Set(['local', 'scripted', 'remote', 'compiled']);
 
@@ -225,6 +225,82 @@ export class CompiledHarness extends Harness {
   }
 }
 
+export class NeurosymbolicHarness extends Harness {
+  constructor(record, executor = null) {
+    super(record);
+    this.kind = 'neurosymbolic';
+    this._executor = executor;
+    this._engine = null;
+    this._state = null;
+  }
+
+  async _ensureLocalEngine() {
+    if (this._engine) return this._engine;
+    const mod = await import('@commandagi/neurosymbolic-harness').catch(() => null);
+    if (!mod) return null;
+    const cfg = this.config || {};
+    this._engine = cfg.snapshot
+      ? mod.NeurosymbolicHarness.restore(cfg.snapshot)
+      : new mod.NeurosymbolicHarness({
+          id: this.id,
+          name: this.name,
+          confidenceThreshold: typeof cfg.confidence_threshold === 'number' ? cfg.confidence_threshold : 0.45,
+          maxPlanSteps: typeof cfg.max_plan_steps === 'number' ? cfg.max_plan_steps : 1,
+          neural: {
+            dim: typeof cfg.dim === 'number' ? cfg.dim : 32,
+            rank: typeof cfg.rank === 'number' ? cfg.rank : 8,
+            hops: typeof cfg.hops === 'number' ? cfg.hops : 2,
+            assocThreshold: typeof cfg.assoc_threshold === 'number' ? cfg.assoc_threshold : 0.35,
+          },
+          ...(cfg.library ? { library: cfg.library } : {}),
+          ...(cfg.associator ? { associator: cfg.associator } : {}),
+        });
+    if (this._state) {
+      const restored = mod.NeurosymbolicHarness.restore(this._state);
+      this._engine = restored;
+    }
+    return this._engine;
+  }
+
+  async decide(observation = {}, context = {}) {
+    if (this._executor) {
+      return this._executor.decide(this.toRecord(), observation, context);
+    }
+    const engine = await this._ensureLocalEngine();
+    if (!engine) {
+      throw new Error(`NeurosymbolicHarness ${this.id} requires either a client/executor or @commandagi/neurosymbolic-harness installed locally.`);
+    }
+    const omni = {
+      ...(observation.image ? { image: observation.image } : {}),
+      ...(observation.saccades ? { saccades: observation.saccades } : {}),
+      ...(observation.tokens !== undefined ? { tokens: observation.tokens } : {}),
+      ...(observation.parseTree ? { parseTree: observation.parseTree } : {}),
+      ...(observation.sentence || observation.goal || observation.instruction || context.goal
+        ? { sentence: String(observation.sentence ?? observation.goal ?? observation.instruction ?? context.goal) }
+        : {}),
+      ...(observation.ux || observation.scene || observation.semantic ? { ux: observation.ux ?? observation.scene ?? observation.semantic } : {}),
+      ...(observation.world ? { world: observation.world } : {}),
+      ...(observation.queryEmbedding ? { queryEmbedding: observation.queryEmbedding, queryLabel: observation.queryLabel } : {}),
+    };
+    const res = await engine.decide(omni);
+    const actions = res.output?.kind === 'action'
+      ? [normalizeAction(res.output.payload)]
+      : res.output
+        ? [{ kind: 'done', summary: JSON.stringify({ kind: res.output.kind, payload: res.output.payload }) }]
+        : [{ kind: 'wait', ms: 200 }];
+    return { actions, thought: res.output?.motifName ?? '', state: res };
+  }
+
+  snapshot() {
+    return this._engine ? this._engine.snapshot() : this._state;
+  }
+
+  restore(state) {
+    this._state = state;
+    this._engine = null;
+  }
+}
+
 export class EnergyHarness extends Harness {
   constructor(record, executor = null) {
     super(record);
@@ -274,7 +350,9 @@ export function instantiateHarness(record, executor = null) {
   const kind = record?.kind
     || (record?.family === 'scripted' || record?.runs === 'scripted'
       ? 'scripted'
-      : record?.family === 'compiled-operation' || record?.runs === 'compiled'
+      : record?.family === 'neurosymbolic'
+        ? 'neurosymbolic'
+        : record?.family === 'compiled-operation' || record?.runs === 'compiled'
         ? 'compiled'
         : record?.family === 'persona'
           ? 'persona'
@@ -288,6 +366,8 @@ export function instantiateHarness(record, executor = null) {
       return new VlmHarness(record, executor);
     case 'compiled':
       return new CompiledHarness(record, executor);
+    case 'neurosymbolic':
+      return new NeurosymbolicHarness(record, executor);
     case 'energy':
       return new EnergyHarness(record, executor);
     case 'persona':
