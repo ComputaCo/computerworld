@@ -36,6 +36,10 @@ class BrowserComputer(Computer):
         memory_mib: int = 1024,
         image_url: str | None = None,
         start_desktop: bool = True,
+        stepped: bool = False,
+        initial_epoch_ms: int | float | None = None,
+        ns_per_insn: int | None = None,
+        seed: int | str | None = None,
         node_bin: str | None = None,
         node_path: str | None = None,
     ):
@@ -60,20 +64,26 @@ class BrowserComputer(Computer):
         self._req_id = 0
         self.width = width
         self.height = height
-        self.info = self._call(
-            "boot",
-            {
-                "os": os_kind,
-                "width": width,
-                "height": height,
-                "memoryMiB": memory_mib,
-                "imageUrl": image_url,
-                "startDesktop": start_desktop,
-            },
-        )
+        boot_params: dict[str, Any] = {
+            "os": os_kind,
+            "width": width,
+            "height": height,
+            "memoryMiB": memory_mib,
+            "imageUrl": image_url,
+            "startDesktop": start_desktop,
+            "stepped": bool(stepped),
+        }
+        if initial_epoch_ms is not None:
+            boot_params["initialEpochMs"] = initial_epoch_ms
+        if ns_per_insn is not None:
+            boot_params["nsPerInsn"] = int(ns_per_insn)
+        if seed is not None:
+            boot_params["seed"] = seed
+        self.info = self._call("boot", boot_params)
         self.os = os_kind
         self.uname: str = self.info.get("uname", "")
         self.boot_ms: float = float(self.info.get("boot_ms", 0))
+        self.stepped: bool = bool(self.info.get("stepped", stepped))
 
     def _call(self, method: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
         assert self._proc.stdin is not None and self._proc.stdout is not None
@@ -134,6 +144,18 @@ class BrowserComputer(Computer):
 
     def exec(self, cmd: str, args: list[str] | None = None) -> dict[str, Any]:
         return self._call("exec", {"cmd": cmd, "args": args or []})
+
+    def step(self, dt_ms: float) -> dict[str, Any]:
+        return self._call("step", {"dt_ms": float(dt_ms)})
+
+    def pause(self) -> dict[str, Any]:
+        return self._call("pause")
+
+    def resume(self) -> dict[str, Any]:
+        return self._call("resume")
+
+    def clock(self) -> dict[str, Any]:
+        return self._call("clock")
 
     def stop(self) -> None:
         if self._proc.poll() is None:

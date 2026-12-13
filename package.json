@@ -15,6 +15,7 @@
       "default": "./computerworld-cloud.mjs"
     },
     "./browser-computer": "./browser-computer/browser-computer.mjs",
+    "./virtual-clock": "./browser-computer/virtual-clock.mjs",
     "./action": {
       "types": "./js/action.d.mts",
       "default": "./js/action.mjs"
@@ -54,6 +55,7 @@
     "test": "node --test test/client.test.mjs test/transport.test.mjs test/core-primitives.test.mjs",
     "test:live": "node --test test/live.test.mjs",
     "test:browser-computer": "node browser-computer/test-browser-computer.mjs",
+    "test:step-time": "node browser-computer/test-step-time.mjs",
     "typecheck": "tsc -p ."
   },
   "license": "MIT",

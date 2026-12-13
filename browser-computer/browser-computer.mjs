@@ -21,6 +21,8 @@
 //
 // Zero cloud compute cost. Requires Chrome/Edge 137+, Firefox 153+, Safari 27+, or Node 24+ (JSPI).
 
+import { createSteppedKernel } from './virtual-clock.mjs';
+
 export const UNKERNEL_CDN_MODULE = 'https://esm.sh/unkernel@0.2.0-261127-3b71fa5';
 
 const isLocalHost = (h) => h === '127.0.0.1' || h === 'localhost' || h.endsWith('.localhost');
@@ -178,13 +180,34 @@ export async function createBrowserComputer(opts = {}) {
   if (opts.worker) kernelOpts.worker = true;
   if (opts.cpus) kernelOpts.cpus = opts.cpus;
 
-  const vm = await unkernel.createKernel(kernelOpts);
+  const useVirtualClock = Boolean(
+    opts.stepped || opts.initialEpochMs != null || opts.nsPerInsn != null || opts.seed != null
+  );
+  let vm;
+  let virtualClock = null;
+  if (useVirtualClock) {
+    const clockOpts = {};
+    if (opts.initialEpochMs != null) clockOpts.initialEpochMs = opts.initialEpochMs;
+    if (opts.nsPerInsn != null) clockOpts.nsPerInsn = opts.nsPerInsn;
+    if (opts.seed != null) clockOpts.seed = opts.seed;
+    const booted = await createSteppedKernel(unkernel, kernelOpts, clockOpts);
+    vm = booted.vm;
+    virtualClock = booted.clock;
+  } else {
+    vm = await unkernel.createKernel(kernelOpts);
+  }
   const bootMs = Math.round(performance.now() - t0);
+
+  const runWithGuest = (fn) => (virtualClock ? virtualClock.runFree(fn) : fn());
 
   const unameRes = await vm.exec('uname', ['-a']).catch(() => ({ stdout: 'Linux unkernel' }));
   const layerRes = await vm.exec('sh', ['-c', osSpec.bootstrapCmd], { user: 'root' }).catch(() => ({ stdout: '' }));
   const layerMatch = /(?:LINUX_LAYER|WINDOWS_LAYER|MACOS_LAYER)=([a-z0-9-]+)/i.exec(layerRes.stdout || '');
   const layerStatus = layerMatch ? layerMatch[1] : (osSpec.id === 'linux' ? 'linux-native-ready' : 'base-linux');
+
+  if (opts.stepped && virtualClock) {
+    await virtualClock.pause();
+  }
 
   const codeOf = (domCode) => (unkernel.domCodeToLinux ? unkernel.domCodeToLinux(domCode) : null) ?? FALLBACK_KEYCODES[domCode] ?? null;
 
@@ -201,7 +224,9 @@ export async function createBrowserComputer(opts = {}) {
    */
   async function elements() {
     if (osSpec.id === 'windows' && layerStatus === 'wine-box64-ready') {
-      const r = await vm.exec('sh', ['-c', 'box64 /opt/wine/bin/wine /opt/wine-cwfid/cwfid-uia.exe --tree 2>/dev/null || true'], { user: 'root' });
+      const r = await runWithGuest(() =>
+        vm.exec('sh', ['-c', 'box64 /opt/wine/bin/wine /opt/wine-cwfid/cwfid-uia.exe --tree 2>/dev/null || true'], { user: 'root' })
+      );
       try {
         const parsed = JSON.parse((r.stdout || '').trim());
         if (Array.isArray(parsed?.controls)) return parsed.controls;
@@ -272,9 +297,15 @@ export async function createBrowserComputer(opts = {}) {
         }
         return { ok: true, verb: 'type', chars: text.length };
       }
-      case 'wait':
-        await new Promise((r) => setTimeout(r, Math.min(30_000, Number(action.seconds || 0.5) * 1000)));
+      case 'wait': {
+        const ms = Math.max(0, Number(action.seconds ?? 0.5) * 1000);
+        if (virtualClock && virtualClock.mode === 'stepped') {
+          const stepRes = await virtualClock.step(ms);
+          return { ok: true, verb: 'wait', ...stepRes };
+        }
+        await new Promise((r) => setTimeout(r, Math.min(30_000, ms)));
         return { ok: true, verb: 'wait' };
+      }
       default:
         throw new Error(`Unsupported browser computer verb: ${action.verb}`);
     }
@@ -285,26 +316,35 @@ export async function createBrowserComputer(opts = {}) {
    * when running a pre-baked EROFS desktop image, or paint a fallback `/dev/fb0` surface on bare kernel.
    */
   async function startFramebufferDesktop() {
-    if (osSpec.desktopBin) {
-      const hasDesktop = await vm.exec('sh', ['-c', `[ -x "${osSpec.desktopBin}" ] && echo yes || echo no`], { user: 'root' }).catch(() => ({ stdout: 'no' }));
-      if ((hasDesktop.stdout || '').trim() === 'yes') {
-        return await vm.spawn('sh', ['-c', `exec "${osSpec.desktopBin}"`], { pty: false, user: 'root' });
+    return await runWithGuest(async () => {
+      if (osSpec.desktopBin) {
+        const hasDesktop = await vm.exec('sh', ['-c', `[ -x "${osSpec.desktopBin}" ] && echo yes || echo no`], { user: 'root' }).catch(() => ({ stdout: 'no' }));
+        if ((hasDesktop.stdout || '').trim() === 'yes') {
+          return await vm.spawn('sh', ['-c', `exec "${osSpec.desktopBin}"`], { pty: false, user: 'root' });
+        }
       }
+      const colors = { linux: [24, 34, 48], windows: [18, 42, 74], macos: [36, 32, 46] };
+      const [r, g, b] = colors[osSpec.id] || colors.linux;
+      // Fallback solid RGBA banner on bare busybox kernel when no desktop EROFS is mounted.
+      const oct = (n) => '\\' + n.toString(8).padStart(3, '0');
+      const px = `${oct(b)}${oct(g)}${oct(r)}\\377`;
+      const totalPixels = width * height;
+      const cmd = [
+        'exec 3>/dev/fb0',
+        `printf '${px}' > /tmp/.px`,
+        'i=0; while [ $i -lt 10 ]; do cat /tmp/.px /tmp/.px > /tmp/.px2 && mv /tmp/.px2 /tmp/.px; i=$((i+1)); done',
+        `dd if=/tmp/.px bs=4096 count=${Math.ceil((totalPixels * 4) / 4096)} >&3 2>/dev/null || true`,
+        'while true; do sleep 60; done',
+      ].join('; ');
+      return await vm.spawn('sh', ['-c', cmd], { pty: false, user: 'root' });
+    });
+  }
+
+  function requireVirtualClock(op) {
+    if (!virtualClock) {
+      throw new Error(`BrowserComputer.${op}() requires stepped mode; boot with { stepped: true }`);
     }
-    const colors = { linux: [24, 34, 48], windows: [18, 42, 74], macos: [36, 32, 46] };
-    const [r, g, b] = colors[osSpec.id] || colors.linux;
-    // Fallback solid RGBA banner on bare busybox kernel when no desktop EROFS is mounted.
-    const oct = (n) => '\\' + n.toString(8).padStart(3, '0');
-    const px = `${oct(b)}${oct(g)}${oct(r)}\\377`;
-    const totalPixels = width * height;
-    const cmd = [
-      'exec 3>/dev/fb0',
-      `printf '${px}' > /tmp/.px`,
-      'i=0; while [ $i -lt 10 ]; do cat /tmp/.px /tmp/.px > /tmp/.px2 && mv /tmp/.px2 /tmp/.px; i=$((i+1)); done',
-      `dd if=/tmp/.px bs=4096 count=${Math.ceil((totalPixels * 4) / 4096)} >&3 2>/dev/null || true`,
-      'while true; do sleep 60; done',
-    ].join('; ');
-    return await vm.spawn('sh', ['-c', cmd], { pty: false, user: 'root' });
+    return virtualClock;
   }
 
   return {
@@ -317,11 +357,17 @@ export async function createBrowserComputer(opts = {}) {
     uname: (unameRes.stdout || '').trim(),
     layerStatus,
     support,
+    stepped: Boolean(virtualClock),
+    virtualClock,
     frame,
     elements,
     act,
-    exec: (cmd, args = [], o = {}) => vm.exec(cmd, args, o),
-    spawn: (cmd, args = [], o = {}) => vm.spawn(cmd, args, o),
+    exec: (cmd, args = [], o = {}) => runWithGuest(() => vm.exec(cmd, args, o)),
+    spawn: (cmd, args = [], o = {}) => runWithGuest(() => vm.spawn(cmd, args, o)),
+    step: (dtMs) => requireVirtualClock('step').step(dtMs),
+    pause: () => requireVirtualClock('pause').pause(),
+    resume: () => requireVirtualClock('resume').resume(),
+    clock: () => (virtualClock ? virtualClock.clock() : { mode: 'realtime', paused: false }),
     startFramebufferDesktop,
     async screenshot() {
       const f = vm.frame();

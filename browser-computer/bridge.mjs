@@ -30,6 +30,10 @@ async function handle(req) {
       height: params.height || 640,
       memoryMiB: params.memoryMiB || 1024,
       imageUrl: params.imageUrl,
+      stepped: Boolean(params.stepped),
+      initialEpochMs: params.initialEpochMs ?? params.initial_epoch_ms,
+      nsPerInsn: params.nsPerInsn ?? params.ns_per_insn,
+      seed: params.seed,
       unkernelModule,
     });
     if (params.startDesktop !== false) {
@@ -40,9 +44,23 @@ async function handle(req) {
       uname: computer.uname,
       boot_ms: computer.bootMs,
       layer: computer.layerStatus,
+      stepped: computer.stepped,
+      clock: computer.clock(),
     };
   }
   if (!computer) throw new Error("BrowserComputer not booted; call boot first");
+  if (method === "step") {
+    return await computer.step(Number(params.dt_ms ?? params.dtMs ?? 0));
+  }
+  if (method === "pause") {
+    return await computer.pause();
+  }
+  if (method === "resume") {
+    return await computer.resume();
+  }
+  if (method === "clock") {
+    return computer.clock();
+  }
   if (method === "screenshot") {
     const shot = await computer.screenshot();
     if (!shot) return { shot: null };
