@@ -217,6 +217,13 @@ class Client:
             raise ValueError("update_me needs at least one of name, date_of_birth")
         return self._json("PATCH", "/me", body)["user"]
 
+    def delete_me(self, *, confirm: Optional[str] = None, password: Optional[str] = None) -> None:
+        """Permanently delete this account; requires ``confirm`` (username) or ``password``."""
+        body = _drop_none({"confirm": confirm, "password": password})
+        if not body:
+            raise ValueError("delete_me needs at least one of confirm, password")
+        self._t.request("DELETE", "/me", json_body=body)
+
     def set_email(self, email: str) -> JSON:
         """Set the account's e-mail address and send it a six-digit code; then ``verify_email(code)``."""
         return self._json("POST", "/me/email", {"email": email})["email"]

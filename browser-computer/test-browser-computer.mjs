@@ -14,14 +14,29 @@
 // Usage:
 //   NODE_PATH=/tmp/unkernel-probe/node_modules node cloud/browser-computer/test-browser-computer.mjs
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { createBrowserComputer, BROWSER_OS_OPTIONS } from './browser-computer.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const unkernelModule = process.env.UNKERNEL_MODULE
-  ? await import(pathToFileURL(path.resolve(process.env.UNKERNEL_MODULE)).href)
-  : null;
+
+function resolveUnkernelPath() {
+  if (process.env.UNKERNEL_MODULE) {
+    return path.resolve(process.env.UNKERNEL_MODULE);
+  }
+  const candidates = [
+    path.resolve(__dirname, '../node_modules/unkernel/dist/node.mjs'),
+    path.resolve(__dirname, '../../computaco-service/cloud/node_modules/unkernel/dist/node.mjs'),
+  ];
+  for (const c of candidates) {
+    if (fs.existsSync(c)) return c;
+  }
+  return null;
+}
+
+const unkernelPath = resolveUnkernelPath();
+const unkernelModule = unkernelPath ? await import(pathToFileURL(unkernelPath).href) : null;
 const results = [];
 
 for (const spec of BROWSER_OS_OPTIONS) {

@@ -356,6 +356,12 @@ export class Client {
   async updateMe(fields) {
     return (await this._t.json('PATCH', '/me', fields)).user;
   }
+  /** Permanently delete this account; requires `{ confirm: username }` (API key) or `{ password }`. */
+  async deleteMe({ confirm, password } = {}) {
+    const body = dropUndefined({ confirm, password });
+    if (!Object.keys(body).length) throw new Error('deleteMe needs confirm (username) or password');
+    await this._t.request('DELETE', '/me', { json: body });
+  }
   /** Set the account's e-mail address and send it a six-digit code; then `verifyEmail(code)`. */
   async setEmail(email) {
     return (await this._t.json('POST', '/me/email', { email })).email;

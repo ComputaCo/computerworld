@@ -388,6 +388,7 @@ export declare class Client {
   health(): Promise<Json>;
   me(): Promise<Json>;
   updateMe(fields: { name?: string | null; date_of_birth?: string | null }): Promise<Json>;
+  deleteMe(options: { confirm?: string; password?: string }): Promise<void>;
   setEmail(email: string): Promise<Json>;
   verifyEmail(code: string): Promise<Json>;
   usage(days?: number): Promise<Json[]>;
@@ -421,7 +422,7 @@ export declare class Client {
   harnesses(): Promise<Json>;
   harness(id: string): Promise<Json>;
   decideHarness(id: string, input: Json, options?: { state?: Json }): Promise<Json>;
-  createHarness(body: { kind?: 'scripted' | 'vlm' | 'compiled' | 'energy' | 'persona'; name: string; base_id?: string; config?: Json }): Promise<Json>;
+  createHarness(body: { kind?: 'scripted' | 'vlm' | 'compiled' | 'energy' | 'persona' | 'neurosymbolic'; name: string; base_id?: string; config?: Json }): Promise<Json>;
   updateHarness(id: string, body: { name?: string; config?: Json }): Promise<Json>;
   patchHarness(id: string, body: { name?: string; config?: Json }): Promise<Json>;
   deleteHarness(id: string): Promise<void>;

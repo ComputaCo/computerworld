@@ -28,5 +28,7 @@ const hosted = await simulation.hostedAgent('workstation', { name: 'typist' });
 await hosted.prompt('Open the editor.');
 for await (const m of hosted.stream({ until: (x) => x.role === 'status' && x.status !== 'started' })) console.log(m.seq, m.role, m.text);
 const { state } = await hosted.stop();
+await client.createHarness({ kind: 'neurosymbolic', name: 'ns-test' });
+await client.deleteMe({ confirm: 'ada' });
 await simulation.delete();
 console.log(ok, bytes, passed, simulated, summary, state);

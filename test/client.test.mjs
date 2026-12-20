@@ -344,6 +344,18 @@ describe('environments', () => {
     assert.deepEqual(api.last().body, { date_of_birth: null, name: 'Ada' });
   });
 
+  test('deleteMe sends confirm or password and rejects empty calls', async () => {
+    api.routes.set('DELETE /v1/me', reply(204));
+    await client.deleteMe({ confirm: 'ada' });
+    assert.equal(api.last().method, 'DELETE');
+    assert.equal(api.last().path, '/v1/me');
+    assert.deepEqual(api.last().body, { confirm: 'ada' });
+    await client.deleteMe({ password: 'secret-password' });
+    assert.deepEqual(api.last().body, { password: 'secret-password' });
+    await assert.rejects(() => client.deleteMe(), /confirm|password/);
+    await assert.rejects(() => client.deleteMe({}), /confirm|password/);
+  });
+
   test('setEmail sends a code, and verifyEmail confirms it', async () => {
     api.routes.set('POST /v1/me/email', reply(202, { email: { address: 'ada@cs.example.edu', verified: false } }));
     api.routes.set('POST /v1/me/email/verify', reply(200, { user: {}, tag: 'academic' }));

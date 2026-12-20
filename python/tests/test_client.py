@@ -355,6 +355,17 @@ class SimulationTests(Base):
         self.client.update_me(date_of_birth=None, name="Ada")
         self.assertEqual(self.api.requests[-1]["body"], {"date_of_birth": None, "name": "Ada"})
 
+    def test_delete_me_sends_confirm_or_password_and_rejects_empty(self) -> None:
+        self.api.routes[("DELETE", "/v1/me")] = reply(204)
+        self.client.delete_me(confirm="ada")
+        self.assertEqual(self.api.requests[-1]["method"], "DELETE")
+        self.assertEqual(self.api.requests[-1]["path"], "/v1/me")
+        self.assertEqual(self.api.requests[-1]["body"], {"confirm": "ada"})
+        self.client.delete_me(password="secret-password")
+        self.assertEqual(self.api.requests[-1]["body"], {"password": "secret-password"})
+        with self.assertRaises(ValueError):
+            self.client.delete_me()
+
     def test_set_email_sends_a_code_and_verify_email_confirms_it(self) -> None:
         self.api.routes[("POST", "/v1/me/email")] = reply(202, {"email": {"address": "ada@cs.example.edu", "verified": False}})
         self.api.routes[("POST", "/v1/me/email/verify")] = reply(200, {"user": {}, "tag": "academic"})
