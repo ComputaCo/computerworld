@@ -290,6 +290,58 @@
       }
     },
     {
+      "id": "noca-1.1-normal",
+      "family": "noca",
+      "version": "1.1",
+      "effort": "normal",
+      "title": "NOCA · normal",
+      "summary": "Open computer-use harness with attention-weighted local ROI freshness and an independent evidence assessor that verifies task completion before finishing.",
+      "runs": "local",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "chooser": null,
+      "name": "NOCA · normal",
+      "kind": "vlm",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "noca",
+        "version": "1.1",
+        "effort": "normal",
+        "chooser": null
+      }
+    },
+    {
+      "id": "noca-1.1-careful",
+      "family": "noca",
+      "version": "1.1",
+      "effort": "careful",
+      "title": "NOCA · careful",
+      "summary": "Full multi-role open computer-use harness: dedicated Planner, multimodal Executor with attention-weighted local ROI freshness, and an independent evidence assessor.",
+      "runs": "local",
+      "emits": null,
+      "latency": null,
+      "budget_s": 600,
+      "requires": [],
+      "licence": null,
+      "pixels": true,
+      "chooser": null,
+      "name": "NOCA · careful",
+      "kind": "vlm",
+      "owner": "system",
+      "base_id": null,
+      "config": {
+        "family": "noca",
+        "version": "1.1",
+        "effort": "careful",
+        "chooser": null
+      }
+    },
+    {
       "id": "psych-energy-2026-11-23-normal",
       "family": "psych-energy",
       "version": "2026-11-23",

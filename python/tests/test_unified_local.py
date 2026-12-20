@@ -88,7 +88,7 @@ def test_decoupled_harness_base_subclasses_and_single_source_of_truth():
         Harness(id="bad")  # type: ignore[abstract]
 
     catalog = list_harnesses()
-    assert len(catalog) == 22
+    assert len(catalog) == 24
     assert DEFAULT_HARNESS == "computatrum-1.1-normal"
     for h in catalog:
         assert h["owner"] == "system"

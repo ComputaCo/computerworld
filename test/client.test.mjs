@@ -604,7 +604,7 @@ describe('canonical harnesses', () => {
     const { DEFAULT_HARNESS, listHarnesses, getHarness, parseHarnessId, harnessFacts } = await import('../js/harnesses.mjs');
     assert.equal(DEFAULT_HARNESS, 'computatrum-1.1-normal');
     const all = listHarnesses();
-    assert.equal(all.length, 22);
+    assert.equal(all.length, 24);
     const compiled = getHarness('compiled-operation-2026-11-19-normal');
     assert.equal(compiled.runs, 'compiled');
     assert.deepEqual(parseHarnessId(compiled.id), { family: 'compiled-operation', version: '2026-11-19', effort: 'normal' });
@@ -613,7 +613,7 @@ describe('canonical harnesses', () => {
     api.routes.set('GET /v1/harnesses', reply(200, { default: DEFAULT_HARNESS, harnesses: all }));
     api.routes.set('GET /v1/harnesses/compiled-operation-2026-11-19-normal', reply(200, compiled));
     api.routes.set('POST /v1/harnesses/psych-energy-2026-11-23-normal/decide', reply(200, { decision: { action: { verb: 'done' } } }));
-    assert.equal((await client.harnesses()).harnesses.length, 22);
+    assert.equal((await client.harnesses()).harnesses.length, 24);
     assert.equal((await client.harness('compiled-operation-2026-11-19-normal')).id, 'compiled-operation-2026-11-19-normal');
     assert.deepEqual((await client.decideHarness('psych-energy-2026-11-23-normal', { task: 'test' })).decision, { action: { verb: 'done' } });
   });

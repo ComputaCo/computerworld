@@ -47,7 +47,7 @@ test('decoupled Harness base + subclasses + uniform clone/snapshot/restore', asy
   assert.throws(() => new Harness({ id: 'x', name: 'x', config: {} }), TypeError);
 
   const catalog = listHarnesses();
-  assert.equal(catalog.length, 22);
+  assert.equal(catalog.length, 24);
   assert.equal(DEFAULT_HARNESS, 'computatrum-1.1-normal');
   for (const h of catalog) {
     assert.equal(h.owner, 'system');
