@@ -44,6 +44,7 @@
     "js/harnesses.d.mts",
     "js/run/",
     "packages/harnesses.json",
+    "bin/cw.mjs",
     "bin/cw-ssh-proxy.mjs",
     "README.md",
     "LICENSE"
@@ -52,7 +53,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test test/client.test.mjs test/transport.test.mjs test/core-primitives.test.mjs",
+    "test": "node --test test/client.test.mjs test/transport.test.mjs test/core-primitives.test.mjs test/cw-cli.test.mjs",
     "test:live": "node --test test/live.test.mjs",
     "test:browser-computer": "node browser-computer/test-browser-computer.mjs",
     "test:step-time": "node browser-computer/test-step-time.mjs",
@@ -66,6 +67,7 @@
   },
   "sideEffects": false,
   "bin": {
+    "cw": "./bin/cw.mjs",
     "cw-ssh-proxy": "./bin/cw-ssh-proxy.mjs"
   }
 }
